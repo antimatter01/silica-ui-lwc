@@ -4,6 +4,8 @@
 Components: panels, buttons, inputs, a data table, a modal and more. Free, open source,
 and installable as an unlocked package.
 
+Developed by **Deep Banerjee** ([@antimatter01](https://github.com/antimatter01)).
+
 **[Documentation](https://antimatter01.github.io/silica-ui-lwc/)** ·
 **[Live demo](https://antimatter01.github.io/silica-ui-lwc/demo/)** ·
 **[Install](#install)**
@@ -104,7 +106,7 @@ npm run site               # rebuild docs/index.html
 
 ## Licence
 
-[MIT](LICENSE). Default photo by Pascal Debrunner on
+[MIT](LICENSE) © Deep Banerjee. Default photo by Pascal Debrunner on
 [Unsplash](https://unsplash.com/photos/HUYPJupBvwE) (Unsplash License).
 
 Silica UI is an independent project, not affiliated with Salesforce or Apple.

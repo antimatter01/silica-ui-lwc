@@ -1,5 +1,7 @@
 # Changelog
 
+Silica UI is developed by Deep Banerjee.
+
 ## 1.0.0 (2026-12-22)
 
 First public release. Package version ID `04tdM000000hQC9QAM`.

@@ -6,7 +6,7 @@
       "path": "force-app",
       "default": true,
       "package": "Silica UI",
-      "versionDescription": "First public release: 14 glass components, Liquid / Frost / Frost dark looks, responsive layouts."
+      "versionDescription": "Silica UI by Deep Banerjee. First public release: 14 glass components, Liquid / Frost / Frost dark looks, responsive layouts."
     }
   ],
   "name": "silica-ui",

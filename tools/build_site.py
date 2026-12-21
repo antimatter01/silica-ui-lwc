@@ -547,6 +547,7 @@ def build():
 <meta property="og:description" content="Frosted, refracting Lightning Web Components. Free unlocked package.">
 <meta property="og:image" content="{SITE}assets/screenshots/liquid-aurora.jpg">
 <meta property="og:url" content="{SITE}">
+<meta name="author" content="Deep Banerjee">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="assets/site.css">
 </head>
@@ -561,7 +562,7 @@ def build():
     </div>
   </nav>
   <div class="hero-inner" id="top">
-    <p class="eyebrow">Lightning Web Components · v{esc(VERSION)} · MIT licence</p>
+    <p class="eyebrow">Lightning Web Components · v{esc(VERSION)} · by Deep Banerjee</p>
     <h1>Glass components for Salesforce&nbsp;Lightning.</h1>
     <p class="lede">Silica UI gives your Lightning pages frosted, refracting surfaces: panels, buttons, inputs, a data table, a modal and more. Drop them into any LWC; no Apex, no setup, no data access.</p>
     <div class="cta">
@@ -828,14 +829,15 @@ npm run preview        # http://localhost:5178 (native and synthetic shadow)""",
 
 <section id="license">
   <h2>Licence &amp; credits</h2>
-  <p>Silica UI is released under the <a href="{REPO}/blob/main/LICENSE">MIT licence</a>: free for personal and commercial use.</p>
+  <p>Silica UI is designed and developed by <strong>Deep Banerjee</strong> (<a href="https://github.com/antimatter01">@antimatter01</a>).</p>
+  <p>It is released under the <a href="{REPO}/blob/main/LICENSE">MIT licence</a>: free for personal and commercial use.</p>
   <p>Default photo: "Milky way and mountains reflected in a serene lake" by Pascal Debrunner on <a href="https://unsplash.com/photos/HUYPJupBvwE">Unsplash</a>, under the Unsplash License.</p>
   <p class="note">Silica UI is an independent open-source project and is not affiliated with or endorsed by Salesforce or Apple. Salesforce and Lightning are trademarks of Salesforce, Inc.</p>
 </section>
 </main>
 </div>
 
-<footer class="foot"><p>Silica UI {esc(VERSION)} · <a href="{REPO}">GitHub</a> · <a href="demo/">Live demo</a></p></footer>
+<footer class="foot"><p>Silica UI {esc(VERSION)} · Developed by Deep Banerjee · <a href="{REPO}">GitHub</a> · <a href="demo/">Live demo</a></p></footer>
 <script>
 document.querySelectorAll('pre.code .copy').forEach(function (b) {{
   b.addEventListener('click', function () {{
