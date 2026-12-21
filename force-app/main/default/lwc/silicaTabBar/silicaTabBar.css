@@ -1,0 +1,96 @@
+@import 'c/silicaStyles';
+
+:host {
+    display: inline-block;
+    max-width: 100%;
+}
+
+.lg.bar {
+    --_lg-radius: 999px;
+    max-width: 100%;
+}
+
+.tabs {
+    position: relative;
+    display: inline-flex;
+    max-width: 100%;
+    box-sizing: border-box;
+    padding: 6px;
+    gap: 2px;
+    /* many tabs on a narrow screen: scroll sideways */
+    overflow-x: auto;
+    scrollbar-width: none;
+    overscroll-behavior-x: contain;
+}
+.tabs::-webkit-scrollbar {
+    display: none;
+}
+
+.lg.tab-lens {
+    --_lg-radius: 999px;
+    --_lg-tint: var(--silica-thumb-tint, rgba(255, 255, 255, 0.3));
+    --_lg-shadow: 0 2px 10px rgba(15, 23, 42, 0.14);
+    --silica-bezel: 14px;
+    --silica-refraction: 26;
+    position: absolute;
+    top: 6px;
+    bottom: 6px;
+    left: 0;
+    width: 0;
+    transition:
+        transform 0.5s cubic-bezier(0.34, 1.4, 0.64, 1),
+        width 0.3s ease;
+}
+.lg--dark .lg.tab-lens {
+    --_lg-tint: var(--silica-thumb-tint, rgba(255, 255, 255, 0.12));
+}
+
+.tab {
+    position: relative;
+    z-index: 1;
+    appearance: none;
+    border: 0;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    flex: 0 0 auto;
+    min-width: 72px;
+    padding: 8px 14px;
+    border-radius: 999px;
+    opacity: 0.7;
+    transition:
+        opacity 0.2s ease,
+        color 0.2s ease;
+}
+.tab:hover {
+    opacity: 1;
+}
+.tab--on {
+    opacity: 1;
+    color: var(--silica-accent, #0a84ff);
+}
+.lg--dark .tab--on {
+    color: var(--silica-accent, #64d2ff);
+}
+
+.tab-icon {
+    font-size: 20px;
+    line-height: 1;
+}
+.tab-label {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .lg.tab-lens {
+        transition: none;
+    }
+}

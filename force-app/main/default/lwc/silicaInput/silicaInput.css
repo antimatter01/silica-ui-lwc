@@ -1,0 +1,133 @@
+@import 'c/silicaStyles';
+
+:host {
+    display: block;
+}
+
+.in {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    font-family: var(
+        --silica-font,
+        -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', Roboto, 'Helvetica Neue', Arial, sans-serif
+    );
+    color: var(--silica-text, #0b0b0f);
+}
+.in--dark {
+    color: var(--silica-text, #ffffff);
+}
+
+.in-label {
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: -0.005em;
+}
+.in-req {
+    color: var(--silica-error, #ff3b30);
+}
+
+.lg.in-field {
+    --_lg-radius: var(--silica-field-radius, 14px);
+    --_lg-tint: var(--silica-field-tint, rgba(255, 255, 255, 0.3));
+    --_lg-shadow: 0 1px 2px rgba(15, 23, 42, 0.05), 0 4px 14px -6px rgba(15, 23, 42, 0.2);
+    --silica-bezel: 10px;
+    --silica-refraction: 18;
+    display: block;
+    cursor: text;
+    transition: box-shadow 0.2s ease;
+}
+.lg.lg--dark.in-field {
+    --_lg-tint: var(--silica-field-tint, rgba(0, 0, 0, 0.18));
+}
+
+.lg.in-field:focus-within {
+    --_lg-tint: var(--silica-field-tint-focus, rgba(255, 255, 255, 0.5));
+    box-shadow:
+        0 0 0 3px color-mix(in srgb, var(--silica-accent, #0a84ff) 35%, transparent),
+        0 4px 14px -6px rgba(15, 23, 42, 0.2);
+}
+.lg.lg--dark.in-field:focus-within {
+    --_lg-tint: var(--silica-field-tint-focus, rgba(0, 0, 0, 0.28));
+}
+
+.in--invalid .lg.in-field {
+    box-shadow:
+        0 0 0 2px color-mix(in srgb, var(--silica-error, #ff3b30) 70%, transparent),
+        0 4px 14px -6px rgba(15, 23, 42, 0.2);
+}
+
+.in-content {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 0 14px;
+}
+.in-field--area .in-content {
+    align-items: flex-start;
+}
+
+.in-icon {
+    flex: none;
+    opacity: 0.55;
+}
+
+.in-control {
+    flex: 1;
+    min-width: 0;
+    border: 0;
+    outline: 0;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    font-size: 15px;
+    padding: 11px 0;
+    -webkit-appearance: none;
+    appearance: none;
+}
+.in-control::placeholder {
+    color: currentColor;
+    opacity: 0.45;
+}
+.in-control::-webkit-search-cancel-button {
+    -webkit-appearance: none;
+}
+.in-area {
+    resize: vertical;
+    min-height: 64px;
+    line-height: 1.45;
+}
+
+.in-msg {
+    font-size: 12px;
+    opacity: 0.7;
+    min-height: 0;
+}
+.in-msg--empty {
+    display: none;
+}
+.in-msg--error {
+    opacity: 1;
+    color: var(--silica-error, #d70015);
+    font-weight: 500;
+}
+.in--dark .in-msg--error {
+    color: var(--silica-error, #ff6961);
+}
+
+.in--disabled {
+    opacity: 0.55;
+}
+.in--disabled .lg.in-field {
+    cursor: not-allowed;
+}
+
+/* touch screens: 16px text stops iOS zooming into the field on focus; taller target */
+@media (pointer: coarse) {
+    .in-control {
+        font-size: 16px;
+    }
+    .in-control:not(.in-area) {
+        min-height: 44px;
+    }
+}

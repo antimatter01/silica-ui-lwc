@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Live demo · Silica UI</title>
+<meta name="description" content="Live demo of Silica UI, glass-style Lightning Web Components, running outside Salesforce.">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<style>
+  body { margin: 0; background: #f4f4f7; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+  .bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+         padding: 12px 20px; font-size: 14px; color: #3a3a45; }
+  .bar a { color: #4f46e5; text-decoration: none; font-weight: 600; }
+  .bar a:hover { text-decoration: underline; }
+  .bar .note { color: #6b6b78; }
+  #root { padding: 0 20px 32px; }
+  @media (max-width: 480px) { #root { padding: 0 8px 24px; } .bar { padding: 10px 12px; } }
+</style>
+</head>
+<body>
+<div class="bar">
+  <a href="../">← Silica UI docs</a>
+  <span class="note">This is the real component code running outside Salesforce. Refraction needs Chrome or Edge.</span>
+</div>
+<div id="root"></div>
+<script type="module" src="silica-demo.js"></script>
+</body>
+</html>

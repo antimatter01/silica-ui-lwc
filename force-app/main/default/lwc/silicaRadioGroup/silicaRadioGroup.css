@@ -1,0 +1,137 @@
+:host {
+    display: block;
+}
+
+.rg {
+    border: 0;
+    margin: 0;
+    padding: 0;
+    min-width: 0;
+    font-family: var(
+        --silica-font,
+        -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', Roboto, 'Helvetica Neue', Arial, sans-serif
+    );
+    color: var(--silica-text, #0b0b0f);
+}
+.rg--dark {
+    color: var(--silica-text, #ffffff);
+}
+
+.rg-legend {
+    padding: 0;
+    margin-bottom: 10px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.rg-options {
+    display: flex;
+    gap: 12px;
+}
+.rg--vertical .rg-options {
+    flex-direction: column;
+}
+.rg--horizontal .rg-options {
+    flex-wrap: wrap;
+    gap: 18px;
+}
+
+.rg-option {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 15px;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.rg-native {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: 0;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.rg-dot {
+    flex: none;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    background: var(--silica-control-fill, rgba(255, 255, 255, 0.5));
+    border: 1px solid var(--silica-control-border, rgba(255, 255, 255, 0.8));
+    box-shadow:
+        inset 0 1px 1px rgba(255, 255, 255, 0.7),
+        inset 0 -1px 2px rgba(0, 0, 0, 0.06),
+        0 1px 3px rgba(15, 23, 42, 0.15);
+    transition:
+        background 0.2s ease,
+        transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.rg--dark .rg-dot {
+    background: var(--silica-control-fill, rgba(255, 255, 255, 0.12));
+    border-color: var(--silica-control-border, rgba(255, 255, 255, 0.3));
+}
+
+.rg-option:active .rg-dot {
+    transform: scale(0.88);
+}
+
+.rg-core {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--silica-on-accent, #ffffff);
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
+    transform: scale(0);
+    transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.rg-option--on .rg-dot {
+    background: var(--silica-accent, #0a84ff);
+    border-color: color-mix(in srgb, var(--silica-accent, #0a84ff) 70%, #ffffff);
+}
+.rg-option--on .rg-core {
+    transform: scale(1);
+}
+
+.rg-native:focus-visible + .rg-dot {
+    outline: 2px solid var(--silica-accent, #0a84ff);
+    outline-offset: 2px;
+}
+
+.rg-option--disabled {
+    cursor: not-allowed;
+    opacity: 0.5;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .rg-dot,
+    .rg-core {
+        transition: none;
+    }
+}
+
+@media (forced-colors: active) {
+    .rg-dot {
+        border: 2px solid CanvasText;
+        background: Canvas;
+    }
+    .rg-option--on .rg-core {
+        background: Highlight;
+    }
+}
+
+/* touch screens: 44px rows */
+@media (pointer: coarse) {
+    .rg-option {
+        min-height: 44px;
+    }
+    .rg-options {
+        gap: 4px 16px;
+    }
+}

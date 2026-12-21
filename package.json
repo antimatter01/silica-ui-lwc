@@ -1,0 +1,29 @@
+{
+  "name": "silica-ui",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Silica UI: glass-style Lightning Web Components",
+  "type": "module",
+  "scripts": {
+    "preview:build": "rollup -c preview/rollup.config.js",
+    "site:demo": "SITE=1 rollup -c preview/rollup.config.js && mkdir -p docs/demo/resources && cp force-app/main/default/staticresources/silicaPhoto.jpg docs/demo/resources/",
+    "site:screenshots": "node tools/screenshots.mjs docs/assets/screenshots",
+    "site": "python3 tools/build_site.py",
+    "preview": "rollup -c preview/rollup.config.js && node preview/serve.js",
+    "deploy": "sf project deploy start --source-dir force-app"
+  },
+  "devDependencies": {
+    "@lwc/rollup-plugin": "9.7.2",
+    "@lwc/synthetic-shadow": "9.7.2",
+    "@rollup/plugin-replace": "^6.0.2",
+    "lwc": "9.7.2",
+    "puppeteer-core": "^26.3.0",
+    "rollup": "^4.30.0"
+  },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/antimatter01/silica-ui-lwc.git"
+  },
+  "homepage": "https://antimatter01.github.io/silica-ui-lwc/"
+}

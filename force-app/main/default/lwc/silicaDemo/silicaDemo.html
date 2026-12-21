@@ -1,0 +1,172 @@
+<template>
+    <div class="demo">
+        <div class="controls">
+            <div class="control">
+                <span class="control-label">Look <span class="control-hint">how the glass is drawn</span></span>
+                <c-silica-segmented-control
+                    label="Look"
+                    options={lookOptions}
+                    value={look}
+                    onchange={handleLook}
+                ></c-silica-segmented-control>
+            </div>
+            <div class="control">
+                <span class="control-label">Wallpaper <span class="control-hint">what's behind the glass</span></span>
+                <c-silica-segmented-control
+                    label="Wallpaper"
+                    options={presetOptions}
+                    value={preset}
+                    onchange={handlePreset}
+                ></c-silica-segmented-control>
+            </div>
+        </div>
+
+        <div lwc:if={isPhoto} class="photo-row">
+            <span class="photo-status">{photoStatus}</span>
+            <c-silica-button label="Choose your own photo…" size="small" onclick={choosePhoto}></c-silica-button>
+            <c-silica-button lwc:if={customPhoto} label="Use default" size="small" onclick={resetPhoto}></c-silica-button>
+            <input class="photo-input" type="file" accept="image/*" tabindex="-1" aria-hidden="true" onchange={handlePhotoFile} />
+        </div>
+
+        <c-silica-theme name={look} tone={wallpaperTone}>
+        <c-silica-backdrop preset={preset} image-url={customPhoto} min-height="640px">
+            <div class="dock">
+                <c-silica-tab-bar
+                    label="Demo pages"
+                    tone={tone}
+                    items={tabs}
+                    value={tab}
+                    onselect={handleTab}
+                ></c-silica-tab-bar>
+            </div>
+
+            <div lwc:if={isOverview} class="grid">
+                <c-silica-panel class="hero" tone={tone} interactive>
+                    <p class="eyebrow">Silica UI for Lightning</p>
+                    <h1 class="title">Frosted, refracting surfaces in plain LWC.</h1>
+                    <p class="body">
+                        Blur works in every modern browser. Chromium also bends the backdrop at the edges.
+                    </p>
+                    <div class="row">
+                        <c-silica-button label="Open modal" variant="prominent" onclick={openModal}></c-silica-button>
+                        <c-silica-button label="Secondary" tone={tone}></c-silica-button>
+                        <c-silica-button label="Tinted" variant="tinted"></c-silica-button>
+                        <c-silica-button label="Disabled" tone={tone} disabled></c-silica-button>
+                    </div>
+                </c-silica-panel>
+
+                <c-silica-panel tone={tone}>
+                    <h2 class="card-title">Settings</h2>
+                    <div class="stack">
+                        <c-silica-toggle label="Notifications" tone={tone} checked={notifications} onchange={handleNotifications}></c-silica-toggle>
+                        <c-silica-toggle label="Auto-sync" tone={tone} checked></c-silica-toggle>
+                        <c-silica-toggle label="Disabled" tone={tone} disabled></c-silica-toggle>
+                    </div>
+                    <p class="hint">Notifications: {notificationsLabel}</p>
+                </c-silica-panel>
+
+                <c-silica-panel tone={tone} variant="clear">
+                    <h2 class="card-title">Clear variant</h2>
+                    <p class="body">Barely-there glass for content over busy backgrounds.</p>
+                    <c-silica-segmented-control
+                        label="Range"
+                        tone={tone}
+                        options={rangeOptions}
+                        value={range}
+                        onchange={handleRange}
+                    ></c-silica-segmented-control>
+                    <p class="hint">Range: {range}</p>
+                </c-silica-panel>
+
+                <c-silica-panel variant="tinted" interactive>
+                    <h2 class="card-title">Tinted variant</h2>
+                    <p class="body">Uses --silica-accent. Set it on any ancestor.</p>
+                    <div class="stat">$128,400</div>
+                    <p class="hint">Pipeline this quarter</p>
+                </c-silica-panel>
+            </div>
+
+            <!-- Forms -->
+            <div lwc:if={isForms} class="grid grid-2">
+                <c-silica-panel tone={tone} class="wide">
+                    <h2 class="card-title">New opportunity</h2>
+                    <div class="form-grid">
+                        <c-silica-input class="field" label="Opportunity name" placeholder="Acme renewal" required tone={tone} value={form.name} data-field="name" onchange={handleField}></c-silica-input>
+                        <c-silica-input class="field" label="Contact email" type="email" placeholder="name@company.com" required tone={tone} value={form.email} data-field="email" onchange={handleField} field-level-help="We'll send the quote here."></c-silica-input>
+                        <c-silica-input class="field" label="Amount" type="number" min="0" step="100" placeholder="0" tone={tone} value={form.amount} data-field="amount" onchange={handleField}></c-silica-input>
+                        <c-silica-input class="field" label="Search accounts" type="search" placeholder="Search…" tone={tone}></c-silica-input>
+                        <c-silica-input class="field span-2" label="Notes" type="textarea" rows="3" placeholder="Anything the team should know" tone={tone} value={form.notes} data-field="notes" onchange={handleField}></c-silica-input>
+                    </div>
+                </c-silica-panel>
+
+                <c-silica-panel tone={tone}>
+                    <h2 class="card-title">Deal settings</h2>
+                    <div class="stack-wide">
+                        <c-silica-slider label="Discount" unit="%" min="0" max="40" step="1" value={form.discount} show-value tone={tone} data-field="discount" onchange={handleField}></c-silica-slider>
+                        <c-silica-slider label="Probability" unit="%" min="0" max="100" step="5" value={form.probability} show-value tone={tone} data-field="probability" onchange={handleField}></c-silica-slider>
+                        <c-silica-slider label="Disabled" min="0" max="100" value="30" tone={tone} disabled></c-silica-slider>
+                    </div>
+                </c-silica-panel>
+
+                <c-silica-panel tone={tone}>
+                    <h2 class="card-title">Priority and options</h2>
+                    <c-silica-radio-group label="Priority" options={priorityOptions} value={form.priority} tone={tone} data-field="priority" onchange={handleField}></c-silica-radio-group>
+                    <div class="stack spaced">
+                        <c-silica-checkbox label="Send quote automatically" tone={tone} checked={form.autoSend} data-field="autoSend" onchange={handleCheck}></c-silica-checkbox>
+                        <c-silica-checkbox label="I agree to the terms" tone={tone} checked={form.terms} data-field="terms" onchange={handleCheck}></c-silica-checkbox>
+                        <c-silica-checkbox label="Disabled" tone={tone} disabled></c-silica-checkbox>
+                    </div>
+                </c-silica-panel>
+
+                <c-silica-panel tone={tone} class="wide">
+                    <div class="submit-row">
+                        <p class="summary">{formSummary}</p>
+                        <div class="row">
+                            <c-silica-button label="Reset" tone={tone} onclick={resetForm}></c-silica-button>
+                            <c-silica-button label="Save opportunity" variant="prominent" onclick={submitForm}></c-silica-button>
+                        </div>
+                    </div>
+                    <p lwc:if={formResult} class="hint">{formResult}</p>
+                </c-silica-panel>
+            </div>
+
+            <!-- Data -->
+            <div lwc:if={isData} class="grid">
+                <div class="wide">
+                    <c-silica-datatable
+                        label="Opportunities"
+                        columns={columns}
+                        data={opportunities}
+                        key-field="id"
+                        selectable
+                        page-size="6"
+                        sorted-by="amount"
+                        sorted-direction="desc"
+                        tone={tone}
+                        onrowselection={handleSelection}
+                        onrowclick={handleRowClick}
+                        onsort={handleSort}
+                    ></c-silica-datatable>
+                    <p class="hint on-backdrop">{dataSummary}</p>
+                </div>
+
+                <c-silica-panel tone={tone} class="wide">
+                    <h2 class="card-title">Standalone paginator</h2>
+                    <c-silica-paginator total-items="240" page-size="10" page={bigPage} show-summary tone={tone} onpagechange={handleBigPage}></c-silica-paginator>
+                    <p class="hint">Page {bigPage}</p>
+                </c-silica-panel>
+            </div>
+        </c-silica-backdrop>
+
+        <c-silica-modal heading="Liquid glass modal" open={modalOpen} tone={tone} onclose={closeModal}>
+            <p>
+                The sheet refracts whatever is behind it. Press Esc, click the scrim, or use the buttons to close.
+            </p>
+            <div slot="footer" class="footer">
+                <c-silica-button label="Cancel" tone={tone} onclick={closeModal}></c-silica-button>
+                <c-silica-button label="Save" variant="prominent" onclick={closeModal}></c-silica-button>
+            </div>
+        </c-silica-modal>
+        </c-silica-theme>
+    </div>
+</template>

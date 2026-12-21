@@ -1,0 +1,107 @@
+<template>
+    <div class={surfaceClass}>
+        <span class="lg-blur"></span>
+        <span class="lg-refract"></span>
+        <span class="lg-tint"></span>
+        <span class="lg-rim"></span>
+        <div class="lg-content dt-content">
+            <div lwc:if={showCardBar} class="dt-cardbar">
+                <c-silica-checkbox
+                    lwc:if={selectable}
+                    label={selectAllLabel}
+                    tone={tone}
+                    checked={allSelected}
+                    indeterminate={someSelected}
+                    onchange={handleSelectAll}
+                ></c-silica-checkbox>
+                <div lwc:if={hasSortable} class="dt-sortbar">
+                    <span class="dt-sortby" aria-hidden="true">Sort by</span>
+                    <span class="dt-pick">
+                        <select class="dt-pick-select lg-focus" aria-label="Sort by" onchange={handleSortSelect}>
+                            <template for:each={sortOptions} for:item="o">
+                                <option key={o.value} value={o.value} selected={o.selected}>{o.label}</option>
+                            </template>
+                        </select>
+                        <svg class="dt-pick-chevron" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+                    </span>
+                    <button class="dt-dir lg-focus" type="button" aria-label={sortDirectionLabel} title={sortDirectionLabel} disabled={isUnsorted} onclick={handleSortDirection}>
+                        <span class={dirArrowClass}>
+                            <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+                        </span>
+                    </button>
+                </div>
+            </div>
+            <div class="dt-scroll" style={scrollStyle}>
+                <table class="dt-table" aria-label={label} aria-rowcount={totalCount}>
+                    <thead>
+                        <tr>
+                            <th lwc:if={selectable} class="dt-th dt-select" scope="col">
+                                <c-silica-checkbox
+                                    label="Select all rows on this page"
+                                    hide-label
+                                    tone={tone}
+                                    checked={allSelected}
+                                    indeterminate={someSelected}
+                                    onchange={handleSelectAll}
+                                ></c-silica-checkbox>
+                            </th>
+                            <template for:each={headerCells} for:item="h">
+                                <th key={h.fieldName} class={h.className} scope="col" aria-sort={h.ariaSort}>
+                                    <template lwc:if={h.sortable}>
+                                        <button class="dt-sort lg-focus" type="button" data-field={h.fieldName} onclick={handleSort}>
+                                            <span>{h.label}</span>
+                                            <span class={h.arrowClass} aria-hidden="true">
+                                                <svg viewBox="0 0 24 24" width="12" height="12"><path d="M12 5v14M6 13l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+                                            </span>
+                                        </button>
+                                    </template>
+                                    <template lwc:else>
+                                        <span class="dt-head-label">{h.label}</span>
+                                    </template>
+                                </th>
+                            </template>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <template for:each={pageRows} for:item="row">
+                            <tr key={row.key} class={row.className} aria-selected={row.ariaSelected} data-key={row.key} onclick={handleRowClick}>
+                                <td lwc:if={selectable} class="dt-td dt-select" onclick={stopClick}>
+                                    <c-silica-checkbox
+                                        label={row.selectLabel}
+                                        hide-label
+                                        tone={tone}
+                                        checked={row.selected}
+                                        data-key={row.key}
+                                        onchange={handleRowSelect}
+                                    ></c-silica-checkbox>
+                                </td>
+                                <template for:each={row.cells} for:item="cell">
+                                    <td key={cell.key} class={cell.className} data-label={cell.label}>
+                                        <template lwc:if={cell.isBadge}>
+                                            <span class={cell.badgeClass}>{cell.display}</span>
+                                        </template>
+                                        <template lwc:else>{cell.display}</template>
+                                    </td>
+                                </template>
+                            </tr>
+                        </template>
+                        <tr lwc:if={isEmpty}>
+                            <td class="dt-empty" colspan={colspan}>{emptyMessage}</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <div lwc:if={showPaginator} class="dt-foot">
+                <c-silica-paginator
+                    total-items={totalCount}
+                    page-size={pageSize}
+                    page={currentPage}
+                    tone={tone}
+                    show-summary
+                    onpagechange={handlePage}
+                ></c-silica-paginator>
+            </div>
+        </div>
+    </div>
+    <div class="lg-defs" lwc:dom="manual"></div>
+</template>

@@ -1,0 +1,20 @@
+<template>
+    <button
+        class={surfaceClass}
+        type={buttonType}
+        disabled={disabled}
+        aria-label={ariaLabel}
+        onpointermove={handleMove}
+        onpointerleave={handleLeave}
+    >
+        <span class="lg-blur"></span>
+        <span class="lg-refract"></span>
+        <span class="lg-tint"></span>
+        <span class="lg-rim"></span>
+        <span class="lg-content btn-content">
+            <slot></slot>
+            <span lwc:if={label}>{label}</span>
+        </span>
+    </button>
+    <div class="lg-defs" lwc:dom="manual"></div>
+</template>

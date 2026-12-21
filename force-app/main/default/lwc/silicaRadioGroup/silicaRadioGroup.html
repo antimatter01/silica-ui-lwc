@@ -1,0 +1,22 @@
+<template>
+    <fieldset class={rootClass}>
+        <legend lwc:if={label} class="rg-legend">{label}</legend>
+        <div class="rg-options">
+            <template for:each={items} for:item="o">
+                <label key={o.value} class={o.className}>
+                    <input
+                        class="rg-native"
+                        type="radio"
+                        name={groupName}
+                        value={o.value}
+                        checked={o.checked}
+                        disabled={o.disabled}
+                        onchange={handleChange}
+                    />
+                    <span class="rg-dot" aria-hidden="true"><span class="rg-core"></span></span>
+                    <span class="rg-text">{o.label}</span>
+                </label>
+            </template>
+        </div>
+    </fieldset>
+</template>

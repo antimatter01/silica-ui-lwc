@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<StaticResource xmlns="http://soap.sforce.com/2006/04/metadata">
+    <cacheControl>Public</cacheControl>
+    <contentType>image/jpeg</contentType>
+    <description>Default image for c-silica-backdrop preset="photo". Replace this file with any photo to change it org-wide, or pass image-url per backdrop. Default photo by Pascal Debrunner on Unsplash (Unsplash License): https://unsplash.com/photos/HUYPJupBvwE</description>
+</StaticResource>

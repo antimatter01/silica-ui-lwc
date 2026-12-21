@@ -1,0 +1,79 @@
+@import 'c/silicaStyles';
+
+:host {
+    display: inline-block;
+    vertical-align: middle;
+}
+
+.lg.btn {
+    --_lg-radius: 999px;
+    --_lg-shadow: var(
+        --silica-button-shadow,
+        0 1px 2px rgba(15, 23, 42, 0.08),
+        0 6px 18px -6px rgba(15, 23, 42, 0.28)
+    );
+    appearance: none;
+    border: 0;
+    margin: 0;
+    padding: 0;
+    background: transparent;
+    font: inherit;
+    font-family: var(
+        --silica-font,
+        -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', Roboto, 'Helvetica Neue', Arial, sans-serif
+    );
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    line-height: 1;
+    display: inline-flex;
+    width: 100%;
+}
+
+.btn-content {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+    white-space: nowrap;
+}
+
+.btn--small .btn-content {
+    padding: 8px 14px;
+    font-size: 13px;
+}
+.btn--medium .btn-content {
+    padding: 11px 20px;
+    font-size: 15px;
+}
+.btn--large .btn-content {
+    padding: 15px 28px;
+    font-size: 17px;
+}
+
+.lg.btn:active {
+    transform: scale(0.94);
+}
+
+.lg.btn:disabled {
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+    color: color-mix(in srgb, var(--_lg-text) 45%, transparent);
+}
+.lg.btn:disabled .lg-tint {
+    background: var(--_lg-tint);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .lg.btn:active {
+        transform: none;
+    }
+}
+
+/* touch screens: small buttons still get a 40px target */
+@media (pointer: coarse) {
+    .btn--small .btn-content {
+        padding: 11px 16px;
+    }
+}

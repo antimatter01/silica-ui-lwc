@@ -1,0 +1,31 @@
+<template>
+    <div class={surfaceClass}>
+        <span class="lg-blur"></span>
+        <span class="lg-refract"></span>
+        <span class="lg-tint"></span>
+        <span class="lg-rim"></span>
+        <div class="lg-content seg-track" role="radiogroup" aria-label={label} onkeydown={handleKeydown}>
+            <span class="lg seg-thumb" aria-hidden="true">
+                <span class="lg-blur"></span>
+                <span class="lg-refract"></span>
+                <span class="lg-tint"></span>
+                <span class="lg-rim"></span>
+            </span>
+            <template for:each={items} for:item="item">
+                <button
+                    key={item.value}
+                    class={item.className}
+                    type="button"
+                    role="radio"
+                    aria-checked={item.ariaChecked}
+                    tabindex={item.tabIndex}
+                    data-value={item.value}
+                    onclick={handleClick}
+                >
+                    {item.label}
+                </button>
+            </template>
+        </div>
+    </div>
+    <div class="lg-defs" lwc:dom="manual"></div>
+</template>

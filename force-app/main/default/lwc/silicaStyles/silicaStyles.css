@@ -1,0 +1,212 @@
+/*
+ * silicaStyles: shared tokens and the glass surface layer stack.
+ * Import into a component's CSS with:  @import 'c/silicaStyles';
+ *
+ * Public tokens (--silica-*) are only ever read with a fallback, never set here,
+ * so a consumer can set them on any ancestor and they inherit through shadow DOM.
+ * Private tokens (--_lg-*) are resolved once on .lg.
+ */
+
+.lg {
+    --_lg-blur: var(--silica-blur, 16px);
+    --_lg-saturate: var(--silica-saturate, 180%);
+    --_lg-tint: var(--silica-tint, rgba(255, 255, 255, 0.14));
+    --_lg-rim: var(--silica-rim, rgba(255, 255, 255, 0.65));
+    --_lg-radius: var(--silica-radius, 24px);
+    --_lg-shadow: var(
+        --silica-shadow,
+        0 1px 2px rgba(15, 23, 42, 0.06),
+        0 10px 30px -6px rgba(15, 23, 42, 0.22)
+    );
+    --_lg-text: var(--silica-text, #0b0b0f);
+    --_lg-accent: var(--silica-accent, #0a84ff);
+    --_lg-glow: var(--silica-glow, rgba(255, 255, 255, 0.35));
+    --_lg-x: 50%;
+    --_lg-y: 0%;
+
+    position: relative;
+    isolation: auto; /* must never become a backdrop root, see ARCHITECTURE.md */
+    border-radius: var(--_lg-radius);
+    box-shadow: var(--_lg-shadow);
+    color: var(--_lg-text);
+    font-family: var(
+        --silica-font,
+        -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', Roboto, 'Helvetica Neue', Arial, sans-serif
+    );
+    -webkit-font-smoothing: antialiased;
+    overflow: hidden;
+    transition:
+        transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1),
+        box-shadow 0.3s ease;
+}
+
+/* tones and variants */
+.lg.lg--dark {
+    --_lg-tint: var(--silica-tint, rgba(22, 22, 28, 0.32));
+    --_lg-rim: var(--silica-rim, rgba(255, 255, 255, 0.35));
+    --_lg-text: var(--silica-text, #ffffff);
+    --_lg-glow: var(--silica-glow, rgba(255, 255, 255, 0.16));
+}
+.lg.lg--clear {
+    --_lg-tint: var(--silica-clear-tint, rgba(255, 255, 255, 0.04));
+    --_lg-blur: var(--silica-clear-blur, 4px);
+}
+.lg.lg--dark.lg--clear {
+    --_lg-tint: var(--silica-clear-tint, rgba(0, 0, 0, 0.06));
+}
+.lg.lg--tinted {
+    --_lg-tint: var(--silica-tinted-tint, color-mix(in srgb, var(--_lg-accent) 32%, transparent));
+    --_lg-text: var(--silica-on-tinted, #ffffff);
+}
+.lg.lg--prominent {
+    --_lg-tint: color-mix(in srgb, var(--_lg-accent) var(--silica-prominent-mix, 82%), transparent);
+    --_lg-text: var(--silica-on-accent, #ffffff);
+    --_lg-rim: rgba(255, 255, 255, 0.55);
+}
+
+/* ---- layer stack ---- */
+.lg-blur,
+.lg-refract,
+.lg-tint,
+.lg-rim {
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+}
+
+.lg-blur {
+    -webkit-backdrop-filter: blur(var(--_lg-blur)) saturate(var(--_lg-saturate));
+    backdrop-filter: blur(var(--_lg-blur)) saturate(var(--_lg-saturate));
+}
+
+/* backdrop-filter: url(#lens) is set inline by SilicaSurface when it is supported */
+.lg-refract {
+    display: none;
+}
+.lg-refract.lg-refract--on {
+    display: block;
+    /* --silica-liquid: 0 hides refraction at once, even before the JS re-checks */
+    opacity: var(--silica-liquid, 1);
+}
+
+.lg-tint {
+    background:
+        radial-gradient(
+            120% 80% at var(--_lg-x) var(--_lg-y),
+            var(--_lg-glow) 0%,
+            transparent 55%
+        ),
+        var(--_lg-tint);
+    /* optional hairline border (themes); an inset shadow so it never changes layout */
+    box-shadow: inset 0 0 0 1px var(--silica-border, transparent);
+    transition: background 0.25s ease;
+}
+
+/* specular rim: a 1.25px gradient border drawn with a mask (the mask is on this
+   leaf layer only, so it never cuts off nested glass) */
+.lg-rim {
+    padding: 1.25px;
+    background:
+        linear-gradient(
+            160deg,
+            var(--_lg-rim) 0%,
+            rgba(255, 255, 255, 0.08) 38%,
+            rgba(255, 255, 255, 0) 55%,
+            rgba(255, 255, 255, 0.18) 82%,
+            var(--_lg-rim) 100%
+        );
+    -webkit-mask:
+        linear-gradient(#000 0 0) content-box,
+        linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask:
+        linear-gradient(#000 0 0) content-box exclude,
+        linear-gradient(#000 0 0);
+    box-shadow:
+        inset 0 1px 1px rgba(255, 255, 255, 0.35),
+        inset 0 -1px 1px rgba(0, 0, 0, 0.04);
+    /* themes can drop the specular rim for a flatter look (opacity on this leaf layer
+       is safe: nothing glass sits inside it) */
+    opacity: var(--silica-rim-opacity, 1);
+}
+
+.lg-content {
+    position: relative;
+    z-index: 1;
+}
+
+/* the SVG defs host takes no space */
+.lg-defs {
+    position: absolute;
+    width: 0;
+    height: 0;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+/* ---- interaction ---- */
+.lg--interactive {
+    cursor: pointer;
+}
+.lg--interactive:hover {
+    box-shadow:
+        0 1px 2px rgba(15, 23, 42, 0.08),
+        0 16px 40px -8px rgba(15, 23, 42, 0.3);
+}
+.lg--interactive:active {
+    transform: scale(0.97);
+}
+
+/* shared focus ring */
+.lg-focus:focus-visible {
+    outline: 2px solid var(--silica-accent, #0a84ff);
+    outline-offset: 3px;
+}
+
+/* ---- fallbacks and accessibility ---- */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+    .lg {
+        --_lg-tint: rgba(255, 255, 255, 0.82);
+    }
+    .lg.lg--dark {
+        --_lg-tint: rgba(28, 28, 34, 0.86);
+    }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+    .lg-blur,
+    .lg-refract.lg-refract--on {
+        display: none;
+    }
+    .lg {
+        --_lg-tint: rgba(250, 250, 252, 0.96);
+    }
+    .lg.lg--dark {
+        --_lg-tint: rgba(30, 30, 36, 0.96);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .lg,
+    .lg-tint {
+        transition: none;
+    }
+    .lg--interactive:active {
+        transform: none;
+    }
+}
+
+@media (forced-colors: active) {
+    .lg {
+        border: 1px solid CanvasText;
+        background: Canvas;
+        color: CanvasText;
+    }
+    .lg-blur,
+    .lg-refract,
+    .lg-tint,
+    .lg-rim {
+        display: none;
+    }
+}

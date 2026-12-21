@@ -1,0 +1,60 @@
+<template>
+    <label class={rootClass}>
+        <span lwc:if={label} class="in-label">
+            {label}<span lwc:if={required} class="in-req" aria-hidden="true"> *</span>
+        </span>
+        <span class={fieldClass}>
+            <span class="lg-blur"></span>
+            <span class="lg-refract"></span>
+            <span class="lg-tint"></span>
+            <span class="lg-rim"></span>
+            <span class="lg-content in-content">
+                <svg lwc:if={isSearch} class="in-icon" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
+                    <circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2.2"></circle>
+                    <path d="M20 20l-4.2-4.2" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"></path>
+                </svg>
+                <template lwc:if={isTextarea}>
+                    <textarea
+                        class="in-control in-area"
+                        name={name}
+                        value={value}
+                        placeholder={placeholder}
+                        rows={rows}
+                        required={required}
+                        disabled={disabled}
+                        readonly={readOnly}
+                        maxlength={maxLength}
+                        aria-invalid={ariaInvalid}
+                        aria-describedby="in-msg"
+                        oninput={handleInput}
+                        onblur={handleBlur}
+                    ></textarea>
+                </template>
+                <template lwc:else>
+                    <input
+                        class="in-control"
+                        type={inputType}
+                        name={name}
+                        value={value}
+                        placeholder={placeholder}
+                        required={required}
+                        disabled={disabled}
+                        readonly={readOnly}
+                        maxlength={maxLength}
+                        min={min}
+                        max={max}
+                        step={step}
+                        pattern={pattern}
+                        autocomplete={autocomplete}
+                        aria-invalid={ariaInvalid}
+                        aria-describedby="in-msg"
+                        oninput={handleInput}
+                        onblur={handleBlur}
+                    />
+                </template>
+            </span>
+        </span>
+        <span id="in-msg" class={messageClass}>{message}</span>
+    </label>
+    <div class="lg-defs" lwc:dom="manual"></div>
+</template>

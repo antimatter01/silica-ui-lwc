@@ -1,0 +1,33 @@
+@import 'c/silicaStyles';
+
+:host {
+    display: block;
+}
+
+.panel {
+    height: 100%;
+    box-sizing: border-box;
+}
+
+.panel--pad-none .lg-content {
+    padding: 0;
+}
+.panel--pad-small .lg-content {
+    padding: 12px;
+}
+.panel--pad-medium .lg-content {
+    padding: 20px;
+}
+.panel--pad-large .lg-content {
+    padding: 32px;
+}
+
+/* phones: less padding so content keeps its width */
+@media (max-width: 480px) {
+    .panel--pad-medium .lg-content {
+        padding: 16px;
+    }
+    .panel--pad-large .lg-content {
+        padding: 20px;
+    }
+}

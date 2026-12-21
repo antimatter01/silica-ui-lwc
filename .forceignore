@@ -1,0 +1,6 @@
+preview/
+**/__tests__/**
+**/jsconfig.json
+**/.eslintrc.json
+lwc.config.json
+package.json

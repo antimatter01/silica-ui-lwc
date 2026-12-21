@@ -1,0 +1,184 @@
+:host {
+    display: block;
+}
+
+.bd {
+    position: relative;
+    overflow: hidden;
+    border-radius: var(--silica-backdrop-radius, 20px);
+    background: var(--_bd-base);
+    color: #0b0b0f;
+}
+
+.bd--aurora {
+    --_bd-base: linear-gradient(135deg, #e0e7ff 0%, #fce7f3 50%, #dbeafe 100%);
+    --_bd-1: #7c3aed;
+    --_bd-2: #06b6d4;
+    --_bd-3: #f472b6;
+}
+.bd--sunset {
+    --_bd-base: linear-gradient(160deg, #fff1e6 0%, #ffd6c9 45%, #fbc2eb 100%);
+    --_bd-1: #f97316;
+    --_bd-2: #e11d48;
+    --_bd-3: #facc15;
+}
+.bd--ocean {
+    --_bd-base: linear-gradient(180deg, #cffafe 0%, #bae6fd 50%, #c7d2fe 100%);
+    --_bd-1: #0ea5e9;
+    --_bd-2: #14b8a6;
+    --_bd-3: #6366f1;
+}
+.bd--graphite {
+    --_bd-base: linear-gradient(160deg, #0f172a 0%, #1e1b4b 55%, #111827 100%);
+    --_bd-1: #6366f1;
+    --_bd-2: #0ea5e9;
+    --_bd-3: #db2777;
+    color: #ffffff;
+}
+
+/* dusk: an evening sky, soft and photographic, made for the frost theme */
+.bd--dusk {
+    --_bd-base:
+        radial-gradient(120% 60% at 50% 115%, rgba(240, 150, 180, 0.42), transparent 60%),
+        linear-gradient(180deg, #3a4896 0%, #5462b4 30%, #7270c0 55%, #9682c4 78%, #6a5aa6 100%);
+    --_bd-1: #f7b6c8;
+    --_bd-2: #9fb4ff;
+    --_bd-3: #ffc9d6;
+    color: #ffffff;
+}
+.bd--dusk .blob {
+    opacity: 0.55;
+    filter: blur(70px);
+}
+.bd--dusk .blob-3 {
+    width: 70%;
+    left: 10%;
+    bottom: -30%;
+}
+.bd--dusk .grain {
+    display: none;
+}
+.bd--dusk::after {
+    /* gentle vignette, like a photo */
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: radial-gradient(140% 100% at 50% 40%, transparent 55%, rgba(20, 16, 60, 0.35) 100%);
+}
+
+.bd--photo {
+    /* shown while the photo loads, and matches its colours */
+    --_bd-base: linear-gradient(180deg, #141428 0%, #2a2346 45%, #151a2c 100%);
+    --_bd-1: #7a5cc8;
+    --_bd-2: #3b4f8f;
+    --_bd-3: #c08aa8;
+    color: #fff;
+}
+.bd--photo .blob,
+.bd--photo .grain {
+    display: none;
+}
+.bd--photo::after {
+    /* light scrim plus vignette keeps text on glass readable over bright parts of any photo */
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background:
+        radial-gradient(130% 100% at 50% 40%, transparent 45%, rgba(6, 6, 18, 0.5) 100%),
+        rgba(8, 8, 20, 0.18);
+}
+
+.bd--image {
+    background:
+        var(--_bd-image) center / cover no-repeat,
+        var(--_bd-base);
+}
+.bd--image .blob {
+    opacity: 0.35;
+}
+
+.bd-art {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+}
+
+.blob {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(40px);
+    opacity: 0.75;
+    animation: drift 22s ease-in-out infinite alternate;
+}
+.blob-1 {
+    width: 46%;
+    aspect-ratio: 1;
+    left: -8%;
+    top: -12%;
+    background: radial-gradient(circle at 30% 30%, var(--_bd-1), transparent 70%);
+}
+.blob-2 {
+    width: 40%;
+    aspect-ratio: 1;
+    right: -6%;
+    top: 18%;
+    background: radial-gradient(circle at 60% 40%, var(--_bd-2), transparent 70%);
+    animation-duration: 26s;
+    animation-direction: alternate-reverse;
+}
+.blob-3 {
+    width: 36%;
+    aspect-ratio: 1;
+    left: 28%;
+    bottom: -18%;
+    background: radial-gradient(circle at 50% 50%, var(--_bd-3), transparent 70%);
+    animation-duration: 30s;
+}
+
+/* sharp stripes give the refraction something visible to bend */
+.grain {
+    position: absolute;
+    inset: 0;
+    background-image:
+        repeating-linear-gradient(
+            115deg,
+            rgba(255, 255, 255, 0.0) 0 22px,
+            rgba(255, 255, 255, 0.22) 22px 24px
+        );
+    mix-blend-mode: soft-light;
+}
+
+.bd-content {
+    position: relative;
+    z-index: 1;
+    padding: var(--silica-backdrop-padding, 24px);
+}
+@media (max-width: 480px) {
+    .bd-content {
+        padding: var(--silica-backdrop-padding, 12px);
+    }
+}
+
+.bd--still .blob {
+    animation: none;
+}
+
+@keyframes drift {
+    0% {
+        transform: translate(0, 0) scale(1);
+    }
+    50% {
+        transform: translate(6%, 8%) scale(1.08);
+    }
+    100% {
+        transform: translate(-4%, 4%) scale(0.96);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .blob {
+        animation: none;
+    }
+}

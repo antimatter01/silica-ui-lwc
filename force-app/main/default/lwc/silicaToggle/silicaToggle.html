@@ -1,0 +1,22 @@
+<template>
+    <label class={rootClass}>
+        <button
+            class="track lg-focus"
+            type="button"
+            role="switch"
+            aria-checked={ariaChecked}
+            aria-label={label}
+            disabled={disabled}
+            onclick={handleClick}
+        >
+            <span class="lg thumb">
+                <span class="lg-blur"></span>
+                <span class="lg-refract"></span>
+                <span class="lg-tint"></span>
+                <span class="lg-rim"></span>
+            </span>
+        </button>
+        <span lwc:if={label} class="toggle-label" aria-hidden="true">{label}</span>
+    </label>
+    <div class="lg-defs" lwc:dom="manual"></div>
+</template>

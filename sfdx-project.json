@@ -1,0 +1,20 @@
+{
+  "packageDirectories": [
+    {
+      "versionName": "Silica UI 1.0",
+      "versionNumber": "1.0.0.NEXT",
+      "path": "force-app",
+      "default": true,
+      "package": "Silica UI",
+      "versionDescription": "First public release: 14 glass components, Liquid / Frost / Frost dark looks, responsive layouts."
+    }
+  ],
+  "name": "silica-ui",
+  "namespace": "",
+  "sfdcLoginUrl": "https://login.salesforce.com",
+  "sourceApiVersion": "62.0",
+  "packageAliases": {
+    "Silica UI": "0HodM0000006vJlSAI",
+    "Silica UI@1.0.0-1": "04tdM000000hQC9QAM"
+  }
+}

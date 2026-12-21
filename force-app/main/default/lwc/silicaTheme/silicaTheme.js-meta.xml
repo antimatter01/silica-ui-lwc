@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<LightningComponentBundle xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>62.0</apiVersion>
+    <isExposed>true</isExposed>
+    <masterLabel>Silica Theme</masterLabel>
+    <description>Wrapper that switches every glass component inside it to another look (liquid, frost, frost-light).</description>
+</LightningComponentBundle>

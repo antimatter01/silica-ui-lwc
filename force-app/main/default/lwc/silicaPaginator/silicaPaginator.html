@@ -1,0 +1,45 @@
+<template>
+    <div class={rootClass}>
+        <span lwc:if={showSummary} class="pg-summary">{summary}</span>
+        <nav class={surfaceClass} aria-label={label}>
+            <span class="lg-blur"></span>
+            <span class="lg-refract"></span>
+            <span class="lg-tint"></span>
+            <span class="lg-rim"></span>
+            <div class="lg-content pg-track">
+                <span class="lg pg-lens" aria-hidden="true">
+                    <span class="lg-blur"></span>
+                    <span class="lg-refract"></span>
+                    <span class="lg-tint"></span>
+                    <span class="lg-rim"></span>
+                </span>
+                <button class="pg-btn pg-step lg-focus" type="button" aria-label="Previous page" disabled={isFirst} data-page={prevPage} onclick={handleClick}>
+                    <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+                </button>
+                <span lwc:if={isCompact} class="pg-compact" aria-live="polite" aria-label={compactAriaLabel}>{compactLabel}</span>
+                <template for:each={pages} for:item="p">
+                    <template lwc:if={p.isGap}>
+                        <span key={p.key} class="pg-gap" aria-hidden="true">…</span>
+                    </template>
+                    <template lwc:else>
+                        <button
+                            key={p.key}
+                            class={p.className}
+                            type="button"
+                            aria-label={p.ariaLabel}
+                            aria-current={p.ariaCurrent}
+                            data-page={p.page}
+                            onclick={handleClick}
+                        >
+                            {p.page}
+                        </button>
+                    </template>
+                </template>
+                <button class="pg-btn pg-step lg-focus" type="button" aria-label="Next page" disabled={isLast} data-page={nextPage} onclick={handleClick}>
+                    <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+                </button>
+            </div>
+        </nav>
+    </div>
+    <div class="lg-defs" lwc:dom="manual"></div>
+</template>

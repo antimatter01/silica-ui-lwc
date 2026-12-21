@@ -1,0 +1,37 @@
+<template>
+    <template lwc:if={open}>
+        <div class="overlay" onkeydown={handleKeydown}>
+            <div class="scrim" onclick={handleScrimClick}></div>
+            <span class="sentinel" tabindex="0" onfocus={handleSentinel}></span>
+            <section
+                class={surfaceClass}
+                role="dialog"
+                aria-modal="true"
+                aria-labelledby="silica-modal-heading"
+            >
+                <span class="lg-blur"></span>
+                <span class="lg-refract"></span>
+                <span class="lg-tint"></span>
+                <span class="lg-rim"></span>
+                <div class="lg-content sheet-body">
+                    <header class="sheet-header">
+                        <h2 id="silica-modal-heading" class="sheet-title">{heading}</h2>
+                        <button class="close lg-focus" type="button" aria-label="Close" onclick={handleClose}>
+                            <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true">
+                                <path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" fill="none"></path>
+                            </svg>
+                        </button>
+                    </header>
+                    <div class="sheet-slot">
+                        <slot></slot>
+                    </div>
+                    <footer class="sheet-footer">
+                        <slot name="footer"></slot>
+                    </footer>
+                </div>
+            </section>
+            <span class="sentinel" tabindex="0" onfocus={handleSentinel}></span>
+        </div>
+    </template>
+    <div class="lg-defs" lwc:dom="manual"></div>
+</template>

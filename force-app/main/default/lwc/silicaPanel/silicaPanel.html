@@ -1,0 +1,16 @@
+<template>
+    <div
+        class={surfaceClass}
+        onpointermove={handleMove}
+        onpointerleave={handleLeave}
+    >
+        <span class="lg-blur"></span>
+        <span class="lg-refract"></span>
+        <span class="lg-tint"></span>
+        <span class="lg-rim"></span>
+        <div class="lg-content">
+            <slot></slot>
+        </div>
+    </div>
+    <div class="lg-defs" lwc:dom="manual"></div>
+</template>

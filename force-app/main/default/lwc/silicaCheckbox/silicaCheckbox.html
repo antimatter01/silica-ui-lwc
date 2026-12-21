@@ -1,0 +1,20 @@
+<template>
+    <label class={rootClass}>
+        <input
+            class="cb-native"
+            type="checkbox"
+            name={name}
+            checked={checked}
+            disabled={disabled}
+            aria-label={ariaLabelValue}
+            onchange={handleChange}
+        />
+        <span class="cb-box" aria-hidden="true">
+            <svg class="cb-check" viewBox="0 0 24 24" width="14" height="14">
+                <path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></path>
+            </svg>
+            <span class="cb-dash"></span>
+        </span>
+        <span lwc:if={showLabel} class="cb-text">{label}</span>
+    </label>
+</template>

@@ -1,0 +1,32 @@
+<template>
+    <nav class={surfaceClass} aria-label={label}>
+        <span class="lg-blur"></span>
+        <span class="lg-refract"></span>
+        <span class="lg-tint"></span>
+        <span class="lg-rim"></span>
+        <div class="lg-content tabs" role="tablist" onkeydown={handleKeydown}>
+            <span class="lg tab-lens" aria-hidden="true">
+                <span class="lg-blur"></span>
+                <span class="lg-refract"></span>
+                <span class="lg-tint"></span>
+                <span class="lg-rim"></span>
+            </span>
+            <template for:each={tabs} for:item="tab">
+                <button
+                    key={tab.value}
+                    class={tab.className}
+                    type="button"
+                    role="tab"
+                    aria-selected={tab.ariaSelected}
+                    tabindex={tab.tabIndex}
+                    data-value={tab.value}
+                    onclick={handleClick}
+                >
+                    <span lwc:if={tab.icon} class="tab-icon" aria-hidden="true">{tab.icon}</span>
+                    <span class="tab-label">{tab.label}</span>
+                </button>
+            </template>
+        </div>
+    </nav>
+    <div class="lg-defs" lwc:dom="manual"></div>
+</template>

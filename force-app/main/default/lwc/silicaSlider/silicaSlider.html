@@ -1,0 +1,32 @@
+<template>
+    <div class={rootClass} style={rootStyle}>
+        <div lwc:if={hasHeader} class="sl-head">
+            <span class="sl-label">{label}</span>
+            <span lwc:if={showValue} class="sl-value">{displayValue}</span>
+        </div>
+        <div class="sl-body">
+            <div class="sl-track" aria-hidden="true">
+                <div class="sl-fill"></div>
+            </div>
+            <input
+                class="sl-input"
+                type="range"
+                min={min}
+                max={max}
+                step={step}
+                value={value}
+                disabled={disabled}
+                aria-label={label}
+                aria-valuetext={displayValue}
+                oninput={handleInput}
+            />
+            <span class="lg sl-thumb" aria-hidden="true">
+                <span class="lg-blur"></span>
+                <span class="lg-refract"></span>
+                <span class="lg-tint"></span>
+                <span class="lg-rim"></span>
+            </span>
+        </div>
+    </div>
+    <div class="lg-defs" lwc:dom="manual"></div>
+</template>

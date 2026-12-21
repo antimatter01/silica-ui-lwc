@@ -1,0 +1,135 @@
+@import 'c/silicaStyles';
+
+:host {
+    display: contents;
+}
+
+.overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 9000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+}
+
+.scrim {
+    position: absolute;
+    inset: 0;
+    background: rgba(10, 12, 20, 0.28);
+    -webkit-backdrop-filter: blur(2px);
+    backdrop-filter: blur(2px);
+    animation: fade 0.25s ease both;
+}
+
+.sentinel {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+}
+
+.lg.sheet {
+    --_lg-radius: var(--silica-radius, 32px);
+    --_lg-tint: var(--silica-tint, rgba(255, 255, 255, 0.38));
+    --_lg-shadow: 0 30px 80px -20px rgba(10, 12, 20, 0.45);
+    --silica-bezel: 28px;
+    width: min(520px, 100%);
+    max-height: calc(100% - 48px);
+    display: flex;
+    flex-direction: column;
+    animation: rise 0.45s cubic-bezier(0.34, 1.4, 0.64, 1) both;
+}
+.lg--dark.sheet {
+    --_lg-tint: var(--silica-tint, rgba(22, 22, 28, 0.5));
+}
+
+.sheet-body {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    padding: 22px 24px 20px;
+}
+
+.sheet-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 10px;
+}
+
+.sheet-title {
+    margin: 0;
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+}
+
+.close {
+    flex: none;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    border: 0;
+    display: grid;
+    place-items: center;
+    color: inherit;
+    cursor: pointer;
+    background: var(--silica-control-track, rgba(120, 120, 128, 0.2));
+}
+.close:hover {
+    background: var(--silica-control-track-hover, rgba(120, 120, 128, 0.32));
+}
+
+.sheet-slot {
+    overflow: auto;
+    font-size: 15px;
+    line-height: 1.5;
+}
+
+.sheet-footer {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 18px;
+}
+
+@keyframes fade {
+    from {
+        opacity: 0;
+    }
+}
+@keyframes rise {
+    from {
+        transform: translateY(24px) scale(0.96);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .scrim,
+    .lg.sheet {
+        animation: none;
+    }
+}
+
+/* phones: a bottom sheet that fills the width and respects the home indicator */
+@media (max-width: 480px) {
+    .overlay {
+        align-items: flex-end;
+        padding: 8px 8px calc(8px + env(safe-area-inset-bottom, 0px));
+    }
+    .lg.sheet {
+        --_lg-radius: var(--silica-radius, 28px);
+        width: 100%;
+        max-height: 88vh;
+        max-height: 88dvh;
+    }
+    .sheet-body {
+        padding: 18px 18px 16px;
+    }
+    .sheet-footer {
+        flex-wrap: wrap;
+    }
+}

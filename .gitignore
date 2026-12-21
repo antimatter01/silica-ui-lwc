@@ -1,0 +1,6 @@
+node_modules/
+preview/dist/
+.sf/
+.sfdx/
+.DS_Store
+lwc.config.json

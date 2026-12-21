@@ -1,0 +1,388 @@
+@import 'c/silicaStyles';
+
+:host {
+    display: block;
+}
+
+.lg.dt {
+    --_lg-radius: var(--silica-radius, 22px);
+    --_dt-line: var(--silica-table-line, rgba(255, 255, 255, 0.45));
+    --_dt-hover: var(--silica-table-hover, rgba(255, 255, 255, 0.22));
+    --_dt-head: var(--silica-table-head, rgba(255, 255, 255, 0.55));
+    --_dt-selected: color-mix(in srgb, var(--silica-accent, #0a84ff) 14%, transparent);
+    --silica-bezel: 20px;
+    --silica-refraction: 36;
+}
+.lg.dt--dark {
+    --_dt-line: var(--silica-table-line, rgba(255, 255, 255, 0.1));
+    --_dt-hover: var(--silica-table-hover, rgba(255, 255, 255, 0.06));
+    --_dt-head: var(--silica-table-head, rgba(30, 30, 40, 0.7));
+    --_dt-selected: color-mix(in srgb, var(--silica-accent, #0a84ff) 24%, transparent);
+}
+
+.dt-content {
+    display: flex;
+    flex-direction: column;
+}
+
+.dt-scroll {
+    overflow: auto;
+}
+
+.dt-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    font-size: 14px;
+}
+
+.dt-th {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    padding: 0 16px;
+    height: 44px;
+    text-align: left;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    /* no per-cell backdrop-filter: each cell would blur separately and show seams */
+    background: var(--_dt-head);
+    border-bottom: 1px solid var(--_dt-line);
+}
+.dt-head-label {
+    opacity: 0.7;
+}
+
+.dt-sort {
+    appearance: none;
+    border: 0;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    letter-spacing: inherit;
+    text-transform: inherit;
+    padding: 6px 0;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    cursor: pointer;
+    opacity: 0.7;
+    border-radius: 6px;
+}
+.dt-sort:hover,
+.dt-th--sorted .dt-sort {
+    opacity: 1;
+}
+.dt-right .dt-sort {
+    flex-direction: row-reverse;
+}
+
+.dt-arrow {
+    display: inline-grid;
+    opacity: 0;
+    transition:
+        transform 0.25s ease,
+        opacity 0.2s ease;
+}
+.dt-sort:hover .dt-arrow {
+    opacity: 0.45;
+}
+.dt-arrow--on,
+.dt-sort:hover .dt-arrow--on {
+    opacity: 1;
+}
+.dt-arrow--asc {
+    transform: rotate(180deg);
+}
+
+.dt-td {
+    padding: 0 16px;
+    height: 48px;
+    border-bottom: 1px solid var(--_dt-line);
+    white-space: nowrap;
+}
+.dt-row:last-child .dt-td {
+    border-bottom: 0;
+}
+.dt-right {
+    text-align: right;
+}
+.dt-num {
+    font-variant-numeric: tabular-nums;
+}
+
+.dt-select {
+    width: 22px;
+    padding-right: 4px;
+}
+
+.dt-row {
+    transition: background 0.15s ease;
+}
+.dt-row:hover {
+    background: var(--_dt-hover);
+}
+.dt-row--selected,
+.dt-row--selected:hover {
+    background: var(--_dt-selected);
+}
+
+.dt-empty {
+    padding: 40px 16px;
+    text-align: center;
+    opacity: 0.6;
+}
+
+/* ---- card layout (narrow) ---- */
+.dt--cards .dt-table,
+.dt--cards tbody {
+    display: block;
+}
+.dt--cards thead {
+    /* the card toolbar takes over select-all and sorting */
+    display: none;
+}
+
+.dt-cardbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px 12px;
+    padding: 10px 16px;
+    background: var(--_dt-head);
+    border-bottom: 1px solid var(--_dt-line);
+    font-size: 14px;
+}
+.dt-sortbar {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-left: auto;
+    min-width: 0;
+}
+.dt-sortby {
+    font-size: 13px;
+    opacity: 0.7;
+    white-space: nowrap;
+}
+.dt-pick {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    min-width: 0;
+}
+.dt-pick-select {
+    appearance: none;
+    -webkit-appearance: none;
+    min-width: 0;
+    max-width: 180px;
+    height: 34px;
+    padding: 0 32px 0 14px;
+    border: 0;
+    border-radius: 999px;
+    background: var(--silica-control-track, rgba(120, 120, 128, 0.16));
+    color: inherit;
+    font: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    text-overflow: ellipsis;
+    cursor: pointer;
+}
+.dt-pick-select option {
+    color: #111;
+}
+.dt-pick-chevron {
+    position: absolute;
+    right: 12px;
+    pointer-events: none;
+    opacity: 0.7;
+}
+.dt-dir {
+    appearance: none;
+    border: 0;
+    width: 34px;
+    height: 34px;
+    flex: 0 0 auto;
+    display: inline-grid;
+    place-items: center;
+    border-radius: 999px;
+    background: var(--silica-control-track, rgba(120, 120, 128, 0.16));
+    color: inherit;
+    cursor: pointer;
+}
+.dt-dir:disabled {
+    opacity: 0.4;
+    cursor: default;
+}
+.dt-dir-arrow {
+    display: inline-grid;
+    transition: transform 0.25s ease;
+}
+@media (pointer: coarse) {
+    .dt-pick-select {
+        height: 40px;
+        font-size: 16px; /* no iOS zoom on focus */
+    }
+    .dt-dir {
+        width: 40px;
+        height: 40px;
+    }
+}
+
+.dt--cards .dt-row {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1fr;
+    row-gap: 2px;
+    padding: 12px 16px;
+    border-bottom: 1px solid var(--_dt-line);
+}
+.dt--cards .dt-row:last-child {
+    border-bottom: 0;
+}
+.dt--cards.dt--selectable .dt-row {
+    padding-left: 56px;
+}
+.dt--cards .dt-td {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    height: auto;
+    min-height: 26px;
+    padding: 0;
+    border: 0;
+    white-space: normal;
+    text-align: right;
+}
+.dt--cards .dt-td::before {
+    content: attr(data-label);
+    flex: 0 0 auto;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+    opacity: 0.6;
+    text-align: left;
+}
+.dt--cards .dt-td--primary {
+    font-size: 15px;
+    font-weight: 600;
+    text-align: left;
+    min-height: 28px;
+}
+.dt--cards .dt-td--primary::before {
+    display: none;
+}
+.dt--cards td.dt-select {
+    /* outside the grid, so fields never flow into its column */
+    position: absolute;
+    left: 16px;
+    top: 12px;
+    height: 28px; /* the title line's height: the box centres on the title */
+    display: flex;
+    align-items: center;
+    width: auto;
+    padding: 0;
+    border: 0;
+}
+/* wider cards: fields in two columns, label above value */
+.dt--cards-wide .dt-row {
+    grid-template-columns: 1fr 1fr;
+    column-gap: 24px;
+    row-gap: 8px;
+}
+.dt--cards-wide .dt-td {
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: flex-start;
+    gap: 2px;
+    text-align: left;
+}
+.dt--cards-wide .dt-td--primary {
+    grid-column: 1 / -1;
+}
+
+.dt--cards .dt-empty {
+    display: block;
+}
+
+.dt-badge {
+    --_badge-c: rgba(80, 80, 92, 0.9);
+    --_badge-bg: rgba(120, 120, 128, 0.18);
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 3px 10px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1.4;
+    /* themes can set --silica-badge-text (e.g. white on dark glass); the status
+       colour then lives in the dot */
+    color: var(--silica-badge-text, var(--_badge-c));
+    background: var(--silica-badge-bg, var(--_badge-bg));
+    border: 1px solid var(--silica-badge-border, rgba(255, 255, 255, 0.6));
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35);
+}
+.dt-badge::before {
+    content: '';
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--_badge-c);
+    display: var(--silica-badge-dot, none);
+}
+.dt-badge--success {
+    --_badge-c: #0b7a2f;
+    --_badge-bg: rgba(52, 199, 89, 0.22);
+}
+.dt-badge--warning {
+    --_badge-c: #8a4b00;
+    --_badge-bg: rgba(255, 159, 10, 0.24);
+}
+.dt-badge--error {
+    --_badge-c: #b3150b;
+    --_badge-bg: rgba(255, 59, 48, 0.2);
+}
+.dt-badge--info {
+    --_badge-c: #0050a8;
+    --_badge-bg: rgba(10, 132, 255, 0.2);
+}
+.dt--dark .dt-badge {
+    border-color: var(--silica-badge-border, rgba(255, 255, 255, 0.18));
+    box-shadow: none;
+}
+.dt--dark .dt-badge--neutral {
+    --_badge-c: rgba(235, 235, 245, 0.85);
+}
+.dt--dark .dt-badge--success {
+    --_badge-c: #6ee58f;
+}
+.dt--dark .dt-badge--warning {
+    --_badge-c: #ffc268;
+}
+.dt--dark .dt-badge--error {
+    --_badge-c: #ff8c84;
+}
+.dt--dark .dt-badge--info {
+    --_badge-c: #7cc0ff;
+}
+
+.dt-foot {
+    padding: 12px 16px;
+    border-top: 1px solid var(--_dt-line);
+}
+
+@media (prefers-reduced-transparency: reduce) {
+    .dt-th {
+        background: rgba(245, 245, 247, 0.98);
+    }
+    .dt--dark .dt-th {
+        background: rgba(30, 30, 36, 0.98);
+    }
+}
