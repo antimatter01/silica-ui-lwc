@@ -242,7 +242,16 @@ version numbers, known vulnerabilities and the stress and security tests.
 
 ## Licence
 
-[MIT](LICENSE) © Deep Banerjee. Default photo by Pascal Debrunner on
+Silica UI is free under the [MIT licence](LICENSE), © Deep Banerjee. In plain words:
+
+- **Free to use**, for personal and commercial work, including paid client projects and products.
+- **Free to change and share.** Keep the copyright and licence notice with any copy.
+- **No warranty, at your own risk.** It is provided "as is". If something breaks, the author is
+  not liable for any damage or loss. Test it in a sandbox before you use it in production.
+
+This is a summary; the [LICENSE](LICENSE) file is what applies.
+
+Default photo by Pascal Debrunner on
 [Unsplash](https://unsplash.com/photos/HUYPJupBvwE) (Unsplash License).
 
 Silica UI is an independent project, not affiliated with Salesforce or Apple.
