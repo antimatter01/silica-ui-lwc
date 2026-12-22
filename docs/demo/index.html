@@ -9,20 +9,68 @@
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 <style>
   body { margin: 0; background: #f4f4f7; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
-  .bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+  .bar { display: flex; align-items: center; gap: 6px 16px; flex-wrap: wrap;
          padding: 12px 20px; font-size: 14px; color: #3a3a45; }
   .bar a { color: #4f46e5; text-decoration: none; font-weight: 600; }
   .bar a:hover { text-decoration: underline; }
-  .bar .note { color: #6b6b78; }
+  .bar .note { color: #6b6b78; margin-left: auto; }
+
+  /* About the developer */
+  .avatar { display: grid; place-items: center; flex: none; border-radius: 50%; color: #17406d; font-weight: 700; letter-spacing: .02em;
+            background: radial-gradient(circle at 30% 22%, #fff 0, #dcefff 42%, #a9d2fb 100%);
+            box-shadow: inset 0 0 0 1px rgba(255,255,255,.9), 0 0 0 1px rgba(23,64,109,.14), 0 4px 12px rgba(35,80,130,.18); }
+  .me { width: 40px; height: 40px; padding: 0; border: 0; font: inherit; font-weight: 700; font-size: 14px; cursor: pointer; transition: transform .2s ease; }
+  .me:hover { transform: scale(1.06); }
+  .me:focus-visible, .about :focus-visible { outline: 2px solid #0a6ed1; outline-offset: 3px; }
+  .about { position: fixed; inset: 64px 20px auto auto; box-sizing: border-box; width: 340px; max-width: calc(100vw - 24px); margin: 0; padding: 24px;
+           border: 1px solid rgba(255,255,255,.9); border-radius: 24px; color: #14202e; font-size: 15px; line-height: 1.55;
+           background: linear-gradient(160deg, rgba(255,255,255,.9), rgba(226,240,255,.84));
+           backdrop-filter: blur(22px) saturate(160%); -webkit-backdrop-filter: blur(22px) saturate(160%);
+           box-shadow: 0 18px 50px rgba(30,60,100,.24), inset 0 1px 0 #fff;
+           opacity: 0; transform: translateY(-8px) scale(.98); transform-origin: top right;
+           transition: opacity .2s ease, transform .2s ease, overlay .2s allow-discrete, display .2s allow-discrete; }
+  .about:popover-open { opacity: 1; transform: none; }
+  @starting-style { .about:popover-open { opacity: 0; transform: translateY(-8px) scale(.98); } }
+  .about .who { display: flex; align-items: center; gap: 14px; }
+  .about .avatar { width: 56px; height: 56px; font-size: 19px; }
+  .about small { display: block; color: #4b5b6d; font-size: 12.5px; }
+  .about h2 { margin: 0; font-size: 20px; line-height: 1.25; letter-spacing: -.01em; }
+  .about p { margin: 14px 0 0; }
+  .about ul { display: flex; flex-wrap: wrap; gap: 6px; margin: 16px 0 0; padding: 0; list-style: none; }
+  .about li { padding: 3px 11px; border-radius: 999px; font-size: 12.5px; font-weight: 600; color: #234a75; background: rgba(120,175,235,.2); }
+  .about .links { display: flex; gap: 8px; margin-top: 18px; }
+  .about .links a { flex: 1; padding: 9px 12px; border-radius: 999px; text-align: center; font-size: 14px; font-weight: 600; text-decoration: none;
+                    color: #14202e; background: rgba(255,255,255,.8); box-shadow: 0 0 0 1px rgba(23,64,109,.14); }
+  .about .links a:first-child { color: #fff; background: #0a6ed1; box-shadow: none; }
+  .about .close { position: absolute; top: 10px; right: 10px; width: 36px; height: 36px; border: 0; border-radius: 50%; background: none; color: #4b5b6d; font-size: 20px; line-height: 1; cursor: pointer; }
+  .about .close:hover { background: rgba(23,64,109,.08); }
   #root { padding: 0 20px 32px; }
-  @media (max-width: 480px) { #root { padding: 0 8px 24px; } .bar { padding: 10px 12px; } }
+  @media (max-width: 480px) { #root { padding: 0 8px 24px; } .bar { padding: 10px 12px; }
+    .bar .note { order: 3; flex-basis: 100%; margin: 0; } .me { width: 44px; height: 44px; margin-left: auto; } .about { inset: 62px 12px auto 12px; width: auto; } }
+  @media (prefers-reduced-motion: reduce) { .me, .about { transition: none; } }
+  @media (prefers-reduced-transparency: reduce), (prefers-contrast: more) { .about { background: #fff; backdrop-filter: none; -webkit-backdrop-filter: none; } }
 </style>
 </head>
 <body>
 <div class="bar">
   <a href="../">← Silica UI docs</a>
   <span class="note">This is the real component code running outside Salesforce. Refraction needs Chrome or Edge.</span>
+  <button class="me avatar" type="button" popovertarget="about" aria-label="About the developer" title="About the developer">DB</button>
 </div>
+<section id="about" class="about" popover role="dialog" aria-labelledby="about-name">
+  <button class="close" type="button" popovertarget="about" popovertargetaction="hide" aria-label="Close">×</button>
+  <div class="who">
+    <span class="avatar" aria-hidden="true">DB</span>
+    <div><small>About the developer</small><h2 id="about-name">Deep Banerjee</h2></div>
+  </div>
+  <p>I'm a Salesforce developer and technical architect with 9+ years of experience. I love writing code and designing systems.</p>
+  <p>I built Silica UI to bring clean, fluid glass design to Lightning, free for everyone to use.</p>
+  <ul aria-label="Interests"><li>Salesforce</li><li>Architecture</li><li>System design</li><li>Open source</li></ul>
+  <div class="links">
+    <a href="https://github.com/antimatter01" target="_blank" rel="noopener">GitHub</a>
+    <a href="../">Silica UI docs</a>
+  </div>
+</section>
 <div id="root"></div>
 <script type="module" src="silica-demo.js"></script>
 </body>
