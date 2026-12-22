@@ -1,0 +1,13 @@
+<template>
+    <div class={rootClass}>
+        <div class="label si-muted">{label}</div>
+        <div class="value"><span aria-hidden="true">{shown}</span><span class="si-sr">{finalText}</span></div>
+        <div lwc:if={hasChange} class="line">
+            <span class={changeClass}>{changeText}</span>
+            <span lwc:if={changeLabel} class="si-muted">{changeLabel}</span>
+        </div>
+        <svg lwc:if={points} class="trend" viewBox="0 0 100 32" preserveAspectRatio="none" aria-hidden="true">
+            <polyline points={points} fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" vector-effect="non-scaling-stroke"></polyline>
+        </svg>
+    </div>
+</template>

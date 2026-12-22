@@ -1,0 +1,15 @@
+<template>
+    <div class={rootClass}>
+        <div lwc:if={hasSteps} class="fn-path">
+            <div class="fn-text">{stepText}</div>
+            <ol class="si-list fn-beads">
+                <template for:each={beads} for:item="b"><li key={b.key} class={b.cls} aria-current={b.current}><span class="si-sr">{b.label}</span></li></template>
+            </ol>
+        </div>
+        <div class="fn-btns">
+            <button lwc:if={canBack} class="si-btn" type="button" onclick={back}>{backLabel}</button>
+            <button lwc:if={canNext} class="si-btn si-btn--primary fn-go" type="button" onclick={next}>{nextLabel}</button>
+            <button lwc:if={canFinish} class="si-btn si-btn--primary fn-go" type="button" onclick={finish}>{finishLabel}</button>
+        </div>
+    </div>
+</template>

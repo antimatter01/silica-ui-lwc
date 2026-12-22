@@ -1,0 +1,92 @@
+@import 'c/silicaControls';
+
+.dp-path {
+    display: flex;
+    flex-wrap: wrap; /* long paths wrap, so no stage is cut off */
+    gap: 4px 3px;
+    padding: 3px;
+}
+.dp-step {
+    flex: 1 1 auto;
+    max-width: 100%;
+}
+/* cut like facets; each fills with colour as its criteria are met */
+.dp-btn {
+    appearance: none;
+    width: 100%;
+    min-height: 44px;
+    margin: 0;
+    padding: 8px 24px;
+    border: 0;
+    background:
+        linear-gradient(90deg, color-mix(in srgb, var(--_si-accent) 34%, transparent) calc(var(--_dp) * 100%), transparent calc(var(--_dp) * 100%)),
+        var(--_si-fill);
+    clip-path: polygon(0 0, calc(100% - 13px) 0, 100% 50%, calc(100% - 13px) 100%, 0 100%, 13px 50%);
+    color: inherit;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+}
+.dp-step:first-child .dp-btn {
+    clip-path: polygon(0 0, calc(100% - 13px) 0, 100% 50%, calc(100% - 13px) 100%, 0 100%);
+    border-radius: 14px 0 0 14px;
+}
+.dp-step--done .dp-btn {
+    background: var(--_si-accent);
+    color: var(--_si-on-accent);
+    text-shadow: none;
+}
+.dp-step--open .dp-name {
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 5px;
+}
+/* the shape clips an outline, so focus shows on the text */
+.dp-btn:focus-visible {
+    outline: none;
+}
+.dp-btn:focus-visible .dp-name {
+    outline: 2px solid currentColor;
+    outline-offset: 4px;
+    border-radius: 4px;
+}
+.dp-step--now .dp-name::before {
+    content: '';
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    margin-right: 8px;
+    background: var(--_si-accent);
+    transform: rotate(45deg) translateY(-1px);
+}
+.dp-detail {
+    display: grid;
+    justify-items: start;
+    gap: 10px;
+    margin-top: 14px;
+}
+.dp-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 2px 12px;
+}
+.dp-stall {
+    margin: 0;
+    color: var(--_si-warn);
+    font-weight: 650;
+}
+.dp-check {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 34px;
+    cursor: pointer;
+}
+.dp-check input {
+    flex: none;
+    width: 18px;
+    height: 18px;
+    margin: 0;
+    accent-color: var(--_si-accent);
+}

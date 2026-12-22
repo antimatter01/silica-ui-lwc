@@ -1,0 +1,83 @@
+@import 'c/silicaControls';
+
+.event {
+    --_tone: var(--_si-line);
+    position: relative;
+    display: flex;
+    gap: 14px;
+    padding-bottom: 20px;
+}
+.event:last-child {
+    padding-bottom: 0;
+}
+.event:not(:last-child)::before {
+    content: '';
+    position: absolute;
+    left: 11px;
+    top: 26px;
+    bottom: 2px;
+    width: 2px;
+    border-radius: 2px;
+    background: var(--_tone);
+}
+.event--done,
+.event--current {
+    --_tone: var(--_si-accent);
+}
+.event--problem {
+    --_tone: var(--_si-bad);
+}
+.event--current::before,
+.event--problem::before {
+    opacity: 0.35;
+}
+.mark {
+    box-sizing: border-box;
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 24px;
+    height: 24px;
+    border: 2px solid var(--_tone);
+    border-radius: 50%;
+    font-size: 12px;
+    font-weight: 700;
+}
+.event--done .mark {
+    background: var(--_tone);
+    color: var(--_si-on-accent);
+    text-shadow: none;
+}
+.event--problem .mark {
+    color: var(--_tone);
+}
+.event--current .mark::after {
+    content: '';
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--_tone);
+    animation: pulse 1.8s ease-in-out infinite;
+}
+.name {
+    font-size: 15px;
+    font-weight: 600;
+}
+.event--upcoming .text {
+    opacity: 0.75;
+}
+.when {
+    font-size: 13px;
+    font-variant-numeric: tabular-nums;
+}
+@keyframes pulse {
+    50% {
+        transform: scale(0.6);
+        opacity: 0.6;
+    }
+}
+@media (prefers-reduced-motion: reduce) {
+    .event--current .mark::after {
+        animation: none;
+    }
+}

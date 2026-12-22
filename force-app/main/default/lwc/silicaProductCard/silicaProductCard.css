@@ -1,0 +1,119 @@
+@import 'c/silicaStyles';
+@import 'c/silicaControls';
+
+.card {
+    height: 100%;
+    box-sizing: border-box;
+}
+.body {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    height: 100%;
+    padding: 10px 10px 14px;
+}
+.media {
+    position: relative;
+    aspect-ratio: 4 / 3;
+    border-radius: calc(var(--_lg-radius) - 10px);
+    background: var(--_si-fill);
+    overflow: hidden;
+}
+.media .si-photo {
+    transition: transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.card:hover .media .si-photo {
+    transform: scale(1.04);
+}
+.badge {
+    position: absolute;
+    left: 10px;
+    top: 10px;
+    padding: 3px 10px;
+    border-radius: 99px;
+    background: rgba(12, 12, 20, 0.72);
+    color: #ffffff;
+    font-size: 12px;
+    font-weight: 600;
+    text-shadow: none;
+}
+.save {
+    position: absolute;
+    right: 8px;
+    top: 8px;
+    background: rgba(255, 255, 255, 0.85);
+    color: #16161d;
+}
+.save:hover:not(:disabled) {
+    background: #ffffff;
+}
+.save[aria-pressed='true'] {
+    color: #c81e4a;
+}
+.info {
+    display: grid;
+    align-content: start;
+    gap: 5px;
+    flex: 1;
+    min-width: 0;
+    padding: 0 6px;
+}
+.sku {
+    font-size: 12px;
+}
+.name {
+    margin: 0;
+    font-size: 16px;
+    line-height: 1.3;
+    font-weight: 650;
+    letter-spacing: -0.01em;
+}
+.open {
+    text-decoration-color: transparent;
+}
+.actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: 8px;
+    padding: 0 6px;
+}
+.add {
+    flex: 1 1 120px;
+    min-height: 44px;
+}
+.card--list .body {
+    flex-direction: row;
+    align-items: center;
+    padding: 10px 14px 10px 10px;
+}
+.card--list .media {
+    flex: 0 0 116px;
+    aspect-ratio: 1;
+}
+.card--list .actions {
+    flex: 0 1 auto;
+    justify-content: flex-end;
+}
+@media (max-width: 560px) {
+    .card--list .body {
+        flex-wrap: wrap;
+    }
+    .card--list .media {
+        flex-basis: 84px;
+    }
+    .card--list .info {
+        flex: 1 1 150px;
+    }
+    .card--list .actions {
+        flex: 1 1 100%;
+    }
+}
+@media (prefers-reduced-motion: reduce) {
+    .media .si-photo {
+        transition: none;
+    }
+    .card:hover .media .si-photo {
+        transform: none;
+    }
+}

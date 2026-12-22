@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<LightningComponentBundle xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>62.0</apiVersion>
+    <isExposed>true</isExposed>
+    <masterLabel>Silica Flow Choice</masterLabel>
+    <description>Choice cards for Screen Flows, single or multiple.</description>
+    <targets>
+        <target>lightning__FlowScreen</target>
+    </targets>
+    <targetConfigs>
+        <targetConfig targets="lightning__FlowScreen">
+            <property name="label" label="Question" type="String" />
+            <property name="options" label="Choices (text collection)" type="String[]" role="inputOnly" description="One item per choice: Label | description | value. Description and value are optional." />
+            <property name="value" label="Selected value (or values separated by ;)" type="String" />
+            <property name="multiple" label="Allow several" type="Boolean" role="inputOnly" />
+            <property name="required" label="Required" type="Boolean" role="inputOnly" />
+            <property name="tone" label="Tone: light or dark" type="String" default="light" />
+        </targetConfig>
+    </targetConfigs>
+</LightningComponentBundle>

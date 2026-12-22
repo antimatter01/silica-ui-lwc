@@ -1,0 +1,39 @@
+@import 'c/silicaControls';
+
+:host {
+    display: inline-block;
+    vertical-align: middle;
+}
+.hb {
+    --_hb-ink: var(--_si-bad);
+}
+.hb--accent {
+    --_hb-ink: var(--_si-accent);
+}
+.hb-btn {
+    position: relative;
+    overflow: hidden;
+    min-height: 44px;
+    padding: 10px 24px;
+    border-color: var(--_hb-ink);
+    user-select: none;
+    -webkit-user-select: none;
+    touch-action: manipulation;
+}
+.hb-fill {
+    --_hb: 0;
+    position: absolute;
+    inset: 0;
+    background: color-mix(in srgb, var(--_hb-ink) 42%, transparent);
+    /* the surface leans while it fills and is level at both ends */
+    clip-path: polygon(
+        0 calc(100% - var(--_hb) * 100%),
+        50% calc(100% - var(--_hb) * 100% - (1 - var(--_hb)) * var(--_hb) * 60%),
+        100% calc(100% - var(--_hb) * 100% + (1 - var(--_hb)) * var(--_hb) * 40%),
+        100% 100%,
+        0 100%
+    );
+}
+.hb-text {
+    position: relative;
+}

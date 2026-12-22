@@ -1,0 +1,125 @@
+@import 'c/silicaControls';
+
+:host {
+    display: inline-block;
+    vertical-align: middle;
+}
+.ab-btn {
+    position: relative;
+    min-height: 44px;
+    padding: 10px 24px;
+    font-size: 15px;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.5), 0 8px 20px -10px rgba(15, 23, 42, 0.45);
+}
+.ab-btn.ab--done,
+.ab-btn.ab--done:hover:not(:disabled) {
+    border-color: transparent;
+    background: #11683a;
+    color: #ffffff;
+    text-shadow: none;
+}
+.ab-btn.ab--error,
+.ab-btn.ab--error:hover:not(:disabled) {
+    border-color: transparent;
+    background: #b3261e;
+    color: #ffffff;
+    text-shadow: none;
+}
+.ab--error {
+    animation: ab-shake 0.35s ease;
+}
+.ab--busy {
+    cursor: progress;
+}
+.ab-text,
+.ab-icon,
+.ab-spin {
+    position: relative;
+}
+.ab-spin {
+    width: 14px;
+    height: 14px;
+    border: 2px solid currentColor;
+    border-right-color: transparent;
+    border-radius: 50%;
+    animation: ab-spin 0.8s linear infinite;
+}
+/* shards and sparks may leave the button; ripples and liquid may not */
+.ab-clip {
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+}
+.ab-bit {
+    position: absolute;
+    pointer-events: none;
+}
+.ab-bit--ripple {
+    width: var(--_ab-s);
+    height: var(--_ab-s);
+    margin: calc(var(--_ab-s) / -2);
+    border: 2px solid currentColor;
+    border-radius: 50%;
+    animation: ab-ripple 0.75s ease-out both;
+}
+.ab-bit--pour {
+    width: var(--_ab-s);
+    height: var(--_ab-s);
+    margin: calc(var(--_ab-s) / -2);
+    border-radius: 42% 58% 55% 45%;
+    background: currentColor;
+    animation: ab-pour 0.9s ease-out both;
+}
+.ab-clip:has(.ab-bit--ripple),
+.ab-clip:has(.ab-bit--pour) {
+    overflow: hidden;
+}
+.ab-bit--shatter {
+    width: 16px;
+    height: 16px;
+    margin: -8px;
+    background: linear-gradient(135deg, #ffffff, var(--_si-accent));
+    clip-path: polygon(50% 0, 100% 80%, 12% 100%);
+    animation: ab-fly 0.8s cubic-bezier(0.1, 0.8, 0.3, 1) both;
+}
+.ab-bit--spark {
+    width: 5px;
+    height: 5px;
+    margin: -2px;
+    border-radius: 1px;
+    background: var(--_si-accent);
+    animation: ab-grain 0.85s cubic-bezier(0.1, 0.7, 0.4, 1) both;
+}
+@keyframes ab-ripple {
+    from { transform: scale(0); opacity: 0.8; }
+    to { transform: scale(1); opacity: 0; }
+}
+@keyframes ab-pour {
+    from { transform: scale(0) rotate(0); opacity: 0.4; }
+    to { transform: scale(1) rotate(90deg); opacity: 0; }
+}
+@keyframes ab-fly {
+    from { transform: rotate(var(--_ab-r)) scale(0.4); opacity: 1; }
+    to { transform: translate(var(--_ab-x), var(--_ab-y)) rotate(calc(var(--_ab-r) + 200deg)); opacity: 0; }
+}
+@keyframes ab-grain {
+    from { opacity: 1; }
+    55% { transform: translate(var(--_ab-x), var(--_ab-y)); opacity: 1; }
+    to { transform: translate(var(--_ab-x), calc(var(--_ab-y) + 30px)); opacity: 0; }
+}
+@keyframes ab-spin {
+    to { transform: rotate(360deg); }
+}
+@keyframes ab-shake {
+    25% { transform: translateX(-5px); }
+    75% { transform: translateX(5px); }
+}
+@media (prefers-reduced-motion: reduce) {
+    .ab--error {
+        animation: none;
+    }
+    .ab-spin {
+        animation-duration: 3s;
+    }
+}

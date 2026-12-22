@@ -1,0 +1,102 @@
+<template>
+    <div lwc:if={isCatalog} class="stack">
+        <c-silica-search-bar tone={tone} value={term} suggestions={suggestions} placeholder="Search by product or SKU" ontermchange={handleTerm} onsuggestionselect={handleSuggestion}></c-silica-search-bar>
+        <div class="shop">
+            <c-silica-facet-filter tone={tone} facets={facets} value={filters} onchange={handleFilter}></c-silica-facet-filter>
+            <div class="grid">
+                <template for:each={products} for:item="x">
+                    <c-silica-product-card key={x.id} product={x} tone={tone} show-save onaddtocart={handleAdd}></c-silica-product-card>
+                </template>
+                <c-silica-panel lwc:if={noProducts} tone={tone}>Nothing matches. Remove a filter or change the search.</c-silica-panel>
+            </div>
+        </div>
+        <c-silica-panel tone={tone}>
+            <div class="detail">
+                <c-silica-product-gallery tone={tone} images={bottleImages}></c-silica-product-gallery>
+                <div class="stack">
+                    <div>
+                        <h2 class="heading">Steel bottle</h2>
+                        <c-silica-rating value="4.8" count="1043" tone={tone}></c-silica-rating>
+                    </div>
+                    <c-silica-price label="Your contract price" price={bottlePrice} list-price="21" unit="bottle" size="large" show-savings tone={tone}></c-silica-price>
+                    <c-silica-stock-status quantity="960" capacity="1200" tone={tone}></c-silica-stock-status>
+                    <c-silica-variant-picker tone={tone} attributes={variants} value={selection} onchange={handleVariant}></c-silica-variant-picker>
+                    <c-silica-tier-pricing tone={tone} tiers={tiers} quantity={quantity} unit="bottle" ontierselect={handleTier}></c-silica-tier-pricing>
+                    <div class="buy">
+                        <c-silica-quantity-stepper tone={tone} value={quantity} min="6" max="960" step="6" onchange={handleQuantity}></c-silica-quantity-stepper>
+                        <c-silica-button label={addLabel} variant="prominent" size="large" onclick={handleAddBottle}></c-silica-button>
+                    </div>
+                </div>
+            </div>
+        </c-silica-panel>
+    </div>
+
+    <div lwc:if={isOrders} class="stack">
+        <c-silica-checkout-steps tone={tone} steps={steps} value={step} onstepselect={handleStep}></c-silica-checkout-steps>
+        <div class="checkout">
+            <div class="stack">
+                <c-silica-panel tone={tone}>
+                    <h2 class="card-title">Your cart</h2>
+                    <p lwc:if={cartEmpty}>Your cart is empty. Add something with quick order below.</p>
+                    <template for:each={cartItems} for:item="l">
+                        <c-silica-cart-item key={l.id} item={l} tone={tone} onquantitychange={handleLine} onitemremove={handleRemove}></c-silica-cart-item>
+                    </template>
+                </c-silica-panel>
+                <c-silica-panel tone={tone}>
+                    <div class="stack">
+                        <c-silica-option-cards tone={tone} label="Delivery" options={shippingOptions} value={shipping} onchange={handleShipping}></c-silica-option-cards>
+                        <c-silica-option-cards tone={tone} label="Payment" options={paymentOptions} value={payment} onchange={handlePayment}></c-silica-option-cards>
+                    </div>
+                </c-silica-panel>
+                <c-silica-quick-order tone={tone} errors={orderErrors} onquickorder={handleQuickOrder}></c-silica-quick-order>
+            </div>
+            <div class="stack">
+                <c-silica-order-summary
+                    tone={tone}
+                    lines={lines}
+                    total={total}
+                    subtotal={subtotal}
+                    free-delivery-at={freeAt}
+                    show-promo
+                    promo-codes={codes}
+                    promo-error={promoError}
+                    button-label="Continue"
+                    button-disabled={cartEmpty}
+                    note="Tax is worked out at the next step."
+                    onapplypromo={handlePromo}
+                    onremovepromo={handlePromoRemove}
+                    oncheckout={handleCheckout}
+                ></c-silica-order-summary>
+                <c-silica-panel tone={tone}>
+                    <h2 class="card-title">Order 10428</h2>
+                    <c-silica-order-timeline tone={tone} events={timeline}></c-silica-order-timeline>
+                </c-silica-panel>
+            </div>
+        </div>
+    </div>
+
+    <div lwc:if={isSite} class="stack">
+        <c-silica-carousel slides={slides} autoplay="6" onslideclick={handleSlide}></c-silica-carousel>
+        <div class="stats">
+            <c-silica-panel tone={tone}>
+                <c-silica-stat label="Orders this quarter" value="1284" change="0.12" change-label="vs last quarter" trend={spark.orders} tone={tone}></c-silica-stat>
+            </c-silica-panel>
+            <c-silica-panel tone={tone}>
+                <c-silica-stat label="Spend" value="128400" format="currency" change="0.08" change-label="vs last quarter" trend={spark.spend} tone={tone}></c-silica-stat>
+            </c-silica-panel>
+            <c-silica-panel tone={tone}>
+                <c-silica-stat label="Return rate" value="0.021" format="percent" change="-0.3" change-label="vs last quarter" lower-is-better trend={spark.returns} tone={tone}></c-silica-stat>
+            </c-silica-panel>
+        </div>
+        <div class="site">
+            <c-silica-accordion tone={tone} sections={faqs} open-sections={openFaq}></c-silica-accordion>
+            <c-silica-panel tone={tone}>
+                <h2 class="card-title">Rate your last delivery</h2>
+                <c-silica-rating editable label="Delivery rating" value={review} tone={tone} onchange={handleReview}></c-silica-rating>
+                <p class="hint">You chose {review} out of 5</p>
+            </c-silica-panel>
+        </div>
+    </div>
+
+    <c-silica-toast tone={tone} ontoastaction={handleUndo}></c-silica-toast>
+</template>

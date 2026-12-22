@@ -1,0 +1,18 @@
+<template>
+    <div class={rootClass}>
+        <template for:each={groups} for:item="g">
+            <fieldset key={g.name} class="group">
+                <legend class="legend">{g.label}: <span class="si-muted">{g.chosen}</span></legend>
+                <div class="opts">
+                    <template for:each={g.options} for:item="o">
+                        <label key={o.value} class={o.cls} title={o.name}>
+                            <input class="native" type="radio" name={g.radioName} value={o.value} data-group={g.name} checked={o.checked} disabled={o.disabled} aria-label={o.name} onchange={handleChange} />
+                            <span lwc:if={o.isSwatch} class="swatch" style={o.style}></span>
+                            <span lwc:else>{o.label}</span>
+                        </label>
+                    </template>
+                </div>
+            </fieldset>
+        </template>
+    </div>
+</template>

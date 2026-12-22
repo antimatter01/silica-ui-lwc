@@ -1,0 +1,102 @@
+@import 'c/silicaControls';
+
+.stack {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-content: start;
+    gap: 20px;
+}
+.views {
+    text-align: center;
+    min-width: 0;
+}
+.layout {
+    display: grid;
+    grid-template-columns: 250px minmax(0, 1fr);
+    align-items: start;
+    gap: 20px;
+}
+.count {
+    font-weight: 600;
+}
+.group {
+    margin: 4px 0 12px;
+    font-size: 21px;
+    font-weight: 700;
+    letter-spacing: -0.025em;
+}
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
+    gap: 16px;
+}
+/* plain tint, no blur: it keeps a long gallery smooth, and a blurred card would trap
+   the position: fixed modal and toast examples inside itself */
+.card {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    min-width: 0;
+    padding: 18px;
+    border: 1px solid var(--_si-line);
+    border-radius: var(--silica-radius, 24px);
+    background: var(--_si-fill);
+}
+.si--dark .card {
+    background: rgba(16, 14, 30, 0.5);
+}
+.card--wide {
+    grid-column: 1 / -1;
+}
+.summary {
+    margin: 4px 0 0;
+}
+.live {
+    flex: 1;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-items: center;
+}
+.try {
+    align-self: center;
+}
+.views:focus {
+    outline: none;
+}
+.foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    font-size: 13px;
+}
+.foot .si-link {
+    flex: none;
+    font-weight: 600;
+}
+.code {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+}
+pre {
+    margin: 0;
+    padding: 12px 14px;
+    border-radius: 14px;
+    background: rgba(16, 14, 30, 0.86);
+    color: #f1effa;
+    font: 12.5px/1.6 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    text-shadow: none;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+@media (max-width: 860px) {
+    .layout {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+@media (pointer: coarse) {
+    .foot .si-link {
+        min-height: 44px;
+    }
+}

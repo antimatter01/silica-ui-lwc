@@ -1,0 +1,12 @@
+<template>
+    <div class={rootClass}>
+        <button class={buttonClass} type="button" disabled={disabled} aria-busy={busyText} onclick={handleClick}>
+            <span class="ab-clip" aria-hidden="true">
+                <template for:each={bits} for:item="b"><i key={b.key} class={b.cls} style={b.style}></i></template>
+            </span>
+            <i lwc:if={isBusy} class="ab-spin" aria-hidden="true"></i>
+            <span lwc:if={icon} class="ab-icon" aria-hidden="true">{icon}</span>
+            <span class="ab-text" aria-live="polite">{text}</span>
+        </button>
+    </div>
+</template>

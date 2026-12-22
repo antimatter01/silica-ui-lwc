@@ -1,0 +1,36 @@
+<template>
+    <div class={rootClass} role="group" aria-label={label}>
+        <div class="mq-window">
+            <div class="mq-track" style={trackStyle}>
+                <template for:each={copies} for:item="c">
+                    <ul key={c.key} class="si-list mq-set" aria-hidden={c.hidden}>
+                        <template for:each={c.items} for:item="x">
+                            <li key={x.k} class="mq-item">
+                                <img lwc:if={x.imageUrl} class="mq-img" src={x.imageUrl} alt={x.label} />
+                                <span lwc:else>{x.label}</span>
+                                <i class="mq-gem" aria-hidden="true"></i>
+                            </li>
+                        </template>
+                    </ul>
+                </template>
+            </div>
+            <div class={lensClass} aria-hidden="true">
+                <div class="mq-track" style={trackStyle}>
+                    <template for:each={copies} for:item="c">
+                        <ul key={c.key} class="si-list mq-set" role="presentation">
+                            <template for:each={c.items} for:item="x">
+                                <li key={x.k} class="mq-item">
+                                    <img lwc:if={x.imageUrl} class="mq-img" src={x.imageUrl} alt="" />
+                                    <span lwc:else>{x.label}</span>
+                                    <i class="mq-gem" aria-hidden="true"></i>
+                                </li>
+                            </template>
+                        </ul>
+                    </template>
+                </div>
+            </div>
+            <span lwc:if={showLens} class="mq-rim" aria-hidden="true"></span>
+        </div>
+        <button class="si-icon mq-stop" type="button" aria-label={buttonLabel} onclick={toggle}>{buttonIcon}</button>
+    </div>
+</template>

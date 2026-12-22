@@ -1,0 +1,14 @@
+<template>
+    <section class={rootClass} aria-label={label}>
+        <h3 class="si-title">{label}</h3>
+        <p lwc:if={isEmpty} class="si-muted">No flights booked.</p>
+        <div class="fl-weeks" aria-hidden="true"><template for:each={weeks} for:item="w"><span key={w.key}>{w.label}</span></template></div>
+        <template for:each={rows} for:item="f">
+            <button key={f.id} class={f.cls} type="button" aria-pressed={f.pressed} data-id={f.id} onclick={handlePick}>
+                <span class="fl-info"><strong>{f.label}</strong><span>{f.channel}</span><span>{f.dates}</span></span>
+                <span class="fl-lane" aria-hidden="true"><span class="fl-bar" style={f.style}><i class="fl-fill" style={f.fill}></i><i lwc:if={f.running} class="fl-mark" style={f.mark}></i></span></span>
+                <span class="fl-info"><span class="fl-word">{f.word}</span><span>{f.amount}</span></span>
+            </button>
+        </template>
+    </section>
+</template>

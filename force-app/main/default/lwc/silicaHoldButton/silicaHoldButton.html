@@ -1,0 +1,8 @@
+<template>
+    <div class={rootClass}>
+        <button class="si-btn hb-btn" type="button" disabled={disabled} onpointerdown={handleDown} onpointerup={handleUp} onpointerleave={handleUp} onpointercancel={handleUp} onkeydown={handleKeyDown} onkeyup={handleKeyUp} onblur={handleUp} onclick={handleClick} oncontextmenu={handleMenu}>
+            <span class="hb-fill" aria-hidden="true"></span>
+            <span class="hb-text" aria-live="polite">{text}</span>
+        </button>
+    </div>
+</template>

@@ -1,0 +1,5 @@
+#!/bin/sh
+# checks the whole history of each branch or tag being pushed
+while read -r local_ref local_sha remote_ref remote_sha; do
+    case $local_sha in *[!0]*) sh tools/check_commit_email.sh commits "$local_sha" || exit 1 ;; esac
+done

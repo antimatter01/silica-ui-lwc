@@ -1,0 +1,113 @@
+<template>
+    <template lwc:if={is.theme}>
+        <c-silica-theme name="frost" tone="light"><c-silica-backdrop scene="dunes" min-height="0"><c-silica-panel>Frost panel</c-silica-panel></c-silica-backdrop></c-silica-theme>
+    </template>
+    <template lwc:elseif={is.backdrop}>
+        <c-silica-backdrop scene="caustics" min-height="120px"></c-silica-backdrop>
+    </template>
+    <template lwc:elseif={is.panel}>
+        <c-silica-panel tone={tone}>Any content goes here.</c-silica-panel>
+    </template>
+    <template lwc:elseif={is.button}>
+        <div class="row"><c-silica-button label="Save" variant="prominent" tone={tone}></c-silica-button><c-silica-button label="Cancel" tone={tone}></c-silica-button></div>
+    </template>
+    <template lwc:elseif={is.input}>
+        <c-silica-input label="Email" type="email" placeholder="name@example.com" tone={tone}></c-silica-input>
+    </template>
+    <template lwc:elseif={is.toggle}>
+        <c-silica-toggle label="Notifications" checked tone={tone}></c-silica-toggle>
+    </template>
+    <template lwc:elseif={is.checkbox}>
+        <c-silica-checkbox label="Email me updates" checked tone={tone}></c-silica-checkbox>
+    </template>
+    <template lwc:elseif={is.radioGroup}>
+        <c-silica-radio-group label="Priority" options={priorities} value="normal" tone={tone}></c-silica-radio-group>
+    </template>
+    <template lwc:elseif={is.slider}>
+        <c-silica-slider label="Discount" min="0" max="50" value="15" unit="%" show-value tone={tone}></c-silica-slider>
+    </template>
+    <template lwc:elseif={is.optionCards}>
+        <c-silica-option-cards label="Delivery" options={delivery} value="standard" tone={tone}></c-silica-option-cards>
+    </template>
+    <template lwc:elseif={is.quantityStepper}>
+        <c-silica-quantity-stepper value="12" min="6" step="6" tone={tone}></c-silica-quantity-stepper>
+    </template>
+    <template lwc:elseif={is.rating}>
+        <c-silica-rating editable label="Your rating" value="4" tone={tone}></c-silica-rating>
+    </template>
+    <template lwc:elseif={is.tabBar}>
+        <c-silica-tab-bar label="Example tabs" items={tabs} value="home" tone={tone}></c-silica-tab-bar>
+    </template>
+    <template lwc:elseif={is.segmentedControl}>
+        <c-silica-segmented-control label="Range" options={ranges} value="week" tone={tone}></c-silica-segmented-control>
+    </template>
+    <template lwc:elseif={is.paginator}>
+        <c-silica-paginator total-items="50" page-size="10" page="2" tone={tone}></c-silica-paginator>
+    </template>
+    <template lwc:elseif={is.checkoutSteps}>
+        <c-silica-checkout-steps label="Example steps" steps={steps} value={step} tone={tone} onstepselect={handleStep}></c-silica-checkout-steps>
+    </template>
+    <template lwc:elseif={is.searchBar}>
+        <c-silica-search-bar label="Example search" placeholder="Try lamp or mug" suggestions={suggestions} tone={tone} ontermchange={handleTerm}></c-silica-search-bar>
+    </template>
+    <template lwc:elseif={is.facetFilter}>
+        <c-silica-facet-filter facets={facets} value={facetValue} tone={tone}></c-silica-facet-filter>
+    </template>
+    <template lwc:elseif={is.datatable}>
+        <c-silica-datatable key-field="id" columns={columns} data={rows} selectable tone={tone}></c-silica-datatable>
+    </template>
+    <template lwc:elseif={is.stat}>
+        <c-silica-stat label="Pipeline" value="128400" format="currency" change="0.08" change-label="vs last quarter" trend={trend} tone={tone}></c-silica-stat>
+    </template>
+    <template lwc:elseif={is.modal}>
+        <c-silica-button label="Open modal" tone={tone} onclick={openModal}></c-silica-button>
+        <c-silica-modal heading="Confirm" open={modalOpen} tone={tone} onclose={closeModal}>Press Esc or click outside to close.</c-silica-modal>
+    </template>
+    <template lwc:elseif={is.toast}>
+        <div class="row">
+            <c-silica-button label="Rise" data-effect="rise" tone={tone} onclick={showToast}></c-silica-button>
+            <c-silica-button label="Condense" data-effect="condense" tone={tone} onclick={showToast}></c-silica-button>
+            <c-silica-button label="Drop" data-effect="drop" tone={tone} onclick={showToast}></c-silica-button>
+            <c-silica-button label="Unfold" data-effect="unfold" tone={tone} onclick={showToast}></c-silica-button>
+            <c-silica-button label="Saving to saved" variant="prominent" tone={tone} onclick={saveToast}></c-silica-button>
+        </div>
+        <c-silica-toast effect={toastEffect} tone={tone}></c-silica-toast>
+    </template>
+    <template lwc:elseif={is.carousel}>
+        <c-silica-carousel label="Example slides" slides={slides} height="300px"></c-silica-carousel>
+    </template>
+    <template lwc:elseif={is.accordion}>
+        <c-silica-accordion sections={faqs} tone={tone}></c-silica-accordion>
+    </template>
+    <template lwc:elseif={is.productCard}>
+        <c-silica-product-card product={product} show-save tone={tone}></c-silica-product-card>
+    </template>
+    <template lwc:elseif={is.productGallery}>
+        <c-silica-product-gallery images={images} tone={tone}></c-silica-product-gallery>
+    </template>
+    <template lwc:elseif={is.price}>
+        <c-silica-price price="16.9" list-price="21" unit="bottle" show-savings size="large" tone={tone}></c-silica-price>
+    </template>
+    <template lwc:elseif={is.tierPricing}>
+        <c-silica-tier-pricing tiers={tiers} quantity={quantity} unit="bottle" tone={tone} ontierselect={handleTier}></c-silica-tier-pricing>
+    </template>
+    <template lwc:elseif={is.variantPicker}>
+        <c-silica-variant-picker attributes={variants} value={variant} tone={tone}></c-silica-variant-picker>
+    </template>
+    <template lwc:elseif={is.stockStatus}>
+        <c-silica-stock-status quantity="7" capacity="40" tone={tone}></c-silica-stock-status>
+    </template>
+    <template lwc:elseif={is.cartItem}>
+        <c-silica-cart-item item={cartItem} tone={tone}></c-silica-cart-item>
+    </template>
+    <template lwc:elseif={is.orderSummary}>
+        <c-silica-order-summary lines={lines} total="219.5" button-label="Continue" tone={tone}></c-silica-order-summary>
+    </template>
+    <template lwc:elseif={is.orderTimeline}>
+        <c-silica-order-timeline events={events} tone={tone}></c-silica-order-timeline>
+    </template>
+    <template lwc:elseif={is.quickOrder}>
+        <c-silica-quick-order tone={tone}></c-silica-quick-order>
+    </template>
+    <c-silica-example-more lwc:else name={name} tone={tone}></c-silica-example-more>
+</template>

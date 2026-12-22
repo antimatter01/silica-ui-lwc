@@ -1,0 +1,60 @@
+@import 'c/silicaControls';
+
+.sc {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    overflow: hidden;
+    border-radius: var(--silica-radius, 24px);
+    background: var(--_sc-base);
+    color: var(--_sc-text);
+}
+.sc--night {
+    --_sc-base: radial-gradient(120% 120% at 70% 10%, #27305f 0%, #11142c 55%, #090a18 100%);
+    --_sc-veil: rgba(15, 18, 42, 0.75);
+    --_sc-text: #e6ecff;
+    --_sc-accent: #7cc7ff;
+}
+.sc--ember {
+    --_sc-base: radial-gradient(120% 120% at 25% 0%, #7a3b2c 0%, #3a1a2b 55%, #170c1c 100%);
+    --_sc-veil: rgba(40, 18, 32, 0.6);
+    --_sc-text: #ffe9d6;
+    --_sc-accent: #ffb35c;
+}
+.sc--ice {
+    --_sc-base: linear-gradient(160deg, #f4f9ff 0%, #d9e8f7 60%, #c5d9ee 100%);
+    --_sc-veil: rgba(235, 243, 252, 0.75);
+    --_sc-text: #1d3a5c;
+    --_sc-accent: #0a6fd1;
+}
+.sc-canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    color: var(--_sc-text);
+    outline: 0 none var(--_sc-accent);
+}
+.sc-body {
+    position: relative;
+    align-self: center;
+    min-width: 0;
+    padding: 24px;
+    /* a soft veil keeps words clear of the moving scene */
+    background: radial-gradient(closest-side, var(--_sc-veil), transparent);
+}
+.sc--bare > .sc-body {
+    background: none;
+}
+@media (max-width: 480px) {
+    .sc-body {
+        padding: 16px;
+    }
+}
+.sc--ambient {
+    height: 100%;
+    border-radius: 0;
+}
+.sc--ambient > .sc-canvas {
+    opacity: 0.4;
+}

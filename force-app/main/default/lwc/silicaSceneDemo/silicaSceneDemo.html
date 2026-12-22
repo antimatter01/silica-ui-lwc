@@ -1,0 +1,75 @@
+<template>
+    <div class={rootClass}>
+        <div class="picks">
+            <div class="pick"><c-silica-segmented-control label="Components" options={layouts} value={layout} tone={tone} onchange={setLayout}></c-silica-segmented-control></div>
+        </div>
+
+        <div lwc:if={is.welcome} class="page page--narrow">
+            <div class="lead">
+                <h2 class="big">How can we help?</h2>
+                <p class="sub">Search guides, track an order or talk to us.</p>
+            </div>
+            <c-silica-search-bar label="Search help" placeholder="Search help" suggestions={topics} tone={tone} onsuggestionselect={pickTopic} onsearch={pickTopic}></c-silica-search-bar>
+            <p class="sub note" aria-live="polite">{topicNote}</p>
+            <div class="trio">
+                <template for:each={cards} for:item="c">
+                    <c-silica-panel key={c.id} tone={tone} padding="small">
+                        <div class="card">
+                            <h3 class="title">{c.title}</h3>
+                            <p class="sub">{c.text}</p>
+                            <c-silica-button label={c.action} size="small" tone={tone} data-topic={c.title} onclick={openCard}></c-silica-button>
+                        </div>
+                    </c-silica-panel>
+                </template>
+            </div>
+        </div>
+
+        <div lwc:elseif={is.service} class="page duo">
+            <c-silica-panel tone={tone} padding="small">
+                <c-silica-case-thread messages={thread} read-only tone={tone}></c-silica-case-thread>
+            </c-silica-panel>
+            <div class="col">
+                <c-silica-panel tone={tone} padding="small">
+                    <c-silica-sla-timer label="First response" started-at={slaStart} target-at={slaTarget} tone={tone}></c-silica-sla-timer>
+                </c-silica-panel>
+                <c-silica-panel tone={tone} padding="small">
+                    <div class="card">
+                        <c-silica-ghost-input label="Reply to customer" placeholder="Try typing: Thank" phrases={phrases} value={reply} tone={tone} ondraftchange={setReply}></c-silica-ghost-input>
+                        <c-silica-action-button label="Send reply" busy-label="Sending" done-label="Sent" effect="pour" primary state={sendState} disabled={noReply} tone={tone} onpress={send}></c-silica-action-button>
+                    </div>
+                </c-silica-panel>
+            </div>
+        </div>
+
+        <div lwc:elseif={is.sales} class="page">
+            <div class="trio">
+                <template for:each={stats} for:item="s">
+                    <c-silica-panel key={s.label} tone={tone} padding="small">
+                        <c-silica-stat label={s.label} value={s.value} format={s.format} compact change={s.change} change-label="vs last quarter" trend={s.trend} tone={tone}></c-silica-stat>
+                    </c-silica-panel>
+                </template>
+            </div>
+            <c-silica-panel tone={tone} padding="small">
+                <c-silica-forecast-prism quota="500000" closed="180000" commit="140000" best="90000" pipeline="160000" tone={tone}></c-silica-forecast-prism>
+            </c-silica-panel>
+        </div>
+
+        <div lwc:else class="page duo duo--middle">
+            <c-silica-payment-card issuer="Fieldline" holder="Asha Rao" last4="4417" expiry="08/29" network="Meridian" back-text="Lost it? Freeze this card in your account." finish="obsidian" frozen={frozen}></c-silica-payment-card>
+            <c-silica-panel tone={tone} padding="small">
+                <div class="card">
+                    <h3 class="title">Your membership</h3>
+                    <c-silica-key-reveal label="Member ID" value="HX-2291-7740-5183" copyable tone={tone}></c-silica-key-reveal>
+                    <c-silica-toggle label="Freeze this card" checked={frozen} tone={tone} onchange={setFrozen}></c-silica-toggle>
+                    <c-silica-hold-button label="Hold to renew" done-label="Renewed" variant="accent" tone={tone}></c-silica-hold-button>
+                </div>
+            </c-silica-panel>
+        </div>
+
+        <div class="foot">
+            <span>One background for the whole page. Everything else sits on it.</span>
+            <button class="si-link" type="button" aria-expanded={codeExpanded} onclick={toggleCode}>{codeLabel}</button>
+        </div>
+        <pre lwc:if={codeOpen}>{code}</pre>
+    </div>
+</template>

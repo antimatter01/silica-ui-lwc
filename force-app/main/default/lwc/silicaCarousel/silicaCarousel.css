@@ -1,0 +1,129 @@
+@import 'c/silicaStyles';
+@import 'c/silicaControls';
+
+.root {
+    position: relative;
+    border-radius: var(--silica-radius, 24px);
+    overflow: hidden;
+}
+.track {
+    display: flex;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scroll-snap-type: x mandatory;
+    scroll-behavior: smooth;
+    scrollbar-width: none;
+}
+.track::-webkit-scrollbar {
+    display: none;
+}
+.slide {
+    position: relative;
+    flex: 0 0 100%;
+    scroll-snap-align: start;
+    background: #2a2745;
+}
+.lg.caption {
+    /* photos vary, so the caption brings its own contrast */
+    --_lg-tint: rgba(16, 14, 30, 0.5);
+    --_lg-text: #ffffff;
+    position: absolute;
+    left: 20px;
+    bottom: 20px;
+    width: min(420px, calc(100% - 40px));
+}
+.copy {
+    padding: 20px 22px;
+}
+.eyebrow {
+    margin-bottom: 4px;
+    font-size: 13px;
+    font-weight: 600;
+    opacity: 0.85;
+}
+.heading {
+    margin: 0;
+    font-size: 26px;
+    line-height: 1.15;
+    font-weight: 700;
+    letter-spacing: -0.025em;
+    text-wrap: balance;
+}
+.text {
+    margin: 8px 0 0;
+    font-size: 15px;
+}
+.copy .si-btn {
+    margin-top: 16px;
+}
+.nav {
+    position: absolute;
+    right: 20px;
+    bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+.ctl {
+    background: rgba(255, 255, 255, 0.85);
+    color: #16161d;
+    font-size: 22px;
+    line-height: 1;
+}
+.ctl:hover:not(:disabled) {
+    background: #ffffff;
+}
+.dot {
+    display: grid;
+    place-items: center;
+    min-width: 24px;
+    height: 24px;
+    padding: 0;
+    border: 0;
+    border-radius: 99px;
+    background: none;
+    cursor: pointer;
+}
+.pip {
+    width: 8px;
+    height: 8px;
+    border-radius: 99px;
+    background: #ffffff;
+    opacity: 0.6;
+    box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.25);
+    transition: width 0.3s ease;
+}
+.dot--on .pip {
+    width: 22px;
+    opacity: 1;
+}
+.dot:focus-visible {
+    outline: 2px solid #ffffff;
+}
+@media (max-width: 640px) {
+    .lg.caption {
+        left: 12px;
+        bottom: 68px;
+        width: calc(100% - 24px);
+    }
+    .copy {
+        padding: 16px;
+    }
+    .heading {
+        font-size: 21px;
+    }
+    .nav {
+        left: 12px;
+        right: 12px;
+        bottom: 14px;
+        justify-content: center;
+    }
+}
+@media (prefers-reduced-motion: reduce) {
+    .track {
+        scroll-behavior: auto;
+    }
+    .pip {
+        transition: none;
+    }
+}

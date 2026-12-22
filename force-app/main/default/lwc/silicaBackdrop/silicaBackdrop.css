@@ -5,9 +5,27 @@
 .bd {
     position: relative;
     overflow: hidden;
+    overflow: clip; /* hidden can still be scrolled by focus or scrollIntoView */
     border-radius: var(--silica-backdrop-radius, 20px);
     background: var(--_bd-base);
     color: #0b0b0f;
+}
+
+.bd--scene {
+    /* the ice colours, shown until the scene draws */
+    --_bd-base: linear-gradient(160deg, #f4f9ff 0%, #d9e8f7 60%, #c5d9ee 100%);
+}
+.bd--scene-dark {
+    --_bd-base: #15142a;
+    color: #ffffff;
+}
+/* at most one screen tall and pinned while the page scrolls, like the photo below */
+.bd-scene {
+    display: block;
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    max-height: 100%;
 }
 
 .bd--aurora {
@@ -16,57 +34,12 @@
     --_bd-2: #06b6d4;
     --_bd-3: #f472b6;
 }
-.bd--sunset {
-    --_bd-base: linear-gradient(160deg, #fff1e6 0%, #ffd6c9 45%, #fbc2eb 100%);
-    --_bd-1: #f97316;
-    --_bd-2: #e11d48;
-    --_bd-3: #facc15;
-}
 .bd--ocean {
     --_bd-base: linear-gradient(180deg, #cffafe 0%, #bae6fd 50%, #c7d2fe 100%);
     --_bd-1: #0ea5e9;
     --_bd-2: #14b8a6;
     --_bd-3: #6366f1;
 }
-.bd--graphite {
-    --_bd-base: linear-gradient(160deg, #0f172a 0%, #1e1b4b 55%, #111827 100%);
-    --_bd-1: #6366f1;
-    --_bd-2: #0ea5e9;
-    --_bd-3: #db2777;
-    color: #ffffff;
-}
-
-/* dusk: an evening sky, soft and photographic, made for the frost theme */
-.bd--dusk {
-    --_bd-base:
-        radial-gradient(120% 60% at 50% 115%, rgba(240, 150, 180, 0.42), transparent 60%),
-        linear-gradient(180deg, #3a4896 0%, #5462b4 30%, #7270c0 55%, #9682c4 78%, #6a5aa6 100%);
-    --_bd-1: #f7b6c8;
-    --_bd-2: #9fb4ff;
-    --_bd-3: #ffc9d6;
-    color: #ffffff;
-}
-.bd--dusk .blob {
-    opacity: 0.55;
-    filter: blur(70px);
-}
-.bd--dusk .blob-3 {
-    width: 70%;
-    left: 10%;
-    bottom: -30%;
-}
-.bd--dusk .grain {
-    display: none;
-}
-.bd--dusk::after {
-    /* gentle vignette, like a photo */
-    content: '';
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-    background: radial-gradient(140% 100% at 50% 40%, transparent 55%, rgba(20, 16, 60, 0.35) 100%);
-}
-
 .bd--photo {
     /* shown while the photo loads, and matches its colours */
     --_bd-base: linear-gradient(180deg, #141428 0%, #2a2346 45%, #151a2c 100%);
@@ -75,11 +48,11 @@
     --_bd-3: #c08aa8;
     color: #fff;
 }
-.bd--photo .blob,
-.bd--photo .grain {
+.bd--photo > .bd-art > .blob,
+.bd--photo > .bd-art > .grain {
     display: none;
 }
-.bd--photo::after {
+.bd--photo > .bd-art > .bd-photo::after {
     /* light scrim plus vignette keeps text on glass readable over bright parts of any photo */
     content: '';
     position: absolute;
@@ -90,12 +63,21 @@
         rgba(8, 8, 20, 0.18);
 }
 
-.bd--image {
-    background:
-        var(--_bd-image) center / cover no-repeat,
-        var(--_bd-base);
+/* Child selectors (>) keep one backdrop from restyling another nested inside it.
+   The photo is never taller than the screen and stays put while content scrolls over
+   it. Stretched over a long page instead, only a blurry enlarged patch would show. */
+.bd-photo {
+    display: none;
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    max-height: 100%;
+    background: var(--_bd-image) center / cover no-repeat;
 }
-.bd--image .blob {
+.bd--image > .bd-art > .bd-photo {
+    display: block;
+}
+.bd--image > .bd-art > .blob {
     opacity: 0.35;
 }
 
@@ -161,7 +143,7 @@
     }
 }
 
-.bd--still .blob {
+.bd--still > .bd-art > .blob {
     animation: none;
 }
 

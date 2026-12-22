@@ -1,0 +1,17 @@
+<template>
+    <div class={rootClass}>
+        <div class="cm-vessel" aria-hidden="true">
+            <template for:each={layers} for:item="l"><span key={l.id} class={l.cls} style={l.style}></span></template>
+        </div>
+        <div class="cm-side">
+            <div class="cm-label">{label}</div>
+            <div class="cm-big">{percentText} <span lwc:if={status} class="cm-status" role="status">{status}</span></div>
+            <div class="si-muted">{leftText}</div>
+            <ul class="si-list cm-list">
+                <template for:each={rows} for:item="l">
+                    <li key={l.id}><button class={l.rowCls} type="button" aria-pressed={l.pressed} data-i={l.i} onclick={handlePick}><i class="cm-dot" style={l.dot}></i><span class="cm-name">{l.label}</span><span>{l.amount}</span><span class="cm-share">{l.share}</span></button></li>
+                </template>
+            </ul>
+        </div>
+    </div>
+</template>

@@ -143,7 +143,7 @@ export function lensMap(w, h, r, bezel) {
     }
     ctx.putImageData(img, 0, 0);
     const url = canvas.toDataURL('image/png');
-    if (mapCache.size > 64) mapCache.clear();
+    if (mapCache.size >= 128) mapCache.delete(mapCache.keys().next().value); // drop the oldest
     mapCache.set(key, url);
     return url;
 }
@@ -196,6 +196,29 @@ function readPx(style, prop, fallback) {
 /* SilicaSurface mixin                                                  */
 /* ------------------------------------------------------------------ */
 
+// Surfaces with no size yet (a hidden Lightning tab, a closed modal) share one check a
+// second, however many there are.
+const waiting = new Map(); // state -> check
+let waitTimer;
+
+function sweep() {
+    waitTimer = undefined;
+    const due = [...waiting.values()];
+    waiting.clear();
+    due.forEach((check) => check()); // a surface that is still hidden adds itself again
+}
+function waitForSize(state, check) {
+    waiting.set(state, check);
+    if (!waitTimer) waitTimer = setTimeout(sweep, 1000);
+}
+function stopWaiting(state) {
+    waiting.delete(state);
+    if (!waiting.size) {
+        clearTimeout(waitTimer);
+        waitTimer = undefined;
+    }
+}
+
 /**
  * class MyThing extends SilicaSurface(LightningElement) { ... }
  *
@@ -228,7 +251,7 @@ export const SilicaSurface = (Base) =>
             if (this._lgObserver) this._lgObserver.disconnect();
             this._lgObserver = undefined;
             this._lgStates.forEach((s) => {
-                clearTimeout(s.timer);
+                stopWaiting(s);
                 s.filter.remove();
             });
             this._lgStates.clear();
@@ -246,7 +269,7 @@ export const SilicaSurface = (Base) =>
             this._lgStates.forEach((state, node) => {
                 if (!refracts.includes(node)) {
                     if (this._lgObserver) this._lgObserver.unobserve(state.surface);
-                    clearTimeout(state.timer);
+                    stopWaiting(state);
                     state.filter.remove();
                     this._lgStates.delete(node);
                 }
@@ -323,8 +346,7 @@ export const SilicaSurface = (Base) =>
                 if (state.retries <= 30 && typeof requestAnimationFrame === 'function') {
                     requestAnimationFrame(() => this._lgUpdate(state, true));
                 } else {
-                    clearTimeout(state.timer);
-                    state.timer = setTimeout(() => this._lgUpdate(state, true), 1000);
+                    waitForSize(state, () => this._lgUpdate(state, true));
                 }
                 return;
             }
@@ -415,7 +437,7 @@ export function observeWidth(el, onWidth) {
 /* Style-attribute sanitizers                                          */
 /* ------------------------------------------------------------------ */
 
-const CSS_LENGTH = /^(0|\d*\.?\d+(px|rem|em|vh|vw|dvh|svh|lvh|%)|auto|none)$/;
+const CSS_LENGTH = /^(0|(\d+(\.\d+)?|\.\d+)(px|rem|em|vh|vw|dvh|svh|lvh|%)|auto|none)$/;
 
 /**
  * A single CSS length (480px, 60vh, 100%, auto) or the fallback. Public @api values
@@ -424,7 +446,7 @@ const CSS_LENGTH = /^(0|\d*\.?\d+(px|rem|em|vh|vw|dvh|svh|lvh|%)|auto|none)$/;
  */
 export function safeCssLength(value, fallback) {
     const v = String(value === undefined || value === null ? '' : value).trim();
-    return CSS_LENGTH.test(v) ? v : fallback;
+    return v.length <= 32 && CSS_LENGTH.test(v) ? v : fallback;
 }
 
 /**
@@ -462,4 +484,104 @@ export function resetGlow(event) {
     const target = event.currentTarget;
     target.style.removeProperty('--_lg-x');
     target.style.removeProperty('--_lg-y');
+}
+
+/* ------------------------------------------------------------------ */
+/* Commerce helpers                                                    */
+/* ------------------------------------------------------------------ */
+
+/** Attribute values arrive as strings; returns a finite number or the fallback. */
+export function toNumber(value, fallback) {
+    if (value === undefined || value === null || value === '') return fallback;
+    const n = Number(value);
+    return Number.isFinite(n) ? n : fallback;
+}
+
+/** A list from an @api value that may be unset or not an array. */
+export function toList(value) {
+    return Array.isArray(value) ? value : [];
+}
+
+/** Smallest and largest number in a list of any length (Math.min(...list) overflows). */
+export function extent(list) {
+    return list.reduce(([lo, hi], n) => [Math.min(lo, n), Math.max(hi, n)], [Infinity, -Infinity]);
+}
+
+// building an Intl formatter costs far more than using one, so each kind is made once
+const formatters = new Map();
+function formatter(kind, Type, options) {
+    const key = kind + JSON.stringify(options);
+    let f = formatters.get(key);
+    if (!f) {
+        f = new Type(undefined, options);
+        if (formatters.size >= 100) formatters.clear();
+        formatters.set(key, f);
+    }
+    return f;
+}
+export const numberFormat = (options) => formatter('n', Intl.NumberFormat, options);
+export const dateFormat = (options) => formatter('d', Intl.DateTimeFormat, options);
+
+/** "$1,250.00" in the user's locale; '' when there is no amount. */
+export function formatMoney(value, currencyCode, options) {
+    const n = toNumber(value);
+    if (n === undefined) return '';
+    try {
+        return numberFormat({
+            style: 'currency',
+            currency: currencyCode || 'USD',
+            ...options
+        }).format(n);
+    } catch (e) {
+        return n.toFixed(2); // unknown currency code
+    }
+}
+
+const DATE_ONLY = /^\d{4}-\d{2}-\d{2}$/;
+/** Dates and datetimes for people. A date without a time is not shifted by time zone. */
+export function formatWhen(value) {
+    if (!value) return '';
+    const d = new Date(value);
+    if (Number.isNaN(d.getTime())) return String(value);
+    const day = { day: 'numeric', month: 'short', year: 'numeric' };
+    return DATE_ONLY.test(value)
+        ? dateFormat({ ...day, timeZone: 'UTC' }).format(d)
+        : dateFormat({ ...day, hour: 'numeric', minute: '2-digit' }).format(d);
+}
+
+/**
+ * Fits a quantity to purchase rules: a multiple of `step`, within min and max.
+ * Matches Commerce Cloud's minimum / maximum / increment quantity rules.
+ */
+export function fitQuantity(value, min, max, step) {
+    const inc = step > 0 ? step : 1;
+    const tidy = (n) => Number(n.toFixed(6)); // 0.1 * 3 style float noise
+    const lo = Math.ceil(tidy(min / inc));
+    const hi = max === undefined ? Infinity : Math.max(lo, Math.floor(tidy(max / inc)));
+    const n = Math.ceil(tidy(value / inc));
+    return tidy(Math.min(hi, Math.max(lo, n)) * inc);
+}
+
+const CSS_COLOR = /^(#[0-9a-f]{3,8}|[a-z]{3,24}|(rgb|hsl)a?\([\d\s.,%/]+\))$/i;
+/** A plain CSS colour, or '' (the value goes into a style attribute). */
+export function safeCssColor(value) {
+    const v = String(value === undefined || value === null ? '' : value).trim();
+    return v.length <= 64 && CSS_COLOR.test(v) ? v : '';
+}
+
+/** A link target, or undefined for schemes that could run script. */
+export function safeHref(value) {
+    // browsers ignore control characters and spaces inside a scheme, so drop them first
+    // eslint-disable-next-line no-control-regex
+    const v = String(value === undefined || value === null ? '' : value).replace(/[\u0000-\u0020]/g, '');
+    if (!v) return undefined;
+    return /^[a-z][a-z0-9+.-]*:/i.test(v) && !/^(https?|mailto|tel):/i.test(v) ? undefined : v;
+}
+
+export function prefersReducedMotion() {
+    try {
+        return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    } catch (e) {
+        return false;
+    }
 }

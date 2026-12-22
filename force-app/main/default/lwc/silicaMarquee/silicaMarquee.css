@@ -1,0 +1,84 @@
+@import 'c/silicaControls';
+
+.mq {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+.mq-window {
+    --_mq-lens: clamp(90px, 24%, 220px);
+    position: relative;
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    padding: 12px 0;
+    border-radius: 99px;
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+    mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+}
+.mq-track {
+    display: flex;
+    width: max-content;
+    animation: mq-drift 24s linear infinite;
+}
+.mq-set {
+    display: flex;
+    flex: none;
+}
+.mq-item {
+    display: flex;
+    align-items: center;
+    gap: 26px;
+    padding-right: 26px;
+    font-size: clamp(20px, 3vw, 30px);
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    white-space: nowrap;
+}
+.mq-img {
+    display: block;
+    height: 34px;
+    width: auto;
+}
+.mq-gem {
+    width: 9px;
+    height: 9px;
+    background: var(--_si-accent);
+    transform: rotate(45deg);
+}
+/* a second copy in accent colours, seen only through the lens */
+.mq-lens {
+    position: absolute;
+    inset: 0;
+    padding: 12px 0;
+    clip-path: inset(0 calc((100% - var(--_mq-lens)) / 2) round 99px);
+    background: var(--_si-accent);
+    color: var(--_si-on-accent);
+    text-shadow: none;
+}
+.mq-lens--off {
+    visibility: hidden;
+}
+.mq-lens .mq-gem {
+    background: currentColor;
+}
+.mq-rim {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: calc((100% - var(--_mq-lens)) / 2);
+    width: var(--_mq-lens);
+    border-radius: 99px;
+    box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.7), inset 0 0 0 1px rgba(255, 255, 255, 0.25), inset 0 -8px 16px -8px rgba(15, 23, 42, 0.45);
+    pointer-events: none;
+}
+.mq-stop {
+    font-size: 11px;
+}
+.mq--paused .mq-track,
+.mq-window:hover .mq-track {
+    animation-play-state: paused;
+}
+@keyframes mq-drift {
+    to { transform: translateX(-25%); }
+}

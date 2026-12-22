@@ -1,0 +1,19 @@
+<template>
+    <section class={rootClass} aria-label={label}>
+        <div class="dd-top"><h3 class="si-title">{label}</h3><span aria-live="polite">{summary}</span></div>
+        <template for:each={slots} for:item="s">
+            <div key={s.time} class="dd-slot">
+                <div class="dd-time">{s.text}</div>
+                <div class="dd-doses">
+                    <template for:each={s.doses} for:item="d">
+                        <button key={d.id} class={d.cls} type="button" aria-pressed={d.pressed} disabled={readOnly} data-id={d.id} onclick={handleToggle}>
+                            <span class="dd-pill" aria-hidden="true"></span>
+                            <span class="dd-text"><span class="dd-name">{d.name} <span class="dd-amount">{d.amount}</span></span><span lwc:if={d.note} class="dd-note">{d.note}</span></span>
+                            <span class="dd-word">{d.word}</span>
+                        </button>
+                    </template>
+                </div>
+            </div>
+        </template>
+    </section>
+</template>

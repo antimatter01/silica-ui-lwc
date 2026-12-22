@@ -1,0 +1,26 @@
+<template>
+    <div class={rootClass} role="group" aria-label={label}>
+        <div class={stageClass}>
+            <span class="lg-blur"></span>
+        <span class="lg-refract"></span>
+        <span class="lg-tint"></span>
+        <span class="lg-rim"></span>
+            <div lwc:if={current} class="lg-content view" onpointerdown={handleDown} onpointerup={handleUp} onpointermove={handleMove} onpointerleave={handleLeave}>
+                <img class="si-photo main" src={current.url} alt={current.alt} draggable="false" />
+            </div>
+            <template lwc:if={hasMany}>
+                <button class="si-icon nav nav--prev" type="button" aria-label="Previous image" onclick={previous}>‹</button>
+                <button class="si-icon nav nav--next" type="button" aria-label="Next image" onclick={next}>›</button>
+                <span class="count" aria-live="polite">{position}</span>
+            </template>
+        </div>
+        <div lwc:if={hasMany} class="thumbs">
+            <template for:each={thumbs} for:item="t">
+                <button key={t.key} class={t.cls} type="button" aria-label={t.name} aria-current={t.current} data-i={t.i} onclick={handleThumb}>
+                    <img class="si-photo" src={t.url} alt="" loading="lazy" />
+                </button>
+            </template>
+        </div>
+    </div>
+    <div class="lg-defs" lwc:dom="manual"></div>
+</template>

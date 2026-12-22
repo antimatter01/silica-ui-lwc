@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Silica UI: stress</title>
+<style>body { margin: 0; padding: 24px; background: #dfeaf5; font-family: system-ui, sans-serif; }</style>
+</head>
+<body>
+<div id="root"></div>
+<script>
+// counts what is still scheduled or listening, so leaks show up. Runs before the bundle.
+const live = { timeouts: new Set(), intervals: new Set(), listeners: 0, frames: 0 };
+const st = window.setTimeout, ct = window.clearTimeout, si = window.setInterval, ci = window.clearInterval;
+window.setTimeout = (f, ms, ...a) => { const id = st(() => { live.timeouts.delete(id); f(...a); }, ms); live.timeouts.add(id); return id; };
+window.clearTimeout = (id) => { live.timeouts.delete(id); ct(id); };
+window.setInterval = (f, ms, ...a) => { const id = si(f, ms, ...a); live.intervals.add(id); return id; };
+window.clearInterval = (id) => { live.intervals.delete(id); ci(id); };
+const raf = window.requestAnimationFrame;
+window.requestAnimationFrame = (f) => raf((t) => { live.frames++; f(t); });
+const on = window.addEventListener.bind(window), off = window.removeEventListener.bind(window);
+window.addEventListener = (...a) => { live.listeners++; on(...a); };
+window.removeEventListener = (...a) => { live.listeners--; off(...a); };
+window.live = live; window.later = st;
+</script>
+<script type="module" src="dist/stress.js"></script>
+</body>
+</html>

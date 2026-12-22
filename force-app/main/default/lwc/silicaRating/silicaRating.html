@@ -1,0 +1,23 @@
+<template>
+    <div class={rootClass}>
+        <fieldset lwc:if={editable} class="stars">
+            <legend class="si-sr">{label}</legend>
+            <template for:each={stars} for:item="s">
+                <label key={s.key} class="star star--edit">
+                    <input class="native" type="radio" name={_group} value={s.key} checked={s.checked} aria-label={s.name} onchange={handleChange} />
+                    <span class="base" aria-hidden="true">★</span>
+                    <span class="fill" style={s.style} aria-hidden="true">★</span>
+                </label>
+            </template>
+        </fieldset>
+        <div lwc:else class="stars" role="img" aria-label={summary}>
+            <template for:each={stars} for:item="s">
+                <span key={s.key} class="star">
+                    <span class="base">★</span>
+                    <span class="fill" style={s.style}>★</span>
+                </span>
+            </template>
+        </div>
+        <span lwc:if={hasCount} class="si-muted" aria-hidden="true">{countText}</span>
+    </div>
+</template>

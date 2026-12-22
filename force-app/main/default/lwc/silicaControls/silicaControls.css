@@ -1,0 +1,190 @@
+/*
+ * silicaControls: small shared pieces (text colour, buttons, fields, images) for the
+ * commerce and site components. No backdrop-filter here, so they stay cheap in lists.
+ * Import with:  @import 'c/silicaControls';   Root element: class="si" (+ si--dark).
+ */
+
+:host {
+    display: block;
+}
+
+.si {
+    --_si-line: var(--silica-table-line, rgba(15, 23, 42, 0.12));
+    --_si-fill: var(--silica-control-fill, rgba(255, 255, 255, 0.5));
+    --_si-fill-hover: var(--silica-field-tint-focus, rgba(255, 255, 255, 0.8));
+    --_si-accent: var(--silica-accent, #0a84ff);
+    /* the accent as small text: shifted away from the glass so it stays readable */
+    --_si-accent-ink: color-mix(in srgb, var(--_si-accent) 70%, #000000);
+    --_si-on-accent: var(--silica-on-accent, #ffffff);
+    --_si-good: var(--silica-success, #11683a);
+    --_si-warn: var(--silica-warning, #8a4b00);
+    --_si-bad: var(--silica-error, #b3261e);
+    box-sizing: border-box;
+    color: var(--silica-text, #0b0b0f);
+    font-family: var(
+        --silica-font,
+        -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', Roboto, 'Helvetica Neue', Arial, sans-serif
+    );
+    font-size: 14px;
+    line-height: 1.45;
+}
+.si--dark {
+    --_si-accent-ink: color-mix(in srgb, var(--_si-accent) 50%, #ffffff);
+    --_si-line: var(--silica-table-line, rgba(255, 255, 255, 0.18));
+    --_si-fill: var(--silica-control-fill, rgba(255, 255, 255, 0.12));
+    --_si-fill-hover: var(--silica-field-tint-focus, rgba(255, 255, 255, 0.22));
+    --_si-good: var(--silica-success, #86e5ae);
+    --_si-warn: var(--silica-warning, #ffd08a);
+    --_si-bad: var(--silica-error, #ffb4ab);
+    color: var(--silica-text, #ffffff);
+}
+
+.si-muted {
+    opacity: 0.75;
+}
+.si-title {
+    margin: 0;
+    font-size: 17px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+}
+
+.si-btn,
+.si-icon {
+    appearance: none;
+    box-sizing: border-box;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin: 0;
+    border: 1px solid var(--_si-line);
+    border-radius: 999px;
+    background: var(--_si-fill);
+    color: inherit;
+    font: inherit;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+    transition:
+        background 0.2s ease,
+        transform 0.2s ease;
+}
+.si-btn {
+    min-height: 40px;
+    padding: 8px 18px;
+}
+.si-icon {
+    flex: none;
+    width: 36px;
+    height: 36px;
+    padding: 0;
+}
+.si-btn:hover:not(:disabled),
+.si-icon:hover:not(:disabled) {
+    background: var(--_si-fill-hover);
+}
+.si-btn:active:not(:disabled),
+.si-icon:active:not(:disabled) {
+    transform: scale(0.96);
+}
+.si-btn:disabled,
+.si-icon:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+.si-btn--primary,
+.si-btn--primary:hover:not(:disabled) {
+    border-color: transparent;
+    background: var(--_si-accent);
+    color: var(--_si-on-accent);
+    text-shadow: none;
+}
+.si-btn--primary:hover:not(:disabled) {
+    filter: brightness(1.07);
+}
+.si-link {
+    appearance: none;
+    border: 0;
+    padding: 0;
+    margin: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    text-align: left;
+    text-decoration: underline;
+    text-decoration-color: color-mix(in srgb, currentColor 40%, transparent);
+    text-underline-offset: 3px;
+    cursor: pointer;
+}
+.si-link:hover {
+    text-decoration-color: currentColor;
+}
+
+.si-field {
+    box-sizing: border-box;
+    width: 100%;
+    min-width: 0;
+    min-height: 40px;
+    padding: 8px 12px;
+    border: 1px solid var(--_si-line);
+    border-radius: var(--silica-field-radius, 12px);
+    background: var(--silica-field-tint, var(--_si-fill));
+    color: inherit;
+    font: inherit;
+}
+.si-field::placeholder {
+    color: inherit;
+    opacity: 0.6;
+}
+
+.si-btn:focus-visible,
+.si-icon:focus-visible,
+.si-link:focus-visible,
+.si-field:focus-visible {
+    outline: 2px solid var(--_si-accent);
+    outline-offset: 2px;
+}
+
+.si-photo {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.si-sr {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
+
+.si-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+@media (pointer: coarse) {
+    .si-btn,
+    .si-field {
+        min-height: 44px;
+    }
+    .si-icon {
+        width: 44px;
+        height: 44px;
+    }
+    .si-field {
+        font-size: 16px; /* stops iOS zooming in on focus */
+    }
+}
+@media (prefers-reduced-motion: reduce) {
+    .si-btn,
+    .si-icon {
+        transition: none;
+    }
+}

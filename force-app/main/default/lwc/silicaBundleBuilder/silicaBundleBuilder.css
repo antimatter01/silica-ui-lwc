@@ -1,0 +1,98 @@
+@import 'c/silicaControls';
+
+.bb {
+    display: grid;
+    gap: 18px;
+}
+.bb-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 2px 12px;
+    margin-bottom: 8px;
+}
+.bb-rule {
+    font-size: 13px;
+}
+.bb-rule--open {
+    color: var(--_si-warn);
+    font-weight: 650;
+}
+.bb-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr));
+    gap: 8px;
+}
+.bb-opt {
+    appearance: none;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-content: start;
+    gap: 2px 10px;
+    min-height: 48px;
+    margin: 0;
+    padding: 12px 14px;
+    border: 1px solid var(--_si-line);
+    border-radius: 16px;
+    background: var(--_si-fill);
+    color: inherit;
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+}
+.bb-opt:hover:not(:disabled) {
+    background: var(--_si-fill-hover);
+}
+.bb-opt--on {
+    border-color: var(--_si-accent);
+    box-shadow: inset 0 0 0 1px var(--_si-accent);
+}
+.bb-opt--off {
+    border-style: dashed;
+    background: transparent;
+    cursor: not-allowed;
+}
+.bb-opt--off .bb-name,
+.bb-opt--off .bb-price,
+.bb-opt--off .bb-desc {
+    opacity: 0.55;
+}
+.bb-opt:focus-visible {
+    outline: 2px solid var(--_si-accent);
+    outline-offset: 2px;
+}
+.bb-name,
+.bb-price {
+    font-weight: 650;
+}
+.bb-desc,
+.bb-note {
+    grid-column: 1 / -1;
+    font-size: 13px;
+}
+.bb-note {
+    color: var(--_si-warn);
+    font-weight: 600;
+}
+.bb-foot {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px 16px;
+    padding-top: 14px;
+    border-top: 1px solid var(--_si-line);
+}
+.bb-status {
+    color: var(--_si-warn);
+    font-weight: 650;
+}
+.bb-status--ok {
+    color: var(--_si-good);
+}
+.bb-total {
+    font-size: 24px;
+    font-weight: 750;
+    letter-spacing: -0.03em;
+}

@@ -1,0 +1,9 @@
+<template>
+    <div class={rootClass}>
+        <div class="sk-card" style={rootStyle}>
+            <div class="sk-under" aria-hidden={hiddenText}><slot></slot></div>
+            <canvas class="sk-frost" aria-hidden="true" onpointerdown={handleDown}></canvas>
+        </div>
+        <button lwc:if={hiddenText} class="si-link sk-skip" type="button" onclick={reveal}>{revealLabel}</button>
+    </div>
+</template>

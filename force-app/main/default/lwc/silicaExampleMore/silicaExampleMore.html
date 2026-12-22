@@ -1,0 +1,100 @@
+<template>
+    <div class={rootClass}>
+        <template lwc:if={is.lettering}>
+            <div class="gap"><div class="pick"><c-silica-segmented-control label="Style" options={letterings} value={lettering} tone={tone} onchange={setLettering}></c-silica-segmented-control></div><c-silica-lettering text="Silica UI" effect={lettering} size="96" tone={tone}></c-silica-lettering></div>
+        </template>
+        <template lwc:elseif={is.marquee}>
+            <c-silica-marquee items={words} tone={tone}></c-silica-marquee>
+        </template>
+        <template lwc:elseif={is.reveal}>
+            <div class="gap"><div class="pick"><c-silica-segmented-control label="Style" options={reveals} value={reveal} tone={tone} onchange={setReveal}></c-silica-segmented-control></div><c-silica-reveal effect={reveal}><img class="shot" src={photo} alt="Lamp on a sunset background" /></c-silica-reveal><button class="si-btn play" type="button" onclick={playReveal}>Play</button></div>
+        </template>
+        <template lwc:elseif={is.hover}>
+            <div class="gap"><div class="pick"><c-silica-segmented-control label="Style" options={hovers} value={hover} tone={tone} onchange={setHover}></c-silica-segmented-control></div><c-silica-hover effect={hover}><img class="shot" src={photo} alt="Lamp on a sunset background" /></c-silica-hover></div>
+        </template>
+        <template lwc:elseif={is.scene}>
+            <div class="gap"><div class="pick"><c-silica-segmented-control label="Style" options={scenes} value={scene} tone={tone} onchange={setScene}></c-silica-segmented-control></div><c-silica-scene preset={scene} min-height="340px"><div class="hero"><strong>Clear by design</strong><span>Your content sits on top.</span></div></c-silica-scene></div>
+        </template>
+        <template lwc:elseif={is.paneGallery}>
+            <c-silica-pane-gallery items={pictures} tone={tone}></c-silica-pane-gallery>
+        </template>
+        <template lwc:elseif={is.strataGallery}>
+            <c-silica-strata-gallery items={pictures} height="320px" tone={tone}></c-silica-strata-gallery>
+        </template>
+        <template lwc:elseif={is.reedGallery}>
+            <c-silica-reed-gallery items={pictures} height="272px" tone={tone}></c-silica-reed-gallery>
+        </template>
+        <template lwc:elseif={is.actionButton}>
+            <div class="row"><c-silica-action-button label="Ripple" effect="ripple" tone={tone}></c-silica-action-button><c-silica-action-button label="Shatter" effect="shatter" tone={tone}></c-silica-action-button><c-silica-action-button label="Pour" effect="pour" primary tone={tone}></c-silica-action-button><c-silica-action-button label="Save with states" effect="spark" primary state={saveState} tone={tone} onpress={save}></c-silica-action-button></div>
+        </template>
+        <template lwc:elseif={is.holdButton}>
+            <div class="row"><c-silica-hold-button label="Hold to delete" tone={tone} onconfirm={resetHold}></c-silica-hold-button><c-silica-hold-button label="Hold to submit" done-label="Submitted" variant="accent" tone={tone} onconfirm={resetHold}></c-silica-hold-button></div>
+        </template>
+        <template lwc:elseif={is.liquidList}>
+            <c-silica-liquid-list label="Priorities" items={priorities} numbered tone={tone}></c-silica-liquid-list>
+        </template>
+        <template lwc:elseif={is.ghostInput}>
+            <c-silica-ghost-input label="Reply to customer" placeholder="Try typing: Thank" phrases={phrases} tone={tone}></c-silica-ghost-input>
+        </template>
+        <template lwc:elseif={is.banner}>
+            <c-silica-banner messages={notices} tone={tone}></c-silica-banner>
+        </template>
+        <template lwc:elseif={is.loader}>
+            <div class="gap"><div class="loaders"><c-silica-loader kind="hourglass" label="Hourglass" tone={tone}></c-silica-loader><c-silica-loader kind="crystal" label="Crystal" tone={tone}></c-silica-loader><c-silica-loader kind="sift" label="Sift" tone={tone}></c-silica-loader><c-silica-loader kind="ripple" label="Ripple" tone={tone}></c-silica-loader></div><c-silica-loader kind="anneal" label="Importing" value="64" tone={tone}></c-silica-loader></div>
+        </template>
+        <template lwc:elseif={is.paymentCard}>
+            <div class="gap"><div class="pick"><c-silica-segmented-control label="Style" options={finishes} value={finish} tone={tone} onchange={setFinish}></c-silica-segmented-control></div><c-silica-payment-card issuer="Fieldline" holder="Asha Rao" last4="4417" expiry="08/29" network="Meridian" back-text="Lost it? Freeze this card in your account." finish={finish}></c-silica-payment-card></div>
+        </template>
+        <template lwc:elseif={is.scratchCard}>
+            <c-silica-scratch-card prompt="Scratch for your code" tone={tone}><div class="prize">SPRING10</div><div>10% off your next order</div></c-silica-scratch-card>
+        </template>
+        <template lwc:elseif={is.keyReveal}>
+            <c-silica-key-reveal label="Member ID" value="HX-2291-7740-5183" copyable tone={tone}></c-silica-key-reveal>
+        </template>
+        <template lwc:elseif={is.contextMeter}>
+            <c-silica-context-meter label="Agent context" segments={segments} limit="128000" unit="tokens" tone={tone}></c-silica-context-meter>
+        </template>
+        <template lwc:elseif={is.flowChoice}>
+            <c-silica-flow-choice label="What do you need help with?" options={flowOptions} value="billing" required tone={tone}></c-silica-flow-choice>
+        </template>
+        <template lwc:elseif={is.flowScale}>
+            <c-silica-flow-scale label="How likely are you to recommend us?" low-label="Not likely" high-label="Very likely" value="8" tone={tone}></c-silica-flow-scale>
+        </template>
+        <template lwc:elseif={is.flowSignature}>
+            <c-silica-flow-signature label="Signature" required tone={tone}></c-silica-flow-signature>
+        </template>
+        <template lwc:elseif={is.flowNav}>
+            <c-silica-flow-nav steps={flowSteps} current={flowStep} available-actions={flowActions} tone={tone}></c-silica-flow-nav>
+        </template>
+        <template lwc:elseif={is.slaTimer}>
+            <div class="gap"><c-silica-sla-timer label="First response" started-at={slaStart} target-at={slaTarget} tone={tone}></c-silica-sla-timer><c-silica-sla-timer label="Resolution" started-at={slaStart} target-at={slaPast} tone={tone}></c-silica-sla-timer></div>
+        </template>
+        <template lwc:elseif={is.caseThread}>
+            <c-silica-case-thread messages={thread} tone={tone}></c-silica-case-thread>
+        </template>
+        <template lwc:elseif={is.dealPath}>
+            <c-silica-deal-path stages={stages} value={stageNow} days-in-stage="19" tone={tone} oncriterionchange={tickCriterion} onadvance={advance}></c-silica-deal-path>
+        </template>
+        <template lwc:elseif={is.forecastPrism}>
+            <c-silica-forecast-prism quota="500000" closed="180000" commit="140000" best="90000" pipeline="160000" tone={tone}></c-silica-forecast-prism>
+        </template>
+        <template lwc:elseif={is.discountGuard}>
+            <c-silica-discount-guard list-price="48000" cost="29000" value="18" levels={levels} tone={tone}></c-silica-discount-guard>
+        </template>
+        <template lwc:elseif={is.bundleBuilder}>
+            <c-silica-bundle-builder groups={groups} base-price="1200" selection={bundle} tone={tone}></c-silica-bundle-builder>
+        </template>
+        <template lwc:elseif={is.vitals}>
+            <c-silica-vitals readings={readings} tone={tone}></c-silica-vitals>
+        </template>
+        <template lwc:elseif={is.doseDay}>
+            <c-silica-dose-day doses={doses} now="13:10" tone={tone} ondosechange={takeDose}></c-silica-dose-day>
+        </template>
+        <template lwc:elseif={is.degreeMap}>
+            <c-silica-degree-map terms={terms} credits-required="24" tone={tone}></c-silica-degree-map>
+        </template>
+        <template lwc:elseif={is.flightPlanner}>
+            <c-silica-flight-planner flights={flights} today="2027-03-22" tone={tone}></c-silica-flight-planner>
+        </template>
+    </div>
+</template>

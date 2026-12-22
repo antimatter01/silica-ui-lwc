@@ -1,0 +1,129 @@
+@import 'c/silicaControls';
+
+.root {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 18px;
+}
+.picks {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 14px 28px;
+}
+.pick {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 6px;
+    max-width: 100%;
+    text-align: center;
+}
+
+.page {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 12px;
+}
+.page--narrow {
+    max-width: 760px;
+}
+.duo {
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+    align-items: start;
+}
+.duo--middle {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: center;
+    gap: 28px;
+    max-width: 820px;
+}
+.col {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+}
+.trio {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+}
+.card {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: start;
+    gap: 12px;
+}
+.card > * {
+    max-width: 100%;
+}
+.card > c-silica-ghost-input,
+.card > c-silica-key-reveal {
+    width: 100%;
+}
+.lead {
+    text-align: center;
+}
+.big {
+    margin: 0;
+    font-size: clamp(30px, 5vw, 46px);
+    font-weight: 750;
+    letter-spacing: -0.035em;
+    line-height: 1.1;
+}
+.title {
+    margin: 0;
+    font-size: 17px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+}
+.sub {
+    margin: 0;
+    line-height: 1.45;
+}
+.lead .sub {
+    margin-top: 8px;
+    font-size: 16px;
+}
+.note {
+    min-height: 1.45em;
+    text-align: center;
+}
+.foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    font-size: 13px;
+}
+.foot .si-link {
+    flex: none;
+    font-weight: 600;
+}
+pre {
+    margin: 0;
+    padding: 12px 14px;
+    border-radius: 14px;
+    background: rgba(16, 14, 30, 0.86);
+    color: #f1effa;
+    font: 12.5px/1.6 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    text-shadow: none;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+@media (max-width: 760px) {
+    .duo,
+    .trio {
+        grid-template-columns: minmax(0, 1fr);
+    }
+    .page {
+        padding: 0;
+    }
+}
+@media (pointer: coarse) {
+    .foot .si-link {
+        min-height: 44px;
+    }
+}

@@ -1,0 +1,103 @@
+@import 'c/silicaStyles';
+@import 'c/silicaControls';
+
+.body {
+    display: grid;
+    gap: 14px;
+    padding: 20px;
+}
+.rows {
+    display: grid;
+    gap: 8px;
+    margin: 0;
+}
+.row {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+}
+.amount {
+    margin: 0;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    text-align: right;
+}
+.good {
+    color: var(--_si-good);
+}
+.total {
+    padding-top: 14px;
+    border-top: 1px solid var(--_si-line);
+    font-size: 19px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+}
+.total .amount {
+    font-weight: 700;
+}
+.goal {
+    display: grid;
+    gap: 6px;
+    font-weight: 600;
+}
+.track {
+    height: 6px;
+    border-radius: 99px;
+    background: var(--_si-line);
+    overflow: hidden;
+}
+.level {
+    height: 100%;
+    border-radius: inherit;
+    background: var(--_si-good);
+    transition: width 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.promo {
+    display: flex;
+    gap: 8px;
+}
+.error {
+    margin-top: -8px;
+    color: var(--_si-bad);
+    font-size: 13px;
+    font-weight: 600;
+}
+.error:empty,
+.codes:empty {
+    display: none;
+}
+.codes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+.code {
+    min-height: 30px;
+    padding: 4px 12px;
+    border: 1px dashed currentColor;
+    border-radius: 99px;
+    background: transparent;
+    color: var(--_si-good);
+    font: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+}
+.code:focus-visible {
+    outline: 2px solid var(--_si-accent);
+    outline-offset: 2px;
+}
+.go {
+    min-height: 48px;
+    font-size: 16px;
+}
+.note {
+    margin: 0;
+    font-size: 12px;
+    text-align: center;
+}
+@media (prefers-reduced-motion: reduce) {
+    .level {
+        transition: none;
+    }
+}

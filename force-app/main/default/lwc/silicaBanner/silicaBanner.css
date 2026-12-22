@@ -1,0 +1,93 @@
+@import 'c/silicaControls';
+
+.bn-strip {
+    --_bn: var(--_si-accent);
+    position: relative;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 12px;
+    overflow: hidden;
+    padding: 10px 12px 10px 18px;
+    border: 1px solid color-mix(in srgb, var(--_bn) 45%, transparent);
+    border-radius: 18px;
+    background: linear-gradient(90deg, color-mix(in srgb, var(--_bn) 24%, transparent), transparent 55%), var(--silica-popover, rgba(255, 255, 255, 0.82));
+    animation: bn-in 0.45s cubic-bezier(0.2, 0.9, 0.3, 1);
+}
+.si--dark .bn-strip {
+    background: linear-gradient(90deg, color-mix(in srgb, var(--_bn) 30%, transparent), transparent 55%), var(--silica-popover, rgba(20, 18, 34, 0.86));
+}
+/* one pass of light when it arrives */
+.bn-strip::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(105deg, transparent 40%, rgba(255, 255, 255, 0.6) 50%, transparent 60%);
+    transform: translateX(-100%);
+    animation: bn-glint 1s 0.25s ease-out;
+    pointer-events: none;
+}
+.bn-strip.bn--success {
+    --_bn: var(--_si-good);
+}
+.bn-strip.bn--warning {
+    --_bn: var(--_si-warn);
+}
+.bn-strip.bn--error {
+    --_bn: var(--_si-bad);
+}
+.bn-mark {
+    display: grid;
+    place-items: center;
+    flex: none;
+    box-sizing: border-box;
+    width: 24px;
+    height: 24px;
+    border: 2px solid var(--_bn);
+    border-radius: 50%;
+    color: var(--_bn);
+    font-size: 13px;
+    font-weight: 700;
+}
+.bn-text {
+    flex: 1 1 200px;
+    min-width: 0;
+}
+.bn-act {
+    font-weight: 650;
+}
+.bn-steps {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 13px;
+}
+.bn-step {
+    border-color: transparent;
+    font-size: 18px;
+}
+/* phones: close stays by the message; the controls wrap below it */
+@media (max-width: 600px) {
+    .bn-text {
+        flex-basis: calc(100% - 110px);
+    }
+    .bn-act,
+    .bn-steps {
+        order: 1;
+    }
+    .bn-steps {
+        margin-left: auto;
+    }
+}
+@keyframes bn-in {
+    from { opacity: 0; transform: translateY(-12px); }
+}
+@keyframes bn-glint {
+    to { transform: translateX(100%); }
+}
+@media (prefers-reduced-motion: reduce) {
+    .bn-strip,
+    .bn-strip::after {
+        animation: none;
+    }
+}

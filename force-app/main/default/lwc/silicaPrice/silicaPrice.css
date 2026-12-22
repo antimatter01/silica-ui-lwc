@@ -1,0 +1,33 @@
+@import 'c/silicaControls';
+
+.line {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 2px 8px;
+    font-variant-numeric: tabular-nums;
+}
+.now {
+    font-size: 19px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+}
+.price--small .now {
+    font-size: 15px;
+}
+.price--large .now {
+    font-size: 30px;
+}
+.unit {
+    margin-left: -4px;
+}
+.label {
+    font-size: 12px;
+}
+.saving {
+    color: var(--_si-good);
+    font-weight: 600;
+}
+.empty {
+    font-weight: 600;
+}

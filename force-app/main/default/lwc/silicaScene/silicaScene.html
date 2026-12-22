@@ -1,0 +1,6 @@
+<template>
+    <div class={rootClass} style={rootStyle} onpointermove={handleMove} onpointerleave={handleLeave}>
+        <canvas class="sc-canvas" aria-hidden="true"></canvas>
+        <div class="sc-body"><slot></slot></div>
+    </div>
+</template>

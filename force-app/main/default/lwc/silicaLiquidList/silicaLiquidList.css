@@ -1,0 +1,89 @@
+@import 'c/silicaControls';
+
+.ll-list {
+    position: relative;
+    display: grid;
+    gap: 8px;
+}
+.ll-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 6px 16px 6px 6px;
+    border: 1px solid var(--_si-line);
+    border-radius: 18px;
+    background: var(--_si-fill);
+    transition: transform 0.32s cubic-bezier(0.3, 1.5, 0.5, 1);
+}
+.ll-row--held {
+    position: relative;
+    z-index: 2;
+    border-color: var(--_si-accent);
+    border-radius: 24px;
+    background: var(--silica-popover, rgba(255, 255, 255, 0.94));
+    box-shadow: 0 16px 34px -14px rgba(15, 23, 42, 0.55);
+    transition: transform 0.06s linear;
+}
+.si--dark .ll-row--held {
+    background: var(--silica-popover, rgba(32, 30, 50, 0.95));
+}
+.ll-grip {
+    appearance: none;
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 44px;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 14px;
+    background: transparent;
+    color: inherit;
+    cursor: grab;
+    touch-action: none;
+}
+.ll-grip:active {
+    cursor: grabbing;
+}
+.ll-grip:focus-visible {
+    outline: 2px solid var(--_si-accent);
+}
+.ll-dots {
+    width: 12px;
+    height: 18px;
+    background: radial-gradient(circle, currentColor 1.7px, transparent 2.1px) 0 0 / 6px 6px;
+    opacity: 0.65;
+}
+.ll-num {
+    width: 1.4em;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+}
+.ll-text {
+    flex: 1;
+    min-width: 0;
+    display: grid;
+}
+@media (max-width: 340px) {
+    .ll-row {
+        gap: 4px;
+        padding-right: 10px;
+    }
+}
+.ll-label {
+    overflow-wrap: anywhere;
+    font-weight: 600;
+}
+.ll-sub {
+    font-size: 13px;
+}
+.ll-meta {
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+}
+@media (prefers-reduced-motion: reduce) {
+    .ll-row {
+        transition: none;
+    }
+}

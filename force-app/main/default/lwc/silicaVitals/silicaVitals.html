@@ -1,0 +1,14 @@
+<template>
+    <section class={rootClass} aria-label={label}>
+        <template for:each={rows} for:item="r">
+            <div key={r.key} class={r.cls}>
+                <div class="vt-main"><div class="vt-label">{r.label}</div><div><span class="vt-value">{r.valueText}</span> <span class="si-muted">{r.unit}</span></div></div>
+                <svg lwc:if={r.points} class="vt-line" viewBox="-2 0 84 28" aria-hidden="true"><polyline points={r.points}></polyline></svg>
+                <div class="vt-scale">
+                    <div lwc:if={r.ranged} class="vt-rail" aria-hidden="true"><i class="vt-pin" style={r.pin}></i></div>
+                    <div class="vt-foot"><strong class="vt-word">{r.word}</strong><span>{r.rangeText}</span><span>{r.when}</span></div>
+                </div>
+            </div>
+        </template>
+    </section>
+</template>

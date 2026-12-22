@@ -1,0 +1,37 @@
+<template>
+    <section class="si root" aria-roledescription="carousel" aria-label={label} onpointerenter={hold} onpointerleave={release} onfocusin={hold} onfocusout={release}>
+        <div class="track" style={trackStyle} aria-live={live} onscroll={handleScroll}>
+            <template for:each={items} for:item="s">
+                <div key={s.id} class="slide" role="group" aria-roledescription="slide" aria-label={s.position} aria-hidden={s.hidden}>
+                    <img lwc:if={s.imageUrl} class="si-photo" src={s.imageUrl} alt="" />
+                    <div class="lg lg--dark caption">
+                        <span class="lg-blur"></span>
+        <span class="lg-refract"></span>
+        <span class="lg-tint"></span>
+        <span class="lg-rim"></span>
+                        <div class="lg-content copy">
+                            <div lwc:if={s.eyebrow} class="eyebrow">{s.eyebrow}</div>
+                            <h2 class="heading">{s.heading}</h2>
+                            <p lwc:if={s.text} class="text">{s.text}</p>
+                            <template lwc:if={s.buttonLabel}>
+                                <a lwc:if={s.href} class="si-btn si-btn--primary" href={s.href} tabindex={s.tab} data-id={s.id} onclick={handleAction}>{s.buttonLabel}</a>
+                                <button lwc:else class="si-btn si-btn--primary" type="button" tabindex={s.tab} data-id={s.id} onclick={handleAction}>{s.buttonLabel}</button>
+                            </template>
+                        </div>
+                    </div>
+                </div>
+            </template>
+        </div>
+        <div lwc:if={hasMany} class="nav">
+            <button lwc:if={canPlay} class="si-icon ctl" type="button" aria-label={playLabel} onclick={togglePlay}>
+                <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d={playIcon} fill="currentColor"></path></svg>
+            </button>
+            <template for:each={items} for:item="s">
+                <button key={s.id} class={s.dotCls} type="button" aria-label={s.dotLabel} aria-current={s.dotCurrent} data-i={s.i} onclick={handleDot}><span class="pip"></span></button>
+            </template>
+            <button class="si-icon ctl" type="button" aria-label="Previous slide" onclick={previous}>‹</button>
+            <button class="si-icon ctl" type="button" aria-label="Next slide" onclick={next}>›</button>
+        </div>
+    </section>
+    <div class="lg-defs" lwc:dom="manual"></div>
+</template>

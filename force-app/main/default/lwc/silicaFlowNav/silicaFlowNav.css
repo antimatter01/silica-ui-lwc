@@ -1,0 +1,45 @@
+@import 'c/silicaControls';
+
+.fn {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px 24px;
+}
+.fn-path {
+    flex: 1 1 220px;
+}
+.fn-text {
+    margin-bottom: 6px;
+    font-weight: 650;
+}
+.fn-beads {
+    display: flex;
+    gap: 5px;
+}
+.fn-bead {
+    flex: 1 1 0;
+    height: 8px;
+    border: 1px solid var(--_si-line);
+    border-radius: 99px;
+    background: var(--_si-fill);
+}
+.fn-bead--done {
+    border-color: transparent;
+    background: var(--_si-accent);
+}
+.fn-bead--now {
+    flex-grow: 2;
+    border-color: var(--_si-accent);
+    background: linear-gradient(90deg, var(--_si-accent) 50%, transparent 50%);
+}
+.fn-btns {
+    display: flex;
+    flex: 0 1 auto;
+    gap: 8px;
+    margin-left: auto;
+}
+.fn-go {
+    min-width: 96px;
+}

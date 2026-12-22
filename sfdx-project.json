@@ -1,12 +1,12 @@
 {
   "packageDirectories": [
     {
-      "versionName": "Silica UI 1.0",
-      "versionNumber": "1.0.0.NEXT",
+      "versionName": "Silica UI 1.1",
+      "versionNumber": "1.1.0.NEXT",
       "path": "force-app",
       "default": true,
       "package": "Silica UI",
-      "versionDescription": "Silica UI by Deep Banerjee. First public release: 14 glass components, Liquid / Frost / Frost dark looks, responsive layouts."
+      "versionDescription": "Silica UI by Deep Banerjee. 66 glass components: commerce, Experience Cloud, Screen Flow, service, sales and industry. Animated scenes, faster tables, security fixes."
     }
   ],
   "name": "silica-ui",
@@ -15,6 +15,7 @@
   "sourceApiVersion": "62.0",
   "packageAliases": {
     "Silica UI": "0HodM0000006vJlSAI",
-    "Silica UI@1.0.0-1": "04tdM000000hQC9QAM"
+    "Silica UI@1.0.0-1": "04tdM000000hQC9QAM",
+    "Silica UI@1.1.0-1": "04tdM000000hSXJQA2"
   }
 }

@@ -1,0 +1,175 @@
+@import 'c/silicaControls';
+
+.ld {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+}
+.ld--bar {
+    display: flex;
+    align-items: stretch;
+}
+.ld-art {
+    position: relative;
+    display: block;
+    width: var(--_ld-size);
+    height: var(--_ld-size);
+}
+.ld-label {
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+}
+.ld-glass {
+    fill: var(--_si-fill);
+    stroke: currentColor;
+    stroke-width: 4;
+    stroke-linejoin: round;
+}
+.ld-sand,
+.ld-pile,
+.ld-drop,
+.ld-grain {
+    fill: var(--_si-accent);
+    background: var(--_si-accent);
+}
+.ld-stream {
+    stroke: var(--_si-accent);
+    stroke-width: 3;
+    stroke-dasharray: 3 4;
+    animation: ld-pour 0.5s linear infinite;
+}
+.ld-turn {
+    animation: ld-turn 3.2s cubic-bezier(0.7, 0, 0.2, 1) infinite;
+}
+.ld-top {
+    transform-origin: 50px 48px;
+    animation: ld-drain 3.2s linear infinite;
+}
+.ld-low {
+    transform-origin: 50px 86px;
+    animation: ld-fill 3.2s linear infinite;
+}
+.ld--known .ld-turn,
+.ld--known .ld-top,
+.ld--known .ld-low {
+    animation: none;
+}
+.ld--known .ld-top {
+    transform: scale(calc(1 - var(--_ld-p)));
+}
+.ld--known .ld-low {
+    transform: scale(var(--_ld-p));
+}
+.ld-facet {
+    transform-origin: 50px 50px;
+    fill: var(--_si-accent);
+    stroke: var(--_si-fill-hover);
+    stroke-width: 1.5;
+    animation: ld-grow 1.8s ease-in-out infinite;
+}
+.ld-sift {
+    border-bottom: 2px solid var(--_si-line);
+}
+.ld-grain {
+    position: absolute;
+    top: 0;
+    width: 7%;
+    height: 7%;
+    border-radius: 2px;
+    animation: ld-fall 1.15s cubic-bezier(0.5, 0, 0.9, 0.6) infinite;
+}
+.ld-pile {
+    position: absolute;
+    left: 6%;
+    right: 6%;
+    bottom: 0;
+    height: 34%;
+    clip-path: polygon(0 100%, 24% 45%, 50% 0, 74% 40%, 100% 100%);
+    transform-origin: bottom;
+    animation: ld-heap 2.3s ease-in-out infinite alternate;
+}
+.ld-ring {
+    position: absolute;
+    inset: 0;
+    border: 2px solid var(--_si-accent);
+    border-radius: 50%;
+    animation: ld-ring 1.8s ease-out infinite both;
+}
+.ld-drop {
+    position: absolute;
+    inset: 42%;
+    border-radius: 50%;
+    animation: ld-drop 0.6s ease-in infinite alternate;
+}
+.ld-track {
+    display: block;
+    height: 12px;
+    overflow: hidden;
+    border: 1px solid var(--_si-line);
+    border-radius: 99px;
+    background: var(--_si-fill);
+}
+.ld-melt {
+    display: block;
+    width: 38%;
+    height: 100%;
+    border-radius: inherit;
+    background: linear-gradient(90deg, var(--_si-accent) 40%, #ffb35c 88%, #fff3d6);
+    animation: ld-sweep 1.7s ease-in-out infinite;
+}
+.ld--known .ld-melt {
+    width: max(12px, calc(var(--_ld-p) * 100%));
+    animation: none;
+    transition: width 0.5s ease;
+}
+@keyframes ld-turn {
+    0%, 82% { transform: rotate(0); }
+    100% { transform: rotate(180deg); }
+}
+@keyframes ld-drain {
+    0% { transform: scale(1); }
+    82%, 100% { transform: scale(0); }
+}
+@keyframes ld-fill {
+    0% { transform: scale(0); }
+    82%, 100% { transform: scale(1); }
+}
+@keyframes ld-pour {
+    to { stroke-dashoffset: -7; }
+}
+@keyframes ld-grow {
+    0%, 100% { opacity: 0.18; }
+    45% { opacity: 1; }
+}
+@keyframes ld-fall {
+    0% { transform: translateY(0); opacity: 0; }
+    15% { opacity: 1; }
+    100% { transform: translateY(1100%); opacity: 0.6; }
+}
+@keyframes ld-heap {
+    from { transform: scaleY(0.45); }
+}
+@keyframes ld-ring {
+    from { transform: scale(0.12); opacity: 1; }
+    to { transform: scale(1); opacity: 0; }
+}
+@keyframes ld-drop {
+    from { transform: scale(0.7); }
+}
+@keyframes ld-sweep {
+    from { transform: translateX(-100%); }
+    to { transform: translateX(265%); }
+}
+/* still, but fading, so it is clear that something is happening */
+@media (prefers-reduced-motion: reduce) {
+    .ld-art,
+    .ld-art *,
+    .ld-melt {
+        animation: none;
+    }
+    .ld:not(.ld--known) .ld-art,
+    .ld:not(.ld--known) .ld-track {
+        animation: ld-grow 2.4s ease-in-out infinite;
+    }
+}

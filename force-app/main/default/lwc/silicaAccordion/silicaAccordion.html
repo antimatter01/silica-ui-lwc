@@ -1,0 +1,24 @@
+<template>
+    <div class={surfaceClass}>
+        <span class="lg-blur"></span>
+        <span class="lg-refract"></span>
+        <span class="lg-tint"></span>
+        <span class="lg-rim"></span>
+        <div class={bodyClass}>
+            <template for:each={rows} for:item="s" for:index="i">
+                <div key={s.id} class={s.cls}>
+                    <h3 class="h">
+                        <button id={s.buttonId} class="toggle" type="button" aria-expanded={s.expanded} aria-controls={s.panelId} data-i={i} onclick={handleClick}>
+                            <span>{s.label}</span>
+                            <span class="plus" aria-hidden="true"></span>
+                        </button>
+                    </h3>
+                    <div id={s.panelId} class="panel" role="region" aria-labelledby={s.buttonId}>
+                        <div class="clip"><div class="content">{s.content}</div></div>
+                    </div>
+                </div>
+            </template>
+        </div>
+    </div>
+    <div class="lg-defs" lwc:dom="manual"></div>
+</template>

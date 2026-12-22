@@ -1,0 +1,157 @@
+@import 'c/silicaStyles';
+@import 'c/silicaControls';
+
+.region {
+    position: fixed;
+    z-index: 9100;
+    display: grid;
+    gap: 10px;
+    width: min(380px, calc(100vw - 32px));
+}
+.region--top-right,
+.region--bottom-right {
+    right: 20px;
+}
+.region--top-right,
+.region--top-center {
+    top: var(--silica-toast-offset, 20px);
+}
+.region--bottom-right,
+.region--bottom-center {
+    /* clears the utility bar in Lightning apps */
+    bottom: calc(var(--silica-toast-offset, 56px) + env(safe-area-inset-bottom, 0px));
+}
+.region--top-center,
+.region--bottom-center {
+    left: 50%;
+    transform: translateX(-50%);
+}
+.lg.toast {
+    --_lg-radius: 18px;
+    --_lg-tint: var(--silica-popover, rgba(255, 255, 255, 0.84));
+    --_lg-blur: 26px;
+    --_tone: var(--_si-accent);
+    animation: in 0.35s cubic-bezier(0.2, 0.9, 0.3, 1.1);
+}
+.si--dark .lg.toast {
+    --_lg-tint: var(--silica-popover, rgba(20, 18, 34, 0.88));
+}
+.lg.toast--success {
+    --_tone: var(--_si-good);
+}
+.lg.toast--warning {
+    --_tone: var(--_si-warn);
+}
+.lg.toast--error {
+    --_tone: var(--_si-bad);
+}
+.row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 8px 12px 14px;
+}
+.mark {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 24px;
+    height: 24px;
+    border: 2px solid var(--_tone);
+    border-radius: 50%;
+    box-sizing: border-box;
+    color: var(--_tone);
+    font-size: 13px;
+    font-weight: 700;
+}
+.text {
+    flex: 1;
+    min-width: 0;
+}
+.title,
+.action {
+    font-weight: 650;
+}
+.close {
+    border-color: transparent;
+    background: transparent;
+    font-size: 18px;
+}
+@keyframes in {
+    from {
+        opacity: 0;
+        transform: translateY(14px) scale(0.97);
+    }
+}
+.lg.toast-in--condense {
+    animation: condense 0.6s ease-out;
+}
+.lg.toast-in--drop {
+    animation: drop 0.6s cubic-bezier(0.3, 1.6, 0.5, 1);
+}
+.lg.toast-in--unfold {
+    animation: unfold 0.45s cubic-bezier(0.2, 0.9, 0.3, 1);
+    transform-origin: top;
+}
+.toast--busy .mark {
+    border-right-color: transparent;
+    animation: spin 0.8s linear infinite;
+}
+/* time left; it pauses with the countdown */
+.life {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 3px;
+    background: var(--_tone);
+    transform-origin: left;
+    animation: life linear both;
+}
+.region:hover .life,
+.region:focus-within .life {
+    animation: none;
+}
+@keyframes condense {
+    from {
+        opacity: 0;
+        filter: blur(14px);
+        transform: scale(1.12);
+    }
+}
+@keyframes drop {
+    from {
+        opacity: 0;
+        transform: translateY(-70px) scale(0.9, 1.15);
+    }
+}
+@keyframes unfold {
+    from {
+        opacity: 0;
+        transform: perspective(600px) rotateX(-85deg);
+    }
+}
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+@keyframes life {
+    to {
+        transform: scaleX(0);
+    }
+}
+@media (max-width: 480px) {
+    .region--top-right,
+    .region--bottom-right {
+        right: 16px;
+    }
+}
+@media (prefers-reduced-motion: reduce) {
+    .life {
+        display: none;
+    }
+    .lg.toast {
+        animation: none;
+    }
+}

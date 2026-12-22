@@ -1,0 +1,12 @@
+<template>
+    <div class={rootClass}>
+        <div lwc:if={label} class="label si-muted">{label}</div>
+        <div lwc:if={hasPrice} class="line">
+            <span class="now"><span lwc:if={isReduced} class="si-sr">Now </span>{priceText}</span>
+            <span lwc:if={unit} class="unit si-muted">/ {unit}</span>
+            <span lwc:if={isReduced} class="was si-muted"><span class="si-sr">Was </span><s>{listText}</s></span>
+            <span lwc:if={savingText} class="saving">{savingText}</span>
+        </div>
+        <div lwc:else class="empty">{emptyText}</div>
+    </div>
+</template>

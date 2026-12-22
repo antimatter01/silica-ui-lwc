@@ -1,14 +1,17 @@
 {
   "name": "silica-ui",
   "private": true,
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Silica UI: glass-style Lightning Web Components",
   "type": "module",
   "scripts": {
+    "prepare": "git config core.hooksPath .githooks || true",
+    "release:check": "sh tools/release_check.sh",
     "preview:build": "rollup -c preview/rollup.config.js",
     "site:demo": "SITE=1 rollup -c preview/rollup.config.js && mkdir -p docs/demo/resources && cp force-app/main/default/staticresources/silicaPhoto.jpg docs/demo/resources/",
     "site:screenshots": "node tools/screenshots.mjs docs/assets/screenshots",
     "site": "python3 tools/build_site.py",
+    "test:stress": "STRESS=1 rollup -c preview/rollup.config.js && node tools/stress/run.mjs",
     "preview": "rollup -c preview/rollup.config.js && node preview/serve.js",
     "deploy": "sf project deploy start --source-dir force-app"
   },

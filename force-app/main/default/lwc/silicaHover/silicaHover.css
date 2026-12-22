@@ -1,0 +1,63 @@
+@import 'c/silicaControls';
+
+.hv {
+    --_hv-dx: 0;
+    --_hv-dy: 0;
+    perspective: 900px;
+}
+.hv-body {
+    position: relative;
+    height: 100%;
+    transition: transform 0.25s ease-out;
+}
+.hv--tilt .hv-body {
+    transform: rotateY(calc(var(--_hv-dx) * 9deg)) rotateX(calc(var(--_hv-dy) * -9deg));
+}
+.hv--magnet .hv-body {
+    transform: translate(calc(var(--_hv-dx) * 12px), calc(var(--_hv-dy) * 9px));
+}
+.hv-frost,
+.hv-sheen {
+    position: absolute;
+    inset: 0;
+    border-radius: var(--silica-radius, 24px);
+    pointer-events: none;
+}
+/* frosted until pointed at; touch screens and keyboard focus see it clear */
+.hv-frost {
+    display: none;
+}
+@media (hover: hover) {
+    .hv-frost {
+        display: block;
+        background: rgba(255, 255, 255, 0.22);
+        -webkit-backdrop-filter: blur(9px);
+        backdrop-filter: blur(9px);
+        transition: opacity 0.3s ease;
+    }
+}
+.hv--on .hv-frost {
+    -webkit-mask-image: radial-gradient(circle at var(--_hv-x) var(--_hv-y), transparent 60px, #000 130px);
+    mask-image: radial-gradient(circle at var(--_hv-x) var(--_hv-y), transparent 60px, #000 130px);
+}
+.hv:focus-within .hv-frost {
+    opacity: 0;
+}
+.hv-sheen {
+    opacity: 0;
+    background: radial-gradient(220px circle at var(--_hv-x, 50%) var(--_hv-y, 50%), rgba(255, 255, 255, 0.55), rgba(190, 220, 255, 0.18) 45%, transparent 70%);
+    mix-blend-mode: soft-light;
+    transition: opacity 0.3s ease;
+}
+.hv--on .hv-sheen {
+    opacity: 1;
+}
+.hv--sheen .hv-sheen {
+    mix-blend-mode: normal;
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.6);
+}
+@media (prefers-reduced-motion: reduce) {
+    .hv-body {
+        transition: none;
+    }
+}

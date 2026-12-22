@@ -1,0 +1,29 @@
+<template>
+    <form class={surfaceClass} onsubmit={handleSubmit}>
+        <span class="lg-blur"></span>
+        <span class="lg-refract"></span>
+        <span class="lg-tint"></span>
+        <span class="lg-rim"></span>
+        <div class={bodyClass}>
+            <div>
+                <h2 class="si-title">{heading}</h2>
+                <p class="help si-muted">{helpText}</p>
+            </div>
+            <div class="rows">
+                <template for:each={rows} for:item="r">
+                    <div key={r.key} class="row">
+                        <input class="si-field" type="text" placeholder="SKU" autocomplete="off" spellcheck="false" aria-label={r.skuLabel} aria-invalid={r.invalid} value={r.sku} data-key={r.key} data-field="sku" oninput={handleInput} onpaste={handlePaste} />
+                        <input class="si-field num" type="text" inputmode="decimal" autocomplete="off" aria-label={r.quantityLabel} aria-invalid={r.invalid} value={r.quantity} data-key={r.key} data-field="quantity" oninput={handleInput} />
+                        <button class="si-icon" type="button" aria-label={r.removeLabel} data-key={r.key} onclick={handleRemove}>×</button>
+                        <div lwc:if={r.error} class="error" role="alert">{r.error}</div>
+                    </div>
+                </template>
+            </div>
+            <div class="foot">
+                <span class="si-muted" aria-live="polite">{status}</span>
+                <button class="si-btn si-btn--primary" type="submit" disabled={cannotSubmit}>{buttonLabel}</button>
+            </div>
+        </div>
+    </form>
+    <div class="lg-defs" lwc:dom="manual"></div>
+</template>

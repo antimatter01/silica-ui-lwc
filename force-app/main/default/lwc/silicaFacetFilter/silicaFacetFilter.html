@@ -1,0 +1,41 @@
+<template>
+    <section class={surfaceClass} aria-label={heading}>
+        <span class="lg-blur"></span>
+        <span class="lg-refract"></span>
+        <span class="lg-tint"></span>
+        <span class="lg-rim"></span>
+        <div class={bodyClass}>
+            <div class="head">
+                <h2 class="si-title">{heading}</h2>
+                <button lwc:if={hasChips} class="si-link" type="button" onclick={handleClear}>Clear all</button>
+                <button class="si-btn show" type="button" aria-expanded={shownState} onclick={toggleShown}>{showLabel}<span class="si-sr"> filters</span></button>
+            </div>
+            <div lwc:if={hasChips} class="chips">
+                <template for:each={chips} for:item="c">
+                    <button key={c.key} class="chip" type="button" aria-label={c.removeLabel} data-name={c.name} data-value={c.value} onclick={handleChip}>{c.label} <span aria-hidden="true">×</span></button>
+                </template>
+            </div>
+            <div class={groupsClass}>
+                <template for:each={groups} for:item="g">
+                    <div key={g.name} class="group" role="group" aria-label={g.label}>
+                        <button class="toggle" type="button" aria-expanded={g.expanded} data-name={g.name} onclick={handleOpen}>
+                            <span>{g.label}</span>
+                            <svg class={g.caret} viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+                        </button>
+                        <div lwc:if={g.open} class="opts">
+                            <template for:each={g.options} for:item="o">
+                                <label key={o.value} class="opt">
+                                    <input class="check" type="checkbox" value={o.value} data-name={g.name} checked={o.checked} onchange={handleCheck} />
+                                    <span class="name">{o.label}</span>
+                                    <span class="count si-muted">{o.count}</span>
+                                </label>
+                            </template>
+                            <button lwc:if={g.hasMore} class="si-link more" type="button" data-name={g.name} onclick={handleMore}>{g.moreText}</button>
+                        </div>
+                    </div>
+                </template>
+            </div>
+        </div>
+    </section>
+    <div class="lg-defs" lwc:dom="manual"></div>
+</template>

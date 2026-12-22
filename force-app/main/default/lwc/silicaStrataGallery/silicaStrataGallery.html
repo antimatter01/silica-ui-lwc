@@ -1,0 +1,20 @@
+<template>
+    <div class={rootClass} style={rootStyle}>
+        <div class="st-scroll" tabindex="0" role="group" aria-label={label} onscroll={handleScroll}>
+            <div class="st-runway" style={runwayStyle}>
+                <div class="st-pin">
+                    <template for:each={slides} for:item="s">
+                        <article key={s.key} class="st-slide" style={s.style}>
+                            <img class="si-photo" src={s.imageUrl} alt={s.alt} />
+                            <button class="st-lip" type="button" aria-label={s.name} data-i={s.i} onclick={handleJump}></button>
+                            <div class="st-text">
+                                <h3 class="si-title">{s.heading}</h3>
+                                <p lwc:if={s.text} class="st-more">{s.text}</p>
+                            </div>
+                        </article>
+                    </template>
+                </div>
+            </div>
+        </div>
+    </div>
+</template>

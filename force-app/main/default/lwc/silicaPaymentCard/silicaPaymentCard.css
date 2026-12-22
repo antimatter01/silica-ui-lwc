@@ -1,0 +1,150 @@
+@import 'c/silicaControls';
+
+.pc {
+    appearance: none;
+    display: block;
+    width: 100%;
+    max-width: 360px;
+    margin: 0 auto;
+    padding: 0;
+    border: 0;
+    border-radius: 20px;
+    background: none;
+    color: inherit;
+    font-family: var(--silica-font, -apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, sans-serif);
+    text-align: left;
+    text-shadow: none;
+    perspective: 1000px;
+    cursor: pointer;
+}
+.pc:focus-visible {
+    outline: 3px solid var(--silica-accent, #0a84ff);
+    outline-offset: 4px;
+}
+.pc-card {
+    --_pc-turn: 0deg;
+    display: block;
+    position: relative;
+    aspect-ratio: 1.586;
+    transform-style: preserve-3d;
+    transform: rotateX(var(--_pc-rx, 0deg)) rotateY(calc(var(--_pc-ry, 0deg) + var(--_pc-turn)));
+    transition: transform 0.5s cubic-bezier(0.2, 0.8, 0.3, 1);
+}
+.pc-card--back {
+    --_pc-turn: 180deg;
+}
+.pc-face {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    box-sizing: border-box;
+    overflow: hidden;
+    padding: 6% 7%;
+    border-radius: 20px;
+    background: var(--_pc-bg);
+    color: var(--_pc-ink);
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.6), 0 22px 44px -20px rgba(10, 12, 30, 0.7);
+    -webkit-backface-visibility: hidden;
+    backface-visibility: hidden;
+}
+.pc-rear {
+    padding: 0;
+    transform: rotateY(180deg);
+}
+.pc--aurora {
+    --_pc-bg: linear-gradient(125deg, #1f3c88 0%, #5a3fa8 45%, #a13c7a 100%);
+    --_pc-ink: #ffffff;
+}
+.pc--obsidian {
+    --_pc-bg: radial-gradient(130% 160% at 20% 0%, #474b5c 0%, #1a1c26 45%, #0b0c12 100%);
+    --_pc-ink: #f3f4fa;
+}
+.pc--frost {
+    --_pc-bg: linear-gradient(135deg, #fbfdff 0%, #dbe7f4 50%, #c3d3e6 100%);
+    --_pc-ink: #14263d;
+}
+.pc--sandstone {
+    --_pc-bg: linear-gradient(135deg, #f3dcc0 0%, #dcae84 55%, #c08a62 100%);
+    --_pc-ink: #33190a;
+}
+.pc-row {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+}
+.pc-issuer {
+    font-size: 17px;
+    font-weight: 750;
+    letter-spacing: -0.02em;
+}
+.pc-tag {
+    padding: 1px 10px;
+    border: 1px solid currentColor;
+    border-radius: 99px;
+    font-size: 12px;
+    font-weight: 650;
+}
+.pc-chip {
+    width: 42px;
+    height: 32px;
+    margin: 7% 0 auto;
+    border-radius: 8px;
+    background:
+        linear-gradient(90deg, transparent 32%, rgba(60, 40, 0, 0.45) 33%, transparent 35%, transparent 65%, rgba(60, 40, 0, 0.45) 66%, transparent 68%),
+        linear-gradient(transparent 47%, rgba(60, 40, 0, 0.45) 49%, transparent 52%),
+        linear-gradient(135deg, #f7e3a6, #c99b45);
+}
+.pc-number {
+    margin-bottom: 5%;
+    font-size: clamp(16px, 5.2vw, 21px);
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 0.08em;
+    white-space: nowrap;
+}
+.pc-foot {
+    font-size: 13px;
+    font-weight: 600;
+}
+.pc-holder {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+.pc-net {
+    font-size: 16px;
+    font-weight: 800;
+    font-style: italic;
+}
+.pc-strip {
+    height: 20%;
+    margin-top: 9%;
+    background: rgba(10, 10, 18, 0.82);
+}
+.pc-note {
+    padding: 6% 7%;
+    font-size: 13px;
+}
+/* thin-film colour that slides with the viewing angle */
+.pc-foil {
+    position: absolute;
+    inset: 0;
+    background:
+        radial-gradient(circle at calc(var(--_pc-x, 0.25) * 100%) calc(var(--_pc-y, 0.1) * 100%), rgba(255, 255, 255, 0.5), transparent 42%),
+        repeating-linear-gradient(115deg, rgba(120, 220, 255, 0.2) 0 9%, rgba(255, 160, 220, 0.2) 14%, rgba(255, 235, 150, 0.2) 20%, rgba(120, 220, 255, 0.2) 27%);
+    background-position: 0 0, calc(var(--_pc-x, 0.2) * 190px) 0;
+    mix-blend-mode: soft-light;
+    pointer-events: none;
+}
+.pc-card--frozen .pc-foil {
+    background: radial-gradient(120% 120% at 50% 50%, transparent 30%, rgba(225, 242, 255, 0.95)), rgba(200, 228, 250, 0.35);
+    mix-blend-mode: normal;
+}
+@media (prefers-reduced-motion: reduce) {
+    .pc-card {
+        transition: none;
+    }
+}

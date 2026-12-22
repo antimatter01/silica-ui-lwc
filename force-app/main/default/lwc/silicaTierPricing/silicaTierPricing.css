@@ -1,0 +1,53 @@
+@import 'c/silicaControls';
+
+.label {
+    margin-bottom: 8px;
+    font-weight: 600;
+}
+.tiers {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(84px, 1fr));
+    gap: 8px;
+}
+.tier {
+    appearance: none;
+    display: grid;
+    gap: 1px;
+    padding: 9px 6px;
+    border: 1px solid var(--_si-line);
+    border-radius: 12px;
+    background: var(--_si-fill);
+    color: inherit;
+    font: inherit;
+    font-size: 13px;
+    font-variant-numeric: tabular-nums;
+    text-align: center;
+    cursor: pointer;
+}
+.tier:hover {
+    background: var(--_si-fill-hover);
+}
+.tier:focus-visible {
+    outline: 2px solid var(--_si-accent);
+    outline-offset: 3px;
+}
+.tier--on {
+    border-color: var(--_si-accent);
+    box-shadow: 0 0 0 1px var(--_si-accent);
+}
+.cost {
+    font-size: 15px;
+    font-weight: 700;
+}
+.off {
+    min-height: 1.45em;
+    font-weight: 600;
+    color: var(--_si-good);
+}
+.nudge {
+    margin-top: 8px;
+    font-size: 13px;
+}
+.nudge:empty {
+    display: none;
+}

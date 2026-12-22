@@ -1,0 +1,33 @@
+<template>
+    <div class={rootClass}>
+        <form class={surfaceClass} role="search" onsubmit={handleSubmit}>
+            <span class="lg-blur"></span>
+        <span class="lg-refract"></span>
+        <span class="lg-tint"></span>
+        <span class="lg-rim"></span>
+            <div class="lg-content row">
+                <svg class="glass-icon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="2"></circle><path d="M16 16l4.5 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path></svg>
+                <input class="input" type="text" enterkeyhint="search" role="combobox" autocomplete="off" aria-autocomplete="list" aria-label={label} aria-expanded={expanded} aria-controls="list" aria-activedescendant={activeId} placeholder={placeholder} value={value} oninput={handleInput} onkeydown={handleKey} onfocus={handleFocus} onblur={handleBlur} />
+                <span lwc:if={loading} class="spin" aria-hidden="true"></span>
+                <button lwc:if={hasTerm} class="si-icon clear" type="button" aria-label="Clear search" onclick={handleClear}>×</button>
+                <button class="si-btn si-btn--primary" type="submit">Search</button>
+            </div>
+        </form>
+        <div class={listClass} hidden={isClosed} onmousedown={keepFocus}>
+            <span class="lg-blur"></span>
+        <span class="lg-refract"></span>
+        <span class="lg-tint"></span>
+        <span class="lg-rim"></span>
+            <div id="list" class="lg-content opts" role="listbox" aria-label="Suggestions">
+                <template for:each={options} for:item="o">
+                    <div key={o.id} id={o.domId} class={o.cls} role="option" aria-selected={o.selected} data-i={o.i} onclick={handleOption}>
+                        <span lwc:if={o.imageUrl} class="photo"><img class="si-photo" src={o.imageUrl} alt="" /></span>
+                        <span class="text"><span class="name">{o.label}</span><span lwc:if={o.sublabel} class="sub si-muted">{o.sublabel}</span></span>
+                    </div>
+                </template>
+            </div>
+        </div>
+        <div class="si-sr" aria-live="polite">{status}</div>
+    </div>
+    <div class="lg-defs" lwc:dom="manual"></div>
+</template>

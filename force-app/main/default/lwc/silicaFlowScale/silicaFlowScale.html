@@ -1,0 +1,15 @@
+<template>
+    <fieldset class={rootClass}>
+        <legend class="fs-legend"><abbr lwc:if={required} class="fs-req" title="required">*</abbr>{label}</legend>
+        <div class="fs-row">
+            <template for:each={points} for:item="p">
+                <label key={p.v} class={p.cls}>
+                    <input class="si-sr" type="radio" name={name} value={p.v} checked={p.checked} onchange={handleChange} />
+                    <span class="fs-bar" style={p.style}></span>
+                    <span class="fs-num">{p.v}</span>
+                </label>
+            </template>
+        </div>
+        <div class="fs-ends"><span>{lowLabel}</span><span>{highLabel}</span></div>
+    </fieldset>
+</template>

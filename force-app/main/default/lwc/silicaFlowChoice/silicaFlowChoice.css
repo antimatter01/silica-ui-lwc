@@ -1,0 +1,82 @@
+@import 'c/silicaControls';
+
+/* Flow puts no space between components on a screen */
+:host {
+    margin-bottom: 18px;
+}
+
+.fc {
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+}
+.fc-legend {
+    margin-bottom: 10px;
+    padding: 0;
+    font-size: 16px;
+    font-weight: 700;
+}
+.fc-req {
+    margin-right: 4px;
+    color: var(--_si-bad);
+    text-decoration: none;
+}
+.fc-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr));
+    gap: 10px;
+}
+.fc-card {
+    position: relative;
+    display: flex;
+    gap: 12px;
+    min-height: 48px;
+    padding: 14px 16px;
+    border: 1px solid var(--_si-line);
+    border-radius: 18px;
+    background: var(--_si-fill);
+    cursor: pointer;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.fc-card:hover {
+    background: var(--_si-fill-hover);
+}
+.fc-card--on {
+    border-color: var(--_si-accent);
+    box-shadow: inset 0 0 0 1px var(--_si-accent), 0 10px 24px -16px var(--_si-accent);
+}
+.fc-card:focus-within {
+    outline: 2px solid var(--_si-accent);
+    outline-offset: 2px;
+}
+/* a crystal that turns and fills when chosen */
+.fc-mark {
+    flex: none;
+    width: 14px;
+    height: 14px;
+    margin: 4px 3px;
+    border: 2px solid currentColor;
+    border-radius: 3px;
+    opacity: 0.55;
+    transition: transform 0.35s cubic-bezier(0.3, 1.6, 0.5, 1);
+}
+.fc-card--on .fc-mark {
+    border-color: var(--_si-accent);
+    background: var(--_si-accent);
+    opacity: 1;
+    transform: rotate(45deg);
+}
+.fc-text {
+    display: grid;
+    min-width: 0;
+}
+.fc-label {
+    font-weight: 650;
+}
+@media (prefers-reduced-motion: reduce) {
+    .fc-card,
+    .fc-mark {
+        transition: none;
+    }
+}

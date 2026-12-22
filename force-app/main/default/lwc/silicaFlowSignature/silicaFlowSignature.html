@@ -1,0 +1,11 @@
+<template>
+    <div class={rootClass}>
+        <div class="sg-top"><span class="sg-label"><abbr lwc:if={required} class="sg-req" title="required">*</abbr>{label}</span><button class="si-link" type="button" onclick={toggleMode}>{modeText}</button></div>
+        <input lwc:if={typing} class="si-field sg-name" type="text" aria-label="Full name" autocomplete="name" value={signerName} oninput={handleName} />
+        <div class="sg-pad">
+            <canvas class="sg-ink" width="600" height="200" role="img" aria-label="Signature area" onpointerdown={handleDown}></canvas>
+            <span class="sg-line" aria-hidden="true"></span>
+        </div>
+        <div class="sg-top"><span class="si-muted">{hint}</span><button lwc:if={signed} class="si-link" type="button" onclick={clear}>Clear</button></div>
+    </div>
+</template>

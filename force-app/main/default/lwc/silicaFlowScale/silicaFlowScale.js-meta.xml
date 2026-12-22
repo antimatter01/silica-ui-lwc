@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<LightningComponentBundle xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>62.0</apiVersion>
+    <isExposed>true</isExposed>
+    <masterLabel>Silica Flow Scale</masterLabel>
+    <description>Rating scale for Screen Flows, such as satisfaction or likelihood to recommend.</description>
+    <targets>
+        <target>lightning__FlowScreen</target>
+    </targets>
+    <targetConfigs>
+        <targetConfig targets="lightning__FlowScreen">
+            <property name="label" label="Question" type="String" />
+            <property name="min" label="Lowest number" type="Integer" role="inputOnly" default="0" />
+            <property name="max" label="Highest number" type="Integer" role="inputOnly" default="10" />
+            <property name="lowLabel" label="Label for the low end" type="String" role="inputOnly" />
+            <property name="highLabel" label="Label for the high end" type="String" role="inputOnly" />
+            <property name="value" label="Score" type="Integer" />
+            <property name="required" label="Required" type="Boolean" role="inputOnly" />
+            <property name="tone" label="Tone: light or dark" type="String" default="light" />
+        </targetConfig>
+    </targetConfigs>
+</LightningComponentBundle>

@@ -10,8 +10,17 @@
                     onchange={handleLook}
                 ></c-silica-segmented-control>
             </div>
-            <div class="control">
-                <span class="control-label">Wallpaper <span class="control-hint">what's behind the glass</span></span>
+            <div lwc:if={hasScene} class="control">
+                <span class="control-label">Scene <span class="control-hint">what's behind the glass</span></span>
+                <c-silica-segmented-control
+                    label="Scene"
+                    options={sceneOptions}
+                    value={scene}
+                    onchange={handleScene}
+                ></c-silica-segmented-control>
+            </div>
+            <div lwc:if={showWallpaper} class="control">
+                <span class="control-label">Wallpaper <span class="control-hint">replaces the scene</span></span>
                 <c-silica-segmented-control
                     label="Wallpaper"
                     options={presetOptions}
@@ -28,8 +37,8 @@
             <input class="photo-input" type="file" accept="image/*" tabindex="-1" aria-hidden="true" onchange={handlePhotoFile} />
         </div>
 
-        <c-silica-theme name={look} tone={wallpaperTone}>
-        <c-silica-backdrop preset={preset} image-url={customPhoto} min-height="640px">
+        <c-silica-theme name={look} tone={tone}>
+        <c-silica-backdrop scene={scene} preset={wallpaper} image-url={wallpaperImage} min-height="640px">
             <div class="dock">
                 <c-silica-tab-bar
                     label="Demo pages"
@@ -50,7 +59,7 @@
                     <div class="row">
                         <c-silica-button label="Open modal" variant="prominent" onclick={openModal}></c-silica-button>
                         <c-silica-button label="Secondary" tone={tone}></c-silica-button>
-                        <c-silica-button label="Tinted" variant="tinted"></c-silica-button>
+                        <c-silica-button label="Tinted" variant="tinted" tone={tone}></c-silica-button>
                         <c-silica-button label="Disabled" tone={tone} disabled></c-silica-button>
                     </div>
                 </c-silica-panel>
@@ -78,7 +87,7 @@
                     <p class="hint">Range: {range}</p>
                 </c-silica-panel>
 
-                <c-silica-panel variant="tinted" interactive>
+                <c-silica-panel variant="tinted" tone={tone} interactive>
                     <h2 class="card-title">Tinted variant</h2>
                     <p class="body">Uses --silica-accent. Set it on any ancestor.</p>
                     <div class="stat">$128,400</div>
@@ -156,6 +165,9 @@
                     <p class="hint">Page {bigPage}</p>
                 </c-silica-panel>
             </div>
+
+            <!-- Explore: every component, by use case and cloud -->
+            <c-silica-explore lwc:if={isExplore} tone={tone}></c-silica-explore>
         </c-silica-backdrop>
 
         <c-silica-modal heading="Liquid glass modal" open={modalOpen} tone={tone} onclose={closeModal}>

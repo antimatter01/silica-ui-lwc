@@ -61,7 +61,14 @@ export default class SilicaTabBar extends SilicaSurface(LightningElement) {
     }
 
     _placeLens() {
-        placeIndicator(this.template.querySelector('.tab-lens'), this.template.querySelector('.tab--on'));
+        const on = this.template.querySelector('.tab--on');
+        placeIndicator(this.template.querySelector('.tab-lens'), on);
+        // when the bar scrolls sideways, keep the selected tab in view
+        const bar = this.template.querySelector('.tabs');
+        if (!on || !bar || bar.scrollWidth <= bar.clientWidth) return;
+        if (on.offsetLeft < bar.scrollLeft || on.offsetLeft + on.offsetWidth > bar.scrollLeft + bar.clientWidth) {
+            bar.scrollLeft = on.offsetLeft - (bar.clientWidth - on.offsetWidth) / 2;
+        }
     }
 
     _select(value, focus) {

@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<LightningComponentBundle xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>62.0</apiVersion>
+    <isExposed>true</isExposed>
+    <masterLabel>Silica Flow Signature</masterLabel>
+    <description>Signature pad for Screen Flows, with a typed alternative.</description>
+    <targets>
+        <target>lightning__FlowScreen</target>
+    </targets>
+    <targetConfigs>
+        <targetConfig targets="lightning__FlowScreen">
+            <property name="label" label="Label" type="String" default="Signature" />
+            <property name="signerName" label="Signer name" type="String" />
+            <property name="signature" label="Signature image (PNG data URL)" type="String" />
+            <property name="signedAt" label="Signed at" type="DateTime" />
+            <property name="required" label="Required" type="Boolean" role="inputOnly" />
+            <property name="tone" label="Tone: light or dark" type="String" default="light" />
+        </targetConfig>
+    </targetConfigs>
+</LightningComponentBundle>

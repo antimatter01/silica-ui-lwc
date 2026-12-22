@@ -48,39 +48,43 @@ async function scrollTo(y) {
 
 // desktop
 await open(1280, 860);
-await shot('liquid-aurora');
-await click('Forms');
-await shot('forms');
-await click('Data');
-await shot('datatable');
-await click('Overview');
+await shot('liquid-lattice');
 await click('Open modal');
 await shot('modal');
 await page.keyboard.press('Escape');
 await sleep(400);
 
 await click('Frost');
-await click('Dusk');
-await shot('frost-dusk');
-await click('Frost dark');
-await click('Photo');
-await shot('frost-dark-photo');
 await click('Data');
-await shot('frost-dark-datatable');
-await click('Frost');
-await click('Aurora');
+await shot('frost-datatable');
 await click('Forms');
-await shot('frost-light-forms');
+await shot('frost-forms');
+
+await click('Liquid');
+await click('Explore');
+await sleep(1500);
+await shot('explore');
+await click('Catalog example');
+await sleep(800);
+await shot('catalog');
+await click('Orders example');
+await sleep(800);
+await shot('orders');
+await click('Dunes');
+await click('Scene example');
+await click('Service desk');
+await sleep(1200);
+await shot('service-desk');
 
 // tablet-ish and phone
 await open(390, 844, true);
 await scrollTo(0);
-await shot('mobile-overview');
+await shot('phone-overview');
 await click('Data');
 await scrollTo(250);
-await shot('mobile-datatable');
+await shot('phone-datatable');
 await click('Overview');
 await click('Open modal');
-await shot('mobile-modal');
+await shot('phone-modal');
 
 await browser.close();

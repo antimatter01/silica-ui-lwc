@@ -1,0 +1,9 @@
+<template>
+    <div class={rootClass} onpointermove={handleMove} onpointerleave={handleLeave}>
+        <div class="hv-body">
+            <slot></slot>
+            <span lwc:if={hasFrost} class="hv-frost" aria-hidden="true"></span>
+            <span lwc:if={hasSheen} class="hv-sheen" aria-hidden="true"></span>
+        </div>
+    </div>
+</template>

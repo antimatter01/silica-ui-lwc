@@ -1,0 +1,119 @@
+@import 'c/silicaStyles';
+@import 'c/silicaControls';
+
+.body {
+    padding: 18px 20px 10px;
+}
+.head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 10px;
+}
+.head .si-title {
+    flex: 1;
+}
+.show {
+    display: none;
+}
+.chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 10px;
+}
+.chip {
+    min-height: 30px;
+    padding: 4px 12px;
+    border: 1px solid var(--_si-accent);
+    border-radius: 99px;
+    background: var(--_si-fill);
+    color: inherit;
+    font: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+}
+.group {
+    border-top: 1px solid var(--_si-line);
+}
+.toggle {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    min-height: 44px;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+}
+.chip:focus-visible,
+.toggle:focus-visible,
+.check:focus-visible {
+    outline: 2px solid var(--_si-accent);
+    outline-offset: 2px;
+    border-radius: 8px;
+}
+.caret {
+    transition: transform 0.25s ease;
+}
+.caret--open {
+    transform: rotate(180deg);
+}
+.opts {
+    padding-bottom: 12px;
+}
+.opt {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 32px;
+    cursor: pointer;
+}
+.check {
+    flex: none;
+    width: 18px;
+    height: 18px;
+    margin: 0;
+    accent-color: var(--_si-accent);
+    cursor: pointer;
+}
+.name {
+    flex: 1;
+    min-width: 0;
+}
+.count {
+    font-size: 13px;
+    font-variant-numeric: tabular-nums;
+}
+.more {
+    margin-top: 6px;
+    font-size: 13px;
+}
+/* narrow screens: the groups start folded away, so results come first */
+@media (max-width: 860px) {
+    .show {
+        display: inline-flex;
+    }
+    .groups:not(.groups--shown) {
+        display: none;
+    }
+}
+@media (pointer: coarse) {
+    .opt {
+        min-height: 44px;
+    }
+    .chip {
+        min-height: 40px;
+    }
+}
+@media (prefers-reduced-motion: reduce) {
+    .caret {
+        transition: none;
+    }
+}

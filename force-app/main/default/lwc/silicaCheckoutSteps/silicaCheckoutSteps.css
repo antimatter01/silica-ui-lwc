@@ -1,0 +1,119 @@
+@import 'c/silicaStyles';
+@import 'c/silicaControls';
+
+.list {
+    display: flex;
+    align-items: center;
+    padding: 10px 14px;
+}
+.step {
+    display: flex;
+    align-items: center;
+    min-width: 0;
+}
+.step:not(:first-child) {
+    flex: 1;
+}
+.step:not(:first-child)::before {
+    content: '';
+    flex: 1;
+    min-width: 10px;
+    height: 2px;
+    margin: 0 6px;
+    border-radius: 2px;
+    background: var(--_si-line);
+}
+.step--done:not(:first-child)::before,
+.step--now:not(:first-child)::before {
+    background: var(--_si-accent);
+}
+.inner {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 36px;
+    padding: 0 4px;
+    border: 0;
+    border-radius: 99px;
+    background: none;
+    color: inherit;
+    font: inherit;
+    font-weight: 600;
+    white-space: nowrap;
+}
+button.inner {
+    cursor: pointer;
+}
+button.inner:hover .text {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+button.inner:focus-visible {
+    outline: 2px solid var(--_si-accent);
+    outline-offset: 1px;
+}
+.mark {
+    box-sizing: border-box;
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 28px;
+    height: 28px;
+    border: 1.5px solid var(--_si-line);
+    border-radius: 50%;
+    font-size: 13px;
+}
+.step--done .mark,
+.step--now .mark {
+    border-color: var(--_si-accent);
+    background: var(--_si-accent);
+    color: var(--_si-on-accent);
+    text-shadow: none;
+}
+.step--next .text {
+    opacity: 0.72;
+    font-weight: 500;
+}
+/* phones: numbers for every step, a name for the current one only */
+@media (max-width: 640px) {
+    .step:not(.step--now) .text {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+    }
+}
+@media (max-width: 480px) {
+    .list {
+        padding: 10px;
+    }
+    .step:not(:first-child)::before {
+        min-width: 6px;
+        margin: 0 3px;
+    }
+    .inner {
+        min-width: 0;
+        gap: 6px;
+        padding: 0;
+    }
+    /* only the current step gives way, and only when its name really doesn't fit */
+    .step:not(.step--now) {
+        flex: 1 0 40px;
+    }
+    .step:first-child:not(.step--now) {
+        flex: none;
+    }
+    .step--now:not(:first-child) {
+        flex: 1 1 auto;
+    }
+    .step--now .text {
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+}
+@media (pointer: coarse) {
+    .inner {
+        min-height: 44px;
+    }
+}

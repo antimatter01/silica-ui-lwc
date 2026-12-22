@@ -1,0 +1,14 @@
+<template>
+    <div class={rootClass}>
+        <div class="dg-top"><span class="dg-label">{label}</span><span class="dg-value">{valueText}</span></div>
+        <div class="dg-rail">
+            <div class="dg-zones" aria-hidden="true"><template for:each={zones} for:item="z"><span key={z.key} class={z.cls} style={z.style}></span></template></div>
+            <input class="dg-input" type="range" min="0" max={max} step="0.5" value={value} aria-label={label} aria-valuetext={valueText} oninput={handleInput} />
+        </div>
+        <div class="dg-who" role="status">{approver}</div>
+        <div class="dg-figs">
+            <div class="dg-fig"><span>Net price</span><strong>{netText}</strong></div>
+            <div lwc:if={hasMargin} class={marginClass}><span>Margin</span><strong>{marginText}</strong></div>
+        </div>
+    </div>
+</template>

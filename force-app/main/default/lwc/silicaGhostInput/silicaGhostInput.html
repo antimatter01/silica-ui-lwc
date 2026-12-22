@@ -1,0 +1,18 @@
+<template>
+    <div class={rootClass}>
+        <label class="gh-wrap">
+            <span class="gh-label">{label}</span>
+            <span class="gh-box">
+                <span class="gh-mirror gh-type" aria-hidden="true"><span class="gh-typed">{value}</span><span class="gh-ghost">{ghost}</span></span>
+                <textarea class="gh-area gh-type" rows={rows} placeholder={placeholder} oninput={handleInput} onkeydown={handleKey} onscroll={handleScroll}></textarea>
+            </span>
+        </label>
+        <div class="gh-foot">
+            <span class="si-sr" aria-live="polite">{spoken}</span>
+            <template lwc:if={ghost}>
+                <span class="gh-tips"><kbd class="gh-key">Tab</kbd> accept <kbd class="gh-key">→</kbd> one word <kbd class="gh-key">Esc</kbd> hide</span>
+                <button class="si-link" type="button" onclick={acceptAll}>Use suggestion</button>
+            </template>
+        </div>
+    </div>
+</template>

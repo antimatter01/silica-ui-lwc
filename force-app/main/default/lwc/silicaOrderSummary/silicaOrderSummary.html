@@ -1,0 +1,47 @@
+<template>
+    <section class={surfaceClass}>
+        <span class="lg-blur"></span>
+        <span class="lg-refract"></span>
+        <span class="lg-tint"></span>
+        <span class="lg-rim"></span>
+        <div class={bodyClass}>
+            <h2 class="si-title">{heading}</h2>
+
+            <div lwc:if={hasGoal} class="goal">
+                <div>{goalText}</div>
+                <div class="track" aria-hidden="true"><div class="level" style={goalStyle}></div></div>
+            </div>
+
+            <dl class="rows">
+                <template for:each={rows} for:item="r">
+                    <div key={r.key} class="row">
+                        <dt class="si-muted">{r.label}</dt>
+                        <dd class={r.cls}>{r.value}</dd>
+                    </div>
+                </template>
+            </dl>
+
+            <template lwc:if={showPromo}>
+                <form class="promo" onsubmit={handleApply}>
+                    <input class="si-field promo-input" type="text" aria-label="Promo code" placeholder="Promo code" autocomplete="off" aria-invalid={promoInvalid} />
+                    <button class="si-btn" type="submit">Apply</button>
+                </form>
+                <div class="error" aria-live="polite">{promoError}</div>
+                <div class="codes">
+                    <template for:each={codes} for:item="c">
+                        <button key={c.code} class="code" type="button" aria-label={c.removeLabel} data-code={c.code} onclick={handleRemove}>{c.code} <span aria-hidden="true">×</span></button>
+                    </template>
+                </div>
+            </template>
+
+            <div class="row total" aria-live="polite">
+                <span>{totalLabel}</span>
+                <span class="amount">{totalText}</span>
+            </div>
+            <slot></slot>
+            <button lwc:if={buttonLabel} class="si-btn si-btn--primary go" type="button" disabled={buttonDisabled} onclick={handleCheckout}>{buttonLabel}</button>
+            <p lwc:if={note} class="note si-muted">{note}</p>
+        </div>
+    </section>
+    <div class="lg-defs" lwc:dom="manual"></div>
+</template>

@@ -1,0 +1,15 @@
+<template>
+    <div class={rootClass} role="group" aria-label={label}>
+        <div class="fp-label">{label}</div>
+        <div aria-live="polite"><div class="fp-total">{totalText}</div><div>{gapText}</div></div>
+        <div class="fp-beam" aria-hidden="true">
+            <div class="fp-light"><template for:each={bands} for:item="b"><span key={b.key} class={b.cls} style={b.style}></span></template></div>
+            <span lwc:if={hasQuota} class="fp-quota" style={quotaStyle}></span>
+        </div>
+        <div class="fp-keys">
+            <template for:each={bands} for:item="b">
+                <button key={b.key} class={b.rowCls} type="button" aria-pressed={b.pressed} data-key={b.key} onclick={handlePick}><span class="fp-name"><i class={b.dot}></i>{b.label}</span><strong>{b.amount}</strong></button>
+            </template>
+        </div>
+    </div>
+</template>

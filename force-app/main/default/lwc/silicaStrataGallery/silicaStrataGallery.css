@@ -1,0 +1,77 @@
+@import 'c/silicaControls';
+
+.st-scroll {
+    height: 100%;
+    overflow-y: auto;
+    overscroll-behavior: auto;
+    scroll-behavior: smooth;
+    scrollbar-width: none;
+    border-radius: var(--silica-radius, 24px);
+}
+.st-scroll:focus-visible {
+    outline: 2px solid var(--_si-accent);
+    outline-offset: 3px;
+}
+.st-pin {
+    position: sticky;
+    top: 0;
+    overflow: hidden;
+    border-radius: inherit;
+}
+.st-slide {
+    position: absolute;
+    inset: 0 0 auto;
+    overflow: hidden;
+    border-radius: 22px;
+    background: #20222e;
+    color: #ffffff;
+    text-shadow: none;
+    box-shadow: 0 -10px 26px -12px rgba(8, 9, 18, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.6);
+    will-change: transform;
+}
+.st-slide::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    border-top: 2px solid rgba(255, 255, 255, 0.55);
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.35), rgba(8, 9, 18, 0.5) 60%);
+    opacity: var(--_st-press, 0);
+    pointer-events: none;
+}
+.st-lip {
+    appearance: none;
+    position: absolute;
+    z-index: 2;
+    inset: 0 0 auto;
+    height: 14px;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    cursor: pointer;
+}
+.st-lip:focus-visible {
+    outline: 2px solid #ffffff;
+    outline-offset: -3px;
+}
+.st-text {
+    position: absolute;
+    left: 14px;
+    bottom: 14px;
+    max-width: calc(100% - 28px);
+    box-sizing: border-box;
+    padding: 12px 18px;
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    border-radius: 16px;
+    background: rgba(14, 14, 28, 0.6);
+    -webkit-backdrop-filter: blur(14px);
+    backdrop-filter: blur(14px);
+}
+.st-more {
+    margin: 2px 0 0;
+}
+@media (prefers-reduced-motion: reduce) {
+    .st-scroll {
+        scroll-behavior: auto;
+    }
+}

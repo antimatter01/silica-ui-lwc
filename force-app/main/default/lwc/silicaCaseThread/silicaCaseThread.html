@@ -1,0 +1,20 @@
+<template>
+    <section class={rootClass} aria-label={label}>
+        <div class="ct-tabs" role="group" aria-label="Show">
+            <template for:each={filters} for:item="f"><button key={f.value} class={f.cls} type="button" aria-pressed={f.pressed} data-value={f.value} onclick={handleFilter}>{f.label}</button></template>
+        </div>
+        <p lwc:if={isEmpty} class="si-muted">Nothing here yet.</p>
+        <ol class="si-list ct-list">
+            <template for:each={rows} for:item="m">
+                <li key={m.key} class={m.cls}>
+                    <span class="ct-icon" aria-hidden="true">{m.icon}</span>
+                    <div class="ct-bubble">
+                        <div class="ct-meta"><strong>{m.author}</strong><span>{m.channelName}</span><span>{m.when}</span></div>
+                        <div class="ct-text">{m.text}</div>
+                        <button lwc:if={m.canReply} class="si-link ct-reply" type="button" data-id={m.id} onclick={handleReply}>Reply<span class="si-sr"> to {m.author}</span></button>
+                    </div>
+                </li>
+            </template>
+        </ol>
+    </section>
+</template>

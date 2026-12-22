@@ -1,0 +1,23 @@
+<template>
+    <div class={regionClass} role="region" aria-label="Notifications" onpointerenter={hold} onpointerleave={release} onfocusin={hold} onfocusout={release}>
+        <template for:each={toasts} for:item="t">
+            <div key={t.id} class={t.cls} role={t.role}>
+                <span class="lg-blur"></span>
+        <span class="lg-refract"></span>
+        <span class="lg-tint"></span>
+        <span class="lg-rim"></span>
+                <div class="lg-content row">
+                    <span class="mark" aria-hidden="true">{t.icon}</span>
+                    <div class="text">
+                        <div lwc:if={t.title} class="title">{t.title}</div>
+                        <div lwc:if={t.message}>{t.message}</div>
+                    </div>
+                    <button lwc:if={t.actionLabel} class="si-link action" type="button" data-id={t.id} onclick={handleAction}>{t.actionLabel}</button>
+                    <button class="si-icon close" type="button" aria-label="Close notification" data-id={t.id} onclick={handleClose}>×</button>
+                </div>
+                <span lwc:if={t.timed} class="life" style={t.life} aria-hidden="true"></span>
+            </div>
+        </template>
+    </div>
+    <div class="lg-defs" lwc:dom="manual"></div>
+</template>

@@ -1,0 +1,27 @@
+<template>
+    <div class={rootClass} aria-busy={ariaBusy}>
+        <div class="photo">
+            <img lwc:if={item.imageUrl} class="si-photo" src={item.imageUrl} alt="" loading="lazy" />
+        </div>
+        <div class="info">
+            <div class="name">
+                <a lwc:if={href} class="si-link" href={href}>{item.name}</a>
+                <span lwc:else>{item.name}</span>
+            </div>
+            <div class="small si-muted">
+                <span lwc:if={item.sku}>{item.sku}</span>
+                <span lwc:if={item.details} class="details">{item.details}</span>
+            </div>
+            <c-silica-price price={item.price} list-price={item.listPrice} currency-code={item.currencyCode} unit={item.unit} size="small" tone={tone}></c-silica-price>
+            <div lwc:if={item.message} class="message">{item.message}</div>
+        </div>
+        <div class="controls">
+            <span lwc:if={readOnly} class="si-muted">Qty {quantity}</span>
+            <c-silica-quantity-stepper lwc:else value={quantity} min={item.min} max={item.max} step={item.step} label={quantityLabel} disabled={busy} tone={tone} onchange={handleQuantity}></c-silica-quantity-stepper>
+        </div>
+        <div class="end">
+            <div class="total">{total}</div>
+            <button lwc:if={canRemove} class="si-link small" type="button" aria-label={removeLabel} disabled={busy} onclick={handleRemove}>Remove</button>
+        </div>
+    </div>
+</template>

@@ -1,0 +1,65 @@
+@import 'c/silicaControls';
+
+.rd-frame {
+    display: flex;
+    overflow: hidden;
+    border-radius: var(--silica-radius, 24px);
+    background: #20222e;
+}
+.rd-reed {
+    --_rd-bend: 0;
+    position: relative;
+    flex: 1 1 0;
+    min-width: 0;
+    overflow: hidden;
+    /* hides hairline gaps between reeds */
+    margin-right: -0.5px;
+}
+.rd-img {
+    position: absolute;
+    top: 0;
+    max-width: none;
+    height: 100%;
+    object-fit: cover;
+    transform: scaleX(calc(1 + var(--_rd-bend) * 0.16)) translateX(calc(var(--_rd-bend) * 1.2%));
+    transition: transform 0.25s ease;
+}
+.rd-new {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+}
+.rd--turning .rd-new {
+    animation: rd-turn 0.62s cubic-bezier(0.3, 0.7, 0.2, 1) both;
+}
+.rd-shine {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, rgba(255, 255, 255, 0.5), rgba(255, 255, 255, 0.05) 28%, rgba(8, 9, 18, 0.04) 70%, rgba(8, 9, 18, 0.36));
+    opacity: calc(0.22 + var(--_rd-bend) * 0.6);
+    transition: opacity 0.25s ease;
+}
+.rd-bar {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 10px;
+}
+.rd-name {
+    flex: 1;
+    min-width: 0;
+    font-weight: 700;
+}
+@keyframes rd-turn {
+    from { clip-path: inset(0 50% 0 50%); filter: brightness(1.7); }
+    to { clip-path: inset(0); filter: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .rd--turning .rd-new {
+        animation: none;
+    }
+    .rd-img,
+    .rd-shine {
+        transition: none;
+    }
+}

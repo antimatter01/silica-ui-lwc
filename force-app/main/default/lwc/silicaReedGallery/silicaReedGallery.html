@@ -1,0 +1,21 @@
+<template>
+    <div class={rootClass} role="group" aria-label={label} onkeydown={handleKey}>
+        <div class="rd-frame" style={frameStyle} role="img" aria-label={spoken} onpointermove={handleMove} onpointerleave={handleLeave}>
+            <template for:each={strips} for:item="s">
+                <span key={s.key} class="rd-reed">
+                    <img class="rd-img" style={s.shift} src={s.from} alt="" draggable="false" />
+                    <span class="rd-new" style={s.style}><img class="rd-img" style={s.shift} src={s.to} alt="" draggable="false" /></span>
+                    <i class="rd-shine"></i>
+                </span>
+            </template>
+        </div>
+        <div class="rd-bar">
+            <span class="rd-name" aria-live="polite">{current.heading}</span>
+            <template lwc:if={hasMany}>
+                <span class="si-muted">{position}</span>
+                <button class="si-icon" type="button" aria-label="Previous image" onclick={previous}>‹</button>
+                <button class="si-icon" type="button" aria-label="Next image" onclick={next}>›</button>
+            </template>
+        </div>
+    </div>
+</template>

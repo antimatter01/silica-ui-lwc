@@ -48,57 +48,6 @@
     text-shadow: 0 1px 2px rgba(20, 16, 60, 0.22);
 }
 
-.theme--frost-dark {
-    --silica-liquid: 0;
-    --silica-rim-opacity: 0;
-    --silica-blur: 34px;
-    --silica-saturate: 125%;
-    /* smoked glass: dark enough that white text holds over stars and highlights */
-    --silica-tint: rgba(16, 14, 30, 0.42);
-    --silica-clear-tint: rgba(16, 14, 30, 0.24);
-    --silica-clear-blur: 18px;
-    --silica-tinted-tint: color-mix(in srgb, #b9a8ff 30%, rgba(16, 14, 30, 0.42));
-    --silica-border: rgba(255, 255, 255, 0.14);
-    --silica-glow: rgba(255, 255, 255, 0.04);
-    --silica-shadow: 0 20px 60px -24px rgba(0, 0, 0, 0.7);
-    --silica-button-shadow: 0 6px 20px -10px rgba(0, 0, 0, 0.6);
-    --silica-radius: 18px;
-    --silica-field-radius: 12px;
-    --silica-text: rgba(255, 255, 255, 0.95);
-    --silica-accent: #b9a8ff;
-    --silica-on-accent: #17122f;
-    --silica-on-tinted: #ffffff;
-    --silica-prominent-mix: 94%;
-    --silica-error: #ffb4ab;
-    --silica-field-tint: rgba(0, 0, 0, 0.22);
-    --silica-field-tint-focus: rgba(0, 0, 0, 0.32);
-    --silica-thumb-tint: rgba(255, 255, 255, 0.16);
-    --silica-knob-tint: rgba(255, 255, 255, 0.92);
-    --silica-control-track: rgba(255, 255, 255, 0.14);
-    --silica-control-track-hover: rgba(255, 255, 255, 0.22);
-    --silica-control-fill: rgba(0, 0, 0, 0.2);
-    --silica-control-border: rgba(255, 255, 255, 0.36);
-    --silica-table-head: rgba(0, 0, 0, 0.18);
-    --silica-table-line: rgba(255, 255, 255, 0.09);
-    --silica-table-hover: rgba(255, 255, 255, 0.05);
-    --silica-badge-text: rgba(255, 255, 255, 0.92);
-    --silica-badge-bg: rgba(255, 255, 255, 0.06);
-    --silica-badge-border: rgba(255, 255, 255, 0.18);
-    --silica-badge-dot: block;
-    color: rgba(255, 255, 255, 0.95);
-    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
-}
-
-.theme--frost-dark.theme--on-light {
-    /* a pale wallpaper shows through smoked glass as mid grey; more smoke keeps
-       white text readable */
-    --silica-tint: rgba(16, 14, 30, 0.6);
-    --silica-clear-tint: rgba(16, 14, 30, 0.48);
-    --silica-tinted-tint: color-mix(in srgb, #b9a8ff 30%, rgba(16, 14, 30, 0.6));
-    --silica-thumb-tint: rgba(255, 255, 255, 0.2);
-    --silica-border: rgba(255, 255, 255, 0.18);
-}
-
 .theme--frost-light {
     --silica-liquid: 0;
     --silica-rim-opacity: 0;
@@ -114,6 +63,10 @@
     --silica-text: #1c1a33;
     --silica-accent: #5b4bdb;
     --silica-on-accent: #ffffff;
+    /* back to the components' own defaults when nested in a dark frost area */
+    --silica-on-tinted: initial;
+    --silica-prominent-mix: initial;
+    --silica-error: initial;
     --silica-field-tint: rgba(255, 255, 255, 0.5);
     --silica-field-tint-focus: rgba(255, 255, 255, 0.75);
     --silica-thumb-tint: rgba(255, 255, 255, 0.85);
@@ -121,7 +74,7 @@
     --silica-control-track: rgba(30, 27, 75, 0.12);
     --silica-control-track-hover: rgba(30, 27, 75, 0.18);
     --silica-control-fill: rgba(255, 255, 255, 0.7);
-    --silica-control-border: rgba(30, 27, 75, 0.18);
+    --silica-control-border: rgba(30, 27, 75, 0.42);
     --silica-table-head: rgba(255, 255, 255, 0.45);
     --silica-table-line: rgba(30, 27, 75, 0.08);
     --silica-table-hover: rgba(255, 255, 255, 0.35);
@@ -130,4 +83,5 @@
     --silica-badge-border: rgba(30, 27, 75, 0.1);
     --silica-badge-dot: block;
     color: #1c1a33;
+    text-shadow: none;
 }

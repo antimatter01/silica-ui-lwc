@@ -1,0 +1,51 @@
+<template>
+    <div class={rootClass}>
+        <div class="views" tabindex="-1">
+            <c-silica-segmented-control label="Explore" options={views} value={view} tone={tone} onchange={handleView}></c-silica-segmented-control>
+        </div>
+
+        <template lwc:if={isGallery}>
+            <c-silica-search-bar class="search" label="Search components" placeholder="Search by name, task or cloud" value={term} tone={tone} ontermchange={handleTerm} onsearch={handleTerm}></c-silica-search-bar>
+            <div class="layout">
+                <c-silica-facet-filter facets={facets} value={filters} visible-count="20" tone={tone} onchange={handleFilter}></c-silica-facet-filter>
+                <div class="stack">
+                    <div class="count" aria-live="polite">{resultText}</div>
+                    <div lwc:if={isEmpty} class="card">
+                        <p class="summary">Nothing matches. Try a different word, or clear the search and filters.</p>
+                        <div><button class="si-btn" type="button" onclick={handleReset}>Clear all</button></div>
+                    </div>
+                    <template for:each={sections} for:item="s">
+                        <section key={s.name}>
+                            <h2 class="group">{s.name}</h2>
+                            <div class="grid">
+                                <template for:each={s.items} for:item="c">
+                                    <article key={c.id} class={c.cls}>
+                                        <div>
+                                            <h3 class="si-title">{c.title}</h3>
+                                            <p class="summary">{c.summary}</p>
+                                        </div>
+                                        <div class="live"><c-silica-example name={c.id} tone={tone}></c-silica-example></div>
+                                        <button lwc:if={c.page} class="si-btn try" type="button" data-page={c.page} onclick={handleOpenPage}>{c.pageLabel}</button>
+                                        <div class="foot">
+                                            <span class="si-muted">{c.cloudText}</span>
+                                            <button class="si-link" type="button" aria-expanded={c.expanded} data-id={c.id} onclick={handleCode}>{c.codeLabel}<span class="si-sr"> for {c.title}</span></button>
+                                        </div>
+                                        <div lwc:if={c.open} class="code">
+                                            <pre>{c.code}</pre>
+                                            <div class="foot">
+                                                <span aria-live="polite">{copyNote}</span>
+                                                <button class="si-btn" type="button" data-id={c.id} onclick={handleCopy}>Copy</button>
+                                            </div>
+                                        </div>
+                                    </article>
+                                </template>
+                            </div>
+                        </section>
+                    </template>
+                </div>
+            </div>
+        </template>
+        <c-silica-scene-demo lwc:elseif={isScenes} tone={tone}></c-silica-scene-demo>
+        <c-silica-store-demo lwc:else page={view} tone={tone}></c-silica-store-demo>
+    </div>
+</template>

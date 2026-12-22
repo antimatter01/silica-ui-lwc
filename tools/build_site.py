@@ -9,6 +9,7 @@ import json
 import pathlib
 import re
 import struct
+import subprocess
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 OUT = ROOT / 'docs' / 'index.html'
@@ -60,28 +61,36 @@ COMPONENTS = [
         id='theme', tag='c-silica-theme', title='Theme',
         summary='Switches every Silica component inside it to another look. It only sets design tokens, which inherit through shadow DOM, so the components themselves need no changes.',
         attrs=[
-            ('name', '`liquid` | `frost` | `frost-dark` | `frost-light`', '`liquid`', '`liquid`: specular rim and refraction. `frost`: clean, flat frosted glass with hairline borders. `frost-dark`: smoked glass with white text, made for photos. `frost-light` is shorthand for `frost` with `tone="light"`.'),
-            ('tone', '`dark` | `light`', '`dark`', 'What the glass sits on. Frost uses light text on dark backgrounds and dark text on light ones; Frost dark adds more smoke on light backgrounds.'),
+            ('name', '`liquid` | `frost` | `frost-light`', '`liquid`', '`liquid`: specular rim and refraction. `frost`: clean, flat frosted glass with hairline borders. `frost-light` is shorthand for `frost` with `tone="light"`. `frost-dark` from 1.0.0 now shows `frost`.'),
+            ('tone', '`dark` | `light`', '`dark`', 'What the glass sits on. Frost uses light text on dark backgrounds and dark text on light ones. The default scene is light, so use `light` with it.'),
         ],
         slots=[('(default)', 'Your content.')],
         example='''
-<c-silica-theme name="frost" tone="dark">
-    <c-silica-backdrop preset="dusk">
+<c-silica-theme name="frost" tone="light">
+    <c-silica-backdrop>
         <!-- every Silica component in here uses the Frost look -->
     </c-silica-backdrop>
 </c-silica-theme>''',
     ),
     dict(
         id='backdrop', tag='c-silica-backdrop', title='Backdrop',
-        summary='A colourful wallpaper to put behind the glass. Glass needs something to blur and bend, and most Lightning pages are flat white.',
+        summary='One background for the page: a quiet animated scene, or your own wallpaper or photo. Glass needs something to blur and bend, and most Lightning pages are flat white.',
         attrs=[
-            ('preset', '`aurora` | `sunset` | `ocean` | `graphite` | `dusk` | `photo`', '`aurora`', 'Built-in wallpaper. Aurora, Sunset and Ocean are light; Graphite, Dusk and Photo are dark. `photo` shows `image-url`, or the bundled `silicaPhoto` static resource.'),
-            ('image-url', 'String', '–', 'Background photo. Allowed: `https://` and `http://` URLs, relative paths such as a static resource URL, and `data:image/…`. Anything else is ignored.'),
+            ('scene', '`lattice` | `dunes` | `caustics` | `tunnel` | `dust`', '`lattice`', 'The animated scene, drawn slowly and faintly. Shown unless a wallpaper is set.'),
+            ('palette', '`ice` | `night` | `ember`', '`ice`', 'Scene colours. Ice is light; night and ember are dark, so put `tone="dark"` on the glass.'),
+            ('preset', '`aurora` | `ocean` | `photo`', '–', 'Wallpaper. Setting it turns the scene off. Aurora and Ocean are light, Photo is dark. `photo` shows `image-url`, or the bundled `silicaPhoto` static resource.'),
+            ('image-url', 'String', '–', 'Background photo; also turns the scene off. Allowed: `https://` and `http://` URLs, relative paths such as a static resource URL, and `data:image/…`. Anything else is ignored.'),
             ('min-height', 'CSS length', '`360px`', 'One CSS length such as `480px`, `100vh` or `100%`. Other values fall back to 360px.'),
             ('still', 'Boolean', 'false', 'Stops the slow drift of the colour blobs.'),
         ],
-        slots=[('(default)', 'Your content, drawn above the wallpaper.')],
+        slots=[('(default)', 'Your content, drawn above the background.')],
         example='''
+<!-- an animated scene -->
+<c-silica-backdrop scene="dunes" min-height="100vh">
+    ...
+</c-silica-backdrop>
+
+<!-- or your own photo -->
 <c-silica-backdrop preset="photo" image-url={photoUrl} min-height="100vh">
     ...
 </c-silica-backdrop>''',
@@ -387,20 +396,189 @@ TOKENS = [
 ]
 
 SHOTS = [
-    ('liquid-aurora', 'Liquid look on the Aurora wallpaper'),
-    ('frost-dusk', 'Frost look on Dusk'),
-    ('frost-dark-photo', 'Frost dark on a photo'),
-    ('forms', 'Forms: inputs, slider, radios, checkboxes'),
-    ('datatable', 'Data table with badges and paging'),
-    ('frost-dark-datatable', 'Data table in Frost dark'),
+    ('liquid-lattice', 'Liquid look on the Lattice scene'),
+    ('frost-forms', 'Frost look: forms'),
+    ('explore', 'Explore: every component by use case and cloud'),
+    ('catalog', 'Commerce components: catalog example'),
+    ('orders', 'Cart, delivery and order summary'),
+    ('service-desk', 'Service desk layout on the Dunes scene'),
+    ('frost-datatable', 'Data table in Frost'),
     ('modal', 'Modal'),
-    ('frost-light-forms', 'Frost on a light wallpaper'),
 ]
 MOBILE_SHOTS = [
-    ('mobile-overview', 'Phone: overview'),
-    ('mobile-datatable', 'Phone: table rows become cards'),
-    ('mobile-modal', 'Phone: modal as a bottom sheet'),
+    ('phone-overview', 'Phone: overview'),
+    ('phone-datatable', 'Phone: table rows become cards'),
+    ('phone-modal', 'Phone: modal as a bottom sheet'),
 ]
+
+# --------------------------------------------------------------------------
+# Everything else: written from the catalog, ARCHITECTURE.md and the source
+# --------------------------------------------------------------------------
+LWC = ROOT / 'force-app/main/default/lwc'
+
+
+def read_catalog():
+    """The Explore gallery's list: id, title, useCase, clouds, summary, code."""
+    src = (LWC / 'silicaCatalog/silicaCatalog.js').read_text()
+    js = src + '\nprocess.stdout.write(JSON.stringify({ CATALOG, CLOUDS, USE_CASES }));'
+    out = subprocess.run(['node', '--input-type=module', '-'], input=js, capture_output=True, text=True, check=True)
+    return json.loads(out.stdout)
+
+
+def catalog_id(c):
+    return c['tag'].removeprefix('c-silica-')  # page anchors may be shorter
+
+
+def split_top(text, sep):
+    """Split on sep, ignoring separators inside brackets or backticks."""
+    parts, depth, tick, cur = [], 0, False, ''
+    for ch in text:
+        if ch == '`':
+            tick = not tick
+        elif not tick:
+            depth += ch in '([{'
+            depth -= ch in ')]}'
+        if ch == sep and depth == 0 and not tick:
+            parts.append(cur.strip())
+            cur = ''
+        else:
+            cur += ch
+    return [p for p in parts + [cur.strip()] if p]
+
+
+def read_api_notes():
+    """component -> (notes per attribute, events and methods) from ARCHITECTURE.md."""
+    out = {}
+    for line in (ROOT / 'ARCHITECTURE.md').read_text().splitlines():
+        cells = [c.strip().replace('\\|', '|') for c in re.split(r'(?<!\\)\|', line)[1:-1]]
+        if len(cells) != 3 or not re.fullmatch(r'`silica\w+`', cells[0]):
+            continue
+        groups = split_top(cells[2], ';')
+        attrs = {}
+        for a in split_top(groups[0], ',') if groups else []:
+            m = re.match(r'`([\w-]+)`\s*(.*)', a)
+            if m:
+                attrs[m[1]] = m[2]
+        out[cells[0].strip('`')] = (attrs, groups[1:])
+    return out
+
+
+def read_attrs(name):
+    """[(attribute, default, comment)] from a component's @api properties."""
+    src = (LWC / name / f'{name}.js').read_text()
+    fields = dict(re.findall(r'^    (_\w+) = (.+);', src, re.M))
+    out = []
+    pat = r'(?:/\*\*((?:(?!\*/).)*)\*/\s*)?@api\s+(?:get\s+(\w+)\(\)|(\w+)(?:\s*=\s*([^;]+))?;)'
+    for m in re.finditer(pat, src, re.S):
+        prop = m[2] or m[3]
+        default = m[4] or fields.get(f'_{prop}', '')
+        note = re.sub(r'\s*\n\s*\*?\s*', ' ', m[1] or '').strip()
+        out.append((re.sub(r'([A-Z])', lambda x: '-' + x[1].lower(), prop), default.strip("'"), note))
+    return out
+
+
+# wording for attributes whose name says nearly everything
+ATTR_TEXT = {
+    'label': 'Heading, or the name screen readers announce.',
+    'heading': 'Heading text.',
+    'value': 'The current value.',
+    'disabled': 'Greys the control out and ignores input.',
+    'required': 'The Flow screen can only continue once this is answered.',
+    'read-only': 'Shows the data without its controls.',
+    'currency-code': 'ISO currency code, such as `USD` or `INR`.',
+    'disable-liquid': 'Turns refraction off for this component (blur stays).',
+    'button-label': 'Text on the main button.',
+    'button-disabled': 'Disables the main button.',
+    'height': 'One CSS length, such as `380px`.',
+    'placeholder': 'Hint shown while the field is empty.',
+    'min': 'Smallest value allowed.',
+    'max': 'Largest value allowed.',
+    'busy': 'Shows that work is in progress and blocks repeat clicks.',
+    'done-label': 'Text shown when it is finished.',
+    'quantity': 'The quantity to show or price.',
+    'lettering.text': 'The words to draw.',
+    'marquee.reverse': 'Drift the other way.',
+    'option-cards.value': 'Value of the chosen option.',
+    'quantity-stepper.show-label': 'Shows the label above the control.',
+    'rating.value': 'The rating, such as `4.3`.',
+    'rating.max': 'Number of stars, up to 10.',
+    'rating.editable': 'Lets people choose a rating.',
+    'action-button.busy-label': 'Text while `state` is `busy`.',
+    'action-button.done-label': 'Text while `state` is `done`.',
+    'action-button.error-label': 'Text while `state` is `error`.',
+    'ghost-input.rows': 'Height in lines.',
+    'checkout-steps.value': 'Value of the current step.',
+    'search-bar.loading': 'Shows that suggestions are on their way.',
+    'search-bar.value': 'The search text.',
+    'facet-filter.value': 'Chosen options: `{ name: [values] }`.',
+    'stat.value': 'The number to show.',
+    'stat.disable-animation': 'Shows the final number at once.',
+    'key-reveal.value': 'The value to mask. It is in the page, so only pass it to people who may see it.',
+    'context-meter.limit': 'The total available.',
+    'payment-card.holder': 'Name on the card.',
+    'payment-card.frozen': 'Shows the card as frozen.',
+    'scratch-card.reveal-label': 'Text of the button that reveals without scratching.',
+    'flow-choice.multiple': 'Allows more than one choice.',
+    'flow-scale.low-label': 'Text at the low end.',
+    'flow-scale.high-label': 'Text at the high end.',
+    'flow-signature.signature': 'Output: the signature as a PNG data URL.',
+    'flow-signature.signed-at': 'Output: when it was signed.',
+    'flow-signature.signer-name': 'The typed name, in and out.',
+    'flow-nav.steps': 'Names of the steps, in order.',
+    'flow-nav.next-label': 'Text of the Next button.',
+    'flow-nav.back-label': 'Text of the Back button.',
+    'flow-nav.finish-label': 'Text of the Finish button.',
+    'sla-timer.target-at': 'When it is due.',
+    'sla-timer.paused': 'Stops the clock, for example while waiting for the customer.',
+    'deal-path.days-in-stage': 'Days the deal has been in its current stage.',
+    'forecast-prism.quota': 'The target. Leave at 0 to hide it.',
+    'forecast-prism.closed': 'Amount already closed.',
+    'forecast-prism.commit': 'Amount in commit, not counting closed.',
+    'forecast-prism.best': 'Amount in best case, not counting the above.',
+    'forecast-prism.pipeline': 'Remaining pipeline.',
+    'discount-guard.list-price': 'Price before the discount.',
+    'discount-guard.max': 'Largest discount, in percent.',
+    'bundle-builder.base-price': 'Price before any options.',
+    'product-card.show-quantity': 'Adds a quantity stepper.',
+    'product-card.show-save': 'Adds a save (heart) button.',
+    'product-card.saved': 'Whether the product is saved.',
+    'product-gallery.disable-zoom': 'Turns off zoom on hover.',
+    'price.price': 'The price to pay.',
+    'price.show-savings': 'Shows the saving against `list-price`.',
+    'variant-picker.value': 'Chosen options: `{ name: value }`.',
+    'cart-item.item': '`{ id, name, imageUrl, url, price, currencyCode, quantity }`, plus `min`, `max` and `step` if you use them.',
+    'order-summary.total': 'The amount to pay.',
+    'order-summary.total-label': 'Text beside the total.',
+    'order-summary.show-promo': 'Adds a promo code field.',
+    'order-summary.promo-error': 'Message shown when a code is refused.',
+    'order-summary.subtotal': 'Used for the free-delivery progress bar.',
+    'quick-order.help-text': 'Instructions above the lines.',
+    'quick-order.max-rows': 'Most lines allowed.',
+    'degree-map.credits-required': 'Credits needed to graduate.',
+}
+
+
+def rest_of_components(catalog):
+    notes = read_api_notes()
+    known = {catalog_id(c) for c in COMPONENTS}
+    out = []
+    for c in catalog['CATALOG']:
+        if c['id'] in known:
+            continue
+        name = 'silica' + ''.join(w.capitalize() for w in c['id'].split('-'))
+        hints, more = notes[name]
+        attrs = []
+        for attr, default, note in read_attrs(name):
+            hint = hints.get(attr, '')
+            if attr == 'tone':
+                note, hint = 'Text colour: `light` for light backgrounds, `dark` for dark ones.', ''
+            shape = f'`{hint}`' if hint.startswith(('[', '{')) else hint.strip('()') if hint.startswith('(') and hint.endswith(')') else hint
+            note = f'`{note}`' if note.startswith(('[', '{')) and '`' not in note else note
+            # the source comment is the fuller one, then the notes, then the shared wording
+            text = note or shape or ATTR_TEXT.get(f'{c["id"]}.{attr}') or ATTR_TEXT.get(attr, '–')
+            attrs.append((attr, default if default not in ('', '[]', '{}', 'undefined') else '', text))
+        out.append(dict(id=c['id'], tag=f'c-silica-{c["id"]}', title=c['title'], summary=c['summary'], example=c['code'], plain_attrs=attrs, more=more))
+    return out
 
 
 def api_table(rows):
@@ -416,7 +594,13 @@ def comp_section(c):
     parts.append(code(c['example']))
     if c.get('js'):
         parts.append(code(c['js'], 'js'))
-    parts.append(api_table(c['attrs']))
+    if 'attrs' in c:
+        parts.append(api_table(c['attrs']))
+    else:
+        rows = ''.join(f'<tr><td><code>{esc(n)}</code></td><td>{md("`" + d + "`") if d else "–"}</td><td>{md(x)}</td></tr>' for n, d, x in c['plain_attrs'])
+        parts.append(f'<table class="api"><thead><tr><th>Attribute</th><th>Default</th><th>Description</th></tr></thead><tbody>{rows}</tbody></table>')
+        if c['more']:
+            parts.append('<h4>Events, methods and slots</h4><ul>' + ''.join(f'<li>{md(m)}</li>' for m in c['more']) + '</ul>')
     if c.get('events'):
         rows = ''.join(f'<tr><td><code>{esc(n)}</code></td><td>{md(d)}</td><td>{md(w)}</td></tr>' for n, d, w in c['events'])
         parts.append(f'<table class="api"><thead><tr><th>Event</th><th>detail</th><th>When</th></tr></thead><tbody>{rows}</tbody></table>')
@@ -458,8 +642,8 @@ def figure(name, caption, cls=''):
 
 QUICKSTART_HTML = '''
 <template>
-    <c-silica-theme name="liquid">
-        <c-silica-backdrop preset="aurora" min-height="100%">
+    <c-silica-theme name="liquid" tone="light">
+        <c-silica-backdrop min-height="100%">
 
             <c-silica-panel padding="large">
                 <h2>New opportunity</h2>
@@ -526,11 +710,27 @@ QUICKSTART_META = '''
 
 
 def build():
-    nav_components = ''.join(f'<li><a href="#{c["id"]}">{esc(c["title"])}</a></li>' for c in COMPONENTS)
-    comp_cards = ''.join(
-        f'<a class="card" href="#{c["id"]}"><code>&lt;{c["tag"]}&gt;</code><span>{md(c["summary"].split(". ")[0].rstrip(".") + ".")}</span></a>'
-        for c in COMPONENTS
+    catalog = read_catalog()
+    use_of = {c['id']: c['useCase'] for c in catalog['CATALOG']}
+    everything = COMPONENTS + rest_of_components(catalog)
+    order = [c['id'] for c in catalog['CATALOG']]
+    everything.sort(key=lambda c: order.index(catalog_id(c)))
+    groups = [(u, [c for c in everything if use_of[catalog_id(c)] == u]) for u in catalog['USE_CASES']]
+    slug = lambda u: 'use-' + re.sub(r'\W+', '-', u.lower())
+    total = len(everything)
+    clouds = ', '.join(c['label'] for c in catalog['CLOUDS'])
+    lwc_names = ', '.join(f'<code>silica{"".join(w.capitalize() for w in catalog_id(c).split("-"))}</code>' for c in everything)
+    nav_components = ''.join(
+        f'<li><details><summary>{esc(u)}</summary><ul>' + ''.join(f'<li><a href="#{c["id"]}">{esc(c["title"])}</a></li>' for c in cs) + '</ul></details></li>'
+        for u, cs in groups
     )
+    comp_cards = ''.join(
+        f'<h3 id="{slug(u)}">{esc(u)}</h3><div class="cards">' + ''.join(
+            f'<a class="card" href="#{c["id"]}"><code>&lt;{c["tag"]}&gt;</code><span>{md(c["summary"].split(". ")[0].rstrip(".") + ".")}</span></a>' for c in cs
+        ) + '</div>'
+        for u, cs in groups
+    )
+    comp_sections = ''.join(comp_section(c) for _, cs in groups for c in cs)
     gallery = ''.join(figure(n, cap) for n, cap in SHOTS)
     mobile = ''.join(figure(n, cap, 'phone') for n, cap in MOBILE_SHOTS)
     token_rows = ''.join(f'<tr><td><code>{esc(n)}</code></td><td>{md("`" + d + "`" if d else "")}</td><td>{md(x)}</td></tr>' for n, d, x in TOKENS)
@@ -545,7 +745,7 @@ def build():
 <meta name="description" content="Silica UI is a free, open-source library of glass-style Lightning Web Components for Salesforce: frosted blur, liquid refraction, themes, and responsive layouts. Install as an unlocked package.">
 <meta property="og:title" content="Silica UI · Glass components for Salesforce Lightning">
 <meta property="og:description" content="Frosted, refracting Lightning Web Components. Free unlocked package.">
-<meta property="og:image" content="{SITE}assets/screenshots/liquid-aurora.jpg">
+<meta property="og:image" content="{SITE}assets/screenshots/liquid-lattice.jpg">
 <meta property="og:url" content="{SITE}">
 <meta name="author" content="Deep Banerjee">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
@@ -564,13 +764,13 @@ def build():
   <div class="hero-inner" id="top">
     <p class="eyebrow">Lightning Web Components · v{esc(VERSION)} · by Deep Banerjee</p>
     <h1>Glass components for Salesforce&nbsp;Lightning.</h1>
-    <p class="lede">Silica UI gives your Lightning pages frosted, refracting surfaces: panels, buttons, inputs, a data table, a modal and more. Drop them into any LWC; no Apex, no setup, no data access.</p>
+    <p class="lede">Silica UI gives your Lightning pages clean, frosted surfaces: {total} components for forms, data, commerce, service, sales, Screen Flows and more. Drop them into any LWC; no Apex, no setup, no data access.</p>
     <div class="cta">
       <a class="btn primary" href="#install">Install the package</a>
       <a class="btn" href="demo/">Try the live demo</a>
       <a class="btn" href="{REPO}">View on GitHub</a>
     </div>
-    <figure class="hero-shot glass"><img src="assets/screenshots/liquid-aurora.jpg" width="2560" height="1720" alt="Silica UI components on the Aurora wallpaper"></figure>
+    <figure class="hero-shot glass"><img src="assets/screenshots/liquid-lattice.jpg" width="2560" height="1720" alt="Silica UI components on the Lattice scene"></figure>
   </div>
 </header>
 
@@ -609,7 +809,9 @@ def build():
   <h2>Features</h2>
   <div class="features">
     <div><h3>Real glass</h3><p>Frosted blur everywhere, plus edge refraction on Chrome and Edge: the background bends at each surface's rim, built from SVG displacement maps sized to every element.</p></div>
-    <div><h3>Three looks</h3><p><strong>Liquid</strong> (glossy rim, refraction), <strong>Frost</strong> (clean and flat, hairline borders) and <strong>Frost dark</strong> (smoked glass for photos). One wrapper switches them.</p></div>
+    <div><h3>Two looks</h3><p><strong>Liquid</strong> (glossy rim, refraction) and <strong>Frost</strong> (clean and flat, hairline borders). One wrapper switches them.</p></div>
+    <div><h3>One calm background</h3><p>A slow, faint animated scene sits behind the glass. Prefer your own wallpaper or photo? Set it and the scene turns off.</p></div>
+    <div><h3>Fast with real data</h3><p>Sorting, paging and selecting in a 10,000-row table takes well under a tenth of a second on a laptop.</p></div>
     <div><h3>Built for Lightning</h3><p>Works in Lightning Experience with synthetic shadow and Lightning Web Security, in Experience Cloud and LWR, and in native shadow DOM.</p></div>
     <div><h3>Responsive</h3><p>Tables turn into cards, paginators shrink, tab bars scroll and modals become bottom sheets on phones. Touch targets are 44px.</p></div>
     <div><h3>Accessible</h3><p>Native inputs underneath, keyboard support, focus trapping in the modal, screen reader labels, and the reduced-motion, reduced-transparency and high-contrast settings are respected.</p></div>
@@ -668,9 +870,9 @@ sf org assign permset --name Silica_Demo_Access --target-org my-org   # optional
 
   <h3 id="whats-installed">What gets installed</h3>
   <table class="api"><thead><tr><th>Type</th><th>Name</th><th>Purpose</th></tr></thead><tbody>
-    <tr><td>Lightning Web Components (14)</td><td><code>silicaTheme</code>, <code>silicaBackdrop</code>, <code>silicaPanel</code>, <code>silicaButton</code>, <code>silicaToggle</code>, <code>silicaSegmentedControl</code>, <code>silicaTabBar</code>, <code>silicaModal</code>, <code>silicaSlider</code>, <code>silicaInput</code>, <code>silicaCheckbox</code>, <code>silicaRadioGroup</code>, <code>silicaPaginator</code>, <code>silicaDatatable</code></td><td>The library, for use in your own components.</td></tr>
-    <tr><td>Shared modules (2)</td><td><code>silicaUtils</code>, <code>silicaStyles</code></td><td>Refraction engine and shared styles. Not used directly.</td></tr>
-    <tr><td>Lightning Web Component</td><td><code>silicaDemo</code></td><td>The gallery. Can be dropped on App, Home and Record pages.</td></tr>
+    <tr><td>Lightning Web Components ({total})</td><td>{lwc_names}</td><td>The library, for use in your own components.</td></tr>
+    <tr><td>Shared modules</td><td><code>silicaUtils</code>, <code>silicaStyles</code>, <code>silicaMotion</code>, <code>silicaControls</code></td><td>Refraction engine, shared styles and motion helpers. Not used directly.</td></tr>
+    <tr><td>Lightning Web Component</td><td><code>silicaDemo</code> and its parts (<code>silicaExplore</code>, <code>silicaCatalog</code>, <code>silicaExample</code>, <code>silicaExampleMore</code>, <code>silicaStoreDemo</code>, <code>silicaSceneDemo</code>, <code>silicaDemoData</code>)</td><td>The gallery. Can be dropped on App, Home and Record pages.</td></tr>
     <tr><td>Custom tab</td><td><code>Silica_Demo</code></td><td>Shows the gallery as a tab.</td></tr>
     <tr><td>Permission set</td><td><code>Silica_Demo_Access</code></td><td>Makes the demo tab visible.</td></tr>
     <tr><td>Static resource</td><td><code>silicaPhoto</code></td><td>Default photo for <code>preset="photo"</code> (about 660 KB).</td></tr>
@@ -688,7 +890,7 @@ sf org assign permset --name Silica_Demo_Access --target-org my-org   # optional
 
   <h3 id="upgrade">Upgrade &amp; uninstall</h3>
   <ul>
-    <li><strong>Upgrade:</strong> install the newer version's link or ID over the old one. Your components keep working; check the <a href="{REPO}/blob/main/CHANGELOG.md">changelog</a> for changes.</li>
+    <li><strong>Upgrade:</strong> install the newer version's link or ID over the old one. From 1.0.0: a backdrop with no <code>preset</code> now shows a scene instead of Aurora (set <code>preset="aurora"</code> to keep it), and tinted glass on dark backgrounds needs <code>tone="dark"</code>. Check the <a href="{REPO}/blob/main/CHANGELOG.md">changelog</a> for changes.</li>
     <li><strong>Uninstall:</strong> Setup → Installed Packages → Silica UI → Uninstall. Salesforce blocks this while any of your own components still use a Silica component; remove those references first.</li>
     <li><strong>Name clashes:</strong> because there's no namespace, installing fails if your org already has a component with the same name (for example your own <code>silicaButton</code>).</li>
   </ul>
@@ -706,7 +908,7 @@ sf org assign permset --name Silica_Demo_Access --target-org my-org   # optional
   <h3>The three layers</h3>
   <table class="api"><thead><tr><th>Layer</th><th>Required?</th><th>What it does</th></tr></thead><tbody>
     <tr><td><code>c-silica-theme</code></td><td>Optional</td><td>Picks the look and tells the glass whether it sits on a light or dark background. Without it you get Liquid.</td></tr>
-    <tr><td><code>c-silica-backdrop</code></td><td>Recommended</td><td>Supplies colour behind the glass. Over a plain white page, glass looks flat and grey.</td></tr>
+    <tr><td><code>c-silica-backdrop</code></td><td>Recommended</td><td>Puts a quiet scene or your wallpaper behind the glass. Over a plain white page, glass looks flat and grey.</td></tr>
     <tr><td>Components</td><td>Yes</td><td>Panels, buttons, inputs, table, modal and the rest.</td></tr>
   </tbody></table>
   <p class="note">Coming from base components? <code>lightning-input</code> → <code>c-silica-input</code>, <code>lightning-button</code> → <code>c-silica-button</code>, <code>lightning-datatable</code> → <code>c-silica-datatable</code>. Most attribute names carry over; check each component's table below, especially datatable column types.</p>
@@ -714,19 +916,20 @@ sf org assign permset --name Silica_Demo_Access --target-org my-org   # optional
 
 <section id="components">
   <h2>Components</h2>
-  <div class="cards">{comp_cards}</div>
-  {''.join(comp_section(c) for c in COMPONENTS)}
+  <p>{total} components, grouped by what they're for. They suit {esc(clouds)}, and work anywhere Lightning Web Components do. The <a href="demo/">live demo</a> has a searchable gallery under <strong>Explore</strong>.</p>
+  <p class="note">They show the data you pass in and fire events; they never read or save records. Check prices, discounts, approvals and anything clinical on the server before you save it.</p>
+  {comp_cards}
+  {comp_sections}
 </section>
 
 <section id="theming">
   <h2>Theming</h2>
   <h3>Looks</h3>
   <table class="api"><thead><tr><th><code>name</code></th><th>Style</th><th>Best on</th></tr></thead><tbody>
-    <tr><td><code>liquid</code></td><td>Glossy specular rim, refraction on Chrome and Edge, text adapts to light or dark.</td><td>Any wallpaper</td></tr>
-    <tr><td><code>frost</code></td><td>Clean, flat frosted glass, hairline borders, no rim or refraction, status dots on badges. Follows <code>tone</code>.</td><td>Any wallpaper (set <code>tone</code>)</td></tr>
-    <tr><td><code>frost-dark</code></td><td>Smoked frosted glass with white text; heavier smoke when <code>tone="light"</code>.</td><td>Photos, dark wallpapers</td></tr>
+    <tr><td><code>liquid</code></td><td>Glossy specular rim, refraction on Chrome and Edge, text adapts to light or dark.</td><td>Any background</td></tr>
+    <tr><td><code>frost</code></td><td>Clean, flat frosted glass, hairline borders, no rim or refraction, status dots on badges. Follows <code>tone</code>.</td><td>Any background (set <code>tone</code>)</td></tr>
   </tbody></table>
-  <p><strong>Set <code>tone</code> to what's behind the glass.</strong> The built-in wallpapers <code>aurora</code>, <code>sunset</code> and <code>ocean</code> are light; <code>graphite</code>, <code>dusk</code> and <code>photo</code> are dark. With your own image, pick whichever matches it.</p>
+  <p><strong>Set <code>tone</code> to what's behind the glass.</strong> The default scene and the <code>aurora</code> and <code>ocean</code> wallpapers are light; the <code>night</code> and <code>ember</code> palettes and <code>photo</code> are dark. With your own image, pick whichever matches it.</p>
   <h3>Design tokens</h3>
   <p>Every visual setting is a CSS custom property. Custom properties inherit through shadow DOM, so set them on any ancestor, for example in your component's CSS:</p>
   {code(""":host {
@@ -739,7 +942,7 @@ sf org assign permset --name Silica_Demo_Access --target-org my-org   # optional
 
 <section id="backgrounds">
   <h2>Backgrounds &amp; photos</h2>
-  <p>Glass shows what's behind it, so give it something colourful. Wrap your content in <code>c-silica-backdrop</code> with a preset, or use a photo:</p>
+  <p>Glass shows what's behind it. Wrap your content in <code>c-silica-backdrop</code>: it shows one thing at a time, a quiet animated scene or a wallpaper, never both. Choose a scene with <code>scene</code>, or use a photo instead:</p>
   <ol>
     <li><strong>Per backdrop:</strong> upload the image as a static resource and pass its URL:
       {code("""import MY_PHOTO from '@salesforce/resourceUrl/myPhoto';
@@ -799,13 +1002,15 @@ photoUrl = MY_PHOTO;""", 'js')}</li>
     <dt>No blur at all inside one container.</dt>
     <dd>A parent with <code>opacity</code>, <code>filter</code>, <code>mask</code> or <code>clip-path</code> stops <code>backdrop-filter</code> from seeing the page behind it. Remove the property from the ancestor, or move the glass outside it.</dd>
     <dt>No refraction, only blur.</dt>
-    <dd>Refraction needs Chrome or Edge. It's also off with <code>disable-liquid</code>, <code>--silica-liquid: 0</code>, the Frost looks, or the system's "reduce transparency" setting.</dd>
+    <dd>Refraction needs Chrome or Edge. It's also off with <code>disable-liquid</code>, <code>--silica-liquid: 0</code>, the Frost look, or the system's "reduce transparency" setting.</dd>
     <dt>The Silica Demo tab says "Page doesn't exist".</dt>
     <dd>Assign the Silica Demo Access permission set, then open another app and come back so Lightning reloads its tab list.</dd>
     <dt>I changed something and still see the old version.</dt>
     <dd>Lightning caches component code. Reload the page. During development, turn off Setup → Session Settings → "Enable secure and persistent browser caching to improve performance", or turn on debug mode for your user.</dd>
     <dt>My form doesn't submit when I click a <code>type="submit"</code> button.</dt>
     <dd>Buttons inside shadow DOM can't submit a form outside it. Handle <code>click</code> and validate with <code>reportValidity()</code> instead.</dd>
+    <dt>My table has tens of thousands of rows.</dt>
+    <dd>Set <code>page-size</code> so only one page is drawn. Past about 10,000 rows, use <code>external-sort</code> and load one page at a time from Apex.</dd>
     <dt>Is it slow?</dt>
     <dd>Blur is drawn by the GPU, but it isn't free. Avoid dozens of blurred surfaces on one screen, and use <code>disable-liquid</code> on long lists. Checkboxes and radios skip blur on purpose.</dd>
   </dl>

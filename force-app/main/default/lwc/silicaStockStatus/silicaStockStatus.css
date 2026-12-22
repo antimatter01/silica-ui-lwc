@@ -1,0 +1,46 @@
+@import 'c/silicaControls';
+
+.stock {
+    --_tone: var(--_si-good);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 2px 8px;
+}
+.stock--low,
+.stock--backorder {
+    --_tone: var(--_si-warn);
+}
+.stock--out {
+    --_tone: var(--_si-bad);
+}
+.dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--_tone);
+}
+.text {
+    font-weight: 600;
+    color: var(--_tone);
+}
+.meter {
+    flex-basis: 100%;
+    height: 5px;
+    margin-top: 4px;
+    border-radius: 99px;
+    background: var(--_si-line);
+    overflow: hidden;
+}
+.level {
+    display: block;
+    height: 100%;
+    border-radius: inherit;
+    background: var(--_tone);
+    transition: width 0.5s ease;
+}
+@media (prefers-reduced-motion: reduce) {
+    .level {
+        transition: none;
+    }
+}

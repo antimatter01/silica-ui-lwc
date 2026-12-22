@@ -1,0 +1,18 @@
+<template>
+    <div class={rootClass}>
+        <ul class="si-list ll-list" aria-label={label}>
+            <template for:each={rows} for:item="r">
+                <li key={r.id} class="ll-row">
+                    <button class="ll-grip" type="button" aria-label={r.name} data-i={r.i} onpointerdown={handleDown} onkeydown={handleKey}><i class="ll-dots"></i></button>
+                    <span lwc:if={numbered} class="ll-num">{r.n}</span>
+                    <span class="ll-text">
+                        <span class="ll-label">{r.label}</span>
+                        <span lwc:if={r.sublabel} class="si-muted ll-sub">{r.sublabel}</span>
+                    </span>
+                    <span lwc:if={r.meta} class="ll-meta">{r.meta}</span>
+                </li>
+            </template>
+        </ul>
+        <span class="si-sr" aria-live="assertive">{note}</span>
+    </div>
+</template>

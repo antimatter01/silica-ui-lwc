@@ -1,0 +1,15 @@
+<template>
+    <div class={rootClass}>
+        <div class="label">{label}</div>
+        <div class="tiers" role="group" aria-label={label}>
+            <template for:each={rows} for:item="t">
+                <button key={t.min} class={t.cls} type="button" aria-pressed={t.pressed} data-min={t.min} onclick={handleClick}>
+                    <span class="si-muted">{t.range}</span>
+                    <span class="cost">{t.price}</span>
+                    <span class="off">{t.off}</span>
+                </button>
+            </template>
+        </div>
+        <div class="nudge" aria-live="polite">{nudge}</div>
+    </div>
+</template>

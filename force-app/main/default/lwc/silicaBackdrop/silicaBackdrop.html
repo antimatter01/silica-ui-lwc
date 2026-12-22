@@ -1,10 +1,14 @@
 <template>
     <div class={rootClass} style={rootStyle}>
         <div class="bd-art" aria-hidden="true">
-            <span class="blob blob-1"></span>
-            <span class="blob blob-2"></span>
-            <span class="blob blob-3"></span>
-            <span class="grain"></span>
+            <c-silica-scene lwc:if={isScene} class="bd-scene" preset={scene} palette={palette} ambient></c-silica-scene>
+            <template lwc:else>
+                <span class="bd-photo"></span>
+                <span class="blob blob-1"></span>
+                <span class="blob blob-2"></span>
+                <span class="blob blob-3"></span>
+                <span class="grain"></span>
+            </template>
         </div>
         <div class="bd-content">
             <slot></slot>

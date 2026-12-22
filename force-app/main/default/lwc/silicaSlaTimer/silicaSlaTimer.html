@@ -1,0 +1,15 @@
+<template>
+    <div class={rootClass} style={rootStyle} role="group" aria-label={label}>
+        <svg class="sla-glass" viewBox="0 0 60 84" aria-hidden="true">
+            <path class="sla-top" d="M12 12h36c-1 12-11 18-18 28C23 30 13 24 12 12z"></path>
+            <path class="sla-low" d="M12 74c1-14 11-18 18-26 7 8 17 12 18 26z"></path>
+            <path class="sla-fall" d="M30 40v32"></path>
+            <path class="sla-case" d="M8 6h44M8 78h44M12 6v6c0 14 14 20 14 30S12 58 12 72v6M48 6v6c0 14-14 20-14 30s14 16 14 30v6"></path>
+        </svg>
+        <div class="sla-body">
+            <div class="sla-label">{label}</div>
+            <div class="sla-time" role="timer">{time}</div>
+            <div class="sla-status" aria-live="polite">{status}</div>
+        </div>
+    </div>
+</template>

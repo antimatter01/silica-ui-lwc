@@ -1,0 +1,141 @@
+@import 'c/silicaControls';
+
+.cm {
+    --_cm: var(--_si-accent-ink);
+    display: flex;
+    align-items: stretch;
+    gap: 18px;
+}
+.cm--warn {
+    --_cm: var(--_si-warn);
+}
+.cm--full {
+    --_cm: var(--_si-bad);
+}
+.cm-vessel {
+    position: relative;
+    display: flex;
+    flex-direction: column-reverse;
+    flex: none;
+    width: 58px;
+    min-height: 170px;
+    overflow: hidden;
+    border: 2px solid var(--_si-line);
+    border-top-width: 5px;
+    border-radius: 12px 12px 26px 26px;
+    background: var(--_si-fill);
+}
+.cm-vessel::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, rgba(255, 255, 255, 0.55), transparent 32%, transparent 72%, rgba(8, 9, 18, 0.2));
+}
+.cm--warn .cm-vessel,
+.cm--full .cm-vessel {
+    border-color: var(--_cm);
+}
+/* a grain texture and an uneven top make each layer read as sand */
+.cm-layer {
+    flex: none;
+    background-image: radial-gradient(rgba(255, 255, 255, 0.45) 0.7px, transparent 1px), radial-gradient(rgba(0, 0, 0, 0.22) 0.7px, transparent 1px);
+    background-size: 5px 5px, 7px 7px;
+    background-position: 0 0, 3px 2px;
+    box-shadow: 0 -1px 0 rgba(255, 255, 255, 0.5);
+    transition: height 0.6s cubic-bezier(0.3, 0.8, 0.3, 1), opacity 0.2s ease;
+}
+.cm-layer--dim {
+    opacity: 0.3;
+}
+.cm-side {
+    flex: 1;
+    min-width: 0;
+}
+.cm-label {
+    font-weight: 650;
+}
+.cm-big {
+    font-size: 28px;
+    font-weight: 750;
+    letter-spacing: -0.03em;
+    line-height: 1.2;
+}
+.cm-status {
+    color: var(--_cm);
+    font-size: 14px;
+    letter-spacing: 0;
+}
+.cm-list {
+    margin-top: 8px;
+}
+.cm-row {
+    appearance: none;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+    min-height: 30px;
+    margin: 0;
+    padding: 2px 8px;
+    border: 0;
+    border-radius: 9px;
+    background: none;
+    color: inherit;
+    font: inherit;
+    font-size: 13px;
+    font-variant-numeric: tabular-nums;
+    text-align: left;
+    cursor: pointer;
+}
+.cm-row:hover,
+.cm-row--on {
+    background: var(--_si-fill-hover);
+}
+.cm-row:focus-visible {
+    outline: 2px solid var(--_si-accent);
+}
+.cm-dot {
+    flex: none;
+    width: 10px;
+    height: 10px;
+    border-radius: 3px;
+}
+.cm-name {
+    flex: 1;
+    min-width: 0;
+    overflow-wrap: break-word;
+}
+.cm-share {
+    flex: none;
+    width: 2.7em;
+    font-weight: 650;
+    text-align: right;
+}
+@media (max-width: 600px) {
+    .cm {
+        gap: 12px;
+    }
+    .cm-vessel {
+        width: 46px;
+    }
+    .cm-row {
+        gap: 6px;
+        padding: 2px;
+    }
+}
+/* very small phones: the share says enough */
+@media (max-width: 340px) {
+    .cm-name + span {
+        display: none;
+    }
+}
+@media (pointer: coarse) {
+    .cm-row {
+        min-height: 40px;
+    }
+}
+@media (prefers-reduced-motion: reduce) {
+    .cm-layer {
+        transition: none;
+    }
+}

@@ -1,5 +1,5 @@
 import { LightningElement, api } from 'lwc';
-import { SilicaSurface, observeWidth, safeCssLength } from 'c/silicaUtils';
+import { SilicaSurface, dateFormat, numberFormat, observeWidth, safeCssLength } from 'c/silicaUtils';
 
 const BADGE_VARIANTS = new Set(['success', 'warning', 'error', 'info', 'neutral']);
 const DATE_ONLY = /^\d{4}-\d{2}-\d{2}$/;
@@ -7,6 +7,9 @@ const DATE_ONLY = /^\d{4}-\d{2}-\d{2}$/;
 // rows become cards below this width (of the table itself, not the screen), or
 // whenever the columns would not fit without scrolling sideways
 const CARD_BREAKPOINT = 600;
+
+// one shared collator: comparing with localeCompare(…, options) builds a new one every time
+const COLLATOR = new Intl.Collator(undefined, { numeric: true, sensitivity: 'base' });
 
 const ALIGN_RIGHT = new Set(['number', 'currency', 'percent']);
 
@@ -55,6 +58,7 @@ export default class SilicaDatatable extends SilicaSurface(LightningElement) {
     _page = 1;
     _narrow = false;
     _width = 0;
+    _memo = {}; // the page's rows, kept only while one render is running
     _tableWidth = 0; // natural width of the columns, measured in table layout
 
     @api
@@ -72,7 +76,7 @@ export default class SilicaDatatable extends SilicaSurface(LightningElement) {
     set data(v) {
         this._data = Array.isArray(v) ? v : [];
         // drop selections that no longer exist
-        const keys = new Set(this._data.map((r) => this._keyOf(r)));
+        const keys = new Set(this._data.map(this._keyer()));
         this._selected = new Set([...this._selected].filter((k) => keys.has(k)));
     }
 
@@ -96,7 +100,8 @@ export default class SilicaDatatable extends SilicaSurface(LightningElement) {
     /** Keys of the selected rows. Set it to preselect. */
     @api
     get selectedRows() {
-        return this._data.filter((r) => this._selected.has(this._keyOf(r)));
+        const keyOf = this._keyer();
+        return this._data.filter((r) => this._selected.has(keyOf(r)));
     }
 
     @api
@@ -118,6 +123,7 @@ export default class SilicaDatatable extends SilicaSurface(LightningElement) {
     }
 
     renderedCallback() {
+        this._memo.rows = undefined;
         if (!this._stopWidth) {
             const root = this.template.querySelector('.dt');
             if (root) {
@@ -154,10 +160,21 @@ export default class SilicaDatatable extends SilicaSurface(LightningElement) {
         return h ? `max-height:${h}` : '';
     }
 
-    /** A row's key: its key-field value, or its position in `data` when that is missing. */
-    _keyOf(row) {
-        const v = row ? row[this.keyField] : undefined;
-        return v !== undefined && v !== null ? String(v) : `__row-${this._data.indexOf(row)}`;
+    /**
+     * Returns keyOf(row): the row's key-field value, or its position in `data` when that is
+     * missing. Positions are looked up once per call of _keyer(), not once per row.
+     */
+    _keyer() {
+        let places;
+        return (row) => {
+            const v = row ? row[this.keyField] : undefined;
+            if (v !== undefined && v !== null) return String(v);
+            if (!places) {
+                places = new Map();
+                this._data.forEach((r, i) => !places.has(r) && places.set(r, i));
+            }
+            return `__row-${places.has(row) ? places.get(row) : -1}`;
+        };
     }
 
     get selectAllLabel() {
@@ -213,22 +230,22 @@ export default class SilicaDatatable extends SilicaSurface(LightningElement) {
         const dir = this._sortDirection === 'desc' ? -1 : 1;
         const field = this._sortedBy;
         const value = (r) => {
-            const v = r[field];
+            const v = r ? r[field] : undefined;
             if (v === undefined || v === null || v === '') return null;
-            if (col.type === 'date') return Date.parse(v);
-            if (ALIGN_RIGHT.has(col.type)) return Number(v);
-            return v;
+            if (col.type !== 'date' && !ALIGN_RIGHT.has(col.type)) return v;
+            const n = col.type === 'date' ? Date.parse(v) : Number(v);
+            return Number.isNaN(n) ? null : n;
         };
-        rows.sort((a, b) => {
-            const va = value(a);
-            const vb = value(b);
+        // read each value once, not once per comparison
+        const pairs = rows.map((r) => [value(r), r]);
+        pairs.sort(([va], [vb]) => {
             if (va === null && vb === null) return 0;
             if (va === null) return 1; // blanks last
             if (vb === null) return -1;
             if (typeof va === 'number' && typeof vb === 'number') return (va - vb) * dir;
-            return String(va).localeCompare(String(vb), undefined, { numeric: true, sensitivity: 'base' }) * dir;
+            return COLLATOR.compare(String(va), String(vb)) * dir;
         });
-        return rows;
+        return pairs.map(([, r]) => r);
     }
 
     get visibleData() {
@@ -239,9 +256,18 @@ export default class SilicaDatatable extends SilicaSurface(LightningElement) {
         return rows.slice(start, start + size);
     }
 
+    // The template asks for this several times per render, and each answer needs the whole
+    // sort, so it is worked out once. It is dropped after every render because a parent may
+    // change a tracked array in place.
     get pageRows() {
-        return this.visibleData.map((row, i) => {
-            const key = this._keyOf(row);
+        if (!this._memo.rows) this._memo.rows = this._buildRows();
+        return this._memo.rows;
+    }
+
+    _buildRows() {
+        const keyOf = this._keyer();
+        return this.visibleData.map((row) => {
+            const key = keyOf(row);
             const selected = this._selected.has(key);
             const first = this._columns[0];
             const name = first ? row[first.fieldName] : key;
@@ -286,18 +312,18 @@ export default class SilicaDatatable extends SilicaSurface(LightningElement) {
         try {
             switch (col.type) {
                 case 'number':
-                    return new Intl.NumberFormat(undefined, { maximumFractionDigits: 2 }).format(value);
+                    return numberFormat({ maximumFractionDigits: 2 }).format(value);
                 case 'currency': {
                     // whole amounts drop the cents; anything else keeps the currency's decimals
                     const whole = Number.isInteger(Number(value));
-                    return new Intl.NumberFormat(undefined, {
+                    return numberFormat({
                         style: 'currency',
                         currency: col.currencyCode || 'USD',
                         ...(whole ? { minimumFractionDigits: 0, maximumFractionDigits: 0 } : {})
                     }).format(value);
                 }
                 case 'percent':
-                    return new Intl.NumberFormat(undefined, { style: 'percent', maximumFractionDigits: 1 }).format(value);
+                    return numberFormat({ style: 'percent', maximumFractionDigits: 1 }).format(value);
                 case 'date': {
                     // Salesforce date fields arrive as YYYY-MM-DD, which JavaScript reads as
                     // UTC midnight: format those in UTC so they don't show the day before
@@ -305,7 +331,7 @@ export default class SilicaDatatable extends SilicaSurface(LightningElement) {
                     const d = new Date(value);
                     const opts = { year: 'numeric', month: 'short', day: 'numeric' };
                     if (DATE_ONLY.test(String(value))) opts.timeZone = 'UTC';
-                    return Number.isNaN(d.getTime()) ? String(value) : new Intl.DateTimeFormat(undefined, opts).format(d);
+                    return Number.isNaN(d.getTime()) ? String(value) : dateFormat(opts).format(d);
                 }
                 default:
                     return String(value);
@@ -383,7 +409,7 @@ export default class SilicaDatatable extends SilicaSurface(LightningElement) {
     handleSelectAll(event) {
         const checked = event.detail.checked;
         const next = new Set(this._selected);
-        this.pageRows.forEach((r) => (checked ? next.add(r.key) : next.delete(r.key)));
+        this.visibleData.map(this._keyer()).forEach((key) => (checked ? next.add(key) : next.delete(key)));
         this._selected = next;
         this._emitSelection();
     }
@@ -403,7 +429,8 @@ export default class SilicaDatatable extends SilicaSurface(LightningElement) {
 
     handleRowClick(event) {
         const key = event.currentTarget.dataset.key;
-        const row = this._data.find((r) => this._keyOf(r) === key);
+        const keyOf = this._keyer();
+        const row = this._data.find((r) => keyOf(r) === key);
         if (row) this.dispatchEvent(new CustomEvent('rowclick', { detail: { row } }));
     }
 

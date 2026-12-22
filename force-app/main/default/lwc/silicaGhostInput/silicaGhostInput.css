@@ -1,0 +1,81 @@
+@import 'c/silicaControls';
+
+.gh-label {
+    display: block;
+    margin-bottom: 6px;
+    font-size: 13px;
+    font-weight: 650;
+}
+.gh-box {
+    position: relative;
+    display: block;
+    border: 1px solid var(--_si-line);
+    border-radius: 16px;
+    background: var(--_si-fill);
+}
+.gh-box:focus-within {
+    outline: 2px solid var(--_si-accent);
+    outline-offset: 1px;
+}
+/* the mirror and the field must wrap identically, so both take every metric from here */
+.gh-type {
+    box-sizing: border-box;
+    display: block;
+    width: 100%;
+    margin: 0;
+    padding: 12px 14px;
+    border: 0;
+    font: inherit;
+    font-size: 16px;
+    line-height: 1.5;
+    letter-spacing: normal;
+    white-space: pre-wrap;
+    overflow-wrap: break-word;
+    scrollbar-width: none;
+}
+.gh-mirror {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+}
+.gh-typed {
+    visibility: hidden;
+}
+.gh-ghost {
+    opacity: 0.58;
+}
+.gh-area {
+    position: relative;
+    outline: none;
+    background: transparent;
+    color: inherit;
+    resize: none;
+}
+.gh-area::placeholder {
+    color: inherit;
+    opacity: 0.6;
+}
+.gh-foot {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 4px 12px;
+    min-height: 26px;
+    margin-top: 6px;
+    font-size: 13px;
+}
+.gh-key {
+    padding: 1px 6px;
+    border: 1px solid var(--_si-line);
+    border-radius: 6px;
+    background: var(--_si-fill);
+    color: inherit;
+    font: inherit;
+    font-size: 12px;
+}
+@media (hover: none) {
+    .gh-tips {
+        display: none;
+    }
+}

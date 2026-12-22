@@ -1,0 +1,20 @@
+<template>
+    <section class={rootClass} aria-label={label}>
+        <template for:each={sections} for:item="g">
+            <div key={g.id} class="bb-group" role="group" aria-label={g.label}>
+                <div class="bb-head"><h3 class="si-title">{g.label}</h3><span class={g.ruleCls}>{g.rule}</span></div>
+                <div class="bb-grid">
+                    <template for:each={g.options} for:item="o">
+                        <button key={o.id} class={o.cls} type="button" aria-pressed={o.on} disabled={o.blocked} data-id={o.id} data-group={o.group} onclick={handleToggle}>
+                            <span class="bb-name">{o.label}</span>
+                            <span class="bb-price">{o.priceText}</span>
+                            <span lwc:if={o.description} class="bb-desc">{o.description}</span>
+                            <span lwc:if={o.note} class="bb-note">{o.note}</span>
+                        </button>
+                    </template>
+                </div>
+            </div>
+        </template>
+        <div class="bb-foot" aria-live="polite"><span class={statusClass}>{statusText}</span><span class="bb-total">{totalText}</span></div>
+    </section>
+</template>

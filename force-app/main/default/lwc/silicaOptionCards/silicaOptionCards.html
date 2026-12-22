@@ -1,0 +1,18 @@
+<template>
+    <fieldset class={rootClass}>
+        <legend lwc:if={label} class="legend">{label}</legend>
+        <div class="cards">
+            <template for:each={cards} for:item="c">
+                <label key={c.value} class={c.cls}>
+                    <input class="native" type="radio" name={_group} value={c.value} checked={c.checked} disabled={c.disabled} onchange={handleChange} />
+                    <span class="dot" aria-hidden="true"></span>
+                    <span class="text">
+                        <span class="name">{c.label} <span lwc:if={c.badge} class="badge">{c.badge}</span></span>
+                        <span lwc:if={c.description} class="desc si-muted">{c.description}</span>
+                    </span>
+                    <span lwc:if={c.meta} class="meta">{c.meta}</span>
+                </label>
+            </template>
+        </div>
+    </fieldset>
+</template>

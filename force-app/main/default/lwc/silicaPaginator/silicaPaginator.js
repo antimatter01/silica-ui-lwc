@@ -2,6 +2,7 @@ import { LightningElement, api } from 'lwc';
 import { SilicaSurface, placeIndicator, observeWidth } from 'c/silicaUtils';
 
 const SLOT = 38; // a page button plus its gap (touch size)
+const MAX_SIBLINGS = 10;
 const CHROME = 8 + SLOT * 2; // track padding plus the previous and next buttons
 
 /**
@@ -107,7 +108,7 @@ export default class SilicaPaginator extends SilicaSurface(LightningElement) {
         if (this.isCompact) return [];
         const count = this.pageCount;
         const cur = this.current;
-        const wanted = Math.max(0, parseInt(this.siblingCount, 10) || 0);
+        const wanted = Math.min(MAX_SIBLINGS, Math.max(0, parseInt(this.siblingCount, 10) || 0));
         // fewer siblings when the full set would not fit
         const sib = Math.min(wanted, Math.max(0, Math.floor((this.fitSlots - 5) / 2)));
         const slots = sib * 2 + 5; // first, last, current, two gaps

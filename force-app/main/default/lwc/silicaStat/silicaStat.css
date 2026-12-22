@@ -1,0 +1,34 @@
+@import 'c/silicaControls';
+
+.label {
+    font-weight: 600;
+}
+.value {
+    font-size: 32px;
+    line-height: 1.2;
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    font-variant-numeric: tabular-nums;
+}
+.line {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 6px;
+}
+.delta {
+    font-weight: 650;
+}
+.delta--good {
+    color: var(--_si-good);
+}
+.delta--bad {
+    color: var(--_si-bad);
+}
+.trend {
+    display: block;
+    width: 100%;
+    height: 36px;
+    margin-top: 10px;
+    color: var(--_si-accent-ink);
+    overflow: visible;
+}

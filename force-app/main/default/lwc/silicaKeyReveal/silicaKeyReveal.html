@@ -1,0 +1,14 @@
+<template>
+    <div class={rootClass}>
+        <div class="kr-top"><span class="kr-label">{label}</span><span class="kr-note" aria-live="polite">{note}</span></div>
+        <div class="kr-box">
+            <span class="si-sr" aria-live="polite">{spoken}</span>
+            <span class="kr-value" aria-hidden="true">
+                <template for:each={cells} for:item="c"><span key={c.key} class={c.cls} style={c.style}>{c.c}</span></template>
+            </span>
+            <button lwc:if={copyable} class="si-link kr-act" type="button" onclick={handleCopy}>Copy</button>
+            <button class="si-btn kr-btn" type="button" onclick={toggle}>{buttonText}</button>
+            <span lwc:if={timed} class="kr-life" style={lifeStyle} aria-hidden="true"></span>
+        </div>
+    </div>
+</template>

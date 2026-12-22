@@ -126,3 +126,5 @@ dl.faq dd { margin: 4px 0 0; color: var(--ink-2); }
   h2 { font-size: 1.55rem; }
 }
 @media (max-width: 600px) { pre.code::before { display: none; } }
+.side summary { cursor: pointer; padding: 3px 0; }
+.comp h4 { margin: 1.2em 0 .4em; }

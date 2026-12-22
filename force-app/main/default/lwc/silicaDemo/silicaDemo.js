@@ -1,9 +1,10 @@
-import { LightningElement } from 'lwc';
+import { LightningElement, api } from 'lwc';
 
-const DARK_WALLPAPERS = new Set(['graphite', 'dusk', 'photo']);
 // a picked photo is scaled to fit this before use, so huge camera files stay light
 const PHOTO_MAX_EDGE = 2400;
 const PHOTO_MAX_BYTES = 25 * 1024 * 1024; // larger files could stall the tab while decoding
+
+const NO_WALLPAPER = 'off';
 
 const EMPTY_FORM = {
     name: '',
@@ -41,7 +42,10 @@ function sampleOpportunities() {
 }
 
 export default class SilicaDemo extends LightningElement {
-    preset = 'aurora';
+    /** Bring back the wallpaper picker. A wallpaper and a scene never show together. */
+    @api showWallpaper = false;
+    scene = 'lattice';
+    preset = NO_WALLPAPER;
     customPhoto;
     customPhotoName;
     look = 'liquid';
@@ -59,19 +63,23 @@ export default class SilicaDemo extends LightningElement {
     sortInfo = 'Amount, high to low';
     bigPage = 1;
 
+    // the calm three; silicaScene also has tunnel and dust
+    sceneOptions = [
+        { label: 'Lattice', value: 'lattice' },
+        { label: 'Dunes', value: 'dunes' },
+        { label: 'Caustics', value: 'caustics' }
+    ];
+
     presetOptions = [
+        { label: 'Off', value: NO_WALLPAPER },
         { label: 'Aurora', value: 'aurora' },
-        { label: 'Sunset', value: 'sunset' },
         { label: 'Ocean', value: 'ocean' },
-        { label: 'Graphite', value: 'graphite' },
-        { label: 'Dusk', value: 'dusk' },
         { label: 'Photo', value: 'photo' }
     ];
 
     lookOptions = [
         { label: 'Liquid', value: 'liquid' },
-        { label: 'Frost', value: 'frost' },
-        { label: 'Frost dark', value: 'frost-dark' }
+        { label: 'Frost', value: 'frost' }
     ];
 
     rangeOptions = [
@@ -84,7 +92,8 @@ export default class SilicaDemo extends LightningElement {
     tabs = [
         { label: 'Overview', value: 'overview', icon: '◎' },
         { label: 'Forms', value: 'forms', icon: '✎' },
-        { label: 'Data', value: 'data', icon: '▦' }
+        { label: 'Data', value: 'data', icon: '▦' },
+        { label: 'Explore', value: 'explore', icon: '⊞' }
     ];
 
     priorityOptions = [
@@ -117,12 +126,8 @@ export default class SilicaDemo extends LightningElement {
     ];
 
     /** what the glass sits on; frost and the components' text follow it */
-    get wallpaperTone() {
-        return this.isDarkWallpaper ? 'dark' : 'light';
-    }
-
     get tone() {
-        return this.look === 'frost-dark' ? 'dark' : this.wallpaperTone;
+        return this.isPhoto ? 'dark' : 'light';
     }
 
     get isOverview() {
@@ -135,6 +140,10 @@ export default class SilicaDemo extends LightningElement {
 
     get isData() {
         return this.tab === 'data';
+    }
+
+    get isExplore() {
+        return this.tab === 'explore';
     }
 
     get notificationsLabel() {
@@ -152,18 +161,30 @@ export default class SilicaDemo extends LightningElement {
         return text;
     }
 
-    get isDarkWallpaper() {
-        return DARK_WALLPAPERS.has(this.preset);
+    get hasWallpaper() {
+        return this.showWallpaper && this.preset !== NO_WALLPAPER;
     }
 
-    // Every look works on every wallpaper (text follows the wallpaper's tone), so
+    get hasScene() {
+        return !this.hasWallpaper;
+    }
+
+    get wallpaper() {
+        return this.hasWallpaper ? this.preset : undefined;
+    }
+
+    get wallpaperImage() {
+        return this.isPhoto ? this.customPhoto : undefined;
+    }
+
+    // Every look works on every background (text follows its tone), so
     // changing one row never changes the other.
     handleLook(event) {
         this.look = event.detail.value;
     }
 
     get isPhoto() {
-        return this.preset === 'photo';
+        return this.wallpaper === 'photo';
     }
 
     get photoStatus() {
@@ -203,6 +224,10 @@ export default class SilicaDemo extends LightningElement {
             img.src = reader.result;
         };
         reader.readAsDataURL(file);
+    }
+
+    handleScene(event) {
+        this.scene = event.detail.value;
     }
 
     handlePreset(event) {

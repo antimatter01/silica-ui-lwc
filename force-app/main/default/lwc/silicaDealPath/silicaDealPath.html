@@ -1,0 +1,19 @@
+<template>
+    <div class={rootClass}>
+        <ol class="si-list dp-path">
+            <template for:each={steps} for:item="s">
+                <li key={s.value} class={s.cls} style={s.style} aria-current={s.current}><button class="dp-btn" type="button" aria-pressed={s.open} data-value={s.value} onclick={handleView}><span class="dp-name">{s.label}</span></button></li>
+            </template>
+        </ol>
+        <div class="dp-detail">
+            <div class="dp-head"><h3 class="si-title">{stage.label}</h3><span aria-live="polite">{readText}</span></div>
+            <p lwc:if={stalled} class="dp-stall">{stalled}</p>
+            <ul class="si-list dp-list">
+                <template for:each={criteria} for:item="c">
+                    <li key={c.id}><label class="dp-check"><input type="checkbox" value={c.id} checked={c.done} onchange={handleCheck} /><span>{c.label}</span></label></li>
+                </template>
+            </ul>
+            <button lwc:if={nextStage} class="si-btn si-btn--primary" type="button" disabled={blocked} onclick={handleAdvance}>{nextText}</button>
+        </div>
+    </div>
+</template>

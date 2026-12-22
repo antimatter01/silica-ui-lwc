@@ -1,0 +1,18 @@
+<template>
+    <button class="pc" type="button" aria-label={spoken} onclick={handleFlip} onpointermove={handleMove} onpointerleave={handleLeave}>
+        <span class={cardClass}>
+            <span class="pc-face pc-front">
+                <span class="pc-row"><span class="pc-issuer">{issuer}</span><span lwc:if={frozen} class="pc-tag">Frozen</span></span>
+                <span class="pc-chip"></span>
+                <span class="pc-number">•••• •••• •••• {digits}</span>
+                <span class="pc-row pc-foot"><span class="pc-holder">{holder}</span><span>{expiry}</span><span class="pc-net">{network}</span></span>
+                <span class="pc-foil"></span>
+            </span>
+            <span class="pc-face pc-rear">
+                <span class="pc-strip"></span>
+                <span class="pc-note">{backText}</span>
+                <span class="pc-foil"></span>
+            </span>
+        </span>
+    </button>
+</template>

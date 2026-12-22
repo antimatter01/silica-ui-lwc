@@ -1,0 +1,23 @@
+<template>
+    <nav class={surfaceClass} aria-label={label}>
+        <span class="lg-blur"></span>
+        <span class="lg-refract"></span>
+        <span class="lg-tint"></span>
+        <span class="lg-rim"></span>
+        <ol class={listClass}>
+            <template for:each={items} for:item="s">
+                <li key={s.value} class={s.cls} aria-current={s.current}>
+                    <button lwc:if={s.canOpen} class="inner" type="button" data-value={s.value} onclick={handleClick}>
+                        <span class="mark" aria-hidden="true">{s.mark}</span>
+                        <span class="text">{s.label}<span class="si-sr">{s.hidden}</span></span>
+                    </button>
+                    <span lwc:else class="inner">
+                        <span class="mark" aria-hidden="true">{s.mark}</span>
+                        <span class="text">{s.label}<span class="si-sr">{s.hidden}</span></span>
+                    </span>
+                </li>
+            </template>
+        </ol>
+    </nav>
+    <div class="lg-defs" lwc:dom="manual"></div>
+</template>

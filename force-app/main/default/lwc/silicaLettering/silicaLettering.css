@@ -1,0 +1,14 @@
+@import 'c/silicaControls';
+
+.lt {
+    position: relative;
+}
+.lt-canvas {
+    display: block;
+    /* effects that drift past the edge fade out instead of being cut */
+    -webkit-mask-image: linear-gradient(transparent, #000 14%, #000 90%, transparent);
+    mask-image: linear-gradient(transparent, #000 14%, #000 90%, transparent);
+    width: 100%;
+    /* never drawn: only carries the accent colour to the canvas code */
+    outline: 0 none var(--_si-accent);
+}

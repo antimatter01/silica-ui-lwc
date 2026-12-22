@@ -1,0 +1,62 @@
+@import 'c/silicaControls';
+
+.rating {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+.stars {
+    display: inline-flex;
+    border: 0;
+    margin: 0;
+    padding: 0;
+    min-width: 0;
+}
+.star {
+    position: relative;
+    font-size: 17px;
+    line-height: 1.2;
+}
+.base {
+    opacity: 0.28;
+}
+.fill {
+    position: absolute;
+    left: 0;
+    top: 0;
+    overflow: hidden;
+    white-space: nowrap;
+    color: var(--silica-star, #c77700);
+}
+.si--dark .fill {
+    color: var(--silica-star, #ffc53d);
+}
+.star--edit {
+    padding: 4px 3px;
+    font-size: 26px;
+    cursor: pointer;
+    transition: transform 0.2s ease;
+}
+.star--edit .fill {
+    left: 3px;
+    top: 4px;
+}
+.star--edit:hover {
+    transform: scale(1.15);
+}
+.native {
+    position: absolute;
+    opacity: 0;
+    width: 1px;
+    height: 1px;
+}
+.star--edit:focus-within {
+    outline: 2px solid var(--_si-accent);
+    outline-offset: -1px;
+    border-radius: 8px;
+}
+@media (prefers-reduced-motion: reduce) {
+    .star--edit {
+        transition: none;
+    }
+}

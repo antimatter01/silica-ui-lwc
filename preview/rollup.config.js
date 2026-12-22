@@ -38,6 +38,7 @@ const RESOURCES = path.join(ROOT, 'force-app/main/default/staticresources');
 const salesforceResources = (site) => ({
     name: 'salesforce-resources',
     resolveId(id) {
+        if (id === 'lightning/flowSupport') return P('src/flowSupport.js');
         return id.startsWith('@salesforce/resourceUrl/') ? `\0${id}` : null;
     },
     load(id) {
@@ -61,6 +62,11 @@ const build = (input, file, site = false) => ({
 });
 
 // SITE=1 builds the live demo for the GitHub Pages site into docs/demo/
-export default process.env.SITE
+// STRESS=1 builds the stress page (preview/stress.html) as production code, for real timings
+const stress = () => [build(P('src/stress.js'), P('dist/stress.js'), true)];
+
+export default process.env.STRESS
+    ? stress()
+    : process.env.SITE
     ? [build(P('src/native.js'), path.join(ROOT, 'docs/demo/silica-demo.js'), true)]
     : [build(P('src/native.js'), P('dist/native.js')), build(P('src/synthetic.js'), P('dist/synthetic.js'))];

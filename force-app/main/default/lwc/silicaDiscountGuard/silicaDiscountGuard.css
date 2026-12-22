@@ -1,0 +1,113 @@
+@import 'c/silicaControls';
+
+.dg {
+    --_dg: var(--_si-good);
+}
+.dg--1 {
+    --_dg: var(--_si-accent-ink);
+}
+.dg--2 {
+    --_dg: var(--_si-warn);
+}
+.dg--3 {
+    --_dg: var(--_si-bad);
+}
+.dg-top {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+}
+.dg-label {
+    font-weight: 650;
+}
+.dg-value {
+    font-size: 28px;
+    font-weight: 750;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.03em;
+}
+.dg-rail {
+    position: relative;
+    height: 44px;
+}
+.dg-zones {
+    position: absolute;
+    inset: 15px 0;
+    display: flex;
+    gap: 3px;
+}
+.dg-zone {
+    border-radius: 5px;
+    opacity: 0.35;
+    transition: opacity 0.2s ease;
+}
+.dg-zone--on {
+    opacity: 1;
+}
+.dg-zone--0 {
+    background: var(--_si-good);
+}
+.dg-zone--1 {
+    background: var(--_si-accent);
+}
+.dg-zone--2 {
+    background: var(--_si-warn);
+}
+.dg-zone--3 {
+    background: var(--_si-bad);
+}
+.dg-input {
+    appearance: none;
+    -webkit-appearance: none;
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    background: transparent;
+    cursor: pointer;
+}
+.dg-input::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 24px;
+    height: 34px;
+    border: 2px solid var(--_dg);
+    border-radius: 12px;
+    background: linear-gradient(160deg, #ffffff, #dfe8f2);
+    box-shadow: 0 5px 14px -4px rgba(8, 9, 18, 0.55);
+}
+.dg-input::-moz-range-thumb {
+    box-sizing: border-box;
+    width: 24px;
+    height: 34px;
+    border: 2px solid var(--_dg);
+    border-radius: 12px;
+    background: linear-gradient(160deg, #ffffff, #dfe8f2);
+}
+.dg-input:focus-visible {
+    outline: 2px solid var(--_si-accent);
+    outline-offset: 2px;
+    border-radius: 12px;
+}
+.dg-who {
+    color: var(--_dg);
+    font-weight: 650;
+}
+.dg-figs {
+    display: flex;
+    gap: 28px;
+    margin-top: 12px;
+}
+.dg-fig {
+    display: grid;
+}
+.dg-fig span {
+    font-size: 13px;
+}
+.dg-fig strong {
+    font-size: 19px;
+    letter-spacing: -0.02em;
+}
+.dg-fig--bad strong {
+    color: var(--_si-bad);
+}

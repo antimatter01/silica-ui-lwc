@@ -76,7 +76,8 @@
     color: var(--silica-accent, #0a84ff);
 }
 .lg--dark .tab--on {
-    color: var(--silica-accent, #64d2ff);
+    /* lightened so a saturated accent stays readable on dark glass */
+    color: color-mix(in srgb, var(--silica-accent, #64d2ff) 45%, #ffffff);
 }
 
 .tab-icon {
@@ -87,6 +88,23 @@
     font-size: 11px;
     font-weight: 600;
     letter-spacing: 0.01em;
+}
+
+/* phones: tighter tabs, so six or so fit without scrolling */
+@media (max-width: 480px) {
+    .tabs {
+        padding: 5px;
+        gap: 0;
+    }
+    .tab {
+        flex: 1 0 auto;
+        min-width: 40px;
+        padding: 8px 4px;
+    }
+    .lg.tab-lens {
+        top: 5px;
+        bottom: 5px;
+    }
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -1,0 +1,14 @@
+<template>
+    <fieldset class={rootClass}>
+        <legend class="fc-legend"><abbr lwc:if={required} class="fc-req" title="required">*</abbr>{label}</legend>
+        <div class="fc-grid">
+            <template for:each={cards} for:item="c">
+                <label key={c.key} class={c.cls}>
+                    <input class="si-sr fc-native" type={type} name={name} value={c.value} checked={c.on} onchange={handleChange} />
+                    <span class="fc-mark" aria-hidden="true"></span>
+                    <span class="fc-text"><span class="fc-label">{c.label}</span><span lwc:if={c.description} class="si-muted">{c.description}</span></span>
+                </label>
+            </template>
+        </div>
+    </fieldset>
+</template>

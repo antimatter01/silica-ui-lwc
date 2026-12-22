@@ -5281,6 +5281,14 @@ const parseFragment = buildParseFragmentFn((html, renderer) => {
   } = renderer;
   return createFragment(maybeSanitizeHtmlContent(html));
 });
+const parseSVGFragment = buildParseFragmentFn((html, renderer) => {
+  const {
+    createFragment,
+    getFirstChild
+  } = renderer;
+  const fragment = createFragment(maybeSanitizeHtmlContent('<svg>' + html + '</svg>'));
+  return getFirstChild(fragment);
+});
 function evaluateTemplate(vm, html) {
   const isUpdatingTemplateInception = isUpdatingTemplate;
   const vmOfTemplateBeingUpdatedInception = vmBeingRendered;
@@ -7224,40 +7232,40 @@ freeze(LightningElement);
 seal(LightningElement.prototype);
 /** version: 9.7.2 */
 
-function stylesheet$f(token, useActualHostSelector, useNativeDirPseudoclass) {
+function stylesheet$19(token, useActualHostSelector, useNativeDirPseudoclass) {
   var shadowSelector = token ? ("[" + token + "]") : "";
   var hostSelector = token ? ("[" + token + "-host]") : "";
   return ((useActualHostSelector ? ":host {" : hostSelector + " {")) + "display: block;--silica-accent: #0a84ff;}.demo" + shadowSelector + " {font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', Roboto, 'Helvetica Neue', Arial, sans-serif;}.controls" + shadowSelector + " {display: flex;flex-wrap: wrap;justify-content: center;align-items: flex-end;gap: 14px 28px;margin-bottom: 16px;}.control" + shadowSelector + " {display: flex;flex-direction: column;align-items: center;gap: 6px;min-width: 0;max-width: 100%;}.control-label" + shadowSelector + " {font-size: 12px;font-weight: 700;letter-spacing: 0.04em;text-transform: uppercase;color: #2a2a33;padding: 3px 10px;border-radius: 999px;background: rgba(255, 255, 255, 0.78);box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);}.control-hint" + shadowSelector + " {font-weight: 500;letter-spacing: 0;text-transform: none;color: #5c5c68;margin-left: 4px;}.photo-row" + shadowSelector + " {display: flex;flex-wrap: wrap;align-items: center;justify-content: center;gap: 10px;margin: -4px 0 16px;}.photo-status" + shadowSelector + " {font-size: 13px;color: #2a2a33;padding: 4px 12px;border-radius: 999px;background: rgba(255, 255, 255, 0.78);max-width: 100%;overflow: hidden;text-overflow: ellipsis;white-space: nowrap;}.photo-input" + shadowSelector + " {display: none;}.grid" + shadowSelector + " {display: grid;grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));gap: 20px;}.grid-2" + shadowSelector + " {grid-template-columns: repeat(2, minmax(0, 1fr));}@media (max-width: 720px) {.grid-2" + shadowSelector + " {grid-template-columns: 1fr;}}.hero" + shadowSelector + " {grid-column: 1 / -1;}.eyebrow" + shadowSelector + " {margin: 0 0 6px;font-size: 12px;font-weight: 700;letter-spacing: 0.08em;text-transform: uppercase;opacity: 0.7;}.title" + shadowSelector + " {margin: 0 0 8px;font-size: 30px;line-height: 1.15;font-weight: 700;letter-spacing: -0.03em;}.card-title" + shadowSelector + " {margin: 0 0 12px;font-size: 17px;font-weight: 700;letter-spacing: -0.02em;}.body" + shadowSelector + " {margin: 0 0 16px;font-size: 15px;line-height: 1.5;opacity: 0.85;}.row" + shadowSelector + " {display: flex;flex-wrap: wrap;gap: 10px;}.stack" + shadowSelector + " {display: flex;flex-direction: column;align-items: flex-start;gap: 14px;}.hint" + shadowSelector + " {margin: 14px 0 0;font-size: 13px;opacity: 0.7;}.stat" + shadowSelector + " {font-size: 34px;font-weight: 700;letter-spacing: -0.03em;}.dock" + shadowSelector + " {display: flex;justify-content: center;margin-bottom: 22px;}.wide" + shadowSelector + " {grid-column: 1 / -1;}.form-grid" + shadowSelector + " {display: grid;grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));gap: 16px 18px;}.span-2" + shadowSelector + " {grid-column: 1 / -1;}.stack-wide" + shadowSelector + " {display: flex;flex-direction: column;gap: 18px;}.spaced" + shadowSelector + " {margin-top: 20px;}.submit-row" + shadowSelector + " {display: flex;flex-wrap: wrap;align-items: center;justify-content: space-between;gap: 12px;}.summary" + shadowSelector + " {margin: 0;font-size: 14px;opacity: 0.8;}.on-backdrop" + shadowSelector + " {padding: 0 6px;}.footer" + shadowSelector + " {display: flex;gap: 10px;}";
   /*LWC compiler v9.7.2*/
 }
-var _implicitStylesheets$e = [stylesheet$f];
+var _implicitStylesheets$17 = [stylesheet$19];
 
-function stylesheet$e(token, useActualHostSelector, useNativeDirPseudoclass) {
+function stylesheet$18(token, useActualHostSelector, useNativeDirPseudoclass) {
   var shadowSelector = token ? ("[" + token + "]") : "";
-  return ".lg" + shadowSelector + " {--_lg-blur: var(--silica-blur, 16px);--_lg-saturate: var(--silica-saturate, 180%);--_lg-tint: var(--silica-tint, rgba(255, 255, 255, 0.14));--_lg-rim: var(--silica-rim, rgba(255, 255, 255, 0.65));--_lg-radius: var(--silica-radius, 24px);--_lg-shadow: var(\n --silica-shadow,\n 0 1px 2px rgba(15, 23, 42, 0.06),\n 0 10px 30px -6px rgba(15, 23, 42, 0.22)\n );--_lg-text: var(--silica-text, #0b0b0f);--_lg-accent: var(--silica-accent, #0a84ff);--_lg-glow: var(--silica-glow, rgba(255, 255, 255, 0.35));--_lg-x: 50%;--_lg-y: 0%;position: relative;isolation: auto;border-radius: var(--_lg-radius);box-shadow: var(--_lg-shadow);color: var(--_lg-text);font-family: var(\n --silica-font,\n -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', Roboto, 'Helvetica Neue', Arial, sans-serif\n );-webkit-font-smoothing: antialiased;overflow: hidden;transition:\n transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1),\n box-shadow 0.3s ease;}.lg.lg--dark" + shadowSelector + " {--_lg-tint: var(--silica-tint, rgba(22, 22, 28, 0.32));--_lg-rim: var(--silica-rim, rgba(255, 255, 255, 0.35));--_lg-text: var(--silica-text, #ffffff);--_lg-glow: var(--silica-glow, rgba(255, 255, 255, 0.16));}.lg.lg--clear" + shadowSelector + " {--_lg-tint: var(--silica-clear-tint, rgba(255, 255, 255, 0.04));--_lg-blur: var(--silica-clear-blur, 4px);}.lg.lg--dark.lg--clear" + shadowSelector + " {--_lg-tint: var(--silica-clear-tint, rgba(0, 0, 0, 0.06));}.lg.lg--tinted" + shadowSelector + " {--_lg-tint: var(--silica-tinted-tint, color-mix(in srgb, var(--_lg-accent) 32%, transparent));--_lg-text: var(--silica-on-tinted, #ffffff);}.lg.lg--prominent" + shadowSelector + " {--_lg-tint: color-mix(in srgb, var(--_lg-accent) var(--silica-prominent-mix, 82%), transparent);--_lg-text: var(--silica-on-accent, #ffffff);--_lg-rim: rgba(255, 255, 255, 0.55);}.lg-blur" + shadowSelector + ",.lg-refract" + shadowSelector + ",.lg-tint" + shadowSelector + ",.lg-rim" + shadowSelector + " {position: absolute;inset: 0;border-radius: inherit;pointer-events: none;}.lg-blur" + shadowSelector + " {-webkit-backdrop-filter: blur(var(--_lg-blur)) saturate(var(--_lg-saturate));backdrop-filter: blur(var(--_lg-blur)) saturate(var(--_lg-saturate));}.lg-refract" + shadowSelector + " {display: none;}.lg-refract.lg-refract--on" + shadowSelector + " {display: block;opacity: var(--silica-liquid, 1);}.lg-tint" + shadowSelector + " {background:\n radial-gradient(\n 120% 80% at var(--_lg-x) var(--_lg-y),\n var(--_lg-glow) 0%,\n transparent 55%\n ),\n var(--_lg-tint);box-shadow: inset 0 0 0 1px var(--silica-border, transparent);transition: background 0.25s ease;}.lg-rim" + shadowSelector + " {padding: 1.25px;background:\n linear-gradient(\n 160deg,\n var(--_lg-rim) 0%,\n rgba(255, 255, 255, 0.08) 38%,\n rgba(255, 255, 255, 0) 55%,\n rgba(255, 255, 255, 0.18) 82%,\n var(--_lg-rim) 100%\n );-webkit-mask:\n linear-gradient(#000 0 0) content-box,\n linear-gradient(#000 0 0);-webkit-mask-composite: xor;mask:\n linear-gradient(#000 0 0) content-box exclude,\n linear-gradient(#000 0 0);box-shadow:\n inset 0 1px 1px rgba(255, 255, 255, 0.35),\n inset 0 -1px 1px rgba(0, 0, 0, 0.04);opacity: var(--silica-rim-opacity, 1);}.lg-content" + shadowSelector + " {position: relative;z-index: 1;}.lg-defs" + shadowSelector + " {position: absolute;width: 0;height: 0;overflow: hidden;pointer-events: none;}.lg--interactive" + shadowSelector + " {cursor: pointer;}.lg--interactive:hover" + shadowSelector + " {box-shadow:\n 0 1px 2px rgba(15, 23, 42, 0.08),\n 0 16px 40px -8px rgba(15, 23, 42, 0.3);}.lg--interactive:active" + shadowSelector + " {transform: scale(0.97);}.lg-focus:focus-visible" + shadowSelector + " {outline: 2px solid var(--silica-accent, #0a84ff);outline-offset: 3px;}@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {.lg" + shadowSelector + " {--_lg-tint: rgba(255, 255, 255, 0.82);}.lg.lg--dark" + shadowSelector + " {--_lg-tint: rgba(28, 28, 34, 0.86);}}@media (prefers-reduced-transparency: reduce) {.lg-blur" + shadowSelector + ", .lg-refract.lg-refract--on" + shadowSelector + " {display: none;}.lg" + shadowSelector + " {--_lg-tint: rgba(250, 250, 252, 0.96);}.lg.lg--dark" + shadowSelector + " {--_lg-tint: rgba(30, 30, 36, 0.96);}}@media (prefers-reduced-motion: reduce) {.lg" + shadowSelector + ", .lg-tint" + shadowSelector + " {transition: none;}.lg--interactive:active" + shadowSelector + " {transform: none;}}@media (forced-colors: active) {.lg" + shadowSelector + " {border: 1px solid CanvasText;background: Canvas;color: CanvasText;}.lg-blur" + shadowSelector + ", .lg-refract" + shadowSelector + ", .lg-tint" + shadowSelector + ", .lg-rim" + shadowSelector + " {display: none;}}";
+  return ".lg" + shadowSelector + " {--_lg-blur: var(--silica-blur, 16px);--_lg-saturate: var(--silica-saturate, 180%);--_lg-tint: var(--silica-tint, rgba(255, 255, 255, 0.14));--_lg-rim: var(--silica-rim, rgba(255, 255, 255, 0.65));--_lg-radius: var(--silica-radius, 24px);--_lg-shadow: var(\n --silica-shadow,\n 0 1px 2px rgba(15, 23, 42, 0.06),\n 0 10px 30px -6px rgba(15, 23, 42, 0.22)\n );--_lg-text: var(--silica-text, #0b0b0f);--_lg-accent: var(--silica-accent, #0a84ff);--_lg-glow: var(--silica-glow, rgba(255, 255, 255, 0.35));--_lg-x: 50%;--_lg-y: 0%;position: relative;isolation: auto;border-radius: var(--_lg-radius);box-shadow: var(--_lg-shadow);color: var(--_lg-text);font-family: var(\n --silica-font,\n -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', Roboto, 'Helvetica Neue', Arial, sans-serif\n );-webkit-font-smoothing: antialiased;overflow: hidden;transition:\n transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1),\n box-shadow 0.3s ease;}.lg.lg--dark" + shadowSelector + " {--_lg-tint: var(--silica-tint, rgba(22, 22, 28, 0.32));--_lg-rim: var(--silica-rim, rgba(255, 255, 255, 0.35));--_lg-text: var(--silica-text, #ffffff);--_lg-glow: var(--silica-glow, rgba(255, 255, 255, 0.16));}.lg.lg--clear" + shadowSelector + " {--_lg-tint: var(--silica-clear-tint, rgba(255, 255, 255, 0.04));--_lg-blur: var(--silica-clear-blur, 4px);}.lg.lg--dark.lg--clear" + shadowSelector + " {--_lg-tint: var(--silica-clear-tint, rgba(0, 0, 0, 0.06));}.lg.lg--tinted" + shadowSelector + " {--_lg-tint: var(--silica-tinted-tint, color-mix(in srgb, var(--_lg-accent) 32%, transparent));--_lg-text: var(--silica-on-tinted, color-mix(in srgb, var(--_lg-accent) 45%, #0b0b0f));}.lg.lg--dark.lg--tinted" + shadowSelector + " {--_lg-text: var(--silica-on-tinted, #ffffff);}.lg.lg--prominent" + shadowSelector + " {--_lg-tint: color-mix(in srgb, var(--_lg-accent) var(--silica-prominent-mix, 82%), transparent);--_lg-text: var(--silica-on-accent, #ffffff);--_lg-rim: rgba(255, 255, 255, 0.55);}.lg-blur" + shadowSelector + ",.lg-refract" + shadowSelector + ",.lg-tint" + shadowSelector + ",.lg-rim" + shadowSelector + " {position: absolute;inset: 0;border-radius: inherit;pointer-events: none;}.lg-blur" + shadowSelector + " {-webkit-backdrop-filter: blur(var(--_lg-blur)) saturate(var(--_lg-saturate));backdrop-filter: blur(var(--_lg-blur)) saturate(var(--_lg-saturate));}.lg-refract" + shadowSelector + " {display: none;}.lg-refract.lg-refract--on" + shadowSelector + " {display: block;opacity: var(--silica-liquid, 1);}.lg-tint" + shadowSelector + " {background:\n radial-gradient(\n 120% 80% at var(--_lg-x) var(--_lg-y),\n var(--_lg-glow) 0%,\n transparent 55%\n ),\n var(--_lg-tint);box-shadow: inset 0 0 0 1px var(--silica-border, transparent);transition: background 0.25s ease;}.lg-rim" + shadowSelector + " {padding: 1.25px;background:\n linear-gradient(\n 160deg,\n var(--_lg-rim) 0%,\n rgba(255, 255, 255, 0.08) 38%,\n rgba(255, 255, 255, 0) 55%,\n rgba(255, 255, 255, 0.18) 82%,\n var(--_lg-rim) 100%\n );-webkit-mask:\n linear-gradient(#000 0 0) content-box,\n linear-gradient(#000 0 0);-webkit-mask-composite: xor;mask:\n linear-gradient(#000 0 0) content-box exclude,\n linear-gradient(#000 0 0);box-shadow:\n inset 0 1px 1px rgba(255, 255, 255, 0.35),\n inset 0 -1px 1px rgba(0, 0, 0, 0.04);opacity: var(--silica-rim-opacity, 1);}.lg-content" + shadowSelector + " {position: relative;z-index: 1;}.lg-defs" + shadowSelector + " {position: absolute;width: 0;height: 0;overflow: hidden;pointer-events: none;}.lg--interactive" + shadowSelector + " {cursor: pointer;}.lg--interactive:hover" + shadowSelector + " {box-shadow:\n 0 1px 2px rgba(15, 23, 42, 0.08),\n 0 16px 40px -8px rgba(15, 23, 42, 0.3);}.lg--interactive:active" + shadowSelector + " {transform: scale(0.97);}.lg-focus:focus-visible" + shadowSelector + " {outline: 2px solid var(--silica-accent, #0a84ff);outline-offset: 3px;}@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {.lg" + shadowSelector + " {--_lg-tint: rgba(255, 255, 255, 0.82);}.lg.lg--dark" + shadowSelector + " {--_lg-tint: rgba(28, 28, 34, 0.86);}}@media (prefers-reduced-transparency: reduce) {.lg-blur" + shadowSelector + ", .lg-refract.lg-refract--on" + shadowSelector + " {display: none;}.lg" + shadowSelector + " {--_lg-tint: rgba(250, 250, 252, 0.96);}.lg.lg--dark" + shadowSelector + " {--_lg-tint: rgba(30, 30, 36, 0.96);}}@media (prefers-reduced-motion: reduce) {.lg" + shadowSelector + ", .lg-tint" + shadowSelector + " {transition: none;}.lg--interactive:active" + shadowSelector + " {transform: none;}}@media (forced-colors: active) {.lg" + shadowSelector + " {border: 1px solid CanvasText;background: Canvas;color: CanvasText;}.lg-blur" + shadowSelector + ", .lg-refract" + shadowSelector + ", .lg-tint" + shadowSelector + ", .lg-rim" + shadowSelector + " {display: none;}}";
   /*LWC compiler v9.7.2*/
 }
-var stylesheet0 = [stylesheet$e];
+var stylesheet0$1 = [stylesheet$18];
 
-function stylesheet$d(token, useActualHostSelector, useNativeDirPseudoclass) {
+function stylesheet$17(token, useActualHostSelector, useNativeDirPseudoclass) {
   var shadowSelector = token ? ("[" + token + "]") : "";
   var hostSelector = token ? ("[" + token + "-host]") : "";
   return ((useActualHostSelector ? ":host {" : hostSelector + " {")) + "display: inline-block;vertical-align: middle;max-width: 100%;}.lg.seg" + shadowSelector + " {max-width: 100%;--_lg-radius: 999px;--_lg-shadow: 0 1px 2px rgba(15, 23, 42, 0.06), 0 6px 18px -8px rgba(15, 23, 42, 0.25);}.seg-track" + shadowSelector + " {position: relative;display: flex;padding: 4px;box-sizing: border-box;max-width: 100%;overflow-x: auto;overscroll-behavior-x: contain;scrollbar-width: none;-webkit-overflow-scrolling: touch;}.seg-track" + shadowSelector + "::-webkit-scrollbar {display: none;}.lg.seg-thumb" + shadowSelector + " {--_lg-radius: 999px;--_lg-tint: var(--silica-thumb-tint, rgba(255, 255, 255, 0.55));--_lg-shadow: 0 2px 8px rgba(15, 23, 42, 0.16);--silica-bezel: 10px;--silica-refraction: 18;position: absolute;top: 4px;bottom: 4px;left: 0;width: 0;z-index: 0;transition:\n transform 0.45s cubic-bezier(0.34, 1.4, 0.64, 1),\n width 0.3s ease;}.lg--dark" + shadowSelector + " .lg.seg-thumb" + shadowSelector + " {--_lg-tint: var(--silica-thumb-tint, rgba(255, 255, 255, 0.16));}.seg-btn" + shadowSelector + " {position: relative;z-index: 1;appearance: none;border: 0;background: transparent;color: inherit;font: inherit;font-size: 14px;font-weight: 600;letter-spacing: -0.01em;padding: 8px 14px;flex: 1 0 auto;white-space: nowrap;border-radius: 999px;cursor: pointer;opacity: 0.72;transition: opacity 0.2s ease;}.seg-btn:hover" + shadowSelector + ",.seg-btn--on" + shadowSelector + " {opacity: 1;}@media (pointer: coarse) {.seg-btn" + shadowSelector + " {padding: 11px 16px;}}@media (prefers-reduced-motion: reduce) {.lg.seg-thumb" + shadowSelector + " {transition: none;}}";
   /*LWC compiler v9.7.2*/
 }
-var _implicitStylesheets$d = [stylesheet0, stylesheet$d];
+var _implicitStylesheets$16 = [stylesheet0$1, stylesheet$17];
 
-const $fragment1$d = parseFragment`<span class="lg-blur${0}"${2}></span>`;
-const $fragment2$c = parseFragment`<span class="lg-refract${0}"${2}></span>`;
-const $fragment3$a = parseFragment`<span class="lg-tint${0}"${2}></span>`;
-const $fragment4$9 = parseFragment`<span class="lg-rim${0}"${2}></span>`;
-const $fragment5$7 = parseFragment`<span class="lg seg-thumb${0}" aria-hidden="true"${2}><span class="lg-blur${0}"${2}></span><span class="lg-refract${0}"${2}></span><span class="lg-tint${0}"${2}></span><span class="lg-rim${0}"${2}></span></span>`;
-const $fragment6$6 = parseFragment`<button${"c0"} type="button" role="radio"${"a0:aria-checked"}${"a0:tabindex"}${"a0:data-value"}${2}>${"t1"}</button>`;
-const stc0$e = {
+const $fragment1$14 = parseFragment`<span class="lg-blur${0}"${2}></span>`;
+const $fragment2$10 = parseFragment`<span class="lg-refract${0}"${2}></span>`;
+const $fragment3$Y = parseFragment`<span class="lg-tint${0}"${2}></span>`;
+const $fragment4$V = parseFragment`<span class="lg-rim${0}"${2}></span>`;
+const $fragment5$I = parseFragment`<span class="lg seg-thumb${0}" aria-hidden="true"${2}><span class="lg-blur${0}"${2}></span><span class="lg-refract${0}"${2}></span><span class="lg-tint${0}"${2}></span><span class="lg-rim${0}"${2}></span></span>`;
+const $fragment6$v = parseFragment`<button${"c0"} type="button" role="radio"${"a0:aria-checked"}${"a0:tabindex"}${"a0:data-value"}${2}>${"t1"}</button>`;
+const stc0$13 = {
   "lg-content": true,
   "seg-track": true
 };
-const stc1$c = {
+const stc1$T = {
   classMap: {
     "lg-defs": true
   },
@@ -7268,14 +7276,14 @@ const stc1$c = {
   },
   key: 14
 };
-function tmpl$e($api, $cmp, $slotset, $ctx) {
+function tmpl$17($api, $cmp, $slotset, $ctx) {
   const {ncls: api_normalize_class_name, st: api_static_fragment, b: api_bind, ti: api_tab_index, k: api_key, d: api_dynamic_text, sp: api_static_part, i: api_iterator, f: api_flatten, h: api_element} = $api;
   const {_m0, _m1, _m2} = $ctx;
   return [api_element("div", {
     className: api_normalize_class_name($cmp.surfaceClass),
     key: 0
-  }, [api_static_fragment($fragment1$d, 2), api_static_fragment($fragment2$c, 4), api_static_fragment($fragment3$a, 6), api_static_fragment($fragment4$9, 8), api_element("div", {
-    classMap: stc0$e,
+  }, [api_static_fragment($fragment1$14, 2), api_static_fragment($fragment2$10, 4), api_static_fragment($fragment3$Y, 6), api_static_fragment($fragment4$V, 8), api_element("div", {
+    classMap: stc0$13,
     attrs: {
       "role": "radiogroup",
       "aria-label": $cmp.label
@@ -7284,8 +7292,8 @@ function tmpl$e($api, $cmp, $slotset, $ctx) {
     on: _m0 || ($ctx._m0 = {
       "keydown": api_bind($cmp.handleKeydown)
     })
-  }, api_flatten([api_static_fragment($fragment5$7, 11), api_iterator($cmp.items, function (item) {
-    return api_static_fragment($fragment6$6, api_key(13, item.value), [api_static_part(0, {
+  }, api_flatten([api_static_fragment($fragment5$I, 11), api_iterator($cmp.items, function (item) {
+    return api_static_fragment($fragment6$v, api_key(13, item.value), [api_static_part(0, {
       on: _m2 || ($ctx._m2 = {
         "click": api_bind($cmp.handleClick)
       }),
@@ -7296,16 +7304,16 @@ function tmpl$e($api, $cmp, $slotset, $ctx) {
         "data-value": item.value
       }
     }, null), api_static_part(1, null, api_dynamic_text(item.label))]);
-  })]))]), api_element("div", stc1$c)];
+  })]))]), api_element("div", stc1$T)];
   /*LWC compiler v9.7.2*/
 }
-var _tmpl$e = registerTemplate(tmpl$e);
-tmpl$e.stylesheets = [];
-tmpl$e.stylesheetToken = "lwc-66eg5lnq3ru";
-if (_implicitStylesheets$d) {
-  tmpl$e.stylesheets.push.apply(tmpl$e.stylesheets, _implicitStylesheets$d);
+var _tmpl$17 = registerTemplate(tmpl$17);
+tmpl$17.stylesheets = [];
+tmpl$17.stylesheetToken = "lwc-66eg5lnq3ru";
+if (_implicitStylesheets$16) {
+  tmpl$17.stylesheets.push.apply(tmpl$17.stylesheets, _implicitStylesheets$16);
 }
-freezeTemplate(tmpl$e);
+freezeTemplate(tmpl$17);
 
 /*
  * silicaUtils: feature detection, the lens displacement map, and the SilicaSurface
@@ -7443,7 +7451,7 @@ function lensMap(w, h, r, bezel) {
   }
   ctx.putImageData(img, 0, 0);
   const url = canvas.toDataURL('image/png');
-  if (mapCache.size > 64) mapCache.clear();
+  if (mapCache.size >= 128) mapCache.delete(mapCache.keys().next().value); // drop the oldest
   mapCache.set(key, url);
   return url;
 }
@@ -7498,6 +7506,28 @@ function readPx(style, prop, fallback) {
 /* SilicaSurface mixin                                                  */
 /* ------------------------------------------------------------------ */
 
+// Surfaces with no size yet (a hidden Lightning tab, a closed modal) share one check a
+// second, however many there are.
+const waiting = new Map(); // state -> check
+let waitTimer;
+function sweep() {
+  waitTimer = undefined;
+  const due = [...waiting.values()];
+  waiting.clear();
+  due.forEach(check => check()); // a surface that is still hidden adds itself again
+}
+function waitForSize(state, check) {
+  waiting.set(state, check);
+  if (!waitTimer) waitTimer = setTimeout(sweep, 1000);
+}
+function stopWaiting(state) {
+  waiting.delete(state);
+  if (!waiting.size) {
+    clearTimeout(waitTimer);
+    waitTimer = undefined;
+  }
+}
+
 /**
  * class MyThing extends SilicaSurface(LightningElement) { ... }
  *
@@ -7530,7 +7560,7 @@ const SilicaSurface = Base => registerDecorators(class extends Base {
     if (this._lgObserver) this._lgObserver.disconnect();
     this._lgObserver = undefined;
     this._lgStates.forEach(s => {
-      clearTimeout(s.timer);
+      stopWaiting(s);
       s.filter.remove();
     });
     this._lgStates.clear();
@@ -7547,7 +7577,7 @@ const SilicaSurface = Base => registerDecorators(class extends Base {
     this._lgStates.forEach((state, node) => {
       if (!refracts.includes(node)) {
         if (this._lgObserver) this._lgObserver.unobserve(state.surface);
-        clearTimeout(state.timer);
+        stopWaiting(state);
         state.filter.remove();
         this._lgStates.delete(node);
       }
@@ -7636,8 +7666,7 @@ const SilicaSurface = Base => registerDecorators(class extends Base {
       if (state.retries <= 30 && typeof requestAnimationFrame === 'function') {
         requestAnimationFrame(() => this._lgUpdate(state, true));
       } else {
-        clearTimeout(state.timer);
-        state.timer = setTimeout(() => this._lgUpdate(state, true), 1000);
+        waitForSize(state, () => this._lgUpdate(state, true));
       }
       return;
     }
@@ -7730,7 +7759,7 @@ function observeWidth(el, onWidth) {
 /* Style-attribute sanitizers                                          */
 /* ------------------------------------------------------------------ */
 
-const CSS_LENGTH = /^(0|\d*\.?\d+(px|rem|em|vh|vw|dvh|svh|lvh|%)|auto|none)$/;
+const CSS_LENGTH = /^(0|(\d+(\.\d+)?|\.\d+)(px|rem|em|vh|vw|dvh|svh|lvh|%)|auto|none)$/;
 
 /**
  * A single CSS length (480px, 60vh, 100%, auto) or the fallback. Public @api values
@@ -7739,7 +7768,7 @@ const CSS_LENGTH = /^(0|\d*\.?\d+(px|rem|em|vh|vw|dvh|svh|lvh|%)|auto|none)$/;
  */
 function safeCssLength(value, fallback) {
   const v = String(value === undefined || value === null ? '' : value).trim();
-  return CSS_LENGTH.test(v) ? v : fallback;
+  return v.length <= 32 && CSS_LENGTH.test(v) ? v : fallback;
 }
 
 /**
@@ -7770,6 +7799,112 @@ function resetGlow(event) {
   const target = event.currentTarget;
   target.style.removeProperty('--_lg-x');
   target.style.removeProperty('--_lg-y');
+}
+
+/* ------------------------------------------------------------------ */
+/* Commerce helpers                                                    */
+/* ------------------------------------------------------------------ */
+
+/** Attribute values arrive as strings; returns a finite number or the fallback. */
+function toNumber(value, fallback) {
+  if (value === undefined || value === null || value === '') return fallback;
+  const n = Number(value);
+  return Number.isFinite(n) ? n : fallback;
+}
+
+/** A list from an @api value that may be unset or not an array. */
+function toList(value) {
+  return Array.isArray(value) ? value : [];
+}
+
+/** Smallest and largest number in a list of any length (Math.min(...list) overflows). */
+function extent(list) {
+  return list.reduce(([lo, hi], n) => [Math.min(lo, n), Math.max(hi, n)], [Infinity, -Infinity]);
+}
+
+// building an Intl formatter costs far more than using one, so each kind is made once
+const formatters = new Map();
+function formatter(kind, Type, options) {
+  const key = kind + JSON.stringify(options);
+  let f = formatters.get(key);
+  if (!f) {
+    f = new Type(undefined, options);
+    if (formatters.size >= 100) formatters.clear();
+    formatters.set(key, f);
+  }
+  return f;
+}
+const numberFormat = options => formatter('n', Intl.NumberFormat, options);
+const dateFormat = options => formatter('d', Intl.DateTimeFormat, options);
+
+/** "$1,250.00" in the user's locale; '' when there is no amount. */
+function formatMoney(value, currencyCode, options) {
+  const n = toNumber(value);
+  if (n === undefined) return '';
+  try {
+    return numberFormat({
+      style: 'currency',
+      currency: currencyCode || 'USD',
+      ...options
+    }).format(n);
+  } catch (e) {
+    return n.toFixed(2); // unknown currency code
+  }
+}
+const DATE_ONLY$1 = /^\d{4}-\d{2}-\d{2}$/;
+/** Dates and datetimes for people. A date without a time is not shifted by time zone. */
+function formatWhen(value) {
+  if (!value) return '';
+  const d = new Date(value);
+  if (Number.isNaN(d.getTime())) return String(value);
+  const day = {
+    day: 'numeric',
+    month: 'short',
+    year: 'numeric'
+  };
+  return DATE_ONLY$1.test(value) ? dateFormat({
+    ...day,
+    timeZone: 'UTC'
+  }).format(d) : dateFormat({
+    ...day,
+    hour: 'numeric',
+    minute: '2-digit'
+  }).format(d);
+}
+
+/**
+ * Fits a quantity to purchase rules: a multiple of `step`, within min and max.
+ * Matches Commerce Cloud's minimum / maximum / increment quantity rules.
+ */
+function fitQuantity(value, min, max, step) {
+  const inc = step > 0 ? step : 1;
+  const tidy = n => Number(n.toFixed(6)); // 0.1 * 3 style float noise
+  const lo = Math.ceil(tidy(min / inc));
+  const hi = max === undefined ? Infinity : Math.max(lo, Math.floor(tidy(max / inc)));
+  const n = Math.ceil(tidy(value / inc));
+  return tidy(Math.min(hi, Math.max(lo, n)) * inc);
+}
+const CSS_COLOR = /^(#[0-9a-f]{3,8}|[a-z]{3,24}|(rgb|hsl)a?\([\d\s.,%/]+\))$/i;
+/** A plain CSS colour, or '' (the value goes into a style attribute). */
+function safeCssColor(value) {
+  const v = String(value === undefined || value === null ? '' : value).trim();
+  return v.length <= 64 && CSS_COLOR.test(v) ? v : '';
+}
+
+/** A link target, or undefined for schemes that could run script. */
+function safeHref(value) {
+  // browsers ignore control characters and spaces inside a scheme, so drop them first
+  // eslint-disable-next-line no-control-regex
+  const v = String(value === undefined || value === null ? '' : value).replace(/[\u0000-\u0020]/g, '');
+  if (!v) return undefined;
+  return /^[a-z][a-z0-9+.-]*:/i.test(v) && !/^(https?|mailto|tel):/i.test(v) ? undefined : v;
+}
+function prefersReducedMotion() {
+  try {
+    return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  } catch (e) {
+    return false;
+  }
 }
 
 /**
@@ -7892,37 +8027,37 @@ registerDecorators(SilicaSegmentedControl, {
   },
   fields: ["_options", "_value"]
 });
-const __lwc_component_class_internal$e = registerComponent(SilicaSegmentedControl, {
-  tmpl: _tmpl$e,
+const __lwc_component_class_internal$17 = registerComponent(SilicaSegmentedControl, {
+  tmpl: _tmpl$17,
   sel: "c-silica-segmented-control",
   apiVersion: 66
 });
 
-function stylesheet$c(token, useActualHostSelector, useNativeDirPseudoclass) {
+function stylesheet$16(token, useActualHostSelector, useNativeDirPseudoclass) {
   var shadowSelector = token ? ("[" + token + "]") : "";
   var hostSelector = token ? ("[" + token + "-host]") : "";
   return ((useActualHostSelector ? ":host {" : hostSelector + " {")) + "display: inline-block;vertical-align: middle;}.lg.btn" + shadowSelector + " {--_lg-radius: 999px;--_lg-shadow: var(\n --silica-button-shadow,\n 0 1px 2px rgba(15, 23, 42, 0.08),\n 0 6px 18px -6px rgba(15, 23, 42, 0.28)\n );appearance: none;border: 0;margin: 0;padding: 0;background: transparent;font: inherit;font-family: var(\n --silica-font,\n -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', Roboto, 'Helvetica Neue', Arial, sans-serif\n );font-weight: 600;letter-spacing: -0.01em;line-height: 1;display: inline-flex;width: 100%;}.btn-content" + shadowSelector + " {display: inline-flex;align-items: center;justify-content: center;gap: 8px;width: 100%;white-space: nowrap;}.btn--small" + shadowSelector + " .btn-content" + shadowSelector + " {padding: 8px 14px;font-size: 13px;}.btn--medium" + shadowSelector + " .btn-content" + shadowSelector + " {padding: 11px 20px;font-size: 15px;}.btn--large" + shadowSelector + " .btn-content" + shadowSelector + " {padding: 15px 28px;font-size: 17px;}.lg.btn:active" + shadowSelector + " {transform: scale(0.94);}.lg.btn:disabled" + shadowSelector + " {cursor: not-allowed;transform: none;box-shadow: none;color: color-mix(in srgb, var(--_lg-text) 45%, transparent);}.lg.btn:disabled" + shadowSelector + " .lg-tint" + shadowSelector + " {background: var(--_lg-tint);}@media (prefers-reduced-motion: reduce) {.lg.btn:active" + shadowSelector + " {transform: none;}}@media (pointer: coarse) {.btn--small" + shadowSelector + " .btn-content" + shadowSelector + " {padding: 11px 16px;}}";
   /*LWC compiler v9.7.2*/
 }
-var _implicitStylesheets$c = [stylesheet0, stylesheet$c];
+var _implicitStylesheets$15 = [stylesheet0$1, stylesheet$16];
 
-const $fragment1$c = parseFragment`<span class="lg-blur${0}"${2}></span>`;
-const $fragment2$b = parseFragment`<span class="lg-refract${0}"${2}></span>`;
-const $fragment3$9 = parseFragment`<span class="lg-tint${0}"${2}></span>`;
-const $fragment4$8 = parseFragment`<span class="lg-rim${0}"${2}></span>`;
-const $fragment5$6 = parseFragment`<span${3}>${"t1"}</span>`;
-const stc0$d = {
+const $fragment1$13 = parseFragment`<span class="lg-blur${0}"${2}></span>`;
+const $fragment2$$ = parseFragment`<span class="lg-refract${0}"${2}></span>`;
+const $fragment3$X = parseFragment`<span class="lg-tint${0}"${2}></span>`;
+const $fragment4$U = parseFragment`<span class="lg-rim${0}"${2}></span>`;
+const $fragment5$H = parseFragment`<span${3}>${"t1"}</span>`;
+const stc0$12 = {
   classMap: {
     "lg-content": true,
     "btn-content": true
   },
   key: 9
 };
-const stc1$b = {
+const stc1$S = {
   key: 10
 };
-const stc2$8 = [];
-const stc3$6 = {
+const stc2$H = [];
+const stc3$u = {
   classMap: {
     "lg-defs": true
   },
@@ -7933,7 +8068,7 @@ const stc3$6 = {
   },
   key: 14
 };
-function tmpl$d($api, $cmp, $slotset, $ctx) {
+function tmpl$16($api, $cmp, $slotset, $ctx) {
   const {ncls: api_normalize_class_name, b: api_bind, st: api_static_fragment, s: api_slot, d: api_dynamic_text, sp: api_static_part, fr: api_fragment, h: api_element} = $api;
   const {_m0} = $ctx;
   return [api_element("button", {
@@ -7948,19 +8083,19 @@ function tmpl$d($api, $cmp, $slotset, $ctx) {
       "pointermove": api_bind($cmp.handleMove),
       "pointerleave": api_bind($cmp.handleLeave)
     })
-  }, [api_static_fragment($fragment1$c, 2), api_static_fragment($fragment2$b, 4), api_static_fragment($fragment3$9, 6), api_static_fragment($fragment4$8, 8), api_element("span", stc0$d, [api_slot("", stc1$b, stc2$8, $slotset), $cmp.label ? api_fragment(11, [api_static_fragment($fragment5$6, 13, [api_static_part(1, null, api_dynamic_text($cmp.label))])], 0) : null])]), api_element("div", stc3$6)];
+  }, [api_static_fragment($fragment1$13, 2), api_static_fragment($fragment2$$, 4), api_static_fragment($fragment3$X, 6), api_static_fragment($fragment4$U, 8), api_element("span", stc0$12, [api_slot("", stc1$S, stc2$H, $slotset), $cmp.label ? api_fragment(11, [api_static_fragment($fragment5$H, 13, [api_static_part(1, null, api_dynamic_text($cmp.label))])], 0) : null])]), api_element("div", stc3$u)];
   /*LWC compiler v9.7.2*/
 }
-var _tmpl$d = registerTemplate(tmpl$d);
-tmpl$d.slots = [""];
-tmpl$d.stylesheets = [];
-tmpl$d.stylesheetToken = "lwc-1aqruptb63";
-if (_implicitStylesheets$c) {
-  tmpl$d.stylesheets.push.apply(tmpl$d.stylesheets, _implicitStylesheets$c);
+var _tmpl$16 = registerTemplate(tmpl$16);
+tmpl$16.slots = [""];
+tmpl$16.stylesheets = [];
+tmpl$16.stylesheetToken = "lwc-1aqruptb63";
+if (_implicitStylesheets$15) {
+  tmpl$16.stylesheets.push.apply(tmpl$16.stylesheets, _implicitStylesheets$15);
 }
-freezeTemplate(tmpl$d);
+freezeTemplate(tmpl$16);
 
-const VARIANTS$1 = new Set(['glass', 'prominent', 'tinted']);
+const VARIANTS$3 = new Set(['glass', 'prominent', 'tinted']);
 const SIZES = new Set(['small', 'medium', 'large']);
 
 /**
@@ -7988,7 +8123,7 @@ class SilicaButton extends SilicaSurface(LightningElement) {
     return ['submit', 'reset'].includes(this.type) ? this.type : 'button';
   }
   get surfaceClass() {
-    const v = VARIANTS$1.has(this.variant) ? this.variant : 'glass';
+    const v = VARIANTS$3.has(this.variant) ? this.variant : 'glass';
     const s = SIZES.has(this.size) ? this.size : 'medium';
     let cls = `lg lg--interactive lg-focus btn btn--${s}`;
     if (v !== 'glass') cls += ` lg--${v}`;
@@ -8038,35 +8173,35 @@ registerDecorators(SilicaButton, {
   },
   publicMethods: ["focus"]
 });
-const __lwc_component_class_internal$d = registerComponent(SilicaButton, {
-  tmpl: _tmpl$d,
+const __lwc_component_class_internal$16 = registerComponent(SilicaButton, {
+  tmpl: _tmpl$16,
   sel: "c-silica-button",
   apiVersion: 66
 });
 
-function stylesheet$b(token, useActualHostSelector, useNativeDirPseudoclass) {
+function stylesheet$15(token, useActualHostSelector, useNativeDirPseudoclass) {
   var shadowSelector = token ? ("[" + token + "]") : "";
   var hostSelector = token ? ("[" + token + "-host]") : "";
-  return ((useActualHostSelector ? ":host {" : hostSelector + " {")) + "display: inline-block;max-width: 100%;}.lg.bar" + shadowSelector + " {--_lg-radius: 999px;max-width: 100%;}.tabs" + shadowSelector + " {position: relative;display: inline-flex;max-width: 100%;box-sizing: border-box;padding: 6px;gap: 2px;overflow-x: auto;scrollbar-width: none;overscroll-behavior-x: contain;}.tabs" + shadowSelector + "::-webkit-scrollbar {display: none;}.lg.tab-lens" + shadowSelector + " {--_lg-radius: 999px;--_lg-tint: var(--silica-thumb-tint, rgba(255, 255, 255, 0.3));--_lg-shadow: 0 2px 10px rgba(15, 23, 42, 0.14);--silica-bezel: 14px;--silica-refraction: 26;position: absolute;top: 6px;bottom: 6px;left: 0;width: 0;transition:\n transform 0.5s cubic-bezier(0.34, 1.4, 0.64, 1),\n width 0.3s ease;}.lg--dark" + shadowSelector + " .lg.tab-lens" + shadowSelector + " {--_lg-tint: var(--silica-thumb-tint, rgba(255, 255, 255, 0.12));}.tab" + shadowSelector + " {position: relative;z-index: 1;appearance: none;border: 0;background: transparent;color: inherit;font: inherit;cursor: pointer;display: inline-flex;flex-direction: column;align-items: center;justify-content: center;gap: 3px;flex: 0 0 auto;min-width: 72px;padding: 8px 14px;border-radius: 999px;opacity: 0.7;transition:\n opacity 0.2s ease,\n color 0.2s ease;}.tab:hover" + shadowSelector + " {opacity: 1;}.tab--on" + shadowSelector + " {opacity: 1;color: var(--silica-accent, #0a84ff);}.lg--dark" + shadowSelector + " .tab--on" + shadowSelector + " {color: var(--silica-accent, #64d2ff);}.tab-icon" + shadowSelector + " {font-size: 20px;line-height: 1;}.tab-label" + shadowSelector + " {font-size: 11px;font-weight: 600;letter-spacing: 0.01em;}@media (prefers-reduced-motion: reduce) {.lg.tab-lens" + shadowSelector + " {transition: none;}}";
+  return ((useActualHostSelector ? ":host {" : hostSelector + " {")) + "display: inline-block;max-width: 100%;}.lg.bar" + shadowSelector + " {--_lg-radius: 999px;max-width: 100%;}.tabs" + shadowSelector + " {position: relative;display: inline-flex;max-width: 100%;box-sizing: border-box;padding: 6px;gap: 2px;overflow-x: auto;scrollbar-width: none;overscroll-behavior-x: contain;}.tabs" + shadowSelector + "::-webkit-scrollbar {display: none;}.lg.tab-lens" + shadowSelector + " {--_lg-radius: 999px;--_lg-tint: var(--silica-thumb-tint, rgba(255, 255, 255, 0.3));--_lg-shadow: 0 2px 10px rgba(15, 23, 42, 0.14);--silica-bezel: 14px;--silica-refraction: 26;position: absolute;top: 6px;bottom: 6px;left: 0;width: 0;transition:\n transform 0.5s cubic-bezier(0.34, 1.4, 0.64, 1),\n width 0.3s ease;}.lg--dark" + shadowSelector + " .lg.tab-lens" + shadowSelector + " {--_lg-tint: var(--silica-thumb-tint, rgba(255, 255, 255, 0.12));}.tab" + shadowSelector + " {position: relative;z-index: 1;appearance: none;border: 0;background: transparent;color: inherit;font: inherit;cursor: pointer;display: inline-flex;flex-direction: column;align-items: center;justify-content: center;gap: 3px;flex: 0 0 auto;min-width: 72px;padding: 8px 14px;border-radius: 999px;opacity: 0.7;transition:\n opacity 0.2s ease,\n color 0.2s ease;}.tab:hover" + shadowSelector + " {opacity: 1;}.tab--on" + shadowSelector + " {opacity: 1;color: var(--silica-accent, #0a84ff);}.lg--dark" + shadowSelector + " .tab--on" + shadowSelector + " {color: color-mix(in srgb, var(--silica-accent, #64d2ff) 45%, #ffffff);}.tab-icon" + shadowSelector + " {font-size: 20px;line-height: 1;}.tab-label" + shadowSelector + " {font-size: 11px;font-weight: 600;letter-spacing: 0.01em;}@media (max-width: 480px) {.tabs" + shadowSelector + " {padding: 5px;gap: 0;}.tab" + shadowSelector + " {flex: 1 0 auto;min-width: 40px;padding: 8px 4px;}.lg.tab-lens" + shadowSelector + " {top: 5px;bottom: 5px;}}@media (prefers-reduced-motion: reduce) {.lg.tab-lens" + shadowSelector + " {transition: none;}}";
   /*LWC compiler v9.7.2*/
 }
-var _implicitStylesheets$b = [stylesheet0, stylesheet$b];
+var _implicitStylesheets$14 = [stylesheet0$1, stylesheet$15];
 
-const $fragment1$b = parseFragment`<span class="lg-blur${0}"${2}></span>`;
-const $fragment2$a = parseFragment`<span class="lg-refract${0}"${2}></span>`;
-const $fragment3$8 = parseFragment`<span class="lg-tint${0}"${2}></span>`;
-const $fragment4$7 = parseFragment`<span class="lg-rim${0}"${2}></span>`;
-const $fragment5$5 = parseFragment`<span class="lg tab-lens${0}" aria-hidden="true"${2}><span class="lg-blur${0}"${2}></span><span class="lg-refract${0}"${2}></span><span class="lg-tint${0}"${2}></span><span class="lg-rim${0}"${2}></span></span>`;
-const $fragment6$5 = parseFragment`<span class="tab-icon${0}" aria-hidden="true"${2}>${"t1"}</span>`;
-const $fragment7$5 = parseFragment`<span class="tab-label${0}"${2}>${"t1"}</span>`;
-const stc0$c = {
+const $fragment1$12 = parseFragment`<span class="lg-blur${0}"${2}></span>`;
+const $fragment2$_ = parseFragment`<span class="lg-refract${0}"${2}></span>`;
+const $fragment3$W = parseFragment`<span class="lg-tint${0}"${2}></span>`;
+const $fragment4$T = parseFragment`<span class="lg-rim${0}"${2}></span>`;
+const $fragment5$G = parseFragment`<span class="lg tab-lens${0}" aria-hidden="true"${2}><span class="lg-blur${0}"${2}></span><span class="lg-refract${0}"${2}></span><span class="lg-tint${0}"${2}></span><span class="lg-rim${0}"${2}></span></span>`;
+const $fragment6$u = parseFragment`<span class="tab-icon${0}" aria-hidden="true"${2}>${"t1"}</span>`;
+const $fragment7$k = parseFragment`<span class="tab-label${0}"${2}>${"t1"}</span>`;
+const stc0$11 = {
   "lg-content": true,
   "tabs": true
 };
-const stc1$a = {
+const stc1$R = {
   "role": "tablist"
 };
-const stc2$7 = {
+const stc2$G = {
   classMap: {
     "lg-defs": true
   },
@@ -8077,7 +8212,7 @@ const stc2$7 = {
   },
   key: 18
 };
-function tmpl$c($api, $cmp, $slotset, $ctx) {
+function tmpl$15($api, $cmp, $slotset, $ctx) {
   const {ncls: api_normalize_class_name, st: api_static_fragment, b: api_bind, ti: api_tab_index, k: api_key, d: api_dynamic_text, sp: api_static_part, fr: api_fragment, h: api_element, i: api_iterator, f: api_flatten} = $api;
   const {_m0, _m1} = $ctx;
   return [api_element("nav", {
@@ -8086,14 +8221,14 @@ function tmpl$c($api, $cmp, $slotset, $ctx) {
       "aria-label": $cmp.label
     },
     key: 0
-  }, [api_static_fragment($fragment1$b, 2), api_static_fragment($fragment2$a, 4), api_static_fragment($fragment3$8, 6), api_static_fragment($fragment4$7, 8), api_element("div", {
-    classMap: stc0$c,
-    attrs: stc1$a,
+  }, [api_static_fragment($fragment1$12, 2), api_static_fragment($fragment2$_, 4), api_static_fragment($fragment3$W, 6), api_static_fragment($fragment4$T, 8), api_element("div", {
+    classMap: stc0$11,
+    attrs: stc1$R,
     key: 9,
     on: _m0 || ($ctx._m0 = {
       "keydown": api_bind($cmp.handleKeydown)
     })
-  }, api_flatten([api_static_fragment($fragment5$5, 11), api_iterator($cmp.tabs, function (tab) {
+  }, api_flatten([api_static_fragment($fragment5$G, 11), api_iterator($cmp.tabs, function (tab) {
     return api_element("button", {
       className: api_normalize_class_name(tab.className),
       attrs: {
@@ -8107,17 +8242,17 @@ function tmpl$c($api, $cmp, $slotset, $ctx) {
       on: _m1 || ($ctx._m1 = {
         "click": api_bind($cmp.handleClick)
       })
-    }, [tab.icon ? api_fragment(13, [api_static_fragment($fragment6$5, 15, [api_static_part(1, null, api_dynamic_text(tab.icon))])], 0) : null, api_static_fragment($fragment7$5, 17, [api_static_part(1, null, api_dynamic_text(tab.label))])]);
-  })]))]), api_element("div", stc2$7)];
+    }, [tab.icon ? api_fragment(13, [api_static_fragment($fragment6$u, 15, [api_static_part(1, null, api_dynamic_text(tab.icon))])], 0) : null, api_static_fragment($fragment7$k, 17, [api_static_part(1, null, api_dynamic_text(tab.label))])]);
+  })]))]), api_element("div", stc2$G)];
   /*LWC compiler v9.7.2*/
 }
-var _tmpl$c = registerTemplate(tmpl$c);
-tmpl$c.stylesheets = [];
-tmpl$c.stylesheetToken = "lwc-3dgl31ceabr";
-if (_implicitStylesheets$b) {
-  tmpl$c.stylesheets.push.apply(tmpl$c.stylesheets, _implicitStylesheets$b);
+var _tmpl$15 = registerTemplate(tmpl$15);
+tmpl$15.stylesheets = [];
+tmpl$15.stylesheetToken = "lwc-3dgl31ceabr";
+if (_implicitStylesheets$14) {
+  tmpl$15.stylesheets.push.apply(tmpl$15.stylesheets, _implicitStylesheets$14);
 }
-freezeTemplate(tmpl$c);
+freezeTemplate(tmpl$15);
 
 /**
  * Floating glass tab bar with a sliding lens.
@@ -8172,7 +8307,14 @@ class SilicaTabBar extends SilicaSurface(LightningElement) {
     this._placeLens();
   }
   _placeLens() {
-    placeIndicator(this.template.querySelector('.tab-lens'), this.template.querySelector('.tab--on'));
+    const on = this.template.querySelector('.tab--on');
+    placeIndicator(this.template.querySelector('.tab-lens'), on);
+    // when the bar scrolls sideways, keep the selected tab in view
+    const bar = this.template.querySelector('.tabs');
+    if (!on || !bar || bar.scrollWidth <= bar.clientWidth) return;
+    if (on.offsetLeft < bar.scrollLeft || on.offsetLeft + on.offsetWidth > bar.scrollLeft + bar.clientWidth) {
+      bar.scrollLeft = on.offsetLeft - (bar.clientWidth - on.offsetWidth) / 2;
+    }
   }
   _select(value, focus) {
     if (String(value) === String(this.value)) return;
@@ -8228,35 +8370,35 @@ registerDecorators(SilicaTabBar, {
   },
   fields: ["_items", "_value"]
 });
-const __lwc_component_class_internal$c = registerComponent(SilicaTabBar, {
-  tmpl: _tmpl$c,
+const __lwc_component_class_internal$15 = registerComponent(SilicaTabBar, {
+  tmpl: _tmpl$15,
   sel: "c-silica-tab-bar",
   apiVersion: 66
 });
 
-function stylesheet$a(token, useActualHostSelector, useNativeDirPseudoclass) {
+function stylesheet$14(token, useActualHostSelector, useNativeDirPseudoclass) {
   var shadowSelector = token ? ("[" + token + "]") : "";
   var hostSelector = token ? ("[" + token + "-host]") : "";
   return ((useActualHostSelector ? ":host {" : hostSelector + " {")) + "display: block;}.panel" + shadowSelector + " {height: 100%;box-sizing: border-box;}.panel--pad-none" + shadowSelector + " .lg-content" + shadowSelector + " {padding: 0;}.panel--pad-small" + shadowSelector + " .lg-content" + shadowSelector + " {padding: 12px;}.panel--pad-medium" + shadowSelector + " .lg-content" + shadowSelector + " {padding: 20px;}.panel--pad-large" + shadowSelector + " .lg-content" + shadowSelector + " {padding: 32px;}@media (max-width: 480px) {.panel--pad-medium" + shadowSelector + " .lg-content" + shadowSelector + " {padding: 16px;}.panel--pad-large" + shadowSelector + " .lg-content" + shadowSelector + " {padding: 20px;}}";
   /*LWC compiler v9.7.2*/
 }
-var _implicitStylesheets$a = [stylesheet0, stylesheet$a];
+var _implicitStylesheets$13 = [stylesheet0$1, stylesheet$14];
 
-const $fragment1$a = parseFragment`<span class="lg-blur${0}"${2}></span>`;
-const $fragment2$9 = parseFragment`<span class="lg-refract${0}"${2}></span>`;
-const $fragment3$7 = parseFragment`<span class="lg-tint${0}"${2}></span>`;
-const $fragment4$6 = parseFragment`<span class="lg-rim${0}"${2}></span>`;
-const stc0$b = {
+const $fragment1$11 = parseFragment`<span class="lg-blur${0}"${2}></span>`;
+const $fragment2$Z = parseFragment`<span class="lg-refract${0}"${2}></span>`;
+const $fragment3$V = parseFragment`<span class="lg-tint${0}"${2}></span>`;
+const $fragment4$S = parseFragment`<span class="lg-rim${0}"${2}></span>`;
+const stc0$10 = {
   classMap: {
     "lg-content": true
   },
   key: 9
 };
-const stc1$9 = {
+const stc1$Q = {
   key: 10
 };
-const stc2$6 = [];
-const stc3$5 = {
+const stc2$F = [];
+const stc3$t = {
   classMap: {
     "lg-defs": true
   },
@@ -8267,7 +8409,7 @@ const stc3$5 = {
   },
   key: 11
 };
-function tmpl$b($api, $cmp, $slotset, $ctx) {
+function tmpl$14($api, $cmp, $slotset, $ctx) {
   const {ncls: api_normalize_class_name, b: api_bind, st: api_static_fragment, s: api_slot, h: api_element} = $api;
   const {_m0} = $ctx;
   return [api_element("div", {
@@ -8277,19 +8419,19 @@ function tmpl$b($api, $cmp, $slotset, $ctx) {
       "pointermove": api_bind($cmp.handleMove),
       "pointerleave": api_bind($cmp.handleLeave)
     })
-  }, [api_static_fragment($fragment1$a, 2), api_static_fragment($fragment2$9, 4), api_static_fragment($fragment3$7, 6), api_static_fragment($fragment4$6, 8), api_element("div", stc0$b, [api_slot("", stc1$9, stc2$6, $slotset)])]), api_element("div", stc3$5)];
+  }, [api_static_fragment($fragment1$11, 2), api_static_fragment($fragment2$Z, 4), api_static_fragment($fragment3$V, 6), api_static_fragment($fragment4$S, 8), api_element("div", stc0$10, [api_slot("", stc1$Q, stc2$F, $slotset)])]), api_element("div", stc3$t)];
   /*LWC compiler v9.7.2*/
 }
-var _tmpl$b = registerTemplate(tmpl$b);
-tmpl$b.slots = [""];
-tmpl$b.stylesheets = [];
-tmpl$b.stylesheetToken = "lwc-29evq6lug4v";
-if (_implicitStylesheets$a) {
-  tmpl$b.stylesheets.push.apply(tmpl$b.stylesheets, _implicitStylesheets$a);
+var _tmpl$14 = registerTemplate(tmpl$14);
+tmpl$14.slots = [""];
+tmpl$14.stylesheets = [];
+tmpl$14.stylesheetToken = "lwc-29evq6lug4v";
+if (_implicitStylesheets$13) {
+  tmpl$14.stylesheets.push.apply(tmpl$14.stylesheets, _implicitStylesheets$13);
 }
-freezeTemplate(tmpl$b);
+freezeTemplate(tmpl$14);
 
-const VARIANTS = new Set(['regular', 'clear', 'tinted']);
+const VARIANTS$2 = new Set(['regular', 'clear', 'tinted']);
 const PADDINGS = new Set(['none', 'small', 'medium', 'large']);
 class SilicaPanel extends SilicaSurface(LightningElement) {
   constructor(...args) {
@@ -8306,7 +8448,7 @@ class SilicaPanel extends SilicaSurface(LightningElement) {
     this.disableLiquid = false;
   }
   get surfaceClass() {
-    const v = VARIANTS.has(this.variant) ? this.variant : 'regular';
+    const v = VARIANTS$2.has(this.variant) ? this.variant : 'regular';
     const p = PADDINGS.has(this.padding) ? this.padding : 'medium';
     let cls = `lg panel panel--pad-${p}`;
     if (v !== 'regular') cls += ` lg--${v}`;
@@ -8341,23 +8483,23 @@ registerDecorators(SilicaPanel, {
     }
   }
 });
-const __lwc_component_class_internal$b = registerComponent(SilicaPanel, {
-  tmpl: _tmpl$b,
+const __lwc_component_class_internal$14 = registerComponent(SilicaPanel, {
+  tmpl: _tmpl$14,
   sel: "c-silica-panel",
   apiVersion: 66
 });
 
-function stylesheet$9(token, useActualHostSelector, useNativeDirPseudoclass) {
+function stylesheet$13(token, useActualHostSelector, useNativeDirPseudoclass) {
   var shadowSelector = token ? ("[" + token + "]") : "";
   var hostSelector = token ? ("[" + token + "-host]") : "";
   return ((useActualHostSelector ? ":host {" : hostSelector + " {")) + "display: inline-block;vertical-align: middle;}.toggle" + shadowSelector + " {display: inline-flex;align-items: center;gap: 10px;cursor: pointer;font-family: var(\n --silica-font,\n -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', Roboto, 'Helvetica Neue', Arial, sans-serif\n );font-size: 15px;color: var(--silica-text, #0b0b0f);}.toggle--dark" + shadowSelector + " {color: var(--silica-text, #ffffff);}.track" + shadowSelector + " {position: relative;width: 62px;height: 30px;padding: 0;border: 0;border-radius: 999px;cursor: inherit;background: var(--silica-control-track, rgba(120, 120, 128, 0.28));box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.12);transition: background 0.3s ease;}.toggle--dark" + shadowSelector + " .track" + shadowSelector + " {background: var(--silica-control-track, rgba(120, 120, 128, 0.42));}.toggle--on" + shadowSelector + " .track" + shadowSelector + " {background: var(--silica-accent, #34c759);}.lg.thumb" + shadowSelector + " {--_lg-radius: 999px;--_lg-tint: var(--silica-knob-tint, rgba(255, 255, 255, 0.72));--_lg-shadow: 0 2px 6px rgba(0, 0, 0, 0.18), 0 0 0 0.5px rgba(0, 0, 0, 0.04);--silica-bezel: 8px;--silica-refraction: 14;position: absolute;top: 2px;left: 2px;width: 38px;height: 26px;display: block;transition:\n transform 0.42s cubic-bezier(0.34, 1.56, 0.64, 1),\n width 0.2s ease;}.toggle--on" + shadowSelector + " .lg.thumb" + shadowSelector + " {transform: translateX(20px);}.track:active" + shadowSelector + " .lg.thumb" + shadowSelector + " {--_lg-tint: rgba(255, 255, 255, 0.12);--_lg-blur: 0px;}.toggle--disabled" + shadowSelector + " {cursor: not-allowed;opacity: 0.5;}@media (prefers-reduced-motion: reduce) {.lg.thumb" + shadowSelector + " {transition: none;}}@media (pointer: coarse) {.toggle" + shadowSelector + " {min-height: 44px;}}";
   /*LWC compiler v9.7.2*/
 }
-var _implicitStylesheets$9 = [stylesheet0, stylesheet$9];
+var _implicitStylesheets$12 = [stylesheet0$1, stylesheet$13];
 
-const $fragment1$9 = parseFragment`<button class="track lg-focus${0}" type="button" role="switch"${"a0:aria-checked"}${"a0:aria-label"}${"a0:disabled"}${2}><span class="lg thumb${0}"${2}><span class="lg-blur${0}"${2}></span><span class="lg-refract${0}"${2}></span><span class="lg-tint${0}"${2}></span><span class="lg-rim${0}"${2}></span></span></button>`;
-const $fragment2$8 = parseFragment`<span class="toggle-label${0}" aria-hidden="true"${2}>${"t1"}</span>`;
-const stc0$a = {
+const $fragment1$10 = parseFragment`<button class="track lg-focus${0}" type="button" role="switch"${"a0:aria-checked"}${"a0:aria-label"}${"a0:disabled"}${2}><span class="lg thumb${0}"${2}><span class="lg-blur${0}"${2}></span><span class="lg-refract${0}"${2}></span><span class="lg-tint${0}"${2}></span><span class="lg-rim${0}"${2}></span></span></button>`;
+const $fragment2$Y = parseFragment`<span class="toggle-label${0}" aria-hidden="true"${2}>${"t1"}</span>`;
+const stc0$$ = {
   classMap: {
     "lg-defs": true
   },
@@ -8368,13 +8510,13 @@ const stc0$a = {
   },
   key: 6
 };
-function tmpl$a($api, $cmp, $slotset, $ctx) {
+function tmpl$13($api, $cmp, $slotset, $ctx) {
   const {ncls: api_normalize_class_name, b: api_bind, sp: api_static_part, st: api_static_fragment, d: api_dynamic_text, fr: api_fragment, h: api_element} = $api;
   const {_m0, _m1} = $ctx;
   return [api_element("label", {
     className: api_normalize_class_name($cmp.rootClass),
     key: 0
-  }, [api_static_fragment($fragment1$9, 2, [api_static_part(0, {
+  }, [api_static_fragment($fragment1$10, 2, [api_static_part(0, {
     on: _m1 || ($ctx._m1 = {
       "click": api_bind($cmp.handleClick)
     }),
@@ -8383,16 +8525,16 @@ function tmpl$a($api, $cmp, $slotset, $ctx) {
       "aria-label": $cmp.label,
       "disabled": $cmp.disabled ? "" : null
     }
-  }, null)]), $cmp.label ? api_fragment(3, [api_static_fragment($fragment2$8, 5, [api_static_part(1, null, api_dynamic_text($cmp.label))])], 0) : null]), api_element("div", stc0$a)];
+  }, null)]), $cmp.label ? api_fragment(3, [api_static_fragment($fragment2$Y, 5, [api_static_part(1, null, api_dynamic_text($cmp.label))])], 0) : null]), api_element("div", stc0$$)];
   /*LWC compiler v9.7.2*/
 }
-var _tmpl$a = registerTemplate(tmpl$a);
-tmpl$a.stylesheets = [];
-tmpl$a.stylesheetToken = "lwc-73s6gktfdvb";
-if (_implicitStylesheets$9) {
-  tmpl$a.stylesheets.push.apply(tmpl$a.stylesheets, _implicitStylesheets$9);
+var _tmpl$13 = registerTemplate(tmpl$13);
+tmpl$13.stylesheets = [];
+tmpl$13.stylesheetToken = "lwc-73s6gktfdvb";
+if (_implicitStylesheets$12) {
+  tmpl$13.stylesheets.push.apply(tmpl$13.stylesheets, _implicitStylesheets$12);
 }
-freezeTemplate(tmpl$a);
+freezeTemplate(tmpl$13);
 
 /** Glass switch. Fires `change` with detail { checked }. */
 class SilicaToggle extends SilicaSurface(LightningElement) {
@@ -8454,45 +8596,45 @@ registerDecorators(SilicaToggle, {
   },
   fields: ["_checked"]
 });
-const __lwc_component_class_internal$a = registerComponent(SilicaToggle, {
-  tmpl: _tmpl$a,
+const __lwc_component_class_internal$13 = registerComponent(SilicaToggle, {
+  tmpl: _tmpl$13,
   sel: "c-silica-toggle",
   apiVersion: 66
 });
 
-function stylesheet$8(token, useActualHostSelector, useNativeDirPseudoclass) {
+function stylesheet$12(token, useActualHostSelector, useNativeDirPseudoclass) {
   var shadowSelector = token ? ("[" + token + "]") : "";
   var hostSelector = token ? ("[" + token + "-host]") : "";
   return ((useActualHostSelector ? ":host {" : hostSelector + " {")) + "display: block;}.in" + shadowSelector + " {display: flex;flex-direction: column;gap: 6px;font-family: var(\n --silica-font,\n -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', Roboto, 'Helvetica Neue', Arial, sans-serif\n );color: var(--silica-text, #0b0b0f);}.in--dark" + shadowSelector + " {color: var(--silica-text, #ffffff);}.in-label" + shadowSelector + " {font-size: 13px;font-weight: 600;letter-spacing: -0.005em;}.in-req" + shadowSelector + " {color: var(--silica-error, #ff3b30);}.lg.in-field" + shadowSelector + " {--_lg-radius: var(--silica-field-radius, 14px);--_lg-tint: var(--silica-field-tint, rgba(255, 255, 255, 0.3));--_lg-shadow: 0 1px 2px rgba(15, 23, 42, 0.05), 0 4px 14px -6px rgba(15, 23, 42, 0.2);--silica-bezel: 10px;--silica-refraction: 18;display: block;cursor: text;transition: box-shadow 0.2s ease;}.lg.lg--dark.in-field" + shadowSelector + " {--_lg-tint: var(--silica-field-tint, rgba(0, 0, 0, 0.18));}.lg.in-field:focus-within" + shadowSelector + " {--_lg-tint: var(--silica-field-tint-focus, rgba(255, 255, 255, 0.5));box-shadow:\n 0 0 0 3px color-mix(in srgb, var(--silica-accent, #0a84ff) 35%, transparent),\n 0 4px 14px -6px rgba(15, 23, 42, 0.2);}.lg.lg--dark.in-field:focus-within" + shadowSelector + " {--_lg-tint: var(--silica-field-tint-focus, rgba(0, 0, 0, 0.28));}.in--invalid" + shadowSelector + " .lg.in-field" + shadowSelector + " {box-shadow:\n 0 0 0 2px color-mix(in srgb, var(--silica-error, #ff3b30) 70%, transparent),\n 0 4px 14px -6px rgba(15, 23, 42, 0.2);}.in-content" + shadowSelector + " {display: flex;align-items: center;gap: 8px;padding: 0 14px;}.in-field--area" + shadowSelector + " .in-content" + shadowSelector + " {align-items: flex-start;}.in-icon" + shadowSelector + " {flex: none;opacity: 0.55;}.in-control" + shadowSelector + " {flex: 1;min-width: 0;border: 0;outline: 0;background: transparent;color: inherit;font: inherit;font-size: 15px;padding: 11px 0;-webkit-appearance: none;appearance: none;}.in-control" + shadowSelector + "::placeholder {color: currentColor;opacity: 0.45;}.in-control" + shadowSelector + "::-webkit-search-cancel-button {-webkit-appearance: none;}.in-area" + shadowSelector + " {resize: vertical;min-height: 64px;line-height: 1.45;}.in-msg" + shadowSelector + " {font-size: 12px;opacity: 0.7;min-height: 0;}.in-msg--empty" + shadowSelector + " {display: none;}.in-msg--error" + shadowSelector + " {opacity: 1;color: var(--silica-error, #d70015);font-weight: 500;}.in--dark" + shadowSelector + " .in-msg--error" + shadowSelector + " {color: var(--silica-error, #ff6961);}.in--disabled" + shadowSelector + " {opacity: 0.55;}.in--disabled" + shadowSelector + " .lg.in-field" + shadowSelector + " {cursor: not-allowed;}@media (pointer: coarse) {.in-control" + shadowSelector + " {font-size: 16px;}.in-control:not(.in-area)" + shadowSelector + " {min-height: 44px;}}";
   /*LWC compiler v9.7.2*/
 }
-var _implicitStylesheets$8 = [stylesheet0, stylesheet$8];
+var _implicitStylesheets$11 = [stylesheet0$1, stylesheet$12];
 
-const $fragment1$8 = parseFragment`<span class="in-req${0}" aria-hidden="true"${2}> *</span>`;
-const $fragment2$7 = parseFragment`<span class="lg-blur${0}"${2}></span>`;
-const $fragment3$6 = parseFragment`<span class="lg-refract${0}"${2}></span>`;
-const $fragment4$5 = parseFragment`<span class="lg-tint${0}"${2}></span>`;
-const $fragment5$4 = parseFragment`<span class="lg-rim${0}"${2}></span>`;
-const $fragment6$4 = parseFragment`<svg class="in-icon${0}" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"${2}><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2.2"${3}/><path d="M20 20l-4.2-4.2" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"${3}/></svg>`;
-const $fragment7$4 = parseFragment`<textarea class="in-control in-area${0}"${"a0:name"}${"a0:value"}${"a0:placeholder"}${"a0:rows"}${"a0:required"}${"a0:disabled"}${"a0:readonly"}${"a0:maxlength"}${"a0:aria-invalid"}${"a0:aria-describedby"}${2}></textarea>`;
-const $fragment8$4 = parseFragment`<span${"a0:id"}${"c0"}${2}>${"t1"}</span>`;
-const stc0$9 = {
+const $fragment1$$ = parseFragment`<span class="in-req${0}" aria-hidden="true"${2}> *</span>`;
+const $fragment2$X = parseFragment`<span class="lg-blur${0}"${2}></span>`;
+const $fragment3$U = parseFragment`<span class="lg-refract${0}"${2}></span>`;
+const $fragment4$R = parseFragment`<span class="lg-tint${0}"${2}></span>`;
+const $fragment5$F = parseFragment`<span class="lg-rim${0}"${2}></span>`;
+const $fragment6$t = parseFragment`<svg class="in-icon${0}" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"${2}><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2.2"${3}/><path d="M20 20l-4.2-4.2" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"${3}/></svg>`;
+const $fragment7$j = parseFragment`<textarea class="in-control in-area${0}"${"a0:name"}${"a0:value"}${"a0:placeholder"}${"a0:rows"}${"a0:required"}${"a0:disabled"}${"a0:readonly"}${"a0:maxlength"}${"a0:aria-invalid"}${"a0:aria-describedby"}${2}></textarea>`;
+const $fragment8$f = parseFragment`<span${"a0:id"}${"c0"}${2}>${"t1"}</span>`;
+const stc0$_ = {
   classMap: {
     "in-label": true
   },
   key: 2
 };
-const stc1$8 = {
+const stc1$P = {
   classMap: {
     "lg-content": true,
     "in-content": true
   },
   key: 15
 };
-const stc2$5 = {
+const stc2$E = {
   "in-control": true
 };
-const stc3$4 = {
+const stc3$s = {
   classMap: {
     "lg-defs": true
   },
@@ -8503,16 +8645,16 @@ const stc3$4 = {
   },
   key: 25
 };
-function tmpl$9($api, $cmp, $slotset, $ctx) {
+function tmpl$12($api, $cmp, $slotset, $ctx) {
   const {ncls: api_normalize_class_name, d: api_dynamic_text, t: api_text, st: api_static_fragment, fr: api_fragment, h: api_element, gid: api_scoped_id, b: api_bind, sp: api_static_part} = $api;
   const {_m0, _m1, _m2} = $ctx;
   return [api_element("label", {
     className: api_normalize_class_name($cmp.rootClass),
     key: 0
-  }, [$cmp.label ? api_fragment(1, [api_element("span", stc0$9, [api_text(api_dynamic_text($cmp.label)), $cmp.required ? api_fragment(3, [api_static_fragment($fragment1$8, 5)], 0) : null])], 0) : null, api_element("span", {
+  }, [$cmp.label ? api_fragment(1, [api_element("span", stc0$_, [api_text(api_dynamic_text($cmp.label)), $cmp.required ? api_fragment(3, [api_static_fragment($fragment1$$, 5)], 0) : null])], 0) : null, api_element("span", {
     className: api_normalize_class_name($cmp.fieldClass),
     key: 6
-  }, [api_static_fragment($fragment2$7, 8), api_static_fragment($fragment3$6, 10), api_static_fragment($fragment4$5, 12), api_static_fragment($fragment5$4, 14), api_element("span", stc1$8, [$cmp.isSearch ? api_fragment(16, [api_static_fragment($fragment6$4, 18)], 0) : null, $cmp.isTextarea ? api_fragment(19, [api_static_fragment($fragment7$4, 21, [api_static_part(0, {
+  }, [api_static_fragment($fragment2$X, 8), api_static_fragment($fragment3$U, 10), api_static_fragment($fragment4$R, 12), api_static_fragment($fragment5$F, 14), api_element("span", stc1$P, [$cmp.isSearch ? api_fragment(16, [api_static_fragment($fragment6$t, 18)], 0) : null, $cmp.isTextarea ? api_fragment(19, [api_static_fragment($fragment7$j, 21, [api_static_part(0, {
     on: _m1 || ($ctx._m1 = {
       "input": api_bind($cmp.handleInput),
       "blur": api_bind($cmp.handleBlur)
@@ -8530,7 +8672,7 @@ function tmpl$9($api, $cmp, $slotset, $ctx) {
       "aria-describedby": api_scoped_id("in-msg")
     }
   }, null)])], 0) : api_fragment(19, [api_element("input", {
-    classMap: stc2$5,
+    classMap: stc2$E,
     attrs: {
       "type": $cmp.inputType,
       "name": $cmp.name,
@@ -8555,21 +8697,21 @@ function tmpl$9($api, $cmp, $slotset, $ctx) {
       "input": api_bind($cmp.handleInput),
       "blur": api_bind($cmp.handleBlur)
     })
-  })], 0)])]), api_static_fragment($fragment8$4, 24, [api_static_part(0, {
+  })], 0)])]), api_static_fragment($fragment8$f, 24, [api_static_part(0, {
     className: api_normalize_class_name($cmp.messageClass),
     attrs: {
       "id": api_scoped_id("in-msg")
     }
-  }, null), api_static_part(1, null, api_dynamic_text($cmp.message))])]), api_element("div", stc3$4)];
+  }, null), api_static_part(1, null, api_dynamic_text($cmp.message))])]), api_element("div", stc3$s)];
   /*LWC compiler v9.7.2*/
 }
-var _tmpl$9 = registerTemplate(tmpl$9);
-tmpl$9.stylesheets = [];
-tmpl$9.stylesheetToken = "lwc-6urop0flne5";
-if (_implicitStylesheets$8) {
-  tmpl$9.stylesheets.push.apply(tmpl$9.stylesheets, _implicitStylesheets$8);
+var _tmpl$12 = registerTemplate(tmpl$12);
+tmpl$12.stylesheets = [];
+tmpl$12.stylesheetToken = "lwc-6urop0flne5";
+if (_implicitStylesheets$11) {
+  tmpl$12.stylesheets.push.apply(tmpl$12.stylesheets, _implicitStylesheets$11);
 }
-freezeTemplate(tmpl$9);
+freezeTemplate(tmpl$12);
 
 const TYPES = new Set(['text', 'email', 'password', 'number', 'search', 'tel', 'url', 'date', 'time', 'textarea']);
 
@@ -8754,40 +8896,40 @@ registerDecorators(SilicaInput, {
   publicMethods: ["setCustomValidity", "checkValidity", "reportValidity", "focus"],
   fields: ["_value", "_error", "_customError"]
 });
-const __lwc_component_class_internal$9 = registerComponent(SilicaInput, {
-  tmpl: _tmpl$9,
+const __lwc_component_class_internal$12 = registerComponent(SilicaInput, {
+  tmpl: _tmpl$12,
   sel: "c-silica-input",
   apiVersion: 66
 });
 
-function stylesheet$7(token, useActualHostSelector, useNativeDirPseudoclass) {
+function stylesheet$11(token, useActualHostSelector, useNativeDirPseudoclass) {
   var shadowSelector = token ? ("[" + token + "]") : "";
   var hostSelector = token ? ("[" + token + "-host]") : "";
   return ((useActualHostSelector ? ":host {" : hostSelector + " {")) + "display: block;--_sl-thumb-w: 38px;--_sl-thumb-h: 26px;}.sl" + shadowSelector + " {font-family: var(\n --silica-font,\n -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', Roboto, 'Helvetica Neue', Arial, sans-serif\n );color: var(--silica-text, #0b0b0f);}.sl--dark" + shadowSelector + " {color: var(--silica-text, #ffffff);}.sl-head" + shadowSelector + " {display: flex;justify-content: space-between;align-items: baseline;margin-bottom: 6px;font-size: 14px;}.sl-label" + shadowSelector + " {font-weight: 600;}.sl-value" + shadowSelector + " {font-variant-numeric: tabular-nums;opacity: 0.75;}.sl-body" + shadowSelector + " {position: relative;height: 30px;}.sl-track" + shadowSelector + " {position: absolute;left: 0;right: 0;top: 50%;height: 6px;transform: translateY(-50%);border-radius: 999px;background: var(--silica-control-track, rgba(120, 120, 128, 0.26));box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.1);overflow: hidden;}.sl--dark" + shadowSelector + " .sl-track" + shadowSelector + " {background: var(--silica-control-track, rgba(120, 120, 128, 0.45));}.sl-fill" + shadowSelector + " {height: 100%;width: calc(var(--_p) * (100% - var(--_sl-thumb-w)) + var(--_sl-thumb-w) / 2);background: var(--silica-accent, #0a84ff);border-radius: inherit;}.sl-input" + shadowSelector + " {position: absolute;inset: 0;width: 100%;height: 100%;margin: 0;opacity: 0;cursor: pointer;-webkit-appearance: none;appearance: none;background: transparent;}.sl-input" + shadowSelector + "::-webkit-slider-thumb {-webkit-appearance: none;width: var(--_sl-thumb-w);height: var(--_sl-thumb-h);}.sl-input" + shadowSelector + "::-moz-range-thumb {width: var(--_sl-thumb-w);height: var(--_sl-thumb-h);border: 0;}.sl-input:disabled" + shadowSelector + " {cursor: not-allowed;}.lg.sl-thumb" + shadowSelector + " {--_lg-radius: 999px;--_lg-tint: var(--silica-knob-tint, rgba(255, 255, 255, 0.78));--_lg-shadow: 0 2px 8px rgba(0, 0, 0, 0.2), 0 0 0 0.5px rgba(0, 0, 0, 0.05);--silica-bezel: 9px;--silica-refraction: 16;position: absolute;top: 50%;left: calc(var(--_p) * (100% - var(--_sl-thumb-w)));width: var(--_sl-thumb-w);height: var(--_sl-thumb-h);margin-top: calc(var(--_sl-thumb-h) / -2);pointer-events: none;transition:\n transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1),\n box-shadow 0.2s ease;}.sl-input:active" + shadowSelector + " ~ .lg.sl-thumb" + shadowSelector + " {--_lg-tint: rgba(255, 255, 255, 0.1);--_lg-blur: 0px;transform: scale(1.18);}.sl-input:focus-visible" + shadowSelector + " ~ .lg.sl-thumb" + shadowSelector + " {outline: 2px solid var(--silica-accent, #0a84ff);outline-offset: 3px;}.sl--disabled" + shadowSelector + " {opacity: 0.5;}@media (prefers-reduced-motion: reduce) {.lg.sl-thumb" + shadowSelector + " {transition: none;}}@media (pointer: coarse) {.sl-body" + shadowSelector + " {height: 44px;}}";
   /*LWC compiler v9.7.2*/
 }
-var _implicitStylesheets$7 = [stylesheet0, stylesheet$7];
+var _implicitStylesheets$10 = [stylesheet0$1, stylesheet$11];
 
-const $fragment1$7 = parseFragment`<span class="sl-label${0}"${2}>${"t1"}</span>`;
-const $fragment2$6 = parseFragment`<span class="sl-value${0}"${2}>${"t1"}</span>`;
-const $fragment3$5 = parseFragment`<div class="sl-track${0}" aria-hidden="true"${2}><div class="sl-fill${0}"${2}></div></div>`;
-const $fragment4$4 = parseFragment`<span class="lg sl-thumb${0}" aria-hidden="true"${2}><span class="lg-blur${0}"${2}></span><span class="lg-refract${0}"${2}></span><span class="lg-tint${0}"${2}></span><span class="lg-rim${0}"${2}></span></span>`;
-const stc0$8 = {
+const $fragment1$_ = parseFragment`<span class="sl-label${0}"${2}>${"t1"}</span>`;
+const $fragment2$W = parseFragment`<span class="sl-value${0}"${2}>${"t1"}</span>`;
+const $fragment3$T = parseFragment`<div class="sl-track${0}" aria-hidden="true"${2}><div class="sl-fill${0}"${2}></div></div>`;
+const $fragment4$Q = parseFragment`<span class="lg sl-thumb${0}" aria-hidden="true"${2}><span class="lg-blur${0}"${2}></span><span class="lg-refract${0}"${2}></span><span class="lg-tint${0}"${2}></span><span class="lg-rim${0}"${2}></span></span>`;
+const stc0$Z = {
   classMap: {
     "sl-head": true
   },
   key: 2
 };
-const stc1$7 = {
+const stc1$O = {
   classMap: {
     "sl-body": true
   },
   key: 8
 };
-const stc2$4 = {
+const stc2$D = {
   "sl-input": true
 };
-const stc3$3 = {
+const stc3$r = {
   classMap: {
     "lg-defs": true
   },
@@ -8798,15 +8940,15 @@ const stc3$3 = {
   },
   key: 14
 };
-function tmpl$8($api, $cmp, $slotset, $ctx) {
+function tmpl$11($api, $cmp, $slotset, $ctx) {
   const {ncls: api_normalize_class_name, d: api_dynamic_text, sp: api_static_part, st: api_static_fragment, fr: api_fragment, h: api_element, b: api_bind} = $api;
   const {_m0} = $ctx;
   return [api_element("div", {
     className: api_normalize_class_name($cmp.rootClass),
     style: $cmp.rootStyle,
     key: 0
-  }, [$cmp.hasHeader ? api_fragment(1, [api_element("div", stc0$8, [api_static_fragment($fragment1$7, 4, [api_static_part(1, null, api_dynamic_text($cmp.label))]), $cmp.showValue ? api_fragment(5, [api_static_fragment($fragment2$6, 7, [api_static_part(1, null, api_dynamic_text($cmp.displayValue))])], 0) : null])], 0) : null, api_element("div", stc1$7, [api_static_fragment($fragment3$5, 10), api_element("input", {
-    classMap: stc2$4,
+  }, [$cmp.hasHeader ? api_fragment(1, [api_element("div", stc0$Z, [api_static_fragment($fragment1$_, 4, [api_static_part(1, null, api_dynamic_text($cmp.label))]), $cmp.showValue ? api_fragment(5, [api_static_fragment($fragment2$W, 7, [api_static_part(1, null, api_dynamic_text($cmp.displayValue))])], 0) : null])], 0) : null, api_element("div", stc1$O, [api_static_fragment($fragment3$T, 10), api_element("input", {
+    classMap: stc2$D,
     attrs: {
       "type": "range",
       "min": $cmp.min,
@@ -8823,16 +8965,16 @@ function tmpl$8($api, $cmp, $slotset, $ctx) {
     on: _m0 || ($ctx._m0 = {
       "input": api_bind($cmp.handleInput)
     })
-  }), api_static_fragment($fragment4$4, 13)])]), api_element("div", stc3$3)];
+  }), api_static_fragment($fragment4$Q, 13)])]), api_element("div", stc3$r)];
   /*LWC compiler v9.7.2*/
 }
-var _tmpl$8 = registerTemplate(tmpl$8);
-tmpl$8.stylesheets = [];
-tmpl$8.stylesheetToken = "lwc-44suj7dpu6e";
-if (_implicitStylesheets$7) {
-  tmpl$8.stylesheets.push.apply(tmpl$8.stylesheets, _implicitStylesheets$7);
+var _tmpl$11 = registerTemplate(tmpl$11);
+tmpl$11.stylesheets = [];
+tmpl$11.stylesheetToken = "lwc-44suj7dpu6e";
+if (_implicitStylesheets$10) {
+  tmpl$11.stylesheets.push.apply(tmpl$11.stylesheets, _implicitStylesheets$10);
 }
-freezeTemplate(tmpl$8);
+freezeTemplate(tmpl$11);
 
 /**
  * Range slider with a glass capsule thumb that turns into a clear lens while dragged.
@@ -8929,44 +9071,44 @@ registerDecorators(SilicaSlider, {
   },
   fields: ["_value"]
 });
-const __lwc_component_class_internal$8 = registerComponent(SilicaSlider, {
-  tmpl: _tmpl$8,
+const __lwc_component_class_internal$11 = registerComponent(SilicaSlider, {
+  tmpl: _tmpl$11,
   sel: "c-silica-slider",
   apiVersion: 66
 });
 
-function stylesheet$6(token, useActualHostSelector, useNativeDirPseudoclass) {
+function stylesheet$10(token, useActualHostSelector, useNativeDirPseudoclass) {
   var shadowSelector = token ? ("[" + token + "]") : "";
   var hostSelector = token ? ("[" + token + "-host]") : "";
-  return ((useActualHostSelector ? ":host {" : hostSelector + " {")) + "display: block;}.rg" + shadowSelector + " {border: 0;margin: 0;padding: 0;min-width: 0;font-family: var(\n --silica-font,\n -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', Roboto, 'Helvetica Neue', Arial, sans-serif\n );color: var(--silica-text, #0b0b0f);}.rg--dark" + shadowSelector + " {color: var(--silica-text, #ffffff);}.rg-legend" + shadowSelector + " {padding: 0;margin-bottom: 10px;font-size: 13px;font-weight: 600;}.rg-options" + shadowSelector + " {display: flex;gap: 12px;}.rg--vertical" + shadowSelector + " .rg-options" + shadowSelector + " {flex-direction: column;}.rg--horizontal" + shadowSelector + " .rg-options" + shadowSelector + " {flex-wrap: wrap;gap: 18px;}.rg-option" + shadowSelector + " {position: relative;display: inline-flex;align-items: center;gap: 10px;font-size: 15px;cursor: pointer;-webkit-tap-highlight-color: transparent;}.rg-native" + shadowSelector + " {position: absolute;width: 1px;height: 1px;margin: 0;opacity: 0;pointer-events: none;}.rg-dot" + shadowSelector + " {flex: none;width: 22px;height: 22px;border-radius: 50%;display: grid;place-items: center;background: var(--silica-control-fill, rgba(255, 255, 255, 0.5));border: 1px solid var(--silica-control-border, rgba(255, 255, 255, 0.8));box-shadow:\n inset 0 1px 1px rgba(255, 255, 255, 0.7),\n inset 0 -1px 2px rgba(0, 0, 0, 0.06),\n 0 1px 3px rgba(15, 23, 42, 0.15);transition:\n background 0.2s ease,\n transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);}.rg--dark" + shadowSelector + " .rg-dot" + shadowSelector + " {background: var(--silica-control-fill, rgba(255, 255, 255, 0.12));border-color: var(--silica-control-border, rgba(255, 255, 255, 0.3));}.rg-option:active" + shadowSelector + " .rg-dot" + shadowSelector + " {transform: scale(0.88);}.rg-core" + shadowSelector + " {width: 8px;height: 8px;border-radius: 50%;background: var(--silica-on-accent, #ffffff);box-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);transform: scale(0);transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);}.rg-option--on" + shadowSelector + " .rg-dot" + shadowSelector + " {background: var(--silica-accent, #0a84ff);border-color: color-mix(in srgb, var(--silica-accent, #0a84ff) 70%, #ffffff);}.rg-option--on" + shadowSelector + " .rg-core" + shadowSelector + " {transform: scale(1);}.rg-native:focus-visible" + shadowSelector + " + .rg-dot" + shadowSelector + " {outline: 2px solid var(--silica-accent, #0a84ff);outline-offset: 2px;}.rg-option--disabled" + shadowSelector + " {cursor: not-allowed;opacity: 0.5;}@media (prefers-reduced-motion: reduce) {.rg-dot" + shadowSelector + ", .rg-core" + shadowSelector + " {transition: none;}}@media (forced-colors: active) {.rg-dot" + shadowSelector + " {border: 2px solid CanvasText;background: Canvas;}.rg-option--on" + shadowSelector + " .rg-core" + shadowSelector + " {background: Highlight;}}@media (pointer: coarse) {.rg-option" + shadowSelector + " {min-height: 44px;}.rg-options" + shadowSelector + " {gap: 4px 16px;}}";
+  return ((useActualHostSelector ? ":host {" : hostSelector + " {")) + "display: block;}.rg" + shadowSelector + " {border: 0;margin: 0;padding: 0;min-width: 0;font-family: var(\n --silica-font,\n -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', Roboto, 'Helvetica Neue', Arial, sans-serif\n );color: var(--silica-text, #0b0b0f);}.rg--dark" + shadowSelector + " {color: var(--silica-text, #ffffff);}.rg-legend" + shadowSelector + " {padding: 0;margin-bottom: 10px;font-size: 13px;font-weight: 600;}.rg-options" + shadowSelector + " {display: flex;gap: 12px;}.rg--vertical" + shadowSelector + " .rg-options" + shadowSelector + " {flex-direction: column;}.rg--horizontal" + shadowSelector + " .rg-options" + shadowSelector + " {flex-wrap: wrap;gap: 18px;}.rg-option" + shadowSelector + " {position: relative;display: inline-flex;align-items: center;gap: 10px;font-size: 15px;cursor: pointer;-webkit-tap-highlight-color: transparent;}.rg-native" + shadowSelector + " {position: absolute;width: 1px;height: 1px;margin: 0;opacity: 0;pointer-events: none;}.rg-dot" + shadowSelector + " {flex: none;width: 22px;height: 22px;border-radius: 50%;display: grid;place-items: center;background: var(--silica-control-fill, rgba(255, 255, 255, 0.5));border: 1px solid var(--silica-control-border, rgba(15, 23, 42, 0.42));box-shadow:\n inset 0 1px 1px rgba(255, 255, 255, 0.7),\n inset 0 -1px 2px rgba(0, 0, 0, 0.06),\n 0 1px 3px rgba(15, 23, 42, 0.15);transition:\n background 0.2s ease,\n transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);}.rg--dark" + shadowSelector + " .rg-dot" + shadowSelector + " {background: var(--silica-control-fill, rgba(255, 255, 255, 0.12));border-color: var(--silica-control-border, rgba(255, 255, 255, 0.55));}.rg-option:active" + shadowSelector + " .rg-dot" + shadowSelector + " {transform: scale(0.88);}.rg-core" + shadowSelector + " {width: 8px;height: 8px;border-radius: 50%;background: var(--silica-on-accent, #ffffff);box-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);transform: scale(0);transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);}.rg-option--on" + shadowSelector + " .rg-dot" + shadowSelector + " {background: var(--silica-accent, #0a84ff);border-color: color-mix(in srgb, var(--silica-accent, #0a84ff) 70%, #ffffff);}.rg-option--on" + shadowSelector + " .rg-core" + shadowSelector + " {transform: scale(1);}.rg-native:focus-visible" + shadowSelector + " + .rg-dot" + shadowSelector + " {outline: 2px solid var(--silica-accent, #0a84ff);outline-offset: 2px;}.rg-option--disabled" + shadowSelector + " {cursor: not-allowed;opacity: 0.5;}@media (prefers-reduced-motion: reduce) {.rg-dot" + shadowSelector + ", .rg-core" + shadowSelector + " {transition: none;}}@media (forced-colors: active) {.rg-dot" + shadowSelector + " {border: 2px solid CanvasText;background: Canvas;}.rg-option--on" + shadowSelector + " .rg-core" + shadowSelector + " {background: Highlight;}}@media (pointer: coarse) {.rg-option" + shadowSelector + " {min-height: 44px;}.rg-options" + shadowSelector + " {gap: 4px 16px;}}";
   /*LWC compiler v9.7.2*/
 }
-var _implicitStylesheets$6 = [stylesheet$6];
+var _implicitStylesheets$$ = [stylesheet$10];
 
-const $fragment1$6 = parseFragment`<legend class="rg-legend${0}"${2}>${"t1"}</legend>`;
-const $fragment2$5 = parseFragment`<span class="rg-dot${0}" aria-hidden="true"${2}><span class="rg-core${0}"${2}></span></span>`;
-const $fragment3$4 = parseFragment`<span class="rg-text${0}"${2}>${"t1"}</span>`;
-const stc0$7 = {
+const $fragment1$Z = parseFragment`<legend class="rg-legend${0}"${2}>${"t1"}</legend>`;
+const $fragment2$V = parseFragment`<span class="rg-dot${0}" aria-hidden="true"${2}><span class="rg-core${0}"${2}></span></span>`;
+const $fragment3$S = parseFragment`<span class="rg-text${0}"${2}>${"t1"}</span>`;
+const stc0$Y = {
   classMap: {
     "rg-options": true
   },
   key: 4
 };
-const stc1$6 = {
+const stc1$N = {
   "rg-native": true
 };
-function tmpl$7($api, $cmp, $slotset, $ctx) {
+function tmpl$10($api, $cmp, $slotset, $ctx) {
   const {ncls: api_normalize_class_name, d: api_dynamic_text, sp: api_static_part, st: api_static_fragment, fr: api_fragment, k: api_key, b: api_bind, h: api_element, i: api_iterator} = $api;
   const {_m0} = $ctx;
   return [api_element("fieldset", {
     className: api_normalize_class_name($cmp.rootClass),
     key: 0
-  }, [$cmp.label ? api_fragment(1, [api_static_fragment($fragment1$6, 3, [api_static_part(1, null, api_dynamic_text($cmp.label))])], 0) : null, api_element("div", stc0$7, api_iterator($cmp.items, function (o) {
+  }, [$cmp.label ? api_fragment(1, [api_static_fragment($fragment1$Z, 3, [api_static_part(1, null, api_dynamic_text($cmp.label))])], 0) : null, api_element("div", stc0$Y, api_iterator($cmp.items, function (o) {
     return api_element("label", {
       className: api_normalize_class_name(o.className),
       key: api_key(5, o.value)
     }, [api_element("input", {
-      classMap: stc1$6,
+      classMap: stc1$N,
       attrs: {
         "type": "radio",
         "name": $cmp.groupName,
@@ -8980,17 +9122,17 @@ function tmpl$7($api, $cmp, $slotset, $ctx) {
       on: _m0 || ($ctx._m0 = {
         "change": api_bind($cmp.handleChange)
       })
-    }), api_static_fragment($fragment2$5, 8), api_static_fragment($fragment3$4, 10, [api_static_part(1, null, api_dynamic_text(o.label))])]);
+    }), api_static_fragment($fragment2$V, 8), api_static_fragment($fragment3$S, 10, [api_static_part(1, null, api_dynamic_text(o.label))])]);
   }))])];
   /*LWC compiler v9.7.2*/
 }
-var _tmpl$7 = registerTemplate(tmpl$7);
-tmpl$7.stylesheets = [];
-tmpl$7.stylesheetToken = "lwc-3r9hcg43sd5";
-if (_implicitStylesheets$6) {
-  tmpl$7.stylesheets.push.apply(tmpl$7.stylesheets, _implicitStylesheets$6);
+var _tmpl$10 = registerTemplate(tmpl$10);
+tmpl$10.stylesheets = [];
+tmpl$10.stylesheetToken = "lwc-3r9hcg43sd5";
+if (_implicitStylesheets$$) {
+  tmpl$10.stylesheets.push.apply(tmpl$10.stylesheets, _implicitStylesheets$$);
 }
-freezeTemplate(tmpl$7);
+freezeTemplate(tmpl$10);
 
 /**
  * Glass-styled radio buttons built on native radios (arrow keys work as normal).
@@ -9084,33 +9226,33 @@ registerDecorators(SilicaRadioGroup, {
   publicMethods: ["focus"],
   fields: ["_options", "_value", "groupName"]
 });
-const __lwc_component_class_internal$7 = registerComponent(SilicaRadioGroup, {
-  tmpl: _tmpl$7,
+const __lwc_component_class_internal$10 = registerComponent(SilicaRadioGroup, {
+  tmpl: _tmpl$10,
   sel: "c-silica-radio-group",
   apiVersion: 66
 });
 
-function stylesheet$5(token, useActualHostSelector, useNativeDirPseudoclass) {
+function stylesheet$$(token, useActualHostSelector, useNativeDirPseudoclass) {
   var shadowSelector = token ? ("[" + token + "]") : "";
   var hostSelector = token ? ("[" + token + "-host]") : "";
-  return ((useActualHostSelector ? ":host {" : hostSelector + " {")) + "display: inline-block;vertical-align: middle;}.cb" + shadowSelector + " {position: relative;display: inline-flex;align-items: center;gap: 10px;cursor: pointer;font-family: var(\n --silica-font,\n -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', Roboto, 'Helvetica Neue', Arial, sans-serif\n );font-size: 15px;color: var(--silica-text, #0b0b0f);-webkit-tap-highlight-color: transparent;}.cb--dark" + shadowSelector + " {color: var(--silica-text, #ffffff);}.cb-native" + shadowSelector + " {position: absolute;width: 1px;height: 1px;margin: 0;opacity: 0;pointer-events: none;}.cb-box" + shadowSelector + " {position: relative;flex: none;width: 22px;height: 22px;border-radius: 7px;display: grid;place-items: center;color: var(--silica-on-accent, #ffffff);background: var(--silica-control-fill, rgba(255, 255, 255, 0.5));border: 1px solid var(--silica-control-border, rgba(255, 255, 255, 0.8));box-shadow:\n inset 0 1px 1px rgba(255, 255, 255, 0.7),\n inset 0 -1px 2px rgba(0, 0, 0, 0.06),\n 0 1px 3px rgba(15, 23, 42, 0.15);transition:\n background 0.2s ease,\n border-color 0.2s ease,\n transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);}.cb--dark" + shadowSelector + " .cb-box" + shadowSelector + " {background: var(--silica-control-fill, rgba(255, 255, 255, 0.12));border-color: var(--silica-control-border, rgba(255, 255, 255, 0.3));}.cb:active" + shadowSelector + " .cb-box" + shadowSelector + " {transform: scale(0.88);}.cb--on" + shadowSelector + " .cb-box" + shadowSelector + ",.cb--mixed" + shadowSelector + " .cb-box" + shadowSelector + " {background: var(--silica-accent, #0a84ff);border-color: color-mix(in srgb, var(--silica-accent, #0a84ff) 70%, #ffffff);}.cb-check" + shadowSelector + " {stroke-dasharray: 24;stroke-dashoffset: 24;transition: stroke-dashoffset 0.25s ease 0.05s;}.cb--on" + shadowSelector + " .cb-check" + shadowSelector + " {stroke-dashoffset: 0;}.cb-dash" + shadowSelector + " {position: absolute;width: 10px;height: 3px;border-radius: 2px;background: currentColor;transform: scaleX(0);transition: transform 0.2s ease;}.cb--mixed" + shadowSelector + " .cb-dash" + shadowSelector + " {transform: scaleX(1);}.cb-native:focus-visible" + shadowSelector + " + .cb-box" + shadowSelector + " {outline: 2px solid var(--silica-accent, #0a84ff);outline-offset: 2px;}.cb--disabled" + shadowSelector + " {cursor: not-allowed;opacity: 0.5;}@media (prefers-reduced-motion: reduce) {.cb-box" + shadowSelector + ", .cb-check" + shadowSelector + ", .cb-dash" + shadowSelector + " {transition: none;}}@media (forced-colors: active) {.cb-box" + shadowSelector + " {border: 2px solid CanvasText;background: Canvas;}.cb--on" + shadowSelector + " .cb-box" + shadowSelector + ", .cb--mixed" + shadowSelector + " .cb-box" + shadowSelector + " {background: Highlight;}}@media (pointer: coarse) {.cb" + shadowSelector + " {min-height: 44px;}}";
+  return ((useActualHostSelector ? ":host {" : hostSelector + " {")) + "display: inline-block;vertical-align: middle;}.cb" + shadowSelector + " {position: relative;display: inline-flex;align-items: center;gap: 10px;cursor: pointer;font-family: var(\n --silica-font,\n -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', Roboto, 'Helvetica Neue', Arial, sans-serif\n );font-size: 15px;color: var(--silica-text, #0b0b0f);-webkit-tap-highlight-color: transparent;}.cb--dark" + shadowSelector + " {color: var(--silica-text, #ffffff);}.cb-native" + shadowSelector + " {position: absolute;width: 1px;height: 1px;margin: 0;opacity: 0;pointer-events: none;}.cb-box" + shadowSelector + " {position: relative;flex: none;width: 22px;height: 22px;border-radius: 7px;display: grid;place-items: center;color: var(--silica-on-accent, #ffffff);background: var(--silica-control-fill, rgba(255, 255, 255, 0.5));border: 1px solid var(--silica-control-border, rgba(15, 23, 42, 0.42));box-shadow:\n inset 0 1px 1px rgba(255, 255, 255, 0.7),\n inset 0 -1px 2px rgba(0, 0, 0, 0.06),\n 0 1px 3px rgba(15, 23, 42, 0.15);transition:\n background 0.2s ease,\n border-color 0.2s ease,\n transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);}.cb--dark" + shadowSelector + " .cb-box" + shadowSelector + " {background: var(--silica-control-fill, rgba(255, 255, 255, 0.12));border-color: var(--silica-control-border, rgba(255, 255, 255, 0.55));}.cb:active" + shadowSelector + " .cb-box" + shadowSelector + " {transform: scale(0.88);}.cb--on" + shadowSelector + " .cb-box" + shadowSelector + ",.cb--mixed" + shadowSelector + " .cb-box" + shadowSelector + " {background: var(--silica-accent, #0a84ff);border-color: color-mix(in srgb, var(--silica-accent, #0a84ff) 70%, #ffffff);}.cb-check" + shadowSelector + " {stroke-dasharray: 24;stroke-dashoffset: 24;transition: stroke-dashoffset 0.25s ease 0.05s;}.cb--on" + shadowSelector + " .cb-check" + shadowSelector + " {stroke-dashoffset: 0;}.cb-dash" + shadowSelector + " {position: absolute;width: 10px;height: 3px;border-radius: 2px;background: currentColor;transform: scaleX(0);transition: transform 0.2s ease;}.cb--mixed" + shadowSelector + " .cb-dash" + shadowSelector + " {transform: scaleX(1);}.cb-native:focus-visible" + shadowSelector + " + .cb-box" + shadowSelector + " {outline: 2px solid var(--silica-accent, #0a84ff);outline-offset: 2px;}.cb--disabled" + shadowSelector + " {cursor: not-allowed;opacity: 0.5;}@media (prefers-reduced-motion: reduce) {.cb-box" + shadowSelector + ", .cb-check" + shadowSelector + ", .cb-dash" + shadowSelector + " {transition: none;}}@media (forced-colors: active) {.cb-box" + shadowSelector + " {border: 2px solid CanvasText;background: Canvas;}.cb--on" + shadowSelector + " .cb-box" + shadowSelector + ", .cb--mixed" + shadowSelector + " .cb-box" + shadowSelector + " {background: Highlight;}}@media (pointer: coarse) {.cb" + shadowSelector + " {min-height: 44px;}}";
   /*LWC compiler v9.7.2*/
 }
-var _implicitStylesheets$5 = [stylesheet$5];
+var _implicitStylesheets$_ = [stylesheet$$];
 
-const $fragment1$5 = parseFragment`<span class="cb-box${0}" aria-hidden="true"${2}><svg class="cb-check${0}" viewBox="0 0 24 24" width="14" height="14"${2}><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"${3}/></svg><span class="cb-dash${0}"${2}></span></span>`;
-const $fragment2$4 = parseFragment`<span class="cb-text${0}"${2}>${"t1"}</span>`;
-const stc0$6 = {
+const $fragment1$Y = parseFragment`<span class="cb-box${0}" aria-hidden="true"${2}><svg class="cb-check${0}" viewBox="0 0 24 24" width="14" height="14"${2}><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"${3}/></svg><span class="cb-dash${0}"${2}></span></span>`;
+const $fragment2$U = parseFragment`<span class="cb-text${0}"${2}>${"t1"}</span>`;
+const stc0$X = {
   "cb-native": true
 };
-function tmpl$6($api, $cmp, $slotset, $ctx) {
+function tmpl$$($api, $cmp, $slotset, $ctx) {
   const {ncls: api_normalize_class_name, b: api_bind, h: api_element, st: api_static_fragment, d: api_dynamic_text, sp: api_static_part, fr: api_fragment} = $api;
   const {_m0} = $ctx;
   return [api_element("label", {
     className: api_normalize_class_name($cmp.rootClass),
     key: 0
   }, [api_element("input", {
-    classMap: stc0$6,
+    classMap: stc0$X,
     attrs: {
       "type": "checkbox",
       "name": $cmp.name,
@@ -9124,16 +9266,16 @@ function tmpl$6($api, $cmp, $slotset, $ctx) {
     on: _m0 || ($ctx._m0 = {
       "change": api_bind($cmp.handleChange)
     })
-  }), api_static_fragment($fragment1$5, 3), $cmp.showLabel ? api_fragment(4, [api_static_fragment($fragment2$4, 6, [api_static_part(1, null, api_dynamic_text($cmp.label))])], 0) : null])];
+  }), api_static_fragment($fragment1$Y, 3), $cmp.showLabel ? api_fragment(4, [api_static_fragment($fragment2$U, 6, [api_static_part(1, null, api_dynamic_text($cmp.label))])], 0) : null])];
   /*LWC compiler v9.7.2*/
 }
-var _tmpl$6 = registerTemplate(tmpl$6);
-tmpl$6.stylesheets = [];
-tmpl$6.stylesheetToken = "lwc-5smu040gqdh";
-if (_implicitStylesheets$5) {
-  tmpl$6.stylesheets.push.apply(tmpl$6.stylesheets, _implicitStylesheets$5);
+var _tmpl$$ = registerTemplate(tmpl$$);
+tmpl$$.stylesheets = [];
+tmpl$$.stylesheetToken = "lwc-5smu040gqdh";
+if (_implicitStylesheets$_) {
+  tmpl$$.stylesheets.push.apply(tmpl$$.stylesheets, _implicitStylesheets$_);
 }
-freezeTemplate(tmpl$6);
+freezeTemplate(tmpl$$);
 
 /**
  * Glass-styled checkbox. It uses tint, rim and shadow but no backdrop-filter, so
@@ -9227,47 +9369,47 @@ registerDecorators(SilicaCheckbox, {
   publicMethods: ["focus"],
   fields: ["_checked", "_indeterminate"]
 });
-const __lwc_component_class_internal$6 = registerComponent(SilicaCheckbox, {
-  tmpl: _tmpl$6,
+const __lwc_component_class_internal$$ = registerComponent(SilicaCheckbox, {
+  tmpl: _tmpl$$,
   sel: "c-silica-checkbox",
   apiVersion: 66
 });
 
-function stylesheet$4(token, useActualHostSelector, useNativeDirPseudoclass) {
+function stylesheet$_(token, useActualHostSelector, useNativeDirPseudoclass) {
   var shadowSelector = token ? ("[" + token + "]") : "";
   var hostSelector = token ? ("[" + token + "-host]") : "";
   return [((useActualHostSelector ? ":host {" : hostSelector + " {")), "display: block;}.lg.dt", shadowSelector, " {--_lg-radius: var(--silica-radius, 22px);--_dt-line: var(--silica-table-line, rgba(255, 255, 255, 0.45));--_dt-hover: var(--silica-table-hover, rgba(255, 255, 255, 0.22));--_dt-head: var(--silica-table-head, rgba(255, 255, 255, 0.55));--_dt-selected: color-mix(in srgb, var(--silica-accent, #0a84ff) 14%, transparent);--silica-bezel: 20px;--silica-refraction: 36;}.lg.dt--dark", shadowSelector, " {--_dt-line: var(--silica-table-line, rgba(255, 255, 255, 0.1));--_dt-hover: var(--silica-table-hover, rgba(255, 255, 255, 0.06));--_dt-head: var(--silica-table-head, rgba(30, 30, 40, 0.7));--_dt-selected: color-mix(in srgb, var(--silica-accent, #0a84ff) 24%, transparent);}.dt-content", shadowSelector, " {display: flex;flex-direction: column;}.dt-scroll", shadowSelector, " {overflow: auto;}.dt-table", shadowSelector, " {width: 100%;border-collapse: separate;border-spacing: 0;font-size: 14px;}.dt-th", shadowSelector, " {position: sticky;top: 0;z-index: 2;padding: 0 16px;height: 44px;text-align: left;font-size: 12px;font-weight: 700;letter-spacing: 0.04em;text-transform: uppercase;white-space: nowrap;background: var(--_dt-head);border-bottom: 1px solid var(--_dt-line);}.dt-head-label", shadowSelector, " {opacity: 0.7;}.dt-sort", shadowSelector, " {appearance: none;border: 0;background: transparent;color: inherit;font: inherit;letter-spacing: inherit;text-transform: inherit;padding: 6px 0;display: inline-flex;align-items: center;gap: 6px;cursor: pointer;opacity: 0.7;border-radius: 6px;}.dt-sort:hover", shadowSelector, ",.dt-th--sorted", shadowSelector, " .dt-sort", shadowSelector, " {opacity: 1;}.dt-right", shadowSelector, " .dt-sort", shadowSelector, " {flex-direction: row-reverse;}.dt-arrow", shadowSelector, " {display: inline-grid;opacity: 0;transition:\n transform 0.25s ease,\n opacity 0.2s ease;}.dt-sort:hover", shadowSelector, " .dt-arrow", shadowSelector, " {opacity: 0.45;}.dt-arrow--on", shadowSelector, ",.dt-sort:hover", shadowSelector, " .dt-arrow--on", shadowSelector, " {opacity: 1;}.dt-arrow--asc", shadowSelector, " {transform: rotate(180deg);}.dt-td", shadowSelector, " {padding: 0 16px;height: 48px;border-bottom: 1px solid var(--_dt-line);white-space: nowrap;}.dt-row:last-child", shadowSelector, " .dt-td", shadowSelector, " {border-bottom: 0;}.dt-right", shadowSelector, " {text-align: right;}.dt-num", shadowSelector, " {font-variant-numeric: tabular-nums;}.dt-select", shadowSelector, " {width: 22px;padding-right: 4px;}.dt-row", shadowSelector, " {transition: background 0.15s ease;}.dt-row:hover", shadowSelector, " {background: var(--_dt-hover);}.dt-row--selected", shadowSelector, ",.dt-row--selected:hover", shadowSelector, " {background: var(--_dt-selected);}.dt-empty", shadowSelector, " {padding: 40px 16px;text-align: center;opacity: 0.6;}.dt--cards", shadowSelector, " .dt-table", shadowSelector, ",.dt--cards", shadowSelector, " tbody", shadowSelector, " {display: block;}.dt--cards", shadowSelector, " thead", shadowSelector, " {display: none;}.dt-cardbar", shadowSelector, " {display: flex;align-items: center;justify-content: space-between;flex-wrap: wrap;gap: 8px 12px;padding: 10px 16px;background: var(--_dt-head);border-bottom: 1px solid var(--_dt-line);font-size: 14px;}.dt-sortbar", shadowSelector, " {display: flex;align-items: center;gap: 8px;margin-left: auto;min-width: 0;}.dt-sortby", shadowSelector, " {font-size: 13px;opacity: 0.7;white-space: nowrap;}.dt-pick", shadowSelector, " {position: relative;display: inline-flex;align-items: center;min-width: 0;}.dt-pick-select", shadowSelector, " {appearance: none;-webkit-appearance: none;min-width: 0;max-width: 180px;height: 34px;padding: 0 32px 0 14px;border: 0;border-radius: 999px;background: var(--silica-control-track, rgba(120, 120, 128, 0.16));color: inherit;font: inherit;font-size: 14px;font-weight: 600;text-overflow: ellipsis;cursor: pointer;}.dt-pick-select", shadowSelector, " option", shadowSelector, " {color: #111;}.dt-pick-chevron", shadowSelector, " {position: absolute;right: 12px;pointer-events: none;opacity: 0.7;}.dt-dir", shadowSelector, " {appearance: none;border: 0;width: 34px;height: 34px;flex: 0 0 auto;display: inline-grid;place-items: center;border-radius: 999px;background: var(--silica-control-track, rgba(120, 120, 128, 0.16));color: inherit;cursor: pointer;}.dt-dir:disabled", shadowSelector, " {opacity: 0.4;cursor: default;}.dt-dir-arrow", shadowSelector, " {display: inline-grid;transition: transform 0.25s ease;}@media (pointer: coarse) {.dt-pick-select", shadowSelector, " {height: 40px;font-size: 16px;}.dt-dir", shadowSelector, " {width: 40px;height: 40px;}}.dt--cards", shadowSelector, " .dt-row", shadowSelector, " {position: relative;display: grid;grid-template-columns: 1fr;row-gap: 2px;padding: 12px 16px;border-bottom: 1px solid var(--_dt-line);}.dt--cards", shadowSelector, " .dt-row:last-child", shadowSelector, " {border-bottom: 0;}.dt--cards.dt--selectable", shadowSelector, " .dt-row", shadowSelector, " {padding-left: 56px;}.dt--cards", shadowSelector, " .dt-td", shadowSelector, " {display: flex;align-items: center;justify-content: space-between;gap: 12px;height: auto;min-height: 26px;padding: 0;border: 0;white-space: normal;text-align: right;}.dt--cards", shadowSelector, " .dt-td", shadowSelector, "::before {content: attr(data-label);flex: 0 0 auto;font-size: 12px;font-weight: 600;letter-spacing: 0.03em;text-transform: uppercase;opacity: 0.6;text-align: left;}.dt--cards", shadowSelector, " .dt-td--primary", shadowSelector, " {font-size: 15px;font-weight: 600;text-align: left;min-height: 28px;}.dt--cards", shadowSelector, " .dt-td--primary", shadowSelector, "::before {display: none;}.dt--cards", shadowSelector, " td.dt-select", shadowSelector, " {position: absolute;left: 16px;top: 12px;height: 28px;display: flex;align-items: center;width: auto;padding: 0;border: 0;}.dt--cards-wide", shadowSelector, " .dt-row", shadowSelector, " {grid-template-columns: 1fr 1fr;column-gap: 24px;row-gap: 8px;}.dt--cards-wide", shadowSelector, " .dt-td", shadowSelector, " {flex-direction: column;align-items: flex-start;justify-content: flex-start;gap: 2px;text-align: left;}.dt--cards-wide", shadowSelector, " .dt-td--primary", shadowSelector, " {grid-column: 1 / -1;}.dt--cards", shadowSelector, " .dt-empty", shadowSelector, " {display: block;}.dt-badge", shadowSelector, " {--_badge-c: rgba(80, 80, 92, 0.9);--_badge-bg: rgba(120, 120, 128, 0.18);display: inline-flex;align-items: center;gap: 6px;padding: 3px 10px;border-radius: 999px;font-size: 12px;font-weight: 600;line-height: 1.4;color: var(--silica-badge-text, var(--_badge-c));background: var(--silica-badge-bg, var(--_badge-bg));border: 1px solid var(--silica-badge-border, rgba(255, 255, 255, 0.6));box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35);}.dt-badge", shadowSelector, "::before {content: '';width: 6px;height: 6px;border-radius: 50%;background: var(--_badge-c);display: var(--silica-badge-dot, none);}.dt-badge--success", shadowSelector, " {--_badge-c: #0b7a2f;--_badge-bg: rgba(52, 199, 89, 0.22);}.dt-badge--warning", shadowSelector, " {--_badge-c: #8a4b00;--_badge-bg: rgba(255, 159, 10, 0.24);}.dt-badge--error", shadowSelector, " {--_badge-c: #b3150b;--_badge-bg: rgba(255, 59, 48, 0.2);}.dt-badge--info", shadowSelector, " {--_badge-c: #0050a8;--_badge-bg: rgba(10, 132, 255, 0.2);}.dt--dark", shadowSelector, " .dt-badge", shadowSelector, " {border-color: var(--silica-badge-border, rgba(255, 255, 255, 0.18));box-shadow: none;}.dt--dark", shadowSelector, " .dt-badge--neutral", shadowSelector, " {--_badge-c: rgba(235, 235, 245, 0.85);}.dt--dark", shadowSelector, " .dt-badge--success", shadowSelector, " {--_badge-c: #6ee58f;}.dt--dark", shadowSelector, " .dt-badge--warning", shadowSelector, " {--_badge-c: #ffc268;}.dt--dark", shadowSelector, " .dt-badge--error", shadowSelector, " {--_badge-c: #ff8c84;}.dt--dark", shadowSelector, " .dt-badge--info", shadowSelector, " {--_badge-c: #7cc0ff;}.dt-foot", shadowSelector, " {padding: 12px 16px;border-top: 1px solid var(--_dt-line);}@media (prefers-reduced-transparency: reduce) {.dt-th", shadowSelector, " {background: rgba(245, 245, 247, 0.98);}.dt--dark", shadowSelector, " .dt-th", shadowSelector, " {background: rgba(30, 30, 36, 0.98);}}"].join('');
   /*LWC compiler v9.7.2*/
 }
-var _implicitStylesheets$4 = [stylesheet0, stylesheet$4];
+var _implicitStylesheets$Z = [stylesheet0$1, stylesheet$_];
 
-function stylesheet$3(token, useActualHostSelector, useNativeDirPseudoclass) {
+function stylesheet$Z(token, useActualHostSelector, useNativeDirPseudoclass) {
   var shadowSelector = token ? ("[" + token + "]") : "";
   var hostSelector = token ? ("[" + token + "-host]") : "";
   return ((useActualHostSelector ? ":host {" : hostSelector + " {")) + "display: block;}.pg" + shadowSelector + " {display: flex;align-items: center;justify-content: space-between;flex-wrap: wrap;gap: 12px;font-family: var(\n --silica-font,\n -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', Roboto, 'Helvetica Neue', Arial, sans-serif\n );color: var(--silica-text, #0b0b0f);}.pg--dark" + shadowSelector + " {color: var(--silica-text, #ffffff);}.pg-summary" + shadowSelector + " {font-size: 13px;font-variant-numeric: tabular-nums;opacity: 0.75;}.lg.pg-bar" + shadowSelector + " {max-width: 100%;--_lg-radius: 999px;--_lg-shadow: 0 1px 2px rgba(15, 23, 42, 0.06), 0 6px 18px -8px rgba(15, 23, 42, 0.25);margin-left: auto;}.pg-track" + shadowSelector + " {position: relative;display: flex;align-items: center;padding: 4px;gap: 2px;}.lg.pg-lens" + shadowSelector + " {--_lg-radius: 999px;--_lg-tint: var(--silica-thumb-tint, rgba(255, 255, 255, 0.55));--_lg-shadow: 0 2px 8px rgba(15, 23, 42, 0.16);--silica-bezel: 9px;--silica-refraction: 14;position: absolute;top: 4px;bottom: 4px;left: 0;width: 0;transition:\n transform 0.45s cubic-bezier(0.34, 1.4, 0.64, 1),\n width 0.3s ease;}.lg--dark" + shadowSelector + " .lg.pg-lens" + shadowSelector + " {--_lg-tint: var(--silica-thumb-tint, rgba(255, 255, 255, 0.16));}.pg-btn" + shadowSelector + " {position: relative;z-index: 1;appearance: none;border: 0;background: transparent;color: inherit;font: inherit;font-size: 14px;font-weight: 600;font-variant-numeric: tabular-nums;min-width: 34px;height: 32px;padding: 0 8px;border-radius: 999px;cursor: pointer;display: inline-grid;place-items: center;opacity: 0.72;transition: opacity 0.2s ease;}.pg-btn:hover:not(:disabled)" + shadowSelector + ",.pg-num--on" + shadowSelector + " {opacity: 1;}.pg-btn:disabled" + shadowSelector + " {opacity: 0.3;cursor: default;}.pg-compact" + shadowSelector + " {position: relative;z-index: 1;padding: 0 10px;font-size: 14px;font-weight: 600;font-variant-numeric: tabular-nums;white-space: nowrap;}.pg-gap" + shadowSelector + " {min-width: 22px;text-align: center;opacity: 0.5;font-size: 14px;}@media (max-width: 520px) {.lg.pg-bar" + shadowSelector + " {margin-left: 0;}.pg" + shadowSelector + " {justify-content: center;}}@media (pointer: coarse) {.pg-btn" + shadowSelector + " {height: 40px;min-width: 36px;}}@media (prefers-reduced-motion: reduce) {.lg.pg-lens" + shadowSelector + " {transition: none;}}";
   /*LWC compiler v9.7.2*/
 }
-var _implicitStylesheets$3 = [stylesheet0, stylesheet$3];
+var _implicitStylesheets$Y = [stylesheet0$1, stylesheet$Z];
 
-const $fragment1$4 = parseFragment`<span class="pg-summary${0}"${2}>${"t1"}</span>`;
-const $fragment2$3 = parseFragment`<span class="lg-blur${0}"${2}></span>`;
-const $fragment3$3 = parseFragment`<span class="lg-refract${0}"${2}></span>`;
-const $fragment4$3 = parseFragment`<span class="lg-tint${0}"${2}></span>`;
-const $fragment5$3 = parseFragment`<span class="lg-rim${0}"${2}></span>`;
-const $fragment6$3 = parseFragment`<span class="lg pg-lens${0}" aria-hidden="true"${2}><span class="lg-blur${0}"${2}></span><span class="lg-refract${0}"${2}></span><span class="lg-tint${0}"${2}></span><span class="lg-rim${0}"${2}></span></span>`;
-const $fragment7$3 = parseFragment`<button class="pg-btn pg-step lg-focus${0}" type="button" aria-label="Previous page"${"a0:disabled"}${"a0:data-page"}${2}><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"${3}><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"${3}/></svg></button>`;
-const $fragment8$3 = parseFragment`<span class="pg-compact${0}" aria-live="polite"${"a0:aria-label"}${2}>${"t1"}</span>`;
-const $fragment9$2 = parseFragment`<span class="pg-gap${0}" aria-hidden="true"${2}>…</span>`;
-const $fragment10$2 = parseFragment`<button${"c0"} type="button"${"a0:aria-label"}${"a0:aria-current"}${"a0:data-page"}${2}>${"t1"}</button>`;
-const $fragment11$2 = parseFragment`<button class="pg-btn pg-step lg-focus${0}" type="button" aria-label="Next page"${"a0:disabled"}${"a0:data-page"}${2}><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"${3}><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"${3}/></svg></button>`;
-const stc0$5 = {
+const $fragment1$X = parseFragment`<span class="pg-summary${0}"${2}>${"t1"}</span>`;
+const $fragment2$T = parseFragment`<span class="lg-blur${0}"${2}></span>`;
+const $fragment3$R = parseFragment`<span class="lg-refract${0}"${2}></span>`;
+const $fragment4$P = parseFragment`<span class="lg-tint${0}"${2}></span>`;
+const $fragment5$E = parseFragment`<span class="lg-rim${0}"${2}></span>`;
+const $fragment6$s = parseFragment`<span class="lg pg-lens${0}" aria-hidden="true"${2}><span class="lg-blur${0}"${2}></span><span class="lg-refract${0}"${2}></span><span class="lg-tint${0}"${2}></span><span class="lg-rim${0}"${2}></span></span>`;
+const $fragment7$i = parseFragment`<button class="pg-btn pg-step lg-focus${0}" type="button" aria-label="Previous page"${"a0:disabled"}${"a0:data-page"}${2}><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"${3}><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"${3}/></svg></button>`;
+const $fragment8$e = parseFragment`<span class="pg-compact${0}" aria-live="polite"${"a0:aria-label"}${2}>${"t1"}</span>`;
+const $fragment9$a = parseFragment`<span class="pg-gap${0}" aria-hidden="true"${2}>…</span>`;
+const $fragment10$8 = parseFragment`<button${"c0"} type="button"${"a0:aria-label"}${"a0:aria-current"}${"a0:data-page"}${2}>${"t1"}</button>`;
+const $fragment11$7 = parseFragment`<button class="pg-btn pg-step lg-focus${0}" type="button" aria-label="Next page"${"a0:disabled"}${"a0:data-page"}${2}><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"${3}><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"${3}/></svg></button>`;
+const stc0$W = {
   classMap: {
     "lg-content": true,
     "pg-track": true
   },
   key: 13
 };
-const stc1$5 = {
+const stc1$M = {
   classMap: {
     "lg-defs": true
   },
@@ -9278,19 +9420,19 @@ const stc1$5 = {
   },
   key: 28
 };
-function tmpl$5($api, $cmp, $slotset, $ctx) {
+function tmpl$_($api, $cmp, $slotset, $ctx) {
   const {ncls: api_normalize_class_name, d: api_dynamic_text, sp: api_static_part, st: api_static_fragment, fr: api_fragment, b: api_bind, k: api_key, i: api_iterator, f: api_flatten, h: api_element} = $api;
   const {_m0, _m1, _m2, _m3, _m4, _m5} = $ctx;
   return [api_element("div", {
     className: api_normalize_class_name($cmp.rootClass),
     key: 0
-  }, [$cmp.showSummary ? api_fragment(1, [api_static_fragment($fragment1$4, 3, [api_static_part(1, null, api_dynamic_text($cmp.summary))])], 0) : null, api_element("nav", {
+  }, [$cmp.showSummary ? api_fragment(1, [api_static_fragment($fragment1$X, 3, [api_static_part(1, null, api_dynamic_text($cmp.summary))])], 0) : null, api_element("nav", {
     className: api_normalize_class_name($cmp.surfaceClass),
     attrs: {
       "aria-label": $cmp.label
     },
     key: 4
-  }, [api_static_fragment($fragment2$3, 6), api_static_fragment($fragment3$3, 8), api_static_fragment($fragment4$3, 10), api_static_fragment($fragment5$3, 12), api_element("div", stc0$5, api_flatten([api_static_fragment($fragment6$3, 15), api_static_fragment($fragment7$3, 17, [api_static_part(0, {
+  }, [api_static_fragment($fragment2$T, 6), api_static_fragment($fragment3$R, 8), api_static_fragment($fragment4$P, 10), api_static_fragment($fragment5$E, 12), api_element("div", stc0$W, api_flatten([api_static_fragment($fragment6$s, 15), api_static_fragment($fragment7$i, 17, [api_static_part(0, {
     on: _m1 || ($ctx._m1 = {
       "click": api_bind($cmp.handleClick)
     }),
@@ -9298,12 +9440,12 @@ function tmpl$5($api, $cmp, $slotset, $ctx) {
       "disabled": $cmp.isFirst ? "" : null,
       "data-page": $cmp.prevPage
     }
-  }, null)]), $cmp.isCompact ? api_fragment(18, [api_static_fragment($fragment8$3, 20, [api_static_part(0, {
+  }, null)]), $cmp.isCompact ? api_fragment(18, [api_static_fragment($fragment8$e, 20, [api_static_part(0, {
     attrs: {
       "aria-label": $cmp.compactAriaLabel
     }
   }, null), api_static_part(1, null, api_dynamic_text($cmp.compactLabel))])], 0) : null, api_iterator($cmp.pages, function (p) {
-    return p.isGap ? api_fragment(21, [api_static_fragment($fragment9$2, api_key(23, p.key))], 0) : api_fragment(21, [api_static_fragment($fragment10$2, api_key(25, p.key), [api_static_part(0, {
+    return p.isGap ? api_fragment(21, [api_static_fragment($fragment9$a, api_key(23, p.key))], 0) : api_fragment(21, [api_static_fragment($fragment10$8, api_key(25, p.key), [api_static_part(0, {
       on: _m3 || ($ctx._m3 = {
         "click": api_bind($cmp.handleClick)
       }),
@@ -9314,7 +9456,7 @@ function tmpl$5($api, $cmp, $slotset, $ctx) {
         "data-page": p.page
       }
     }, null), api_static_part(1, null, api_dynamic_text(p.page))])], 0);
-  }), api_static_fragment($fragment11$2, 27, [api_static_part(0, {
+  }), api_static_fragment($fragment11$7, 27, [api_static_part(0, {
     on: _m5 || ($ctx._m5 = {
       "click": api_bind($cmp.handleClick)
     }),
@@ -9322,18 +9464,19 @@ function tmpl$5($api, $cmp, $slotset, $ctx) {
       "disabled": $cmp.isLast ? "" : null,
       "data-page": $cmp.nextPage
     }
-  }, null)])]))])]), api_element("div", stc1$5)];
+  }, null)])]))])]), api_element("div", stc1$M)];
   /*LWC compiler v9.7.2*/
 }
-var _tmpl$5 = registerTemplate(tmpl$5);
-tmpl$5.stylesheets = [];
-tmpl$5.stylesheetToken = "lwc-5jpa1vk0qn5";
-if (_implicitStylesheets$3) {
-  tmpl$5.stylesheets.push.apply(tmpl$5.stylesheets, _implicitStylesheets$3);
+var _tmpl$_ = registerTemplate(tmpl$_);
+tmpl$_.stylesheets = [];
+tmpl$_.stylesheetToken = "lwc-5jpa1vk0qn5";
+if (_implicitStylesheets$Y) {
+  tmpl$_.stylesheets.push.apply(tmpl$_.stylesheets, _implicitStylesheets$Y);
 }
-freezeTemplate(tmpl$5);
+freezeTemplate(tmpl$_);
 
 const SLOT = 38; // a page button plus its gap (touch size)
+const MAX_SIBLINGS = 10;
 const CHROME = 8 + SLOT * 2; // track padding plus the previous and next buttons
 
 /**
@@ -9428,7 +9571,7 @@ class SilicaPaginator extends SilicaSurface(LightningElement) {
     if (this.isCompact) return [];
     const count = this.pageCount;
     const cur = this.current;
-    const wanted = Math.max(0, parseInt(this.siblingCount, 10) || 0);
+    const wanted = Math.min(MAX_SIBLINGS, Math.max(0, parseInt(this.siblingCount, 10) || 0));
     // fewer siblings when the full set would not fit
     const sib = Math.min(wanted, Math.max(0, Math.floor((this.fitSlots - 5) / 2)));
     const slots = sib * 2 + 5; // first, last, current, two gaps
@@ -9540,69 +9683,69 @@ registerDecorators(SilicaPaginator, {
   },
   fields: ["_page", "_width"]
 });
-const __lwc_component_class_internal$5 = registerComponent(SilicaPaginator, {
-  tmpl: _tmpl$5,
+const __lwc_component_class_internal$_ = registerComponent(SilicaPaginator, {
+  tmpl: _tmpl$_,
   sel: "c-silica-paginator",
   apiVersion: 66
 });
 
-const $fragment1$3 = parseFragment`<span class="lg-blur${0}"${2}></span>`;
-const $fragment2$2 = parseFragment`<span class="lg-refract${0}"${2}></span>`;
-const $fragment3$2 = parseFragment`<span class="lg-tint${0}"${2}></span>`;
-const $fragment4$2 = parseFragment`<span class="lg-rim${0}"${2}></span>`;
-const $fragment5$2 = parseFragment`<span class="dt-sortby${0}" aria-hidden="true"${2}>Sort by</span>`;
-const $fragment6$2 = parseFragment`<option${"a0:value"}${"a0:selected"}${3}>${"t1"}</option>`;
-const $fragment7$2 = parseFragment`<svg class="dt-pick-chevron${0}" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"${2}><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"${3}/></svg>`;
-const $fragment8$2 = parseFragment`<button class="dt-dir lg-focus${0}" type="button"${"a0:aria-label"}${"a0:title"}${"a0:disabled"}${2}><span${"c1"}${2}><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"${3}><path d="M12 5v14M6 13l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"${3}/></svg></span></button>`;
-const $fragment9$1 = parseFragment`<button class="dt-sort lg-focus${0}" type="button"${"a0:data-field"}${2}><span${3}>${"t2"}</span><span${"c3"} aria-hidden="true"${2}><svg viewBox="0 0 24 24" width="12" height="12"${3}><path d="M12 5v14M6 13l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"${3}/></svg></span></button>`;
-const $fragment10$1 = parseFragment`<span class="dt-head-label${0}"${2}>${"t1"}</span>`;
-const $fragment11$1 = parseFragment`<span${"c0"}${2}>${"t1"}</span>`;
-const $fragment12$1 = parseFragment`<tr${3}><td class="dt-empty${0}"${"a1:colspan"}${2}>${"t2"}</td></tr>`;
-const stc0$4 = {
+const $fragment1$W = parseFragment`<span class="lg-blur${0}"${2}></span>`;
+const $fragment2$S = parseFragment`<span class="lg-refract${0}"${2}></span>`;
+const $fragment3$Q = parseFragment`<span class="lg-tint${0}"${2}></span>`;
+const $fragment4$O = parseFragment`<span class="lg-rim${0}"${2}></span>`;
+const $fragment5$D = parseFragment`<span class="dt-sortby${0}" aria-hidden="true"${2}>Sort by</span>`;
+const $fragment6$r = parseFragment`<option${"a0:value"}${"a0:selected"}${3}>${"t1"}</option>`;
+const $fragment7$h = parseFragment`<svg class="dt-pick-chevron${0}" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"${2}><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"${3}/></svg>`;
+const $fragment8$d = parseFragment`<button class="dt-dir lg-focus${0}" type="button"${"a0:aria-label"}${"a0:title"}${"a0:disabled"}${2}><span${"c1"}${2}><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"${3}><path d="M12 5v14M6 13l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"${3}/></svg></span></button>`;
+const $fragment9$9 = parseFragment`<button class="dt-sort lg-focus${0}" type="button"${"a0:data-field"}${2}><span${3}>${"t2"}</span><span${"c3"} aria-hidden="true"${2}><svg viewBox="0 0 24 24" width="12" height="12"${3}><path d="M12 5v14M6 13l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"${3}/></svg></span></button>`;
+const $fragment10$7 = parseFragment`<span class="dt-head-label${0}"${2}>${"t1"}</span>`;
+const $fragment11$6 = parseFragment`<span${"c0"}${2}>${"t1"}</span>`;
+const $fragment12$5 = parseFragment`<tr${3}><td class="dt-empty${0}"${"a1:colspan"}${2}>${"t2"}</td></tr>`;
+const stc0$V = {
   classMap: {
     "lg-content": true,
     "dt-content": true
   },
   key: 9
 };
-const stc1$4 = {
+const stc1$L = {
   classMap: {
     "dt-cardbar": true
   },
   key: 11
 };
-const stc2$3 = {
+const stc2$C = {
   classMap: {
     "dt-sortbar": true
   },
   key: 15
 };
-const stc3$2 = {
+const stc3$q = {
   classMap: {
     "dt-pick": true
   },
   key: 18
 };
-const stc4$2 = {
+const stc4$j = {
   "dt-pick-select": true,
   "lg-focus": true
 };
-const stc5$2 = {
+const stc5$c = {
   "aria-label": "Sort by"
 };
-const stc6$2 = {
+const stc6$8 = {
   "dt-scroll": true
 };
-const stc7$2 = {
+const stc7$6 = {
   "dt-table": true
 };
-const stc8$1 = {
+const stc8$5 = {
   key: 28
 };
-const stc9$1 = {
+const stc9$5 = {
   key: 29
 };
-const stc10$1 = {
+const stc10$4 = {
   classMap: {
     "dt-th": true,
     "dt-select": true
@@ -9612,20 +9755,20 @@ const stc10$1 = {
   },
   key: 31
 };
-const stc11$1 = {
+const stc11$4 = {
   key: 39
 };
-const stc12$1 = {
+const stc12$3 = {
   "dt-td": true,
   "dt-select": true
 };
-const stc13$1 = {
+const stc13$3 = {
   classMap: {
     "dt-foot": true
   },
   key: 52
 };
-const stc14$1 = {
+const stc14$3 = {
   classMap: {
     "lg-defs": true
   },
@@ -9636,13 +9779,13 @@ const stc14$1 = {
   },
   key: 54
 };
-function tmpl$4($api, $cmp, $slotset, $ctx) {
+function tmpl$Z($api, $cmp, $slotset, $ctx) {
   const {ncls: api_normalize_class_name, st: api_static_fragment, b: api_bind, c: api_custom_element, fr: api_fragment, k: api_key, d: api_dynamic_text, sp: api_static_part, i: api_iterator, h: api_element, f: api_flatten, t: api_text} = $api;
   const {_m0, _m1, _m2, _m3, _m4, _m5, _m6, _m7, _m8, _m9, _m10} = $ctx;
   return [api_element("div", {
     className: api_normalize_class_name($cmp.surfaceClass),
     key: 0
-  }, [api_static_fragment($fragment1$3, 2), api_static_fragment($fragment2$2, 4), api_static_fragment($fragment3$2, 6), api_static_fragment($fragment4$2, 8), api_element("div", stc0$4, [$cmp.showCardBar ? api_fragment(10, [api_element("div", stc1$4, [$cmp.selectable ? api_fragment(12, [api_custom_element("c-silica-checkbox", __lwc_component_class_internal$6, {
+  }, [api_static_fragment($fragment1$W, 2), api_static_fragment($fragment2$S, 4), api_static_fragment($fragment3$Q, 6), api_static_fragment($fragment4$O, 8), api_element("div", stc0$V, [$cmp.showCardBar ? api_fragment(10, [api_element("div", stc1$L, [$cmp.selectable ? api_fragment(12, [api_custom_element("c-silica-checkbox", __lwc_component_class_internal$$, {
     props: {
       "label": $cmp.selectAllLabel,
       "tone": $cmp.tone,
@@ -9653,21 +9796,21 @@ function tmpl$4($api, $cmp, $slotset, $ctx) {
     on: _m0 || ($ctx._m0 = {
       "change": api_bind($cmp.handleSelectAll)
     })
-  })], 0) : null, $cmp.hasSortable ? api_fragment(14, [api_element("div", stc2$3, [api_static_fragment($fragment5$2, 17), api_element("span", stc3$2, [api_element("select", {
-    classMap: stc4$2,
-    attrs: stc5$2,
+  })], 0) : null, $cmp.hasSortable ? api_fragment(14, [api_element("div", stc2$C, [api_static_fragment($fragment5$D, 17), api_element("span", stc3$q, [api_element("select", {
+    classMap: stc4$j,
+    attrs: stc5$c,
     key: 19,
     on: _m1 || ($ctx._m1 = {
       "change": api_bind($cmp.handleSortSelect)
     })
   }, api_iterator($cmp.sortOptions, function (o) {
-    return api_static_fragment($fragment6$2, api_key(21, o.value), [api_static_part(0, {
+    return api_static_fragment($fragment6$r, api_key(21, o.value), [api_static_part(0, {
       attrs: {
         "value": o.value,
         "selected": o.selected ? "" : null
       }
     }, null), api_static_part(1, null, api_dynamic_text(o.label))]);
-  })), api_static_fragment($fragment7$2, 23)]), api_static_fragment($fragment8$2, 25, [api_static_part(0, {
+  })), api_static_fragment($fragment7$h, 23)]), api_static_fragment($fragment8$d, 25, [api_static_part(0, {
     on: _m3 || ($ctx._m3 = {
       "click": api_bind($cmp.handleSortDirection)
     }),
@@ -9679,17 +9822,17 @@ function tmpl$4($api, $cmp, $slotset, $ctx) {
   }, null), api_static_part(1, {
     className: api_normalize_class_name($cmp.dirArrowClass)
   }, null)])])], 0) : null])], 0) : null, api_element("div", {
-    classMap: stc6$2,
+    classMap: stc6$8,
     style: $cmp.scrollStyle,
     key: 26
   }, [api_element("table", {
-    classMap: stc7$2,
+    classMap: stc7$6,
     attrs: {
       "aria-label": $cmp.label,
       "aria-rowcount": $cmp.totalCount
     },
     key: 27
-  }, [api_element("thead", stc8$1, [api_element("tr", stc9$1, api_flatten([$cmp.selectable ? api_fragment(30, [api_element("th", stc10$1, [api_custom_element("c-silica-checkbox", __lwc_component_class_internal$6, {
+  }, [api_element("thead", stc8$5, [api_element("tr", stc9$5, api_flatten([$cmp.selectable ? api_fragment(30, [api_element("th", stc10$4, [api_custom_element("c-silica-checkbox", __lwc_component_class_internal$$, {
     props: {
       "label": "Select all rows on this page",
       "hideLabel": true,
@@ -9709,7 +9852,7 @@ function tmpl$4($api, $cmp, $slotset, $ctx) {
         "aria-sort": h.ariaSort
       },
       key: api_key(33, h.fieldName)
-    }, [h.sortable ? api_fragment(34, [api_static_fragment($fragment9$1, 36, [api_static_part(0, {
+    }, [h.sortable ? api_fragment(34, [api_static_fragment($fragment9$9, 36, [api_static_part(0, {
       on: _m6 || ($ctx._m6 = {
         "click": api_bind($cmp.handleSort)
       }),
@@ -9718,8 +9861,8 @@ function tmpl$4($api, $cmp, $slotset, $ctx) {
       }
     }, null), api_static_part(2, null, api_dynamic_text(h.label)), api_static_part(3, {
       className: api_normalize_class_name(h.arrowClass)
-    }, null)])], 0) : api_fragment(34, [api_static_fragment($fragment10$1, 38, [api_static_part(1, null, api_dynamic_text(h.label))])], 0)]);
-  })]))]), api_element("tbody", stc11$1, api_flatten([api_iterator($cmp.pageRows, function (row) {
+    }, null)])], 0) : api_fragment(34, [api_static_fragment($fragment10$7, 38, [api_static_part(1, null, api_dynamic_text(h.label))])], 0)]);
+  })]))]), api_element("tbody", stc11$4, api_flatten([api_iterator($cmp.pageRows, function (row) {
     return api_element("tr", {
       className: api_normalize_class_name(row.className),
       attrs: {
@@ -9731,12 +9874,12 @@ function tmpl$4($api, $cmp, $slotset, $ctx) {
         "click": api_bind($cmp.handleRowClick)
       })
     }, api_flatten([$cmp.selectable ? api_fragment(41, [api_element("td", {
-      classMap: stc12$1,
+      classMap: stc12$3,
       key: 42,
       on: _m8 || ($ctx._m8 = {
         "click": api_bind($cmp.stopClick)
       })
-    }, [api_custom_element("c-silica-checkbox", __lwc_component_class_internal$6, {
+    }, [api_custom_element("c-silica-checkbox", __lwc_component_class_internal$$, {
       attrs: {
         "data-key": row.key
       },
@@ -9757,15 +9900,15 @@ function tmpl$4($api, $cmp, $slotset, $ctx) {
           "data-label": cell.label
         },
         key: api_key(44, cell.key)
-      }, [cell.isBadge ? api_fragment(45, [api_static_fragment($fragment11$1, 47, [api_static_part(0, {
+      }, [cell.isBadge ? api_fragment(45, [api_static_fragment($fragment11$6, 47, [api_static_part(0, {
         className: api_normalize_class_name(cell.badgeClass)
       }, null), api_static_part(1, null, api_dynamic_text(cell.display))])], 0) : api_fragment(45, [api_text(api_dynamic_text(cell.display))], 0)]);
     })]));
-  }), $cmp.isEmpty ? api_fragment(48, [api_static_fragment($fragment12$1, 50, [api_static_part(1, {
+  }), $cmp.isEmpty ? api_fragment(48, [api_static_fragment($fragment12$5, 50, [api_static_part(1, {
     attrs: {
       "colspan": $cmp.colspan
     }
-  }, null), api_static_part(2, null, api_dynamic_text($cmp.emptyMessage))])], 0) : null]))])]), $cmp.showPaginator ? api_fragment(51, [api_element("div", stc13$1, [api_custom_element("c-silica-paginator", __lwc_component_class_internal$5, {
+  }, null), api_static_part(2, null, api_dynamic_text($cmp.emptyMessage))])], 0) : null]))])]), $cmp.showPaginator ? api_fragment(51, [api_element("div", stc13$3, [api_custom_element("c-silica-paginator", __lwc_component_class_internal$_, {
     props: {
       "totalItems": $cmp.totalCount,
       "pageSize": $cmp.pageSize,
@@ -9777,16 +9920,16 @@ function tmpl$4($api, $cmp, $slotset, $ctx) {
     on: _m10 || ($ctx._m10 = {
       "pagechange": api_bind($cmp.handlePage)
     })
-  })])], 0) : null])]), api_element("div", stc14$1)];
+  })])], 0) : null])]), api_element("div", stc14$3)];
   /*LWC compiler v9.7.2*/
 }
-var _tmpl$4 = registerTemplate(tmpl$4);
-tmpl$4.stylesheets = [];
-tmpl$4.stylesheetToken = "lwc-17vd3b66i6i";
-if (_implicitStylesheets$4) {
-  tmpl$4.stylesheets.push.apply(tmpl$4.stylesheets, _implicitStylesheets$4);
+var _tmpl$Z = registerTemplate(tmpl$Z);
+tmpl$Z.stylesheets = [];
+tmpl$Z.stylesheetToken = "lwc-17vd3b66i6i";
+if (_implicitStylesheets$Z) {
+  tmpl$Z.stylesheets.push.apply(tmpl$Z.stylesheets, _implicitStylesheets$Z);
 }
-freezeTemplate(tmpl$4);
+freezeTemplate(tmpl$Z);
 
 const BADGE_VARIANTS = new Set(['success', 'warning', 'error', 'info', 'neutral']);
 const DATE_ONLY = /^\d{4}-\d{2}-\d{2}$/;
@@ -9794,6 +9937,12 @@ const DATE_ONLY = /^\d{4}-\d{2}-\d{2}$/;
 // rows become cards below this width (of the table itself, not the screen), or
 // whenever the columns would not fit without scrolling sideways
 const CARD_BREAKPOINT = 600;
+
+// one shared collator: comparing with localeCompare(…, options) builds a new one every time
+const COLLATOR = new Intl.Collator(undefined, {
+  numeric: true,
+  sensitivity: 'base'
+});
 const ALIGN_RIGHT = new Set(['number', 'currency', 'percent']);
 
 /**
@@ -9842,6 +9991,8 @@ class SilicaDatatable extends SilicaSurface(LightningElement) {
     this._page = 1;
     this._narrow = false;
     this._width = 0;
+    this._memo = {};
+    // the page's rows, kept only while one render is running
     this._tableWidth = 0;
   }
   // natural width of the columns, measured in table layout
@@ -9858,7 +10009,7 @@ class SilicaDatatable extends SilicaSurface(LightningElement) {
   set data(v) {
     this._data = Array.isArray(v) ? v : [];
     // drop selections that no longer exist
-    const keys = new Set(this._data.map(r => this._keyOf(r)));
+    const keys = new Set(this._data.map(this._keyer()));
     this._selected = new Set([...this._selected].filter(k => keys.has(k)));
   }
   get sortedBy() {
@@ -9878,7 +10029,8 @@ class SilicaDatatable extends SilicaSurface(LightningElement) {
 
   /** Keys of the selected rows. Set it to preselect. */
   get selectedRows() {
-    return this._data.filter(r => this._selected.has(this._keyOf(r)));
+    const keyOf = this._keyer();
+    return this._data.filter(r => this._selected.has(keyOf(r)));
   }
   get selectedRowKeys() {
     return [...this._selected];
@@ -9895,6 +10047,7 @@ class SilicaDatatable extends SilicaSurface(LightningElement) {
     return `lg dt${this.tone === 'dark' ? ' lg--dark dt--dark' : ''}${this.isCards ? ' dt--cards' : ''}${this.isCards && this._width >= 520 ? ' dt--cards-wide' : ''}${this.selectable ? ' dt--selectable' : ''}`;
   }
   renderedCallback() {
+    this._memo.rows = undefined;
     if (!this._stopWidth) {
       const root = this.template.querySelector('.dt');
       if (root) {
@@ -9928,10 +10081,21 @@ class SilicaDatatable extends SilicaSurface(LightningElement) {
     return h ? `max-height:${h}` : '';
   }
 
-  /** A row's key: its key-field value, or its position in `data` when that is missing. */
-  _keyOf(row) {
-    const v = row ? row[this.keyField] : undefined;
-    return v !== undefined && v !== null ? String(v) : `__row-${this._data.indexOf(row)}`;
+  /**
+   * Returns keyOf(row): the row's key-field value, or its position in `data` when that is
+   * missing. Positions are looked up once per call of _keyer(), not once per row.
+   */
+  _keyer() {
+    let places;
+    return row => {
+      const v = row ? row[this.keyField] : undefined;
+      if (v !== undefined && v !== null) return String(v);
+      if (!places) {
+        places = new Map();
+        this._data.forEach((r, i) => !places.has(r) && places.set(r, i));
+      }
+      return `__row-${places.has(row) ? places.get(row) : -1}`;
+    };
   }
   get selectAllLabel() {
     return this.showPaginator ? 'Select page' : 'Select all';
@@ -9978,25 +10142,22 @@ class SilicaDatatable extends SilicaSurface(LightningElement) {
     const dir = this._sortDirection === 'desc' ? -1 : 1;
     const field = this._sortedBy;
     const value = r => {
-      const v = r[field];
+      const v = r ? r[field] : undefined;
       if (v === undefined || v === null || v === '') return null;
-      if (col.type === 'date') return Date.parse(v);
-      if (ALIGN_RIGHT.has(col.type)) return Number(v);
-      return v;
+      if (col.type !== 'date' && !ALIGN_RIGHT.has(col.type)) return v;
+      const n = col.type === 'date' ? Date.parse(v) : Number(v);
+      return Number.isNaN(n) ? null : n;
     };
-    rows.sort((a, b) => {
-      const va = value(a);
-      const vb = value(b);
+    // read each value once, not once per comparison
+    const pairs = rows.map(r => [value(r), r]);
+    pairs.sort(([va], [vb]) => {
       if (va === null && vb === null) return 0;
       if (va === null) return 1; // blanks last
       if (vb === null) return -1;
       if (typeof va === 'number' && typeof vb === 'number') return (va - vb) * dir;
-      return String(va).localeCompare(String(vb), undefined, {
-        numeric: true,
-        sensitivity: 'base'
-      }) * dir;
+      return COLLATOR.compare(String(va), String(vb)) * dir;
     });
-    return rows;
+    return pairs.map(([, r]) => r);
   }
   get visibleData() {
     const rows = this.sortedData;
@@ -10005,9 +10166,18 @@ class SilicaDatatable extends SilicaSurface(LightningElement) {
     const start = (this.currentPage - 1) * size;
     return rows.slice(start, start + size);
   }
+
+  // The template asks for this several times per render, and each answer needs the whole
+  // sort, so it is worked out once. It is dropped after every render because a parent may
+  // change a tracked array in place.
   get pageRows() {
-    return this.visibleData.map((row, i) => {
-      const key = this._keyOf(row);
+    if (!this._memo.rows) this._memo.rows = this._buildRows();
+    return this._memo.rows;
+  }
+  _buildRows() {
+    const keyOf = this._keyer();
+    return this.visibleData.map(row => {
+      const key = keyOf(row);
       const selected = this._selected.has(key);
       const first = this._columns[0];
       const name = first ? row[first.fieldName] : key;
@@ -10054,14 +10224,14 @@ class SilicaDatatable extends SilicaSurface(LightningElement) {
     try {
       switch (col.type) {
         case 'number':
-          return new Intl.NumberFormat(undefined, {
+          return numberFormat({
             maximumFractionDigits: 2
           }).format(value);
         case 'currency':
           {
             // whole amounts drop the cents; anything else keeps the currency's decimals
             const whole = Number.isInteger(Number(value));
-            return new Intl.NumberFormat(undefined, {
+            return numberFormat({
               style: 'currency',
               currency: col.currencyCode || 'USD',
               ...(whole ? {
@@ -10071,7 +10241,7 @@ class SilicaDatatable extends SilicaSurface(LightningElement) {
             }).format(value);
           }
         case 'percent':
-          return new Intl.NumberFormat(undefined, {
+          return numberFormat({
             style: 'percent',
             maximumFractionDigits: 1
           }).format(value);
@@ -10087,7 +10257,7 @@ class SilicaDatatable extends SilicaSurface(LightningElement) {
               day: 'numeric'
             };
             if (DATE_ONLY.test(String(value))) opts.timeZone = 'UTC';
-            return Number.isNaN(d.getTime()) ? String(value) : new Intl.DateTimeFormat(undefined, opts).format(d);
+            return Number.isNaN(d.getTime()) ? String(value) : dateFormat(opts).format(d);
           }
         default:
           return String(value);
@@ -10166,7 +10336,7 @@ class SilicaDatatable extends SilicaSurface(LightningElement) {
   handleSelectAll(event) {
     const checked = event.detail.checked;
     const next = new Set(this._selected);
-    this.pageRows.forEach(r => checked ? next.add(r.key) : next.delete(r.key));
+    this.visibleData.map(this._keyer()).forEach(key => checked ? next.add(key) : next.delete(key));
     this._selected = next;
     this._emitSelection();
   }
@@ -10182,7 +10352,8 @@ class SilicaDatatable extends SilicaSurface(LightningElement) {
   }
   handleRowClick(event) {
     const key = event.currentTarget.dataset.key;
-    const row = this._data.find(r => this._keyOf(r) === key);
+    const keyOf = this._keyer();
+    const row = this._data.find(r => keyOf(r) === key);
     if (row) this.dispatchEvent(new CustomEvent('rowclick', {
       detail: {
         row
@@ -10247,55 +10418,1228 @@ registerDecorators(SilicaDatatable, {
       config: 3
     }
   },
-  fields: ["_columns", "_data", "_sortedBy", "_sortDirection", "_selected", "_page", "_narrow", "_width", "_tableWidth"]
+  fields: ["_columns", "_data", "_sortedBy", "_sortDirection", "_selected", "_page", "_narrow", "_width", "_memo", "_tableWidth"]
 });
-const __lwc_component_class_internal$4 = registerComponent(SilicaDatatable, {
-  tmpl: _tmpl$4,
+const __lwc_component_class_internal$Z = registerComponent(SilicaDatatable, {
+  tmpl: _tmpl$Z,
   sel: "c-silica-datatable",
   apiVersion: 66
 });
 
-function stylesheet$2(token, useActualHostSelector, useNativeDirPseudoclass) {
+function stylesheet$Y(token, useActualHostSelector, useNativeDirPseudoclass) {
+  var shadowSelector = token ? ("[" + token + "]") : "";
+  var hostSelector = token ? ("[" + token + "-host]") : "";
+  return ((useActualHostSelector ? ":host {" : hostSelector + " {")) + "display: block;}.si" + shadowSelector + " {--_si-line: var(--silica-table-line, rgba(15, 23, 42, 0.12));--_si-fill: var(--silica-control-fill, rgba(255, 255, 255, 0.5));--_si-fill-hover: var(--silica-field-tint-focus, rgba(255, 255, 255, 0.8));--_si-accent: var(--silica-accent, #0a84ff);--_si-accent-ink: color-mix(in srgb, var(--_si-accent) 70%, #000000);--_si-on-accent: var(--silica-on-accent, #ffffff);--_si-good: var(--silica-success, #11683a);--_si-warn: var(--silica-warning, #8a4b00);--_si-bad: var(--silica-error, #b3261e);box-sizing: border-box;color: var(--silica-text, #0b0b0f);font-family: var(\n --silica-font,\n -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', Roboto, 'Helvetica Neue', Arial, sans-serif\n );font-size: 14px;line-height: 1.45;}.si--dark" + shadowSelector + " {--_si-accent-ink: color-mix(in srgb, var(--_si-accent) 50%, #ffffff);--_si-line: var(--silica-table-line, rgba(255, 255, 255, 0.18));--_si-fill: var(--silica-control-fill, rgba(255, 255, 255, 0.12));--_si-fill-hover: var(--silica-field-tint-focus, rgba(255, 255, 255, 0.22));--_si-good: var(--silica-success, #86e5ae);--_si-warn: var(--silica-warning, #ffd08a);--_si-bad: var(--silica-error, #ffb4ab);color: var(--silica-text, #ffffff);}.si-muted" + shadowSelector + " {opacity: 0.75;}.si-title" + shadowSelector + " {margin: 0;font-size: 17px;font-weight: 700;letter-spacing: -0.02em;}.si-btn" + shadowSelector + ",.si-icon" + shadowSelector + " {appearance: none;box-sizing: border-box;display: inline-flex;align-items: center;justify-content: center;gap: 8px;margin: 0;border: 1px solid var(--_si-line);border-radius: 999px;background: var(--_si-fill);color: inherit;font: inherit;font-weight: 600;text-decoration: none;cursor: pointer;transition:\n background 0.2s ease,\n transform 0.2s ease;}.si-btn" + shadowSelector + " {min-height: 40px;padding: 8px 18px;}.si-icon" + shadowSelector + " {flex: none;width: 36px;height: 36px;padding: 0;}.si-btn:hover:not(:disabled)" + shadowSelector + ",.si-icon:hover:not(:disabled)" + shadowSelector + " {background: var(--_si-fill-hover);}.si-btn:active:not(:disabled)" + shadowSelector + ",.si-icon:active:not(:disabled)" + shadowSelector + " {transform: scale(0.96);}.si-btn:disabled" + shadowSelector + ",.si-icon:disabled" + shadowSelector + " {opacity: 0.45;cursor: not-allowed;}.si-btn--primary" + shadowSelector + ",.si-btn--primary:hover:not(:disabled)" + shadowSelector + " {border-color: transparent;background: var(--_si-accent);color: var(--_si-on-accent);text-shadow: none;}.si-btn--primary:hover:not(:disabled)" + shadowSelector + " {filter: brightness(1.07);}.si-link" + shadowSelector + " {appearance: none;border: 0;padding: 0;margin: 0;background: none;color: inherit;font: inherit;text-align: left;text-decoration: underline;text-decoration-color: color-mix(in srgb, currentColor 40%, transparent);text-underline-offset: 3px;cursor: pointer;}.si-link:hover" + shadowSelector + " {text-decoration-color: currentColor;}.si-field" + shadowSelector + " {box-sizing: border-box;width: 100%;min-width: 0;min-height: 40px;padding: 8px 12px;border: 1px solid var(--_si-line);border-radius: var(--silica-field-radius, 12px);background: var(--silica-field-tint, var(--_si-fill));color: inherit;font: inherit;}.si-field" + shadowSelector + "::placeholder {color: inherit;opacity: 0.6;}.si-btn:focus-visible" + shadowSelector + ",.si-icon:focus-visible" + shadowSelector + ",.si-link:focus-visible" + shadowSelector + ",.si-field:focus-visible" + shadowSelector + " {outline: 2px solid var(--_si-accent);outline-offset: 2px;}.si-photo" + shadowSelector + " {display: block;width: 100%;height: 100%;object-fit: cover;}.si-sr" + shadowSelector + " {position: absolute;width: 1px;height: 1px;margin: -1px;overflow: hidden;clip-path: inset(50%);white-space: nowrap;}.si-list" + shadowSelector + " {list-style: none;margin: 0;padding: 0;}@media (pointer: coarse) {.si-btn" + shadowSelector + ", .si-field" + shadowSelector + " {min-height: 44px;}.si-icon" + shadowSelector + " {width: 44px;height: 44px;}.si-field" + shadowSelector + " {font-size: 16px;}}@media (prefers-reduced-motion: reduce) {.si-btn" + shadowSelector + ", .si-icon" + shadowSelector + " {transition: none;}}";
+  /*LWC compiler v9.7.2*/
+}
+var stylesheet0 = [stylesheet$Y];
+
+function stylesheet$X(token, useActualHostSelector, useNativeDirPseudoclass) {
+  var shadowSelector = token ? ("[" + token + "]") : "";
+  return ".stack" + shadowSelector + " {display: grid;grid-template-columns: minmax(0, 1fr);align-content: start;gap: 20px;}.views" + shadowSelector + " {text-align: center;min-width: 0;}.layout" + shadowSelector + " {display: grid;grid-template-columns: 250px minmax(0, 1fr);align-items: start;gap: 20px;}.count" + shadowSelector + " {font-weight: 600;}.group" + shadowSelector + " {margin: 4px 0 12px;font-size: 21px;font-weight: 700;letter-spacing: -0.025em;}.grid" + shadowSelector + " {display: grid;grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));gap: 16px;}.card" + shadowSelector + " {display: flex;flex-direction: column;gap: 16px;min-width: 0;padding: 18px;border: 1px solid var(--_si-line);border-radius: var(--silica-radius, 24px);background: var(--_si-fill);}.si--dark" + shadowSelector + " .card" + shadowSelector + " {background: rgba(16, 14, 30, 0.5);}.card--wide" + shadowSelector + " {grid-column: 1 / -1;}.summary" + shadowSelector + " {margin: 4px 0 0;}.live" + shadowSelector + " {flex: 1;display: grid;grid-template-columns: minmax(0, 1fr);align-items: center;}.try" + shadowSelector + " {align-self: center;}.views:focus" + shadowSelector + " {outline: none;}.foot" + shadowSelector + " {display: flex;align-items: center;justify-content: space-between;gap: 12px;font-size: 13px;}.foot" + shadowSelector + " .si-link" + shadowSelector + " {flex: none;font-weight: 600;}.code" + shadowSelector + " {display: grid;grid-template-columns: minmax(0, 1fr);gap: 10px;}pre" + shadowSelector + " {margin: 0;padding: 12px 14px;border-radius: 14px;background: rgba(16, 14, 30, 0.86);color: #f1effa;font: 12.5px/1.6 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;text-shadow: none;white-space: pre-wrap;overflow-wrap: anywhere;}@media (max-width: 860px) {.layout" + shadowSelector + " {grid-template-columns: minmax(0, 1fr);}}@media (pointer: coarse) {.foot" + shadowSelector + " .si-link" + shadowSelector + " {min-height: 44px;}}";
+  /*LWC compiler v9.7.2*/
+}
+var _implicitStylesheets$X = [stylesheet0, stylesheet$X];
+
+function stylesheet$W(token, useActualHostSelector, useNativeDirPseudoclass) {
   var shadowSelector = token ? ("[" + token + "]") : "";
   var hostSelector = token ? ("[" + token + "-host]") : "";
   var suffixToken = token ? ("-" + token) : "";
-  return ((useActualHostSelector ? ":host {" : hostSelector + " {")) + "display: block;}.bd" + shadowSelector + " {position: relative;overflow: hidden;border-radius: var(--silica-backdrop-radius, 20px);background: var(--_bd-base);color: #0b0b0f;}.bd--aurora" + shadowSelector + " {--_bd-base: linear-gradient(135deg, #e0e7ff 0%, #fce7f3 50%, #dbeafe 100%);--_bd-1: #7c3aed;--_bd-2: #06b6d4;--_bd-3: #f472b6;}.bd--sunset" + shadowSelector + " {--_bd-base: linear-gradient(160deg, #fff1e6 0%, #ffd6c9 45%, #fbc2eb 100%);--_bd-1: #f97316;--_bd-2: #e11d48;--_bd-3: #facc15;}.bd--ocean" + shadowSelector + " {--_bd-base: linear-gradient(180deg, #cffafe 0%, #bae6fd 50%, #c7d2fe 100%);--_bd-1: #0ea5e9;--_bd-2: #14b8a6;--_bd-3: #6366f1;}.bd--graphite" + shadowSelector + " {--_bd-base: linear-gradient(160deg, #0f172a 0%, #1e1b4b 55%, #111827 100%);--_bd-1: #6366f1;--_bd-2: #0ea5e9;--_bd-3: #db2777;color: #ffffff;}.bd--dusk" + shadowSelector + " {--_bd-base:\n radial-gradient(120% 60% at 50% 115%, rgba(240, 150, 180, 0.42), transparent 60%),\n linear-gradient(180deg, #3a4896 0%, #5462b4 30%, #7270c0 55%, #9682c4 78%, #6a5aa6 100%);--_bd-1: #f7b6c8;--_bd-2: #9fb4ff;--_bd-3: #ffc9d6;color: #ffffff;}.bd--dusk" + shadowSelector + " .blob" + shadowSelector + " {opacity: 0.55;filter: blur(70px);}.bd--dusk" + shadowSelector + " .blob-3" + shadowSelector + " {width: 70%;left: 10%;bottom: -30%;}.bd--dusk" + shadowSelector + " .grain" + shadowSelector + " {display: none;}.bd--dusk" + shadowSelector + "::after {content: '';position: absolute;inset: 0;pointer-events: none;background: radial-gradient(140% 100% at 50% 40%, transparent 55%, rgba(20, 16, 60, 0.35) 100%);}.bd--photo" + shadowSelector + " {--_bd-base: linear-gradient(180deg, #141428 0%, #2a2346 45%, #151a2c 100%);--_bd-1: #7a5cc8;--_bd-2: #3b4f8f;--_bd-3: #c08aa8;color: #fff;}.bd--photo" + shadowSelector + " .blob" + shadowSelector + ",.bd--photo" + shadowSelector + " .grain" + shadowSelector + " {display: none;}.bd--photo" + shadowSelector + "::after {content: '';position: absolute;inset: 0;pointer-events: none;background:\n radial-gradient(130% 100% at 50% 40%, transparent 45%, rgba(6, 6, 18, 0.5) 100%),\n rgba(8, 8, 20, 0.18);}.bd--image" + shadowSelector + " {background:\n var(--_bd-image) center / cover no-repeat,\n var(--_bd-base);}.bd--image" + shadowSelector + " .blob" + shadowSelector + " {opacity: 0.35;}.bd-art" + shadowSelector + " {position: absolute;inset: 0;pointer-events: none;}.blob" + shadowSelector + " {position: absolute;border-radius: 50%;filter: blur(40px);opacity: 0.75;animation: drift" + suffixToken + " 22s ease-in-out infinite alternate;}.blob-1" + shadowSelector + " {width: 46%;aspect-ratio: 1;left: -8%;top: -12%;background: radial-gradient(circle at 30% 30%, var(--_bd-1), transparent 70%);}.blob-2" + shadowSelector + " {width: 40%;aspect-ratio: 1;right: -6%;top: 18%;background: radial-gradient(circle at 60% 40%, var(--_bd-2), transparent 70%);animation-duration: 26s;animation-direction: alternate-reverse;}.blob-3" + shadowSelector + " {width: 36%;aspect-ratio: 1;left: 28%;bottom: -18%;background: radial-gradient(circle at 50% 50%, var(--_bd-3), transparent 70%);animation-duration: 30s;}.grain" + shadowSelector + " {position: absolute;inset: 0;background-image:\n repeating-linear-gradient(\n 115deg,\n rgba(255, 255, 255, 0.0) 0 22px,\n rgba(255, 255, 255, 0.22) 22px 24px\n );mix-blend-mode: soft-light;}.bd-content" + shadowSelector + " {position: relative;z-index: 1;padding: var(--silica-backdrop-padding, 24px);}@media (max-width: 480px) {.bd-content" + shadowSelector + " {padding: var(--silica-backdrop-padding, 12px);}}.bd--still" + shadowSelector + " .blob" + shadowSelector + " {animation: none;}@keyframes drift" + suffixToken + " {0% {transform: translate(0, 0) scale(1);}50% {transform: translate(6%, 8%) scale(1.08);}100% {transform: translate(-4%, 4%) scale(0.96);}}@media (prefers-reduced-motion: reduce) {.blob" + shadowSelector + " {animation: none;}}";
+  return ((useActualHostSelector ? ":host {" : hostSelector + " {")) + "position: relative;z-index: 20;}.root" + shadowSelector + " {position: relative;}.lg.bar" + shadowSelector + " {--_lg-radius: 999px;}.row" + shadowSelector + " {display: flex;align-items: center;gap: 8px;padding: 6px 6px 6px 18px;}.glass-icon" + shadowSelector + " {flex: none;opacity: 0.75;}.input" + shadowSelector + " {flex: 1;min-width: 0;height: 40px;padding: 0;border: 0;outline: 0;background: transparent;color: inherit;font: inherit;font-size: 16px;}.input" + shadowSelector + "::placeholder {color: inherit;opacity: 0.65;}.bar:focus-within" + shadowSelector + " {outline: 2px solid var(--_si-accent);outline-offset: 2px;}.clear" + shadowSelector + " {border-color: transparent;background: transparent;font-size: 18px;}.lg.drop" + shadowSelector + " {--_lg-tint: var(--silica-popover, rgba(255, 255, 255, 0.86));--_lg-blur: 28px;position: absolute;left: 0;right: 0;top: calc(100% + 8px);}.si--dark" + shadowSelector + " .lg.drop" + shadowSelector + " {--_lg-tint: var(--silica-popover, rgba(20, 18, 34, 0.88));}.drop[hidden]" + shadowSelector + " {display: none;}.opts" + shadowSelector + " {max-height: 340px;padding: 6px;overflow-y: auto;}.opt" + shadowSelector + " {display: flex;align-items: center;gap: 12px;min-height: 44px;padding: 6px 12px;box-sizing: border-box;border-radius: 14px;cursor: pointer;}.opt:hover" + shadowSelector + ",.opt--on" + shadowSelector + " {background: color-mix(in srgb, currentColor 10%, transparent);}.photo" + shadowSelector + " {flex: none;width: 40px;height: 40px;border-radius: 10px;overflow: hidden;}.text" + shadowSelector + " {display: grid;min-width: 0;}.name" + shadowSelector + " {font-weight: 600;}.sub" + shadowSelector + " {font-size: 13px;}.spin" + shadowSelector + " {flex: none;width: 16px;height: 16px;border: 2px solid currentColor;border-right-color: transparent;border-radius: 50%;animation: spin" + suffixToken + " 0.8s linear infinite;}@keyframes spin" + suffixToken + " {to {transform: rotate(360deg);}}@media (prefers-reduced-motion: reduce) {.spin" + shadowSelector + " {animation-duration: 3s;}}";
   /*LWC compiler v9.7.2*/
 }
-var _implicitStylesheets$2 = [stylesheet$2];
+var _implicitStylesheets$W = [stylesheet0$1, stylesheet0, stylesheet$W];
 
-const $fragment1$2 = parseFragment`<div class="bd-art${0}" aria-hidden="true"${2}><span class="blob blob-1${0}"${2}></span><span class="blob blob-2${0}"${2}></span><span class="blob blob-3${0}"${2}></span><span class="grain${0}"${2}></span></div>`;
-const stc0$3 = {
+const $fragment1$V = parseFragment`<span class="lg-blur${0}"${2}></span>`;
+const $fragment2$R = parseFragment`<span class="lg-refract${0}"${2}></span>`;
+const $fragment3$P = parseFragment`<span class="lg-tint${0}"${2}></span>`;
+const $fragment4$N = parseFragment`<span class="lg-rim${0}"${2}></span>`;
+const $fragment5$C = parseFragment`<svg class="glass-icon${0}" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"${2}><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="2"${3}/><path d="M16 16l4.5 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"${3}/></svg>`;
+const $fragment6$q = parseFragment`<span class="spin${0}" aria-hidden="true"${2}></span>`;
+const $fragment7$g = parseFragment`<button class="si-icon clear${0}" type="button" aria-label="Clear search"${2}>×</button>`;
+const $fragment8$c = parseFragment`<button class="si-btn si-btn--primary${0}" type="submit"${2}>Search</button>`;
+const $fragment9$8 = parseFragment`<span class="lg-blur${0}"${2}></span>`;
+const $fragment10$6 = parseFragment`<span class="lg-refract${0}"${2}></span>`;
+const $fragment11$5 = parseFragment`<span class="lg-tint${0}"${2}></span>`;
+const $fragment12$4 = parseFragment`<span class="lg-rim${0}"${2}></span>`;
+const $fragment13$3 = parseFragment`<span class="photo${0}"${2}><img class="si-photo${0}"${"a1:src"} alt${2}></span>`;
+const $fragment14$2 = parseFragment`<span class="name${0}"${2}>${"t1"}</span>`;
+const $fragment15$1 = parseFragment`<span class="sub si-muted${0}"${2}>${"t1"}</span>`;
+const $fragment16$1 = parseFragment`<div class="si-sr${0}" aria-live="polite"${2}>${"t1"}</div>`;
+const stc0$U = {
+  "role": "search"
+};
+const stc1$K = {
   classMap: {
-    "bd-content": true
+    "lg-content": true,
+    "row": true
+  },
+  key: 10
+};
+const stc2$B = {
+  "input": true
+};
+const stc3$p = {
+  "lg-content": true,
+  "opts": true
+};
+const stc4$i = {
+  classMap: {
+    "text": true
+  },
+  key: 36
+};
+const stc5$b = {
+  classMap: {
+    "lg-defs": true
+  },
+  context: {
+    lwc: {
+      dom: "manual"
+    }
+  },
+  key: 44
+};
+function tmpl$Y($api, $cmp, $slotset, $ctx) {
+  const {ncls: api_normalize_class_name, b: api_bind, st: api_static_fragment, gid: api_scoped_id, h: api_element, fr: api_fragment, sp: api_static_part, k: api_key, d: api_dynamic_text, i: api_iterator} = $api;
+  const {_m0, _m1, _m2, _m3, _m4, _m5} = $ctx;
+  return [api_element("div", {
+    className: api_normalize_class_name($cmp.rootClass),
+    key: 0
+  }, [api_element("form", {
+    className: api_normalize_class_name($cmp.surfaceClass),
+    attrs: stc0$U,
+    key: 1,
+    on: _m0 || ($ctx._m0 = {
+      "submit": api_bind($cmp.handleSubmit)
+    })
+  }, [api_static_fragment($fragment1$V, 3), api_static_fragment($fragment2$R, 5), api_static_fragment($fragment3$P, 7), api_static_fragment($fragment4$N, 9), api_element("div", stc1$K, [api_static_fragment($fragment5$C, 12), api_element("input", {
+    classMap: stc2$B,
+    attrs: {
+      "type": "text",
+      "enterkeyhint": "search",
+      "role": "combobox",
+      "autocomplete": "off",
+      "aria-autocomplete": "list",
+      "aria-label": $cmp.label,
+      "aria-expanded": $cmp.expanded,
+      "aria-controls": api_scoped_id("list"),
+      "aria-activedescendant": api_scoped_id($cmp.activeId),
+      "placeholder": $cmp.placeholder
+    },
+    props: {
+      "value": $cmp.value
+    },
+    key: 13,
+    on: _m1 || ($ctx._m1 = {
+      "input": api_bind($cmp.handleInput),
+      "keydown": api_bind($cmp.handleKey),
+      "focus": api_bind($cmp.handleFocus),
+      "blur": api_bind($cmp.handleBlur)
+    })
+  }), $cmp.loading ? api_fragment(14, [api_static_fragment($fragment6$q, 16)], 0) : null, $cmp.hasTerm ? api_fragment(17, [api_static_fragment($fragment7$g, 19, [api_static_part(0, {
+    on: _m3 || ($ctx._m3 = {
+      "click": api_bind($cmp.handleClear)
+    })
+  }, null)])], 0) : null, api_static_fragment($fragment8$c, 21)])]), api_element("div", {
+    className: api_normalize_class_name($cmp.listClass),
+    attrs: {
+      "hidden": $cmp.isClosed ? "" : null
+    },
+    key: 22,
+    on: _m4 || ($ctx._m4 = {
+      "mousedown": api_bind($cmp.keepFocus)
+    })
+  }, [api_static_fragment($fragment9$8, 24), api_static_fragment($fragment10$6, 26), api_static_fragment($fragment11$5, 28), api_static_fragment($fragment12$4, 30), api_element("div", {
+    classMap: stc3$p,
+    attrs: {
+      "id": api_scoped_id("list"),
+      "role": "listbox",
+      "aria-label": "Suggestions"
+    },
+    key: 31
+  }, api_iterator($cmp.options, function (o) {
+    return api_element("div", {
+      className: api_normalize_class_name(o.cls),
+      attrs: {
+        "id": api_scoped_id(o.domId),
+        "role": "option",
+        "aria-selected": o.selected,
+        "data-i": o.i
+      },
+      key: api_key(32, o.id),
+      on: _m5 || ($ctx._m5 = {
+        "click": api_bind($cmp.handleOption)
+      })
+    }, [o.imageUrl ? api_fragment(33, [api_static_fragment($fragment13$3, 35, [api_static_part(1, {
+      attrs: {
+        "src": o.imageUrl
+      }
+    }, null)])], 0) : null, api_element("span", stc4$i, [api_static_fragment($fragment14$2, 38, [api_static_part(1, null, api_dynamic_text(o.label))]), o.sublabel ? api_fragment(39, [api_static_fragment($fragment15$1, 41, [api_static_part(1, null, api_dynamic_text(o.sublabel))])], 0) : null])]);
+  }))]), api_static_fragment($fragment16$1, 43, [api_static_part(1, null, api_dynamic_text($cmp.status))])]), api_element("div", stc5$b)];
+  /*LWC compiler v9.7.2*/
+}
+var _tmpl$Y = registerTemplate(tmpl$Y);
+tmpl$Y.stylesheets = [];
+tmpl$Y.stylesheetToken = "lwc-2n851tsr3lj";
+if (_implicitStylesheets$W) {
+  tmpl$Y.stylesheets.push.apply(tmpl$Y.stylesheets, _implicitStylesheets$W);
+}
+freezeTemplate(tmpl$Y);
+
+const WAIT = 250;
+
+/**
+ * Store search with suggestions. suggestions: [{ id, label, sublabel, imageUrl }]
+ * Fires `termchange` { term } (debounced; look up suggestions here), `search` { term },
+ * and `suggestionselect` { id, label }.
+ */
+class SilicaSearchBar extends SilicaSurface(LightningElement) {
+  constructor(...args) {
+    super(...args);
+    this.label = 'Search';
+    this.placeholder = 'Search products';
+    this.suggestions = [];
+    this.loading = false;
+    /** light | dark */
+    this.tone = 'light';
+    this.disableLiquid = false;
+    this._term = '';
+    this._open = false;
+    this._active = -1;
+    this._timer = void 0;
+  }
+  get value() {
+    return this._term;
+  }
+  set value(v) {
+    this._term = v === undefined || v === null ? '' : String(v);
+  }
+  focus() {
+    const input = this.template.querySelector('input');
+    if (input) input.focus();
+  }
+  get rootClass() {
+    return `si root${this.tone === 'dark' ? ' si--dark' : ''}`;
+  }
+  get surfaceClass() {
+    return `lg bar${this.tone === 'dark' ? ' lg--dark' : ''}`;
+  }
+  get listClass() {
+    return `lg drop${this.tone === 'dark' ? ' lg--dark' : ''}`;
+  }
+  get options() {
+    return toList(this.suggestions).map((s, i) => ({
+      id: s.id,
+      i,
+      label: s.label,
+      sublabel: s.sublabel,
+      imageUrl: s.imageUrl,
+      domId: `opt-${i}`,
+      selected: i === this._active ? 'true' : 'false',
+      cls: `opt${i === this._active ? ' opt--on' : ''}`
+    }));
+  }
+  get isOpen() {
+    return this._open && this._term.trim() !== '' && this.options.length > 0;
+  }
+  get isClosed() {
+    return !this.isOpen;
+  }
+  get expanded() {
+    return this.isOpen ? 'true' : 'false';
+  }
+  get activeId() {
+    return this.isOpen && this._active >= 0 ? `opt-${this._active}` : undefined;
+  }
+  get hasTerm() {
+    return this._term !== '';
+  }
+  get status() {
+    if (this.loading) return 'Searching';
+    const n = this.options.length;
+    return this.isOpen ? `${n} ${n === 1 ? 'suggestion' : 'suggestions'}` : '';
+  }
+  disconnectedCallback() {
+    clearTimeout(this._timer);
+    super.disconnectedCallback();
+  }
+  handleInput(event) {
+    this._term = event.target.value;
+    this._open = true;
+    this._active = -1;
+    this._announce(WAIT);
+  }
+  _announce(wait) {
+    clearTimeout(this._timer);
+    // eslint-disable-next-line @lwc/lwc/no-async-operation
+    this._timer = setTimeout(() => {
+      this.dispatchEvent(new CustomEvent('termchange', {
+        detail: {
+          term: this._term.trim()
+        }
+      }));
+    }, wait);
+  }
+  handleFocus() {
+    this._open = true;
+  }
+  handleBlur() {
+    this._open = false;
+    this._active = -1;
+  }
+  handleKey(event) {
+    const n = this.options.length;
+    if (event.key === 'Escape') {
+      if (this.isOpen) event.stopPropagation(); // don't also close a surrounding modal
+      this._open = false;
+      this._active = -1;
+    } else if ((event.key === 'ArrowDown' || event.key === 'ArrowUp') && n) {
+      event.preventDefault();
+      this._open = true;
+      const dir = event.key === 'ArrowDown' ? 1 : -1;
+      // -1 is the text field itself, so the arrows pass through it
+      this._active = (this._active + 1 + dir + n + 1) % (n + 1) - 1;
+    } else if (event.key === 'Enter' && this.activeId) {
+      event.preventDefault();
+      this._pick(this._active);
+    }
+  }
+  // mousedown would blur the field and close the list before the click lands
+  keepFocus(event) {
+    event.preventDefault();
+  }
+  handleOption(event) {
+    this._pick(Number(event.currentTarget.dataset.i));
+  }
+  _pick(i) {
+    const s = toList(this.suggestions)[i];
+    if (!s) return;
+    clearTimeout(this._timer);
+    this._term = s.label;
+    this._open = false;
+    this._active = -1;
+    this.dispatchEvent(new CustomEvent('suggestionselect', {
+      detail: {
+        id: s.id,
+        label: s.label
+      }
+    }));
+  }
+  handleSubmit(event) {
+    event.preventDefault();
+    clearTimeout(this._timer);
+    this._open = false;
+    this.dispatchEvent(new CustomEvent('search', {
+      detail: {
+        term: this._term.trim()
+      }
+    }));
+  }
+  handleClear() {
+    this._term = '';
+    this._announce(0);
+    this.focus();
+  }
+  /*LWC compiler v9.7.2*/
+}
+registerDecorators(SilicaSearchBar, {
+  publicProps: {
+    label: {
+      config: 0
+    },
+    placeholder: {
+      config: 0
+    },
+    suggestions: {
+      config: 0
+    },
+    loading: {
+      config: 0
+    },
+    tone: {
+      config: 0
+    },
+    disableLiquid: {
+      config: 0
+    },
+    value: {
+      config: 3
+    }
+  },
+  publicMethods: ["focus"],
+  fields: ["_term", "_open", "_active", "_timer"]
+});
+const __lwc_component_class_internal$Y = registerComponent(SilicaSearchBar, {
+  tmpl: _tmpl$Y,
+  sel: "c-silica-search-bar",
+  apiVersion: 66
+});
+
+function stylesheet$V(token, useActualHostSelector, useNativeDirPseudoclass) {
+  var shadowSelector = token ? ("[" + token + "]") : "";
+  return ".body" + shadowSelector + " {padding: 18px 20px 10px;}.head" + shadowSelector + " {display: flex;align-items: center;justify-content: space-between;gap: 10px;margin-bottom: 10px;}.head" + shadowSelector + " .si-title" + shadowSelector + " {flex: 1;}.show" + shadowSelector + " {display: none;}.chips" + shadowSelector + " {display: flex;flex-wrap: wrap;gap: 6px;margin-bottom: 10px;}.chip" + shadowSelector + " {min-height: 30px;padding: 4px 12px;border: 1px solid var(--_si-accent);border-radius: 99px;background: var(--_si-fill);color: inherit;font: inherit;font-size: 13px;font-weight: 600;cursor: pointer;}.group" + shadowSelector + " {border-top: 1px solid var(--_si-line);}.toggle" + shadowSelector + " {display: flex;align-items: center;justify-content: space-between;width: 100%;min-height: 44px;padding: 0;border: 0;background: none;color: inherit;font: inherit;font-weight: 600;cursor: pointer;}.chip:focus-visible" + shadowSelector + ",.toggle:focus-visible" + shadowSelector + ",.check:focus-visible" + shadowSelector + " {outline: 2px solid var(--_si-accent);outline-offset: 2px;border-radius: 8px;}.caret" + shadowSelector + " {transition: transform 0.25s ease;}.caret--open" + shadowSelector + " {transform: rotate(180deg);}.opts" + shadowSelector + " {padding-bottom: 12px;}.opt" + shadowSelector + " {display: flex;align-items: center;gap: 10px;min-height: 32px;cursor: pointer;}.check" + shadowSelector + " {flex: none;width: 18px;height: 18px;margin: 0;accent-color: var(--_si-accent);cursor: pointer;}.name" + shadowSelector + " {flex: 1;min-width: 0;}.count" + shadowSelector + " {font-size: 13px;font-variant-numeric: tabular-nums;}.more" + shadowSelector + " {margin-top: 6px;font-size: 13px;}@media (max-width: 860px) {.show" + shadowSelector + " {display: inline-flex;}.groups:not(.groups--shown)" + shadowSelector + " {display: none;}}@media (pointer: coarse) {.opt" + shadowSelector + " {min-height: 44px;}.chip" + shadowSelector + " {min-height: 40px;}}@media (prefers-reduced-motion: reduce) {.caret" + shadowSelector + " {transition: none;}}";
+  /*LWC compiler v9.7.2*/
+}
+var _implicitStylesheets$V = [stylesheet0$1, stylesheet0, stylesheet$V];
+
+const $fragment1$U = parseFragment`<span class="lg-blur${0}"${2}></span>`;
+const $fragment2$Q = parseFragment`<span class="lg-refract${0}"${2}></span>`;
+const $fragment3$O = parseFragment`<span class="lg-tint${0}"${2}></span>`;
+const $fragment4$M = parseFragment`<span class="lg-rim${0}"${2}></span>`;
+const $fragment5$B = parseFragment`<h2 class="si-title${0}"${2}>${"t1"}</h2>`;
+const $fragment6$p = parseFragment`<button class="si-link${0}" type="button"${2}>Clear all</button>`;
+const $fragment7$f = parseFragment`<button class="si-btn show${0}" type="button"${"a0:aria-expanded"}${2}>${"t1"}<span class="si-sr${0}"${2}> filters</span></button>`;
+const $fragment8$b = parseFragment`<button class="chip${0}" type="button"${"a0:aria-label"}${"a0:data-name"}${"a0:data-value"}${2}>${"t1"}<span aria-hidden="true"${3}>×</span></button>`;
+const $fragment9$7 = parseFragment`<button class="toggle${0}" type="button"${"a0:aria-expanded"}${"a0:data-name"}${2}><span${3}>${"t2"}</span><svg${"c3"} viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"${2}><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"${3}/></svg></button>`;
+const $fragment10$5 = parseFragment`<span class="name${0}"${2}>${"t1"}</span>`;
+const $fragment11$4 = parseFragment`<span class="count si-muted${0}"${2}>${"t1"}</span>`;
+const $fragment12$3 = parseFragment`<button class="si-link more${0}" type="button"${"a0:data-name"}${2}>${"t1"}</button>`;
+const stc0$T = {
+  classMap: {
+    "head": true
+  },
+  key: 10
+};
+const stc1$J = {
+  classMap: {
+    "chips": true
+  },
+  key: 19
+};
+const stc2$A = {
+  "group": true
+};
+const stc3$o = {
+  classMap: {
+    "opts": true
+  },
+  key: 27
+};
+const stc4$h = {
+  "opt": true
+};
+const stc5$a = {
+  "check": true
+};
+const stc6$7 = {
+  classMap: {
+    "lg-defs": true
+  },
+  context: {
+    lwc: {
+      dom: "manual"
+    }
+  },
+  key: 37
+};
+function tmpl$X($api, $cmp, $slotset, $ctx) {
+  const {ncls: api_normalize_class_name, st: api_static_fragment, d: api_dynamic_text, sp: api_static_part, b: api_bind, fr: api_fragment, h: api_element, k: api_key, i: api_iterator, f: api_flatten} = $api;
+  const {_m0, _m1, _m2, _m3, _m4, _m5, _m6, _m7, _m8, _m9, _m10} = $ctx;
+  return [api_element("section", {
+    className: api_normalize_class_name($cmp.surfaceClass),
+    attrs: {
+      "aria-label": $cmp.heading
+    },
+    key: 0
+  }, [api_static_fragment($fragment1$U, 2), api_static_fragment($fragment2$Q, 4), api_static_fragment($fragment3$O, 6), api_static_fragment($fragment4$M, 8), api_element("div", {
+    className: api_normalize_class_name($cmp.bodyClass),
+    key: 9
+  }, [api_element("div", stc0$T, [api_static_fragment($fragment5$B, 12, [api_static_part(1, null, api_dynamic_text($cmp.heading))]), $cmp.hasChips ? api_fragment(13, [api_static_fragment($fragment6$p, 15, [api_static_part(0, {
+    on: _m1 || ($ctx._m1 = {
+      "click": api_bind($cmp.handleClear)
+    })
+  }, null)])], 0) : null, api_static_fragment($fragment7$f, 17, [api_static_part(0, {
+    on: _m3 || ($ctx._m3 = {
+      "click": api_bind($cmp.toggleShown)
+    }),
+    attrs: {
+      "aria-expanded": $cmp.shownState
+    }
+  }, null), api_static_part(1, null, api_dynamic_text($cmp.showLabel))])]), $cmp.hasChips ? api_fragment(18, [api_element("div", stc1$J, api_iterator($cmp.chips, function (c) {
+    return api_static_fragment($fragment8$b, api_key(21, c.key), [api_static_part(0, {
+      on: _m5 || ($ctx._m5 = {
+        "click": api_bind($cmp.handleChip)
+      }),
+      attrs: {
+        "aria-label": c.removeLabel,
+        "data-name": c.name,
+        "data-value": c.value
+      }
+    }, null), api_static_part(1, null, api_dynamic_text(c.label) + " ")]);
+  }))], 0) : null, api_element("div", {
+    className: api_normalize_class_name($cmp.groupsClass),
+    key: 22
+  }, api_iterator($cmp.groups, function (g) {
+    return api_element("div", {
+      classMap: stc2$A,
+      attrs: {
+        "role": "group",
+        "aria-label": g.label
+      },
+      key: api_key(23, g.name)
+    }, [api_static_fragment($fragment9$7, 25, [api_static_part(0, {
+      on: _m7 || ($ctx._m7 = {
+        "click": api_bind($cmp.handleOpen)
+      }),
+      attrs: {
+        "aria-expanded": g.expanded,
+        "data-name": g.name
+      }
+    }, null), api_static_part(2, null, api_dynamic_text(g.label)), api_static_part(3, {
+      className: api_normalize_class_name(g.caret)
+    }, null)]), g.open ? api_fragment(26, [api_element("div", stc3$o, api_flatten([api_iterator(g.options, function (o) {
+      return api_element("label", {
+        classMap: stc4$h,
+        key: api_key(28, o.value)
+      }, [api_element("input", {
+        classMap: stc5$a,
+        attrs: {
+          "type": "checkbox",
+          "data-name": g.name
+        },
+        props: {
+          "value": o.value,
+          "checked": o.checked
+        },
+        key: 29,
+        on: _m8 || ($ctx._m8 = {
+          "change": api_bind($cmp.handleCheck)
+        })
+      }), api_static_fragment($fragment10$5, 31, [api_static_part(1, null, api_dynamic_text(o.label))]), api_static_fragment($fragment11$4, 33, [api_static_part(1, null, api_dynamic_text(o.count))])]);
+    }), g.hasMore ? api_fragment(34, [api_static_fragment($fragment12$3, 36, [api_static_part(0, {
+      on: _m10 || ($ctx._m10 = {
+        "click": api_bind($cmp.handleMore)
+      }),
+      attrs: {
+        "data-name": g.name
+      }
+    }, null), api_static_part(1, null, api_dynamic_text(g.moreText))])], 0) : null]))], 0) : null]);
+  }))])]), api_element("div", stc6$7)];
+  /*LWC compiler v9.7.2*/
+}
+var _tmpl$X = registerTemplate(tmpl$X);
+tmpl$X.stylesheets = [];
+tmpl$X.stylesheetToken = "lwc-4l77cga4a1s";
+if (_implicitStylesheets$V) {
+  tmpl$X.stylesheets.push.apply(tmpl$X.stylesheets, _implicitStylesheets$V);
+}
+freezeTemplate(tmpl$X);
+
+/**
+ * Search filters. facets: [{ name, label, options: [{ label, value, count }] }]
+ * value: { brand: ['acme'] }. Fires `change` with detail { name, selection }.
+ */
+class SilicaFacetFilter extends SilicaSurface(LightningElement) {
+  constructor(...args) {
+    super(...args);
+    this.facets = [];
+    this.heading = 'Filters';
+    /** Options shown per group before "Show all". */
+    this.visibleCount = 5;
+    /** light | dark */
+    this.tone = 'light';
+    this.disableLiquid = false;
+    this._selection = {};
+    this._closed = {};
+    this._expanded = {};
+    this._shown = false;
+  }
+  // narrow screens only; wide screens always show the groups
+
+  get value() {
+    return this._selection;
+  }
+  set value(v) {
+    this._selection = {
+      ...(v || {})
+    };
+  }
+  get surfaceClass() {
+    return `lg${this.tone === 'dark' ? ' lg--dark' : ''}`;
+  }
+  get bodyClass() {
+    return `si lg-content body${this.tone === 'dark' ? ' si--dark' : ''}`;
+  }
+  get groupsClass() {
+    return `groups${this._shown ? ' groups--shown' : ''}`;
+  }
+  get shownState() {
+    return this._shown ? 'true' : 'false';
+  }
+  get showLabel() {
+    return this._shown ? 'Hide' : 'Show';
+  }
+  toggleShown() {
+    this._shown = !this._shown;
+  }
+  _picked(name) {
+    return toList(this._selection[name]);
+  }
+  get groups() {
+    const limit = Math.max(1, toNumber(this.visibleCount, 5));
+    return toList(this.facets).map(f => {
+      const picked = this._picked(f.name);
+      const all = toList(f.options);
+      const open = !this._closed[f.name];
+      const showAll = this._expanded[f.name] || all.length <= limit;
+      return {
+        name: f.name,
+        label: f.label,
+        open,
+        expanded: open ? 'true' : 'false',
+        caret: `caret${open ? ' caret--open' : ''}`,
+        hasMore: all.length > limit,
+        moreText: this._expanded[f.name] ? 'Show less' : `Show all ${all.length}`,
+        options: (showAll ? all : all.filter((o, i) => i < limit || picked.includes(o.value))).map(o => ({
+          value: o.value,
+          label: o.label,
+          count: o.count,
+          checked: picked.includes(o.value)
+        }))
+      };
+    });
+  }
+  get chips() {
+    const out = [];
+    toList(this.facets).forEach(f => toList(f.options).forEach(o => {
+      if (this._picked(f.name).includes(o.value)) {
+        out.push({
+          key: `${f.name}:${o.value}`,
+          name: f.name,
+          value: o.value,
+          label: o.label,
+          removeLabel: `Remove filter ${f.label}: ${o.label}`
+        });
+      }
+    }));
+    return out;
+  }
+  get hasChips() {
+    return this.chips.length > 0;
+  }
+  handleCheck(event) {
+    this._toggle(event.target.dataset.name, event.target.value);
+  }
+  handleChip(event) {
+    this._toggle(event.currentTarget.dataset.name, event.currentTarget.dataset.value);
+  }
+  _toggle(name, value) {
+    const now = this._picked(name);
+    const next = now.includes(value) ? now.filter(v => v !== value) : [...now, value];
+    const selection = {
+      ...this._selection,
+      [name]: next
+    };
+    if (!next.length) delete selection[name];
+    this._set(selection, name);
+  }
+  handleClear() {
+    this._set({});
+  }
+  _set(selection, name) {
+    this._selection = selection;
+    this.dispatchEvent(new CustomEvent('change', {
+      detail: {
+        name,
+        selection: {
+          ...selection
+        }
+      }
+    }));
+  }
+  handleOpen(event) {
+    const {
+      name
+    } = event.currentTarget.dataset;
+    this._closed = {
+      ...this._closed,
+      [name]: !this._closed[name]
+    };
+  }
+  handleMore(event) {
+    const {
+      name
+    } = event.currentTarget.dataset;
+    this._expanded = {
+      ...this._expanded,
+      [name]: !this._expanded[name]
+    };
+  }
+  /*LWC compiler v9.7.2*/
+}
+registerDecorators(SilicaFacetFilter, {
+  publicProps: {
+    facets: {
+      config: 0
+    },
+    heading: {
+      config: 0
+    },
+    visibleCount: {
+      config: 0
+    },
+    tone: {
+      config: 0
+    },
+    disableLiquid: {
+      config: 0
+    },
+    value: {
+      config: 3
+    }
+  },
+  fields: ["_selection", "_closed", "_expanded", "_shown"]
+});
+const __lwc_component_class_internal$X = registerComponent(SilicaFacetFilter, {
+  tmpl: _tmpl$X,
+  sel: "c-silica-facet-filter",
+  apiVersion: 66
+});
+
+function stylesheet$U(token, useActualHostSelector, useNativeDirPseudoclass) {
+  var shadowSelector = token ? ("[" + token + "]") : "";
+  var hostSelector = token ? ("[" + token + "-host]") : "";
+  return ((useActualHostSelector ? ":host {" : hostSelector + " {")) + "display: block;}.row" + shadowSelector + " {display: flex;flex-wrap: wrap;gap: 10px;}";
+  /*LWC compiler v9.7.2*/
+}
+var _implicitStylesheets$U = [stylesheet$U];
+
+function stylesheet$T(token, useActualHostSelector, useNativeDirPseudoclass) {
+  var shadowSelector = token ? ("[" + token + "]") : "";
+  var hostSelector = token ? ("[" + token + "-host]") : "";
+  var suffixToken = token ? ("-" + token) : "";
+  return ((useActualHostSelector ? ":host {" : hostSelector + " {")) + "display: block;}.bd" + shadowSelector + " {position: relative;overflow: hidden;overflow: clip;border-radius: var(--silica-backdrop-radius, 20px);background: var(--_bd-base);color: #0b0b0f;}.bd--scene" + shadowSelector + " {--_bd-base: linear-gradient(160deg, #f4f9ff 0%, #d9e8f7 60%, #c5d9ee 100%);}.bd--scene-dark" + shadowSelector + " {--_bd-base: #15142a;color: #ffffff;}.bd-scene" + shadowSelector + " {display: block;position: sticky;top: 0;height: 100vh;max-height: 100%;}.bd--aurora" + shadowSelector + " {--_bd-base: linear-gradient(135deg, #e0e7ff 0%, #fce7f3 50%, #dbeafe 100%);--_bd-1: #7c3aed;--_bd-2: #06b6d4;--_bd-3: #f472b6;}.bd--ocean" + shadowSelector + " {--_bd-base: linear-gradient(180deg, #cffafe 0%, #bae6fd 50%, #c7d2fe 100%);--_bd-1: #0ea5e9;--_bd-2: #14b8a6;--_bd-3: #6366f1;}.bd--photo" + shadowSelector + " {--_bd-base: linear-gradient(180deg, #141428 0%, #2a2346 45%, #151a2c 100%);--_bd-1: #7a5cc8;--_bd-2: #3b4f8f;--_bd-3: #c08aa8;color: #fff;}.bd--photo" + shadowSelector + " > .bd-art" + shadowSelector + " > .blob" + shadowSelector + ",.bd--photo" + shadowSelector + " > .bd-art" + shadowSelector + " > .grain" + shadowSelector + " {display: none;}.bd--photo" + shadowSelector + " > .bd-art" + shadowSelector + " > .bd-photo" + shadowSelector + "::after {content: '';position: absolute;inset: 0;pointer-events: none;background:\n radial-gradient(130% 100% at 50% 40%, transparent 45%, rgba(6, 6, 18, 0.5) 100%),\n rgba(8, 8, 20, 0.18);}.bd-photo" + shadowSelector + " {display: none;position: sticky;top: 0;height: 100vh;max-height: 100%;background: var(--_bd-image) center / cover no-repeat;}.bd--image" + shadowSelector + " > .bd-art" + shadowSelector + " > .bd-photo" + shadowSelector + " {display: block;}.bd--image" + shadowSelector + " > .bd-art" + shadowSelector + " > .blob" + shadowSelector + " {opacity: 0.35;}.bd-art" + shadowSelector + " {position: absolute;inset: 0;pointer-events: none;}.blob" + shadowSelector + " {position: absolute;border-radius: 50%;filter: blur(40px);opacity: 0.75;animation: drift" + suffixToken + " 22s ease-in-out infinite alternate;}.blob-1" + shadowSelector + " {width: 46%;aspect-ratio: 1;left: -8%;top: -12%;background: radial-gradient(circle at 30% 30%, var(--_bd-1), transparent 70%);}.blob-2" + shadowSelector + " {width: 40%;aspect-ratio: 1;right: -6%;top: 18%;background: radial-gradient(circle at 60% 40%, var(--_bd-2), transparent 70%);animation-duration: 26s;animation-direction: alternate-reverse;}.blob-3" + shadowSelector + " {width: 36%;aspect-ratio: 1;left: 28%;bottom: -18%;background: radial-gradient(circle at 50% 50%, var(--_bd-3), transparent 70%);animation-duration: 30s;}.grain" + shadowSelector + " {position: absolute;inset: 0;background-image:\n repeating-linear-gradient(\n 115deg,\n rgba(255, 255, 255, 0.0) 0 22px,\n rgba(255, 255, 255, 0.22) 22px 24px\n );mix-blend-mode: soft-light;}.bd-content" + shadowSelector + " {position: relative;z-index: 1;padding: var(--silica-backdrop-padding, 24px);}@media (max-width: 480px) {.bd-content" + shadowSelector + " {padding: var(--silica-backdrop-padding, 12px);}}.bd--still" + shadowSelector + " > .bd-art" + shadowSelector + " > .blob" + shadowSelector + " {animation: none;}@keyframes drift" + suffixToken + " {0% {transform: translate(0, 0) scale(1);}50% {transform: translate(6%, 8%) scale(1.08);}100% {transform: translate(-4%, 4%) scale(0.96);}}@media (prefers-reduced-motion: reduce) {.blob" + shadowSelector + " {animation: none;}}";
+  /*LWC compiler v9.7.2*/
+}
+var _implicitStylesheets$T = [stylesheet$T];
+
+function stylesheet$S(token, useActualHostSelector, useNativeDirPseudoclass) {
+  var shadowSelector = token ? ("[" + token + "]") : "";
+  return ".sc" + shadowSelector + " {position: relative;display: grid;grid-template-columns: minmax(0, 1fr);overflow: hidden;border-radius: var(--silica-radius, 24px);background: var(--_sc-base);color: var(--_sc-text);}.sc--night" + shadowSelector + " {--_sc-base: radial-gradient(120% 120% at 70% 10%, #27305f 0%, #11142c 55%, #090a18 100%);--_sc-veil: rgba(15, 18, 42, 0.75);--_sc-text: #e6ecff;--_sc-accent: #7cc7ff;}.sc--ember" + shadowSelector + " {--_sc-base: radial-gradient(120% 120% at 25% 0%, #7a3b2c 0%, #3a1a2b 55%, #170c1c 100%);--_sc-veil: rgba(40, 18, 32, 0.6);--_sc-text: #ffe9d6;--_sc-accent: #ffb35c;}.sc--ice" + shadowSelector + " {--_sc-base: linear-gradient(160deg, #f4f9ff 0%, #d9e8f7 60%, #c5d9ee 100%);--_sc-veil: rgba(235, 243, 252, 0.75);--_sc-text: #1d3a5c;--_sc-accent: #0a6fd1;}.sc-canvas" + shadowSelector + " {position: absolute;inset: 0;width: 100%;height: 100%;color: var(--_sc-text);outline: 0 none var(--_sc-accent);}.sc-body" + shadowSelector + " {position: relative;align-self: center;min-width: 0;padding: 24px;background: radial-gradient(closest-side, var(--_sc-veil), transparent);}.sc--bare" + shadowSelector + " > .sc-body" + shadowSelector + " {background: none;}@media (max-width: 480px) {.sc-body" + shadowSelector + " {padding: 16px;}}.sc--ambient" + shadowSelector + " {height: 100%;border-radius: 0;}.sc--ambient" + shadowSelector + " > .sc-canvas" + shadowSelector + " {opacity: 0.4;}";
+  /*LWC compiler v9.7.2*/
+}
+var _implicitStylesheets$S = [stylesheet0, stylesheet$S];
+
+const $fragment1$T = parseFragment`<canvas class="sc-canvas${0}" aria-hidden="true"${2}></canvas>`;
+const stc0$S = {
+  classMap: {
+    "sc-body": true
   },
   key: 3
 };
-const stc1$3 = {
+const stc1$I = {
   key: 4
 };
-const stc2$2 = [];
-function tmpl$3($api, $cmp, $slotset, $ctx) {
-  const {ncls: api_normalize_class_name, st: api_static_fragment, s: api_slot, h: api_element} = $api;
+const stc2$z = [];
+function tmpl$W($api, $cmp, $slotset, $ctx) {
+  const {ncls: api_normalize_class_name, b: api_bind, st: api_static_fragment, s: api_slot, h: api_element} = $api;
+  const {_m0} = $ctx;
+  return [api_element("div", {
+    className: api_normalize_class_name($cmp.rootClass),
+    style: $cmp.rootStyle,
+    key: 0,
+    on: _m0 || ($ctx._m0 = {
+      "pointermove": api_bind($cmp.handleMove),
+      "pointerleave": api_bind($cmp.handleLeave)
+    })
+  }, [api_static_fragment($fragment1$T, 2), api_element("div", stc0$S, [api_slot("", stc1$I, stc2$z, $slotset)])])];
+  /*LWC compiler v9.7.2*/
+}
+var _tmpl$W = registerTemplate(tmpl$W);
+tmpl$W.slots = [""];
+tmpl$W.stylesheets = [];
+tmpl$W.stylesheetToken = "lwc-76ecspop678";
+if (_implicitStylesheets$S) {
+  tmpl$W.stylesheets.push.apply(tmpl$W.stylesheets, _implicitStylesheets$S);
+}
+freezeTemplate(tmpl$W);
+
+/** Shared motion helpers for the canvas and pointer effects. */
+const clamp = (n, lo = 0, hi = 1) => Math.min(hi, Math.max(lo, n));
+const lerp = (a, b, t) => a + (b - a) * t;
+const easeOut = t => 1 - Math.pow(1 - clamp(t), 3);
+
+/** Pointer position inside an element: px (x, y) and fractions (fx, fy). */
+function pointIn(el, event) {
+  const r = el.getBoundingClientRect();
+  const x = event.clientX - r.left;
+  const y = event.clientY - r.top;
+  return {
+    x,
+    y,
+    fx: r.width ? x / r.width : 0.5,
+    fy: r.height ? y / r.height : 0.5
+  };
+}
+
+/**
+ * Follow a press until it ends, even outside the element: onMove(event), then onEnd(event).
+ * Listens on the window because setPointerCapture throws under Lightning Web Security.
+ */
+function trackPointer(event, onMove, onEnd) {
+  const id = event.pointerId;
+  const move = e => e.pointerId === id && onMove(e);
+  const end = e => {
+    if (e.pointerId !== id) return;
+    window.removeEventListener('pointermove', move);
+    window.removeEventListener('pointerup', end);
+    window.removeEventListener('pointercancel', end);
+    onEnd(e);
+  };
+  window.addEventListener('pointermove', move);
+  window.addEventListener('pointerup', end);
+  window.addEventListener('pointercancel', end);
+}
+
+/** The canvas's text colour and accent (its CSS must set outline-color to the accent). */
+function inkOf(canvas) {
+  const s = getComputedStyle(canvas);
+  return {
+    text: s.color,
+    accent: s.outlineColor
+  };
+}
+
+/**
+ * Runs draw(ctx, width, height, seconds, delta) every frame, sized for the screen.
+ * Skips frames while the canvas is scrolled out of view. With reduced motion it draws one
+ * settled frame (seconds = 1000) and again only after a resize or poke().
+ */
+function runCanvas(canvas, draw) {
+  const ctx = canvas.getContext('2d');
+  const still = prefersReducedMotion();
+  let frame;
+  let count = 0;
+  let visible = true;
+  let dirty = true;
+  let last;
+  let clock = 0;
+  const tick = now => {
+    // eslint-disable-next-line @lwc/lwc/no-async-operation
+    frame = requestAnimationFrame(tick);
+    if (count++ % 15 === 0) {
+      const r = canvas.getBoundingClientRect();
+      visible = r.bottom > -40 && r.top < window.innerHeight + 40 && r.width > 0;
+    }
+    const dt = last === undefined ? 0 : Math.min(0.05, (now - last) / 1000);
+    last = now;
+    if (!visible) return;
+    const w = canvas.clientWidth;
+    const h = canvas.clientHeight;
+    if (!w || !h) return;
+    const dpr = Math.min(2, window.devicePixelRatio || 1);
+    if (canvas.width !== Math.round(w * dpr) || canvas.height !== Math.round(h * dpr)) {
+      canvas.width = Math.round(w * dpr);
+      canvas.height = Math.round(h * dpr);
+      dirty = true;
+    }
+    if (still && !dirty) return;
+    dirty = false;
+    clock += dt;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.clearRect(0, 0, w, h);
+    draw(ctx, w, h, still ? 1000 : clock, still ? 0 : dt);
+  };
+  // eslint-disable-next-line @lwc/lwc/no-async-operation
+  frame = requestAnimationFrame(tick);
+  return {
+    still,
+    poke() {
+      dirty = true;
+    },
+    stop() {
+      cancelAnimationFrame(frame);
+    }
+  };
+}
+
+const PRESETS$1 = new Set(['tunnel', 'lattice', 'dunes', 'caustics', 'dust']);
+const PALETTES = new Set(['night', 'ember', 'ice']);
+const TAU = Math.PI * 2;
+const AMBIENT_SPEED = 0.33;
+
+/** An animated background. Content in the slot sits on top of it. */
+class SilicaScene extends LightningElement {
+  constructor(...args) {
+    super(...args);
+    /** tunnel | lattice | dunes | caustics | dust */
+    this.preset = 'lattice';
+    /** ice (default) suits tone="light"; night and ember are dark and need tone="dark" */
+    this.palette = 'ice';
+    /** One CSS length. */
+    this.minHeight = '320px';
+    /** Drop the soft shade behind the content, for content that has its own panels. */
+    this.disableVeil = false;
+    /** Quiet version for the background of a whole page: slow, faint, ignores the pointer
+        and fills its container. silicaBackdrop uses this. */
+    this.ambient = false;
+    this._run = void 0;
+    this._aim = {
+      x: 0.5,
+      y: 0.5
+    };
+    this._eye = {
+      x: 0.5,
+      y: 0.5
+    };
+    this._seed = void 0;
+    this._field = void 0;
+  }
+  get name() {
+    return PRESETS$1.has(this.preset) ? this.preset : 'lattice';
+  }
+  get rootClass() {
+    const p = PALETTES.has(this.palette) ? this.palette : 'ice';
+    return `sc sc--${p}${this.disableVeil ? ' sc--bare' : ''}${this.ambient ? ' sc--ambient' : ''}`;
+  }
+  get rootStyle() {
+    if (this.ambient) return '';
+    return `min-height:${safeCssLength(this.minHeight, '320px')}`;
+  }
+  renderedCallback() {
+    this._seed = undefined;
+    if (this._run) this._run.poke();else this._run = runCanvas(this.template.querySelector('canvas'), (...a) => this._draw(...a));
+  }
+  disconnectedCallback() {
+    if (this._run) this._run.stop();
+    this._run = undefined;
+  }
+  handleMove(event) {
+    if (this.ambient) return;
+    const p = pointIn(event.currentTarget, event);
+    this._aim = {
+      x: p.fx,
+      y: p.fy
+    };
+  }
+  handleLeave() {
+    this._aim = {
+      x: 0.5,
+      y: 0.5
+    };
+  }
+  _draw(ctx, w, h, t, dt) {
+    const k = Math.min(1, dt * 3);
+    this._eye.x += (this._aim.x - this._eye.x) * k;
+    this._eye.y += (this._aim.y - this._eye.y) * k;
+    const ink = inkOf(ctx.canvas);
+    ctx.lineCap = 'round';
+    this[`_${this.name}`](ctx, w, h, this.ambient ? t * AMBIENT_SPEED : t, ink);
+    ctx.globalAlpha = 1;
+  }
+
+  // rings of neurons rush past; signals hop along the links between them
+  _tunnel(ctx, w, h, t, ink) {
+    const rings = 13;
+    const nodes = 11;
+    const cx = w * (0.5 + (this._eye.x - 0.5) * 0.35);
+    const cy = h * (0.5 + (this._eye.y - 0.5) * 0.35);
+    const reach = Math.hypot(w, h) * 0.13;
+    const travel = t * 0.9;
+    const whole = Math.floor(travel);
+    const ring = i => {
+      const z = i + 1 - (travel - whole);
+      const id = i + whole;
+      const scale = reach / (z * 0.32);
+      const bend = Math.min(1, z / rings);
+      const x0 = cx + Math.sin(id * 0.5) * bend * w * 0.05 + (w / 2 - cx) * (1 - bend);
+      const y0 = cy + Math.cos(id * 0.4) * bend * h * 0.06 + (h / 2 - cy) * (1 - bend);
+      return {
+        id,
+        near: Math.max(0, 1 - z / rings),
+        pts: Array.from({
+          length: nodes
+        }, (_, n) => {
+          const a = n / nodes * TAU + id * 0.21 + Math.sin(id * 3.1 + n * 2.3) * 0.16;
+          const r = scale * (0.86 + 0.2 * Math.sin(id * 1.7 + n * 4.1));
+          return [x0 + Math.cos(a) * r, y0 + Math.sin(a) * r];
+        })
+      };
+    };
+    let prev;
+    for (let i = rings - 1; i >= 0; i--) {
+      const cur = ring(i);
+      if (prev) {
+        for (let n = 0; n < nodes; n++) {
+          const a = prev.pts[n];
+          const targets = [n, (n + 1 + cur.id % 2) % nodes];
+          for (let m = 0; m < 2; m++) {
+            const b = cur.pts[targets[m]];
+            ctx.strokeStyle = ink.text;
+            ctx.globalAlpha = cur.near * (m ? 0.14 : 0.3);
+            ctx.lineWidth = 0.5 + cur.near * 1.1;
+            ctx.beginPath();
+            ctx.moveTo(a[0], a[1]);
+            ctx.lineTo(b[0], b[1]);
+            ctx.stroke();
+            if ((cur.id * 7 + n * 5 + m * 3) % 9 === 0) {
+              const f = (t * 1.4 + n * 0.37) % 1;
+              ctx.strokeStyle = ink.accent;
+              ctx.globalAlpha = Math.sin(f * Math.PI) * (0.35 + cur.near * 0.65);
+              ctx.lineWidth = 1 + cur.near * 3;
+              ctx.beginPath();
+              ctx.moveTo(a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f);
+              const f2 = Math.min(1, f + 0.16);
+              ctx.lineTo(a[0] + (b[0] - a[0]) * f2, a[1] + (b[1] - a[1]) * f2);
+              ctx.stroke();
+            }
+          }
+        }
+      }
+      ctx.fillStyle = ink.text;
+      ctx.globalAlpha = cur.near * 0.9;
+      cur.pts.forEach(p => {
+        ctx.beginPath();
+        ctx.arc(p[0], p[1], 0.6 + cur.near * 2.6, 0, TAU);
+        ctx.fill();
+      });
+      prev = cur;
+    }
+  }
+
+  // silicon dioxide seen flat: a hexagonal net that ripples out from the pointer
+  _lattice(ctx, w, h, t, ink) {
+    const s = 34;
+    const dx = s * Math.sqrt(3);
+    const px = this._eye.x * w;
+    const py = this._eye.y * h;
+    const move = (x, y) => {
+      const d = Math.hypot(x - px, y - py);
+      const wave = Math.sin(d * 0.03 - t * 2.2) * Math.exp(-d / 260);
+      return [x, y - wave * 13, wave];
+    };
+    for (let row = -1; row * s * 1.5 < h + s * 2; row++) {
+      for (let col = -1; col * dx < w + dx; col++) {
+        const x = col * dx + (row % 2 ? dx / 2 : 0);
+        const y = row * s * 1.5;
+        const a = move(x, y);
+        const links = [move(x, y + s), move(x + dx / 2, y - s / 2), move(x - dx / 2, y - s / 2)];
+        links.forEach(b => {
+          const lit = Math.abs(a[2] + b[2]) / 2;
+          ctx.strokeStyle = lit > 0.2 ? ink.accent : ink.text;
+          ctx.globalAlpha = 0.16 + lit * 0.8;
+          ctx.lineWidth = 1 + lit * 1.4;
+          ctx.beginPath();
+          ctx.moveTo(a[0], a[1]);
+          ctx.lineTo(b[0], b[1]);
+          ctx.stroke();
+        });
+        ctx.fillStyle = ink.text;
+        ctx.globalAlpha = 0.4 + Math.abs(a[2]) * 0.6;
+        ctx.beginPath();
+        ctx.arc(a[0], a[1], 2 + Math.abs(a[2]) * 3, 0, TAU);
+        ctx.fill();
+      }
+    }
+  }
+  _dunes(ctx, w, h, t, ink) {
+    const layers = 6;
+    const sway = (this._eye.x - 0.5) * 40;
+    for (let i = 0; i < layers; i++) {
+      const f = i / (layers - 1);
+      const base = h * (0.38 + f * 0.5);
+      const amp = h * (0.05 + f * 0.05);
+      const ridge = x => {
+        const u = (x + sway * f * 2) / w;
+        return base + Math.sin(u * 5 + i * 2.1 + t * 0.05 * (i + 1)) * amp + Math.sin(u * 11 + i * 4 - t * 0.09) * amp * 0.32;
+      };
+      const path = new Path2D();
+      path.moveTo(0, h);
+      for (let x = 0; x <= w + 8; x += 8) path.lineTo(x, ridge(x));
+      path.lineTo(w, h);
+      // bands that fade downwards; Lightning Web Security ignores canvas gradients
+      ctx.save();
+      ctx.clip(path);
+      ctx.fillStyle = i % 2 ? ink.accent : ink.text;
+      const top = Math.floor(base - amp * 1.4);
+      const band = Math.max(2, Math.ceil((h - top) / 40));
+      for (let y = top; y < h; y += band) {
+        ctx.globalAlpha = (0.1 + f * 0.16) * (1 - (y - top) / (h - top));
+        ctx.fillRect(0, y, w, band);
+      }
+      ctx.restore();
+      // grains blown along the crest
+      ctx.fillStyle = ink.text;
+      for (let g = 0; g < 16; g++) {
+        const u = (g * 0.618 + i * 0.27 + t * (0.02 + f * 0.035)) % 1;
+        const x = u * w;
+        ctx.globalAlpha = Math.sin(u * Math.PI) * (0.25 + f * 0.5);
+        ctx.fillRect(x, ridge(x) - 3 - 7 * Math.abs(Math.sin(g + t)), 1.6, 1.6);
+      }
+    }
+  }
+
+  // light through moving glass: worked out small, then stretched smooth
+  _caustics(ctx, w, h, t, ink) {
+    // worked out on a small grid, then enlarged; the grid grows with the scene but has a
+    // fixed budget of points, so big or tall scenes stay smooth to animate
+    const cw = Math.max(20, Math.round(Math.min(w / 3, Math.sqrt(22000 * w / h))));
+    const ch = Math.max(20, Math.round(cw * h / w));
+    const step = 10.2 / cw;
+    if (!this._field || this._field.width !== cw || this._field.height !== ch) {
+      this._field = document.createElement('canvas');
+      this._field.width = cw;
+      this._field.height = ch;
+    }
+    const g = this._field.getContext('2d');
+    const img = g.createImageData(cw, ch);
+    const ox = (this._eye.x - 0.5) * 2;
+    const oy = (this._eye.y - 0.5) * 2;
+    for (let y = 0; y < ch; y++) {
+      for (let x = 0; x < cw; x++) {
+        let u = x * step + ox;
+        let v = y * step + oy;
+        let sum = 0;
+        for (let k = 1; k < 4; k++) {
+          const a = t * 0.45 * (1 - 0.22 * k);
+          const nu = u + Math.cos(a - v * 1.1) + Math.sin(a + u);
+          v = v + Math.sin(a - u * 1.1) + Math.cos(a + v);
+          u = nu;
+          sum += 1 / (0.35 + Math.abs(Math.sin(u) + Math.cos(v)) * 3);
+        }
+        const o = (y * cw + x) * 4;
+        img.data[o + 3] = Math.min(255, Math.pow(sum / 4.2, 2.1) * 255);
+      }
+    }
+    g.putImageData(img, 0, 0);
+    g.globalCompositeOperation = 'source-in';
+    g.fillStyle = ink.text;
+    g.fillRect(0, 0, cw, ch);
+    g.globalCompositeOperation = 'source-over';
+    ctx.imageSmoothingQuality = 'high';
+    ctx.globalAlpha = 0.6;
+    // a blur of about half a grid square hides the squares (ignored where unsupported)
+    ctx.filter = `blur(${(w / cw / 2).toFixed(1)}px)`;
+    ctx.drawImage(this._field, 0, 0, w, h);
+    ctx.filter = 'none';
+  }
+  _dust(ctx, w, h, t, ink) {
+    if (!this._seed) {
+      this._seed = Array.from({
+        length: 90
+      }, (_, i) => {
+        const r = n => Math.abs(Math.sin(i * 127.1 + n * 311.7) * 43758.5453) % 1;
+        return {
+          x: r(1),
+          y: r(2),
+          z: 0.25 + r(3) * 0.75,
+          spin: r(4) * TAU,
+          sides: 3 + Math.floor(r(5) * 3)
+        };
+      });
+    }
+    const ex = (this._eye.x - 0.5) * 60;
+    this._seed.forEach((s, i) => {
+      const y = (s.y + t * 0.018 * s.z) % 1.1 * h * 1.05 - 10;
+      const x = ((s.x + Math.sin(t * 0.2 + i) * 0.02) * w - ex * s.z + w) % w;
+      const r = 2 + s.z * 11;
+      const turn = s.spin + t * 0.35 * s.z;
+      // each splinter flashes when its face turns to the light
+      const flash = Math.pow(Math.abs(Math.sin(turn * 1.3)), 10);
+      ctx.fillStyle = i % 4 ? ink.text : ink.accent;
+      ctx.globalAlpha = 0.07 + s.z * 0.12 + flash * 0.6;
+      ctx.beginPath();
+      for (let k = 0; k < s.sides; k++) {
+        const a = turn + k / s.sides * TAU;
+        const px = x + Math.cos(a) * r * Math.abs(Math.cos(turn * 0.6));
+        const py = y + Math.sin(a) * r;
+        if (k) ctx.lineTo(px, py);else ctx.moveTo(px, py);
+      }
+      ctx.fill();
+    });
+  }
+  /*LWC compiler v9.7.2*/
+}
+registerDecorators(SilicaScene, {
+  publicProps: {
+    preset: {
+      config: 0
+    },
+    palette: {
+      config: 0
+    },
+    minHeight: {
+      config: 0
+    },
+    disableVeil: {
+      config: 0
+    },
+    ambient: {
+      config: 0
+    }
+  },
+  fields: ["_run", "_aim", "_eye", "_seed", "_field"]
+});
+const __lwc_component_class_internal$W = registerComponent(SilicaScene, {
+  tmpl: _tmpl$W,
+  sel: "c-silica-scene",
+  apiVersion: 66
+});
+
+const $fragment1$S = parseFragment`<span class="bd-photo${0}"${2}></span>`;
+const $fragment2$P = parseFragment`<span class="blob blob-1${0}"${2}></span>`;
+const $fragment3$N = parseFragment`<span class="blob blob-2${0}"${2}></span>`;
+const $fragment4$L = parseFragment`<span class="blob blob-3${0}"${2}></span>`;
+const $fragment5$A = parseFragment`<span class="grain${0}"${2}></span>`;
+const stc0$R = {
+  classMap: {
+    "bd-art": true
+  },
+  attrs: {
+    "aria-hidden": "true"
+  },
+  key: 1
+};
+const stc1$H = {
+  "bd-scene": true
+};
+const stc2$y = {
+  classMap: {
+    "bd-content": true
+  },
+  key: 14
+};
+const stc3$n = {
+  key: 15
+};
+const stc4$g = [];
+function tmpl$V($api, $cmp, $slotset, $ctx) {
+  const {ncls: api_normalize_class_name, c: api_custom_element, fr: api_fragment, st: api_static_fragment, h: api_element, s: api_slot} = $api;
   return [api_element("div", {
     className: api_normalize_class_name($cmp.rootClass),
     style: $cmp.rootStyle,
     key: 0
-  }, [api_static_fragment($fragment1$2, 2), api_element("div", stc0$3, [api_slot("", stc1$3, stc2$2, $slotset)])])];
+  }, [api_element("div", stc0$R, [$cmp.isScene ? api_fragment(2, [api_custom_element("c-silica-scene", __lwc_component_class_internal$W, {
+    classMap: stc1$H,
+    props: {
+      "preset": $cmp.scene,
+      "palette": $cmp.palette,
+      "ambient": true
+    },
+    key: 3
+  })], 0) : api_fragment(2, [api_static_fragment($fragment1$S, 5), api_static_fragment($fragment2$P, 7), api_static_fragment($fragment3$N, 9), api_static_fragment($fragment4$L, 11), api_static_fragment($fragment5$A, 13)], 0)]), api_element("div", stc2$y, [api_slot("", stc3$n, stc4$g, $slotset)])])];
   /*LWC compiler v9.7.2*/
 }
-var _tmpl$3 = registerTemplate(tmpl$3);
-tmpl$3.slots = [""];
-tmpl$3.stylesheets = [];
-tmpl$3.stylesheetToken = "lwc-6fm9p2k94gg";
-if (_implicitStylesheets$2) {
-  tmpl$3.stylesheets.push.apply(tmpl$3.stylesheets, _implicitStylesheets$2);
+var _tmpl$V = registerTemplate(tmpl$V);
+tmpl$V.slots = [""];
+tmpl$V.stylesheets = [];
+tmpl$V.stylesheetToken = "lwc-6fm9p2k94gg";
+if (_implicitStylesheets$T) {
+  tmpl$V.stylesheets.push.apply(tmpl$V.stylesheets, _implicitStylesheets$T);
 }
-freezeTemplate(tmpl$3);
+freezeTemplate(tmpl$V);
 
 var DEFAULT_PHOTO = './resources/silicaPhoto.jpg';
 
-const PRESETS = new Set(['aurora', 'sunset', 'ocean', 'graphite', 'dusk', 'photo']);
+const PRESETS = new Set(['aurora', 'ocean', 'photo']);
+// names removed after 1.0.0 show one of the same brightness, so text on top stays readable
+const RETIRED$1 = {
+  __proto__: null,
+  sunset: 'aurora',
+  graphite: 'photo',
+  dusk: 'photo'
+};
 // "photo" shows image-url when given, otherwise the bundled silicaPhoto static
 // resource. Replace that resource to change the default photo org-wide.
 const PHOTOS = {
@@ -10303,15 +11647,20 @@ const PHOTOS = {
 };
 
 /**
- * Wallpaper container. Glass needs something colourful behind it, and most
- * Lightning pages are flat white, so wrap glass components in this.
+ * Page background. Glass needs something behind it, and most Lightning pages are flat
+ * white, so wrap glass components in this. It shows one thing at a time: a quiet animated
+ * scene, or, when preset or image-url is set, that wallpaper with the scene turned off.
  */
 class SilicaBackdrop extends LightningElement {
   constructor(...args) {
     super(...args);
-    /** aurora | sunset | ocean | graphite | dusk | photo */
-    this.preset = 'aurora';
-    /** Background image URL. With preset="photo" it replaces the default photo;
+    /** tunnel | lattice | dunes | caustics | dust. Shown unless a wallpaper is set. */
+    this.scene = 'lattice';
+    /** Scene colours: ice (default, for tone="light"), night or ember (for tone="dark"). */
+    this.palette = 'ice';
+    /** Wallpaper: aurora | ocean | photo. Setting it turns the scene off. */
+    this.preset = void 0;
+    /** Background image URL; also turns the scene off. With preset="photo" it replaces the default photo;
         with other presets it is drawn under the colour blobs. */
     this.imageUrl = void 0;
     /** One CSS length, e.g. 480px, 100vh or 100%. Anything else falls back to 360px. */
@@ -10319,8 +11668,12 @@ class SilicaBackdrop extends LightningElement {
     /** Disable the slow blob drift. */
     this.still = false;
   }
+  get isScene() {
+    return !this.preset && !this.imageUrl;
+  }
   get presetName() {
-    return PRESETS.has(this.preset) ? this.preset : 'aurora';
+    const name = RETIRED$1[this.preset] || this.preset;
+    return PRESETS.has(name) ? name : 'aurora';
   }
 
   /** image-url wins; otherwise a photo preset supplies its own image */
@@ -10328,6 +11681,7 @@ class SilicaBackdrop extends LightningElement {
     return this.imageUrl || PHOTOS[this.presetName];
   }
   get rootClass() {
+    if (this.isScene) return `bd bd--scene${['night', 'ember'].includes(this.palette) ? ' bd--scene-dark' : ''}`;
     const p = this.presetName;
     const hasImage = Boolean(this.image && safeCssUrl(this.image));
     return `bd bd--${p}${hasImage ? ' bd--image' : ''}${this.still ? ' bd--still' : ''}`;
@@ -10335,7 +11689,7 @@ class SilicaBackdrop extends LightningElement {
   get rootStyle() {
     // both values are validated, not escaped: anything unexpected is dropped
     const parts = [`min-height:${safeCssLength(this.minHeight, '360px')}`];
-    const url = this.image ? safeCssUrl(this.image) : '';
+    const url = !this.isScene && this.image ? safeCssUrl(this.image) : '';
     if (url) parts.push(`--_bd-image:${url}`);
     return parts.join(';');
   }
@@ -10343,6 +11697,12 @@ class SilicaBackdrop extends LightningElement {
 }
 registerDecorators(SilicaBackdrop, {
   publicProps: {
+    scene: {
+      config: 0
+    },
+    palette: {
+      config: 0
+    },
     preset: {
       config: 0
     },
@@ -10357,62 +11717,988 @@ registerDecorators(SilicaBackdrop, {
     }
   }
 });
-const __lwc_component_class_internal$3 = registerComponent(SilicaBackdrop, {
-  tmpl: _tmpl$3,
+const __lwc_component_class_internal$V = registerComponent(SilicaBackdrop, {
+  tmpl: _tmpl$V,
   sel: "c-silica-backdrop",
   apiVersion: 66
 });
 
-function stylesheet$1(token, useActualHostSelector, useNativeDirPseudoclass) {
+function stylesheet$R(token, useActualHostSelector, useNativeDirPseudoclass) {
+  var shadowSelector = token ? ("[" + token + "]") : "";
+  var hostSelector = token ? ("[" + token + "-host]") : "";
+  return ((useActualHostSelector ? ":host {" : hostSelector + " {")) + "display: block;}.theme" + shadowSelector + " {display: contents;}.theme--frost" + shadowSelector + " {--silica-liquid: 0;--silica-rim-opacity: 0;--silica-blur: 30px;--silica-saturate: 115%;--silica-tint: rgba(238, 236, 255, 0.14);--silica-border: rgba(255, 255, 255, 0.24);--silica-glow: rgba(255, 255, 255, 0.05);--silica-shadow: 0 16px 48px -20px rgba(24, 16, 64, 0.45);--silica-button-shadow: 0 6px 20px -10px rgba(24, 16, 64, 0.45);--silica-radius: 18px;--silica-field-radius: 12px;--silica-text: rgba(255, 255, 255, 0.94);--silica-accent: #cdbdff;--silica-on-accent: #1e1745;--silica-on-tinted: #ffffff;--silica-prominent-mix: 92%;--silica-error: #ffb4ab;--silica-field-tint: rgba(255, 255, 255, 0.07);--silica-field-tint-focus: rgba(255, 255, 255, 0.13);--silica-thumb-tint: rgba(255, 255, 255, 0.2);--silica-knob-tint: rgba(255, 255, 255, 0.9);--silica-control-track: rgba(255, 255, 255, 0.18);--silica-control-track-hover: rgba(255, 255, 255, 0.26);--silica-control-fill: rgba(255, 255, 255, 0.08);--silica-control-border: rgba(255, 255, 255, 0.4);--silica-table-head: rgba(255, 255, 255, 0.06);--silica-table-line: rgba(255, 255, 255, 0.12);--silica-table-hover: rgba(255, 255, 255, 0.06);--silica-badge-text: rgba(255, 255, 255, 0.92);--silica-badge-bg: rgba(255, 255, 255, 0.08);--silica-badge-border: rgba(255, 255, 255, 0.24);--silica-badge-dot: block;color: rgba(255, 255, 255, 0.94);text-shadow: 0 1px 2px rgba(20, 16, 60, 0.22);}.theme--frost-light" + shadowSelector + " {--silica-liquid: 0;--silica-rim-opacity: 0;--silica-blur: 28px;--silica-saturate: 140%;--silica-tint: rgba(255, 255, 255, 0.42);--silica-border: rgba(255, 255, 255, 0.7);--silica-glow: rgba(255, 255, 255, 0.12);--silica-shadow: 0 16px 48px -24px rgba(30, 27, 75, 0.3);--silica-button-shadow: 0 6px 18px -10px rgba(30, 27, 75, 0.3);--silica-radius: 18px;--silica-field-radius: 12px;--silica-text: #1c1a33;--silica-accent: #5b4bdb;--silica-on-accent: #ffffff;--silica-on-tinted: initial;--silica-prominent-mix: initial;--silica-error: initial;--silica-field-tint: rgba(255, 255, 255, 0.5);--silica-field-tint-focus: rgba(255, 255, 255, 0.75);--silica-thumb-tint: rgba(255, 255, 255, 0.85);--silica-knob-tint: #ffffff;--silica-control-track: rgba(30, 27, 75, 0.12);--silica-control-track-hover: rgba(30, 27, 75, 0.18);--silica-control-fill: rgba(255, 255, 255, 0.7);--silica-control-border: rgba(30, 27, 75, 0.42);--silica-table-head: rgba(255, 255, 255, 0.45);--silica-table-line: rgba(30, 27, 75, 0.08);--silica-table-hover: rgba(255, 255, 255, 0.35);--silica-badge-text: #1c1a33;--silica-badge-bg: rgba(255, 255, 255, 0.55);--silica-badge-border: rgba(30, 27, 75, 0.1);--silica-badge-dot: block;color: #1c1a33;text-shadow: none;}";
+  /*LWC compiler v9.7.2*/
+}
+var _implicitStylesheets$R = [stylesheet$R];
+
+const stc0$Q = {
+  key: 1
+};
+const stc1$G = [];
+function tmpl$U($api, $cmp, $slotset, $ctx) {
+  const {ncls: api_normalize_class_name, s: api_slot, h: api_element} = $api;
+  return [api_element("div", {
+    className: api_normalize_class_name($cmp.themeClass),
+    key: 0
+  }, [api_slot("", stc0$Q, stc1$G, $slotset)])];
+  /*LWC compiler v9.7.2*/
+}
+var _tmpl$U = registerTemplate(tmpl$U);
+tmpl$U.slots = [""];
+tmpl$U.stylesheets = [];
+tmpl$U.stylesheetToken = "lwc-1uqksi4hpfa";
+if (_implicitStylesheets$R) {
+  tmpl$U.stylesheets.push.apply(tmpl$U.stylesheets, _implicitStylesheets$R);
+}
+freezeTemplate(tmpl$U);
+
+const THEMES = new Set(['liquid', 'frost', 'frost-light']);
+// names removed after 1.0.0 show the nearest look, so pages that still use them stay readable
+const RETIRED = {
+  __proto__: null,
+  'frost-dark': 'frost'
+};
+
+/**
+ * Restyles every glass component inside it by setting design tokens, which inherit
+ * through shadow DOM. Components need no changes.
+ *
+ *   liquid       default look: specular rim, refraction on Chromium
+ *   frost        clean, flat frosted glass: hairline borders, no rim, no refraction.
+ *                Follows `tone`: light text and a lavender accent on dark wallpapers,
+ *                dark text and an indigo accent on light ones
+ *   frost-light  frost with tone="light" fixed
+ *
+ * Any token can still be overridden on an element inside the theme.
+ */
+class SilicaTheme extends LightningElement {
+  constructor(...args) {
+    super(...args);
+    /** liquid | frost | frost-light */
+    this.name = 'liquid';
+    /** What the glass sits on: dark (default) or light. Frost picks its text colour from it. */
+    this.tone = 'dark';
+  }
+  get themeClass() {
+    let name = RETIRED[this.name] || this.name;
+    if (!THEMES.has(name)) name = 'liquid';
+    if (name === 'frost' && this.tone === 'light') name = 'frost-light';
+    return `theme theme--${name}${this.tone === 'light' ? ' theme--on-light' : ''}`;
+  }
+  /*LWC compiler v9.7.2*/
+}
+registerDecorators(SilicaTheme, {
+  publicProps: {
+    name: {
+      config: 0
+    },
+    tone: {
+      config: 0
+    }
+  }
+});
+const __lwc_component_class_internal$U = registerComponent(SilicaTheme, {
+  tmpl: _tmpl$U,
+  sel: "c-silica-theme",
+  apiVersion: 66
+});
+
+function stylesheet$Q(token, useActualHostSelector, useNativeDirPseudoclass) {
+  var shadowSelector = token ? ("[" + token + "]") : "";
+  return ".group" + shadowSelector + " {border: 0;margin: 0;padding: 0;min-width: 0;}.legend" + shadowSelector + " {margin-bottom: 10px;padding: 0;font-size: 15px;font-weight: 650;}.cards" + shadowSelector + " {display: grid;grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr));gap: 10px;}.card" + shadowSelector + " {position: relative;display: flex;align-items: flex-start;gap: 12px;padding: 14px;border: 1px solid var(--_si-line);border-radius: 16px;background: var(--_si-fill);cursor: pointer;transition: background 0.2s ease;}.card:hover" + shadowSelector + " {background: var(--_si-fill-hover);}.card--on" + shadowSelector + " {border-color: var(--_si-accent);box-shadow: 0 0 0 1px var(--_si-accent);}.card--off" + shadowSelector + " {opacity: 0.5;cursor: not-allowed;}.card:focus-within" + shadowSelector + " {outline: 2px solid var(--_si-accent);outline-offset: 3px;}.native" + shadowSelector + " {position: absolute;opacity: 0;width: 1px;height: 1px;}.dot" + shadowSelector + " {box-sizing: border-box;flex: none;width: 20px;height: 20px;margin-top: 1px;border: 1.5px solid color-mix(in srgb, currentColor 45%, transparent);border-radius: 50%;transition: border-width 0.2s ease;}.card--on" + shadowSelector + " .dot" + shadowSelector + " {border: 6px solid var(--_si-accent);}.text" + shadowSelector + " {display: grid;gap: 2px;flex: 1;min-width: 0;}.name" + shadowSelector + ",.meta" + shadowSelector + " {font-weight: 600;}.desc" + shadowSelector + " {font-size: 13px;white-space: pre-line;}.meta" + shadowSelector + " {font-variant-numeric: tabular-nums;}.badge" + shadowSelector + " {display: inline-block;padding: 0 8px;border: 1px solid var(--_si-line);border-radius: 99px;font-size: 12px;}@media (prefers-reduced-motion: reduce) {.card" + shadowSelector + ", .dot" + shadowSelector + " {transition: none;}}";
+  /*LWC compiler v9.7.2*/
+}
+var _implicitStylesheets$Q = [stylesheet0, stylesheet$Q];
+
+const $fragment1$R = parseFragment`<legend class="legend${0}"${2}>${"t1"}</legend>`;
+const $fragment2$O = parseFragment`<span class="dot${0}" aria-hidden="true"${2}></span>`;
+const $fragment3$M = parseFragment`<span class="badge${0}"${2}>${"t1"}</span>`;
+const $fragment4$K = parseFragment`<span class="desc si-muted${0}"${2}>${"t1"}</span>`;
+const $fragment5$z = parseFragment`<span class="meta${0}"${2}>${"t1"}</span>`;
+const stc0$P = {
+  classMap: {
+    "cards": true
+  },
+  key: 4
+};
+const stc1$F = {
+  "native": true
+};
+const stc2$x = {
+  classMap: {
+    "text": true
+  },
+  key: 9
+};
+const stc3$m = {
+  classMap: {
+    "name": true
+  },
+  key: 10
+};
+function tmpl$T($api, $cmp, $slotset, $ctx) {
+  const {ncls: api_normalize_class_name, d: api_dynamic_text, sp: api_static_part, st: api_static_fragment, fr: api_fragment, k: api_key, b: api_bind, h: api_element, t: api_text, i: api_iterator} = $api;
+  const {_m0} = $ctx;
+  return [api_element("fieldset", {
+    className: api_normalize_class_name($cmp.rootClass),
+    key: 0
+  }, [$cmp.label ? api_fragment(1, [api_static_fragment($fragment1$R, 3, [api_static_part(1, null, api_dynamic_text($cmp.label))])], 0) : null, api_element("div", stc0$P, api_iterator($cmp.cards, function (c) {
+    return api_element("label", {
+      className: api_normalize_class_name(c.cls),
+      key: api_key(5, c.value)
+    }, [api_element("input", {
+      classMap: stc1$F,
+      attrs: {
+        "type": "radio",
+        "name": $cmp._group,
+        "disabled": c.disabled ? "" : null
+      },
+      props: {
+        "value": c.value,
+        "checked": c.checked
+      },
+      key: 6,
+      on: _m0 || ($ctx._m0 = {
+        "change": api_bind($cmp.handleChange)
+      })
+    }), api_static_fragment($fragment2$O, 8), api_element("span", stc2$x, [api_element("span", stc3$m, [api_text(api_dynamic_text(c.label) + " "), c.badge ? api_fragment(11, [api_static_fragment($fragment3$M, 13, [api_static_part(1, null, api_dynamic_text(c.badge))])], 0) : null]), c.description ? api_fragment(14, [api_static_fragment($fragment4$K, 16, [api_static_part(1, null, api_dynamic_text(c.description))])], 0) : null]), c.meta ? api_fragment(17, [api_static_fragment($fragment5$z, 19, [api_static_part(1, null, api_dynamic_text(c.meta))])], 0) : null]);
+  }))])];
+  /*LWC compiler v9.7.2*/
+}
+var _tmpl$T = registerTemplate(tmpl$T);
+tmpl$T.stylesheets = [];
+tmpl$T.stylesheetToken = "lwc-1l41bua76ig";
+if (_implicitStylesheets$Q) {
+  tmpl$T.stylesheets.push.apply(tmpl$T.stylesheets, _implicitStylesheets$Q);
+}
+freezeTemplate(tmpl$T);
+
+/**
+ * Radio buttons as cards: delivery methods, saved addresses, payment terms, plans.
+ * options: [{ value, label, description, meta, badge, disabled }]
+ * Fires `change` with detail { value }.
+ */
+class SilicaOptionCards extends LightningElement {
+  constructor(...args) {
+    super(...args);
+    this.options = [];
+    this.label = void 0;
+    /** light | dark */
+    this.tone = 'light';
+    this._value = void 0;
+    this._group = uid('option');
+  }
+  get value() {
+    return this._value;
+  }
+  set value(v) {
+    this._value = v;
+  }
+  get rootClass() {
+    return `si group${this.tone === 'dark' ? ' si--dark' : ''}`;
+  }
+  get cards() {
+    return toList(this.options).map(o => {
+      const on = o.value === this._value;
+      return {
+        value: o.value,
+        label: o.label,
+        description: o.description,
+        meta: o.meta,
+        badge: o.badge,
+        disabled: Boolean(o.disabled),
+        checked: on,
+        cls: `card${on ? ' card--on' : ''}${o.disabled ? ' card--off' : ''}`
+      };
+    });
+  }
+  handleChange(event) {
+    this._value = event.target.value;
+    this.dispatchEvent(new CustomEvent('change', {
+      detail: {
+        value: this._value
+      }
+    }));
+  }
+  /*LWC compiler v9.7.2*/
+}
+registerDecorators(SilicaOptionCards, {
+  publicProps: {
+    options: {
+      config: 0
+    },
+    label: {
+      config: 0
+    },
+    tone: {
+      config: 0
+    },
+    value: {
+      config: 3
+    }
+  },
+  fields: ["_value", "_group"]
+});
+const __lwc_component_class_internal$T = registerComponent(SilicaOptionCards, {
+  tmpl: _tmpl$T,
+  sel: "c-silica-option-cards",
+  apiVersion: 66
+});
+
+function stylesheet$P(token, useActualHostSelector, useNativeDirPseudoclass) {
+  var shadowSelector = token ? ("[" + token + "]") : "";
+  var hostSelector = token ? ("[" + token + "-host]") : "";
+  return ((useActualHostSelector ? ":host {" : hostSelector + " {")) + "display: inline-block;vertical-align: top;}.label" + shadowSelector + " {margin-bottom: 6px;font-weight: 600;}.box" + shadowSelector + " {display: inline-flex;align-items: center;padding: 3px;border: 1px solid var(--_si-line);border-radius: 999px;background: var(--_si-fill);}.box" + shadowSelector + " .si-icon" + shadowSelector + " {border-color: transparent;background: transparent;font-size: 18px;line-height: 1;}.num" + shadowSelector + " {box-sizing: border-box;width: 52px;height: 36px;padding: 0;border: 0;border-radius: 8px;background: transparent;color: inherit;font: inherit;font-size: 16px;font-weight: 600;font-variant-numeric: tabular-nums;text-align: center;}.num:focus-visible" + shadowSelector + " {outline: 2px solid var(--_si-accent);}.note" + shadowSelector + " {font-size: 12px;}.note:empty" + shadowSelector + " {display: none;}";
+  /*LWC compiler v9.7.2*/
+}
+var _implicitStylesheets$P = [stylesheet0, stylesheet$P];
+
+const $fragment1$Q = parseFragment`<div class="label${0}" aria-hidden="true"${2}>${"t1"}</div>`;
+const $fragment2$N = parseFragment`<button class="si-icon${0}" type="button"${"a0:aria-label"}${"a0:disabled"}${2}>−</button>`;
+const $fragment3$L = parseFragment`<button class="si-icon${0}" type="button"${"a0:aria-label"}${"a0:disabled"}${2}>+</button>`;
+const $fragment4$J = parseFragment`<div class="note si-muted${0}" aria-live="polite"${2}>${"t1"}</div>`;
+const stc0$O = {
+  "box": true
+};
+const stc1$E = {
+  "num": true
+};
+function tmpl$S($api, $cmp, $slotset, $ctx) {
+  const {ncls: api_normalize_class_name, d: api_dynamic_text, sp: api_static_part, st: api_static_fragment, fr: api_fragment, b: api_bind, h: api_element} = $api;
+  const {_m0, _m1, _m2, _m3, _m4} = $ctx;
+  return [api_element("div", {
+    className: api_normalize_class_name($cmp.rootClass),
+    key: 0
+  }, [$cmp.showLabel ? api_fragment(1, [api_static_fragment($fragment1$Q, 3, [api_static_part(1, null, api_dynamic_text($cmp.label))])], 0) : null, api_element("div", {
+    classMap: stc0$O,
+    attrs: {
+      "role": "group",
+      "aria-label": $cmp.label
+    },
+    key: 4
+  }, [api_static_fragment($fragment2$N, 6, [api_static_part(0, {
+    on: _m1 || ($ctx._m1 = {
+      "click": api_bind($cmp.minus)
+    }),
+    attrs: {
+      "aria-label": $cmp.minusLabel,
+      "disabled": $cmp.atMin ? "" : null
+    }
+  }, null)]), api_element("input", {
+    classMap: stc1$E,
+    attrs: {
+      "type": "text",
+      "inputmode": "decimal",
+      "autocomplete": "off",
+      "aria-label": $cmp.label,
+      "disabled": $cmp.disabled ? "" : null
+    },
+    props: {
+      "value": $cmp.value
+    },
+    key: 7,
+    on: _m2 || ($ctx._m2 = {
+      "change": api_bind($cmp.handleChange),
+      "keydown": api_bind($cmp.handleKey)
+    })
+  }), api_static_fragment($fragment3$L, 9, [api_static_part(0, {
+    on: _m4 || ($ctx._m4 = {
+      "click": api_bind($cmp.plus)
+    }),
+    attrs: {
+      "aria-label": $cmp.plusLabel,
+      "disabled": $cmp.atMax ? "" : null
+    }
+  }, null)])]), api_static_fragment($fragment4$J, 11, [api_static_part(1, null, api_dynamic_text($cmp.rules))])])];
+  /*LWC compiler v9.7.2*/
+}
+var _tmpl$S = registerTemplate(tmpl$S);
+tmpl$S.stylesheets = [];
+tmpl$S.stylesheetToken = "lwc-pfa8cvifie";
+if (_implicitStylesheets$P) {
+  tmpl$S.stylesheets.push.apply(tmpl$S.stylesheets, _implicitStylesheets$P);
+}
+freezeTemplate(tmpl$S);
+
+/**
+ * Quantity with minus and plus buttons. Typed values are fitted to the purchase rules
+ * (min, max, and multiples of step). Fires `change` with detail { value }.
+ */
+class SilicaQuantityStepper extends LightningElement {
+  constructor(...args) {
+    super(...args);
+    this.min = 1;
+    this.max = void 0;
+    /** Increment, e.g. 6 for items sold in sixes. */
+    this.step = 1;
+    this.label = 'Quantity';
+    this.showLabel = false;
+    this.disabled = false;
+    /** light | dark */
+    this.tone = 'light';
+    this._value = void 0;
+    this._note = '';
+  }
+  get value() {
+    return this._value === undefined ? this._fit(0) : this._value;
+  }
+  set value(v) {
+    this._value = toNumber(v);
+  }
+  get inc() {
+    const s = toNumber(this.step, 1);
+    return s > 0 ? s : 1;
+  }
+  _fit(n) {
+    return fitQuantity(n, toNumber(this.min, 1), toNumber(this.max), this.inc);
+  }
+  get rootClass() {
+    return `si qty${this.tone === 'dark' ? ' si--dark' : ''}`;
+  }
+  get atMin() {
+    return this.disabled || this.value <= this._fit(-Infinity);
+  }
+  get atMax() {
+    return this.disabled || toNumber(this.max) !== undefined && this.value >= this._fit(Infinity);
+  }
+  get minusLabel() {
+    return `Decrease ${this.label}`;
+  }
+  get plusLabel() {
+    return `Increase ${this.label}`;
+  }
+  get rules() {
+    if (this._note) return this._note;
+    return this.inc !== 1 ? `Sold in multiples of ${this.inc}` : '';
+  }
+  minus() {
+    this._commit(this.value - this.inc);
+  }
+  plus() {
+    this._commit(this.value + this.inc);
+  }
+  handleChange(event) {
+    const typed = toNumber(event.target.value.trim());
+    const next = this._commit(typed === undefined ? this.value : typed);
+    // the field keeps the typed text when the fitted value equals the old one
+    event.target.value = String(next);
+    this._note = typed !== undefined && typed !== next ? `Adjusted to ${next}` : '';
+  }
+  handleKey(event) {
+    if (event.key !== 'ArrowUp' && event.key !== 'ArrowDown') return;
+    event.preventDefault();
+    this._commit(this.value + (event.key === 'ArrowUp' ? this.inc : -this.inc));
+  }
+  _commit(n) {
+    const next = this._fit(n);
+    this._note = '';
+    if (next !== this.value) {
+      this._value = next;
+      this.dispatchEvent(new CustomEvent('change', {
+        detail: {
+          value: next
+        }
+      }));
+    }
+    return next;
+  }
+  /*LWC compiler v9.7.2*/
+}
+registerDecorators(SilicaQuantityStepper, {
+  publicProps: {
+    min: {
+      config: 0
+    },
+    max: {
+      config: 0
+    },
+    step: {
+      config: 0
+    },
+    label: {
+      config: 0
+    },
+    showLabel: {
+      config: 0
+    },
+    disabled: {
+      config: 0
+    },
+    tone: {
+      config: 0
+    },
+    value: {
+      config: 3
+    }
+  },
+  fields: ["_value", "_note"]
+});
+const __lwc_component_class_internal$S = registerComponent(SilicaQuantityStepper, {
+  tmpl: _tmpl$S,
+  sel: "c-silica-quantity-stepper",
+  apiVersion: 66
+});
+
+function stylesheet$O(token, useActualHostSelector, useNativeDirPseudoclass) {
+  var shadowSelector = token ? ("[" + token + "]") : "";
+  return ".rating" + shadowSelector + " {display: flex;align-items: center;gap: 6px;}.stars" + shadowSelector + " {display: inline-flex;border: 0;margin: 0;padding: 0;min-width: 0;}.star" + shadowSelector + " {position: relative;font-size: 17px;line-height: 1.2;}.base" + shadowSelector + " {opacity: 0.28;}.fill" + shadowSelector + " {position: absolute;left: 0;top: 0;overflow: hidden;white-space: nowrap;color: var(--silica-star, #c77700);}.si--dark" + shadowSelector + " .fill" + shadowSelector + " {color: var(--silica-star, #ffc53d);}.star--edit" + shadowSelector + " {padding: 4px 3px;font-size: 26px;cursor: pointer;transition: transform 0.2s ease;}.star--edit" + shadowSelector + " .fill" + shadowSelector + " {left: 3px;top: 4px;}.star--edit:hover" + shadowSelector + " {transform: scale(1.15);}.native" + shadowSelector + " {position: absolute;opacity: 0;width: 1px;height: 1px;}.star--edit:focus-within" + shadowSelector + " {outline: 2px solid var(--_si-accent);outline-offset: -1px;border-radius: 8px;}@media (prefers-reduced-motion: reduce) {.star--edit" + shadowSelector + " {transition: none;}}";
+  /*LWC compiler v9.7.2*/
+}
+var _implicitStylesheets$O = [stylesheet0, stylesheet$O];
+
+const $fragment1$P = parseFragment`<legend class="si-sr${0}"${2}>${"t1"}</legend>`;
+const $fragment2$M = parseFragment`<span class="base${0}" aria-hidden="true"${2}>★</span>`;
+const $fragment3$K = parseFragment`<span class="fill${0}"${"s0"} aria-hidden="true"${2}>★</span>`;
+const $fragment4$I = parseFragment`<span class="star${0}"${2}><span class="base${0}"${2}>★</span><span class="fill${0}"${"s3"}${2}>★</span></span>`;
+const $fragment5$y = parseFragment`<span class="si-muted${0}" aria-hidden="true"${2}>${"t1"}</span>`;
+const stc0$N = {
+  classMap: {
+    "stars": true
+  },
+  key: 2
+};
+const stc1$D = {
+  "star": true,
+  "star--edit": true
+};
+const stc2$w = {
+  "native": true
+};
+const stc3$l = {
+  "stars": true
+};
+function tmpl$R($api, $cmp, $slotset, $ctx) {
+  const {ncls: api_normalize_class_name, d: api_dynamic_text, sp: api_static_part, st: api_static_fragment, k: api_key, b: api_bind, h: api_element, i: api_iterator, f: api_flatten, fr: api_fragment} = $api;
+  const {_m0} = $ctx;
+  return [api_element("div", {
+    className: api_normalize_class_name($cmp.rootClass),
+    key: 0
+  }, [$cmp.editable ? api_fragment(1, [api_element("fieldset", stc0$N, api_flatten([api_static_fragment($fragment1$P, 4, [api_static_part(1, null, api_dynamic_text($cmp.label))]), api_iterator($cmp.stars, function (s) {
+    return api_element("label", {
+      classMap: stc1$D,
+      key: api_key(5, s.key)
+    }, [api_element("input", {
+      classMap: stc2$w,
+      attrs: {
+        "type": "radio",
+        "name": $cmp._group,
+        "aria-label": s.name
+      },
+      props: {
+        "value": s.key,
+        "checked": s.checked
+      },
+      key: 6,
+      on: _m0 || ($ctx._m0 = {
+        "change": api_bind($cmp.handleChange)
+      })
+    }), api_static_fragment($fragment2$M, 8), api_static_fragment($fragment3$K, 10, [api_static_part(0, {
+      style: s.style
+    }, null)])]);
+  })]))], 0) : api_fragment(1, [api_element("div", {
+    classMap: stc3$l,
+    attrs: {
+      "role": "img",
+      "aria-label": $cmp.summary
+    },
+    key: 11
+  }, api_iterator($cmp.stars, function (s) {
+    return api_static_fragment($fragment4$I, api_key(13, s.key), [api_static_part(3, {
+      style: s.style
+    }, null)]);
+  }))], 0), $cmp.hasCount ? api_fragment(14, [api_static_fragment($fragment5$y, 16, [api_static_part(1, null, api_dynamic_text($cmp.countText))])], 0) : null])];
+  /*LWC compiler v9.7.2*/
+}
+var _tmpl$R = registerTemplate(tmpl$R);
+tmpl$R.stylesheets = [];
+tmpl$R.stylesheetToken = "lwc-3f1tgumd7ud";
+if (_implicitStylesheets$O) {
+  tmpl$R.stylesheets.push.apply(tmpl$R.stylesheets, _implicitStylesheets$O);
+}
+freezeTemplate(tmpl$R);
+
+/** Stars with fractional fill. With `editable`, fires `change` with detail { value }. */
+class SilicaRating extends LightningElement {
+  constructor(...args) {
+    super(...args);
+    /** Number of reviews, shown after the stars. */
+    this.count = void 0;
+    this.max = 5;
+    this.editable = false;
+    this.label = 'Rating';
+    /** light | dark */
+    this.tone = 'light';
+    this._value = 0;
+    this._group = uid('rating');
+  }
+  get value() {
+    return this._value;
+  }
+  set value(v) {
+    this._value = toNumber(v, 0);
+  }
+  get rootClass() {
+    return `si rating${this.tone === 'dark' ? ' si--dark' : ''}`;
+  }
+  get outOf() {
+    return Math.min(10, Math.max(1, Math.round(toNumber(this.max, 5))));
+  }
+  get stars() {
+    return Array.from({
+      length: this.outOf
+    }, (_, i) => {
+      const fill = Math.min(1, Math.max(0, this._value - i));
+      return {
+        key: i + 1,
+        style: `width:${Math.round(fill * 100)}%`,
+        checked: Math.round(this._value) === i + 1,
+        name: `${i + 1} ${i ? 'stars' : 'star'}`
+      };
+    });
+  }
+  get summary() {
+    const reviews = this.hasCount ? `, ${this.count} reviews` : '';
+    return `${this.label}: ${this._value} out of ${this.outOf}${reviews}`;
+  }
+  get hasCount() {
+    return toNumber(this.count) !== undefined;
+  }
+  get countText() {
+    return `(${toNumber(this.count).toLocaleString()})`;
+  }
+  handleChange(event) {
+    this._value = Number(event.target.value);
+    this.dispatchEvent(new CustomEvent('change', {
+      detail: {
+        value: this._value
+      }
+    }));
+  }
+  /*LWC compiler v9.7.2*/
+}
+registerDecorators(SilicaRating, {
+  publicProps: {
+    count: {
+      config: 0
+    },
+    max: {
+      config: 0
+    },
+    editable: {
+      config: 0
+    },
+    label: {
+      config: 0
+    },
+    tone: {
+      config: 0
+    },
+    value: {
+      config: 3
+    }
+  },
+  fields: ["_value", "_group"]
+});
+const __lwc_component_class_internal$R = registerComponent(SilicaRating, {
+  tmpl: _tmpl$R,
+  sel: "c-silica-rating",
+  apiVersion: 66
+});
+
+function stylesheet$N(token, useActualHostSelector, useNativeDirPseudoclass) {
+  var shadowSelector = token ? ("[" + token + "]") : "";
+  return ".list" + shadowSelector + " {display: flex;align-items: center;padding: 10px 14px;}.step" + shadowSelector + " {display: flex;align-items: center;min-width: 0;}.step:not(:first-child)" + shadowSelector + " {flex: 1;}.step:not(:first-child)" + shadowSelector + "::before {content: '';flex: 1;min-width: 10px;height: 2px;margin: 0 6px;border-radius: 2px;background: var(--_si-line);}.step--done:not(:first-child)" + shadowSelector + "::before,.step--now:not(:first-child)" + shadowSelector + "::before {background: var(--_si-accent);}.inner" + shadowSelector + " {display: inline-flex;align-items: center;gap: 8px;min-height: 36px;padding: 0 4px;border: 0;border-radius: 99px;background: none;color: inherit;font: inherit;font-weight: 600;white-space: nowrap;}button.inner" + shadowSelector + " {cursor: pointer;}button.inner:hover" + shadowSelector + " .text" + shadowSelector + " {text-decoration: underline;text-underline-offset: 3px;}button.inner:focus-visible" + shadowSelector + " {outline: 2px solid var(--_si-accent);outline-offset: 1px;}.mark" + shadowSelector + " {box-sizing: border-box;display: grid;place-items: center;flex: none;width: 28px;height: 28px;border: 1.5px solid var(--_si-line);border-radius: 50%;font-size: 13px;}.step--done" + shadowSelector + " .mark" + shadowSelector + ",.step--now" + shadowSelector + " .mark" + shadowSelector + " {border-color: var(--_si-accent);background: var(--_si-accent);color: var(--_si-on-accent);text-shadow: none;}.step--next" + shadowSelector + " .text" + shadowSelector + " {opacity: 0.72;font-weight: 500;}@media (max-width: 640px) {.step:not(.step--now)" + shadowSelector + " .text" + shadowSelector + " {position: absolute;width: 1px;height: 1px;overflow: hidden;clip-path: inset(50%);}}@media (max-width: 480px) {.list" + shadowSelector + " {padding: 10px;}.step:not(:first-child)" + shadowSelector + "::before {min-width: 6px;margin: 0 3px;}.inner" + shadowSelector + " {min-width: 0;gap: 6px;padding: 0;}.step:not(.step--now)" + shadowSelector + " {flex: 1 0 40px;}.step:first-child:not(.step--now)" + shadowSelector + " {flex: none;}.step--now:not(:first-child)" + shadowSelector + " {flex: 1 1 auto;}.step--now" + shadowSelector + " .text" + shadowSelector + " {overflow: hidden;text-overflow: ellipsis;}}@media (pointer: coarse) {.inner" + shadowSelector + " {min-height: 44px;}}";
+  /*LWC compiler v9.7.2*/
+}
+var _implicitStylesheets$N = [stylesheet0$1, stylesheet0, stylesheet$N];
+
+const $fragment1$O = parseFragment`<span class="lg-blur${0}"${2}></span>`;
+const $fragment2$L = parseFragment`<span class="lg-refract${0}"${2}></span>`;
+const $fragment3$J = parseFragment`<span class="lg-tint${0}"${2}></span>`;
+const $fragment4$H = parseFragment`<span class="lg-rim${0}"${2}></span>`;
+const $fragment5$x = parseFragment`<button class="inner${0}" type="button"${"a0:data-value"}${2}><span class="mark${0}" aria-hidden="true"${2}>${"t2"}</span><span class="text${0}"${2}>${"t4"}<span class="si-sr${0}"${2}>${"t6"}</span></span></button>`;
+const $fragment6$o = parseFragment`<span class="inner${0}"${2}><span class="mark${0}" aria-hidden="true"${2}>${"t2"}</span><span class="text${0}"${2}>${"t4"}<span class="si-sr${0}"${2}>${"t6"}</span></span></span>`;
+const stc0$M = {
+  classMap: {
+    "lg-defs": true
+  },
+  context: {
+    lwc: {
+      dom: "manual"
+    }
+  },
+  key: 16
+};
+function tmpl$Q($api, $cmp, $slotset, $ctx) {
+  const {ncls: api_normalize_class_name, st: api_static_fragment, k: api_key, b: api_bind, d: api_dynamic_text, sp: api_static_part, fr: api_fragment, h: api_element, i: api_iterator} = $api;
+  const {_m0, _m1} = $ctx;
+  return [api_element("nav", {
+    className: api_normalize_class_name($cmp.surfaceClass),
+    attrs: {
+      "aria-label": $cmp.label
+    },
+    key: 0
+  }, [api_static_fragment($fragment1$O, 2), api_static_fragment($fragment2$L, 4), api_static_fragment($fragment3$J, 6), api_static_fragment($fragment4$H, 8), api_element("ol", {
+    className: api_normalize_class_name($cmp.listClass),
+    key: 9
+  }, api_iterator($cmp.items, function (s) {
+    return api_element("li", {
+      className: api_normalize_class_name(s.cls),
+      attrs: {
+        "aria-current": s.current
+      },
+      key: api_key(10, s.value)
+    }, [s.canOpen ? api_fragment(11, [api_static_fragment($fragment5$x, 13, [api_static_part(0, {
+      on: _m1 || ($ctx._m1 = {
+        "click": api_bind($cmp.handleClick)
+      }),
+      attrs: {
+        "data-value": s.value
+      }
+    }, null), api_static_part(2, null, api_dynamic_text(s.mark)), api_static_part(4, null, api_dynamic_text(s.label)), api_static_part(6, null, api_dynamic_text(s.hidden))])], 0) : api_fragment(11, [api_static_fragment($fragment6$o, 15, [api_static_part(2, null, api_dynamic_text(s.mark)), api_static_part(4, null, api_dynamic_text(s.label)), api_static_part(6, null, api_dynamic_text(s.hidden))])], 0)]);
+  }))]), api_element("div", stc0$M)];
+  /*LWC compiler v9.7.2*/
+}
+var _tmpl$Q = registerTemplate(tmpl$Q);
+tmpl$Q.stylesheets = [];
+tmpl$Q.stylesheetToken = "lwc-q926vfs7lm";
+if (_implicitStylesheets$N) {
+  tmpl$Q.stylesheets.push.apply(tmpl$Q.stylesheets, _implicitStylesheets$N);
+}
+freezeTemplate(tmpl$Q);
+
+/**
+ * Step progress. steps: [{ label, value }]; `value` is the current step. Finished steps
+ * are buttons that fire `stepselect` with detail { value }.
+ */
+class SilicaCheckoutSteps extends SilicaSurface(LightningElement) {
+  constructor(...args) {
+    super(...args);
+    this.steps = [];
+    this.value = void 0;
+    this.label = 'Checkout progress';
+    /** Finished steps can't be reopened. */
+    this.locked = false;
+    /** light | dark */
+    this.tone = 'light';
+    this.disableLiquid = false;
+  }
+  get surfaceClass() {
+    return `lg bar${this.tone === 'dark' ? ' lg--dark' : ''}`;
+  }
+  get listClass() {
+    return `si si-list lg-content list${this.tone === 'dark' ? ' si--dark' : ''}`;
+  }
+  get items() {
+    const list = toList(this.steps);
+    const at = Math.max(0, list.findIndex(s => s.value === this.value));
+    return list.map((s, i) => {
+      const state = i < at ? 'done' : i === at ? 'now' : 'next';
+      return {
+        value: s.value,
+        label: s.label,
+        mark: i < at ? '✓' : i + 1,
+        canOpen: i < at && !this.locked,
+        current: i === at ? 'step' : undefined,
+        cls: `step step--${state}`,
+        hidden: state === 'done' ? ', done' : ''
+      };
+    });
+  }
+  handleClick(event) {
+    this.dispatchEvent(new CustomEvent('stepselect', {
+      detail: {
+        value: event.currentTarget.dataset.value
+      }
+    }));
+  }
+  /*LWC compiler v9.7.2*/
+}
+registerDecorators(SilicaCheckoutSteps, {
+  publicProps: {
+    steps: {
+      config: 0
+    },
+    value: {
+      config: 0
+    },
+    label: {
+      config: 0
+    },
+    locked: {
+      config: 0
+    },
+    tone: {
+      config: 0
+    },
+    disableLiquid: {
+      config: 0
+    }
+  }
+});
+const __lwc_component_class_internal$Q = registerComponent(SilicaCheckoutSteps, {
+  tmpl: _tmpl$Q,
+  sel: "c-silica-checkout-steps",
+  apiVersion: 66
+});
+
+function stylesheet$M(token, useActualHostSelector, useNativeDirPseudoclass) {
+  var shadowSelector = token ? ("[" + token + "]") : "";
+  return ".label" + shadowSelector + " {font-weight: 600;}.value" + shadowSelector + " {font-size: 32px;line-height: 1.2;font-weight: 700;letter-spacing: -0.03em;font-variant-numeric: tabular-nums;}.line" + shadowSelector + " {display: flex;flex-wrap: wrap;gap: 0 6px;}.delta" + shadowSelector + " {font-weight: 650;}.delta--good" + shadowSelector + " {color: var(--_si-good);}.delta--bad" + shadowSelector + " {color: var(--_si-bad);}.trend" + shadowSelector + " {display: block;width: 100%;height: 36px;margin-top: 10px;color: var(--_si-accent-ink);overflow: visible;}";
+  /*LWC compiler v9.7.2*/
+}
+var _implicitStylesheets$M = [stylesheet0, stylesheet$M];
+
+const $fragment1$N = parseFragment`<div class="label si-muted${0}"${2}>${"t1"}</div>`;
+const $fragment2$K = parseFragment`<div class="value${0}"${2}><span aria-hidden="true"${3}>${"t2"}</span><span class="si-sr${0}"${2}>${"t4"}</span></div>`;
+const $fragment3$I = parseFragment`<span${"c0"}${2}>${"t1"}</span>`;
+const $fragment4$G = parseFragment`<span class="si-muted${0}"${2}>${"t1"}</span>`;
+const $fragment5$w = parseFragment`<svg class="trend${0}" viewBox="0 0 100 32" preserveAspectRatio="none" aria-hidden="true"${2}><polyline${"a1:points"} fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" vector-effect="non-scaling-stroke"${3}/></svg>`;
+const stc0$L = {
+  classMap: {
+    "line": true
+  },
+  key: 6
+};
+function tmpl$P($api, $cmp, $slotset, $ctx) {
+  const {ncls: api_normalize_class_name, d: api_dynamic_text, sp: api_static_part, st: api_static_fragment, fr: api_fragment, h: api_element} = $api;
+  return [api_element("div", {
+    className: api_normalize_class_name($cmp.rootClass),
+    key: 0
+  }, [api_static_fragment($fragment1$N, 2, [api_static_part(1, null, api_dynamic_text($cmp.label))]), api_static_fragment($fragment2$K, 4, [api_static_part(2, null, api_dynamic_text($cmp.shown)), api_static_part(4, null, api_dynamic_text($cmp.finalText))]), $cmp.hasChange ? api_fragment(5, [api_element("div", stc0$L, [api_static_fragment($fragment3$I, 8, [api_static_part(0, {
+    className: api_normalize_class_name($cmp.changeClass)
+  }, null), api_static_part(1, null, api_dynamic_text($cmp.changeText))]), $cmp.changeLabel ? api_fragment(9, [api_static_fragment($fragment4$G, 11, [api_static_part(1, null, api_dynamic_text($cmp.changeLabel))])], 0) : null])], 0) : null, $cmp.points ? api_fragment(12, [api_static_fragment($fragment5$w, 14, [api_static_part(1, {
+    attrs: {
+      "points": $cmp.points
+    }
+  }, null)])], 0) : null])];
+  /*LWC compiler v9.7.2*/
+}
+var _tmpl$P = registerTemplate(tmpl$P);
+tmpl$P.stylesheets = [];
+tmpl$P.stylesheetToken = "lwc-2aggrrs55mu";
+if (_implicitStylesheets$M) {
+  tmpl$P.stylesheets.push.apply(tmpl$P.stylesheets, _implicitStylesheets$M);
+}
+freezeTemplate(tmpl$P);
+
+const DURATION = 900;
+
+/** A headline number that counts up, with an optional change and trend line. */
+class SilicaStat extends LightningElement {
+  constructor(...args) {
+    super(...args);
+    this.label = void 0;
+    /** number | currency | percent (0.42 shows as 42%) */
+    this.format = 'number';
+    this.currencyCode = 'USD';
+    /** Shorten large numbers: 128,400 becomes 128K. */
+    this.compact = false;
+    /** Change as a fraction: 0.12 shows as +12%. */
+    this.change = void 0;
+    /** e.g. "vs last quarter" */
+    this.changeLabel = void 0;
+    /** Set when a fall is good news (returns, open cases). */
+    this.lowerIsBetter = false;
+    /** Numbers for the trend line. */
+    this.trend = [];
+    this.disableAnimation = false;
+    /** light | dark */
+    this.tone = 'light';
+    this._value = void 0;
+    this._shown = 0;
+    this._frame = void 0;
+    this._connected = false;
+  }
+  get value() {
+    return this._value;
+  }
+  set value(v) {
+    this._value = toNumber(v);
+    if (this._connected) this._run();
+  }
+  connectedCallback() {
+    this._connected = true;
+    this._run();
+  }
+  disconnectedCallback() {
+    this._connected = false;
+    cancelAnimationFrame(this._frame);
+  }
+  _run() {
+    cancelAnimationFrame(this._frame);
+    const to = this._value === undefined ? 0 : this._value;
+    const from = this._shown;
+    // hidden tabs don't get animation frames, so show the final number at once
+    if (this.disableAnimation || prefersReducedMotion() || document.hidden || from === to) {
+      this._shown = to;
+      return;
+    }
+    let start;
+    const tick = now => {
+      if (start === undefined) start = now;
+      const t = Math.min(1, (now - start) / DURATION);
+      this._shown = t === 1 ? to : from + (to - from) * (1 - Math.pow(1 - t, 3));
+      // eslint-disable-next-line @lwc/lwc/no-async-operation
+      if (t < 1) this._frame = requestAnimationFrame(tick);
+    };
+    // eslint-disable-next-line @lwc/lwc/no-async-operation
+    this._frame = requestAnimationFrame(tick);
+  }
+  _format(n) {
+    const whole = Number.isInteger(this._value);
+    const digits = this.compact ? {} : {
+      maximumFractionDigits: whole ? 0 : 2
+    };
+    const notation = this.compact ? {
+      notation: 'compact',
+      maximumFractionDigits: 1
+    } : {};
+    if (this.format === 'currency') {
+      return formatMoney(n, this.currencyCode, {
+        minimumFractionDigits: 0,
+        ...digits,
+        ...notation
+      });
+    }
+    if (this.format === 'percent') {
+      return n.toLocaleString(undefined, {
+        style: 'percent',
+        maximumFractionDigits: 1
+      });
+    }
+    return n.toLocaleString(undefined, {
+      ...digits,
+      ...notation
+    });
+  }
+  get rootClass() {
+    return `si${this.tone === 'dark' ? ' si--dark' : ''}`;
+  }
+  get shown() {
+    return this._value === undefined ? '–' : this._format(this._shown);
+  }
+  get finalText() {
+    return this._value === undefined ? 'No data' : this._format(this._value);
+  }
+  get hasChange() {
+    return toNumber(this.change) !== undefined;
+  }
+  get changeText() {
+    const c = toNumber(this.change);
+    const pct = Math.abs(c).toLocaleString(undefined, {
+      style: 'percent',
+      maximumFractionDigits: 1
+    });
+    return c > 0 ? `+${pct}` : c < 0 ? `−${pct}` : pct;
+  }
+  get changeClass() {
+    const c = toNumber(this.change, 0) * (this.lowerIsBetter ? -1 : 1);
+    return `delta${c > 0 ? ' delta--good' : c < 0 ? ' delta--bad' : ''}`;
+  }
+  get points() {
+    const v = toList(this.trend).map(Number).filter(Number.isFinite);
+    if (v.length < 2) return '';
+    const [lo, hi] = extent(v);
+    const span = hi - lo || 1;
+    return v.map((n, i) => `${(i / (v.length - 1) * 100).toFixed(1)},${(28 - (n - lo) / span * 24).toFixed(1)}`).join(' ');
+  }
+  /*LWC compiler v9.7.2*/
+}
+registerDecorators(SilicaStat, {
+  publicProps: {
+    label: {
+      config: 0
+    },
+    format: {
+      config: 0
+    },
+    currencyCode: {
+      config: 0
+    },
+    compact: {
+      config: 0
+    },
+    change: {
+      config: 0
+    },
+    changeLabel: {
+      config: 0
+    },
+    lowerIsBetter: {
+      config: 0
+    },
+    trend: {
+      config: 0
+    },
+    disableAnimation: {
+      config: 0
+    },
+    tone: {
+      config: 0
+    },
+    value: {
+      config: 3
+    }
+  },
+  fields: ["_value", "_shown", "_frame", "_connected"]
+});
+const __lwc_component_class_internal$P = registerComponent(SilicaStat, {
+  tmpl: _tmpl$P,
+  sel: "c-silica-stat",
+  apiVersion: 66
+});
+
+function stylesheet$L(token, useActualHostSelector, useNativeDirPseudoclass) {
   var shadowSelector = token ? ("[" + token + "]") : "";
   var hostSelector = token ? ("[" + token + "-host]") : "";
   var suffixToken = token ? ("-" + token) : "";
-  return ((useActualHostSelector ? ":host {" : hostSelector + " {")) + "display: contents;}.overlay" + shadowSelector + " {position: fixed;inset: 0;z-index: 9000;display: flex;align-items: center;justify-content: center;padding: 24px;}.scrim" + shadowSelector + " {position: absolute;inset: 0;background: rgba(10, 12, 20, 0.28);-webkit-backdrop-filter: blur(2px);backdrop-filter: blur(2px);animation: fade" + suffixToken + " 0.25s ease both;}.sentinel" + shadowSelector + " {position: absolute;width: 1px;height: 1px;overflow: hidden;}.lg.sheet" + shadowSelector + " {--_lg-radius: var(--silica-radius, 32px);--_lg-tint: var(--silica-tint, rgba(255, 255, 255, 0.38));--_lg-shadow: 0 30px 80px -20px rgba(10, 12, 20, 0.45);--silica-bezel: 28px;width: min(520px, 100%);max-height: calc(100% - 48px);display: flex;flex-direction: column;animation: rise" + suffixToken + " 0.45s cubic-bezier(0.34, 1.4, 0.64, 1) both;}.lg--dark.sheet" + shadowSelector + " {--_lg-tint: var(--silica-tint, rgba(22, 22, 28, 0.5));}.sheet-body" + shadowSelector + " {display: flex;flex-direction: column;min-height: 0;padding: 22px 24px 20px;}.sheet-header" + shadowSelector + " {display: flex;align-items: center;justify-content: space-between;gap: 12px;margin-bottom: 10px;}.sheet-title" + shadowSelector + " {margin: 0;font-size: 20px;font-weight: 700;letter-spacing: -0.02em;}.close" + shadowSelector + " {flex: none;width: 30px;height: 30px;border-radius: 50%;border: 0;display: grid;place-items: center;color: inherit;cursor: pointer;background: var(--silica-control-track, rgba(120, 120, 128, 0.2));}.close:hover" + shadowSelector + " {background: var(--silica-control-track-hover, rgba(120, 120, 128, 0.32));}.sheet-slot" + shadowSelector + " {overflow: auto;font-size: 15px;line-height: 1.5;}.sheet-footer" + shadowSelector + " {display: flex;justify-content: flex-end;gap: 10px;margin-top: 18px;}@keyframes fade" + suffixToken + " {from {opacity: 0;}}@keyframes rise" + suffixToken + " {from {transform: translateY(24px) scale(0.96);}}@media (prefers-reduced-motion: reduce) {.scrim" + shadowSelector + ", .lg.sheet" + shadowSelector + " {animation: none;}}@media (max-width: 480px) {.overlay" + shadowSelector + " {align-items: flex-end;padding: 8px 8px calc(8px + env(safe-area-inset-bottom, 0px));}.lg.sheet" + shadowSelector + " {--_lg-radius: var(--silica-radius, 28px);width: 100%;max-height: 88vh;max-height: 88dvh;}.sheet-body" + shadowSelector + " {padding: 18px 18px 16px;}.sheet-footer" + shadowSelector + " {flex-wrap: wrap;}}";
+  return ((useActualHostSelector ? ":host {" : hostSelector + " {")) + "display: contents;}.overlay" + shadowSelector + " {position: fixed;inset: 0;z-index: 9000;display: flex;align-items: center;justify-content: center;padding: 24px;}.scrim" + shadowSelector + " {position: absolute;inset: 0;background: rgba(10, 12, 20, 0.28);-webkit-backdrop-filter: blur(2px);backdrop-filter: blur(2px);animation: fade" + suffixToken + " 0.25s ease both;}.sentinel" + shadowSelector + " {position: absolute;width: 1px;height: 1px;overflow: hidden;}.lg.sheet" + shadowSelector + " {--_lg-radius: var(--silica-radius, 32px);--_lg-tint: var(--silica-popover, rgba(255, 255, 255, 0.8));--_lg-blur: 26px;--_lg-shadow: 0 30px 80px -20px rgba(10, 12, 20, 0.45);--silica-bezel: 28px;width: min(520px, 100%);max-height: calc(100% - 48px);display: flex;flex-direction: column;animation: rise" + suffixToken + " 0.45s cubic-bezier(0.34, 1.4, 0.64, 1) both;}.lg--dark.sheet" + shadowSelector + " {--_lg-tint: var(--silica-popover, rgba(20, 18, 34, 0.84));}.sheet-body" + shadowSelector + " {display: flex;flex-direction: column;min-height: 0;padding: 22px 24px 20px;}.sheet-header" + shadowSelector + " {display: flex;align-items: center;justify-content: space-between;gap: 12px;margin-bottom: 10px;}.sheet-title" + shadowSelector + " {margin: 0;font-size: 20px;font-weight: 700;letter-spacing: -0.02em;}.close" + shadowSelector + " {flex: none;width: 30px;height: 30px;border-radius: 50%;border: 0;display: grid;place-items: center;color: inherit;cursor: pointer;background: var(--silica-control-track, rgba(120, 120, 128, 0.2));}.close:hover" + shadowSelector + " {background: var(--silica-control-track-hover, rgba(120, 120, 128, 0.32));}.sheet-slot" + shadowSelector + " {overflow: auto;font-size: 15px;line-height: 1.5;}.sheet-footer" + shadowSelector + " {display: flex;justify-content: flex-end;gap: 10px;margin-top: 18px;}@keyframes fade" + suffixToken + " {from {opacity: 0;}}@keyframes rise" + suffixToken + " {from {transform: translateY(24px) scale(0.96);}}@media (prefers-reduced-motion: reduce) {.scrim" + shadowSelector + ", .lg.sheet" + shadowSelector + " {animation: none;}}@media (max-width: 480px) {.overlay" + shadowSelector + " {align-items: flex-end;padding: 8px 8px calc(8px + env(safe-area-inset-bottom, 0px));}.lg.sheet" + shadowSelector + " {--_lg-radius: var(--silica-radius, 28px);width: 100%;max-height: 88vh;max-height: 88dvh;}.sheet-body" + shadowSelector + " {padding: 18px 18px 16px;}.sheet-footer" + shadowSelector + " {flex-wrap: wrap;}}";
   /*LWC compiler v9.7.2*/
 }
-var _implicitStylesheets$1 = [stylesheet0, stylesheet$1];
+var _implicitStylesheets$L = [stylesheet0$1, stylesheet$L];
 
-const $fragment1$1 = parseFragment`<div class="scrim${0}"${2}></div>`;
-const $fragment2$1 = parseFragment`<span class="sentinel${0}" tabindex="0"${2}></span>`;
-const $fragment3$1 = parseFragment`<span class="lg-blur${0}"${2}></span>`;
-const $fragment4$1 = parseFragment`<span class="lg-refract${0}"${2}></span>`;
-const $fragment5$1 = parseFragment`<span class="lg-tint${0}"${2}></span>`;
-const $fragment6$1 = parseFragment`<span class="lg-rim${0}"${2}></span>`;
-const $fragment7$1 = parseFragment`<header class="sheet-header${0}"${2}><h2${"a1:id"} class="sheet-title${0}"${2}>${"t2"}</h2><button class="close lg-focus${0}" type="button" aria-label="Close"${2}><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"${3}><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" fill="none"${3}/></svg></button></header>`;
-const $fragment8$1 = parseFragment`<span class="sentinel${0}" tabindex="0"${2}></span>`;
-const stc0$2 = {
+const $fragment1$M = parseFragment`<div class="scrim${0}"${2}></div>`;
+const $fragment2$J = parseFragment`<span class="sentinel${0}" tabindex="0"${2}></span>`;
+const $fragment3$H = parseFragment`<span class="lg-blur${0}"${2}></span>`;
+const $fragment4$F = parseFragment`<span class="lg-refract${0}"${2}></span>`;
+const $fragment5$v = parseFragment`<span class="lg-tint${0}"${2}></span>`;
+const $fragment6$n = parseFragment`<span class="lg-rim${0}"${2}></span>`;
+const $fragment7$e = parseFragment`<header class="sheet-header${0}"${2}><h2${"a1:id"} class="sheet-title${0}"${2}>${"t2"}</h2><button class="close lg-focus${0}" type="button" aria-label="Close"${2}><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"${3}><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" fill="none"${3}/></svg></button></header>`;
+const $fragment8$a = parseFragment`<span class="sentinel${0}" tabindex="0"${2}></span>`;
+const stc0$K = {
   "overlay": true
 };
-const stc1$2 = {
+const stc1$C = {
   classMap: {
     "lg-content": true,
     "sheet-body": true
   },
   key: 15
 };
-const stc2$1 = {
+const stc2$v = {
   classMap: {
     "sheet-slot": true
   },
   key: 18
 };
-const stc3$1 = {
+const stc3$k = {
   key: 19
 };
-const stc4$1 = [];
-const stc5$1 = {
+const stc4$f = [];
+const stc5$9 = {
   classMap: {
     "sheet-footer": true
   },
   key: 20
 };
-const stc6$1 = {
+const stc6$6 = {
   attrs: {
     "name": "footer"
   },
   key: 21
 };
-const stc7$1 = {
+const stc7$5 = {
   classMap: {
     "lg-defs": true
   },
@@ -10423,20 +12709,20 @@ const stc7$1 = {
   },
   key: 24
 };
-function tmpl$2($api, $cmp, $slotset, $ctx) {
+function tmpl$O($api, $cmp, $slotset, $ctx) {
   const {b: api_bind, sp: api_static_part, st: api_static_fragment, ncls: api_normalize_class_name, gid: api_scoped_id, d: api_dynamic_text, s: api_slot, h: api_element, fr: api_fragment} = $api;
   const {_m0, _m1, _m2, _m3, _m4, _m5, _m6, _m7} = $ctx;
   return [$cmp.open ? api_fragment(0, [api_element("div", {
-    classMap: stc0$2,
+    classMap: stc0$K,
     key: 1,
     on: _m0 || ($ctx._m0 = {
       "keydown": api_bind($cmp.handleKeydown)
     })
-  }, [api_static_fragment($fragment1$1, 3, [api_static_part(0, {
+  }, [api_static_fragment($fragment1$M, 3, [api_static_part(0, {
     on: _m2 || ($ctx._m2 = {
       "click": api_bind($cmp.handleScrimClick)
     })
-  }, null)]), api_static_fragment($fragment2$1, 5, [api_static_part(0, {
+  }, null)]), api_static_fragment($fragment2$J, 5, [api_static_part(0, {
     on: _m4 || ($ctx._m4 = {
       "focus": api_bind($cmp.handleSentinel)
     })
@@ -10448,7 +12734,7 @@ function tmpl$2($api, $cmp, $slotset, $ctx) {
       "aria-labelledby": api_scoped_id("silica-modal-heading")
     },
     key: 6
-  }, [api_static_fragment($fragment3$1, 8), api_static_fragment($fragment4$1, 10), api_static_fragment($fragment5$1, 12), api_static_fragment($fragment6$1, 14), api_element("div", stc1$2, [api_static_fragment($fragment7$1, 17, [api_static_part(1, {
+  }, [api_static_fragment($fragment3$H, 8), api_static_fragment($fragment4$F, 10), api_static_fragment($fragment5$v, 12), api_static_fragment($fragment6$n, 14), api_element("div", stc1$C, [api_static_fragment($fragment7$e, 17, [api_static_part(1, {
     attrs: {
       "id": api_scoped_id("silica-modal-heading")
     }
@@ -10456,21 +12742,21 @@ function tmpl$2($api, $cmp, $slotset, $ctx) {
     on: _m5 || ($ctx._m5 = {
       "click": api_bind($cmp.handleClose)
     })
-  }, null)]), api_element("div", stc2$1, [api_slot("", stc3$1, stc4$1, $slotset)]), api_element("footer", stc5$1, [api_slot("footer", stc6$1, stc4$1, $slotset)])])]), api_static_fragment($fragment8$1, 23, [api_static_part(0, {
+  }, null)]), api_element("div", stc2$v, [api_slot("", stc3$k, stc4$f, $slotset)]), api_element("footer", stc5$9, [api_slot("footer", stc6$6, stc4$f, $slotset)])])]), api_static_fragment($fragment8$a, 23, [api_static_part(0, {
     on: _m7 || ($ctx._m7 = {
       "focus": api_bind($cmp.handleSentinel)
     })
-  }, null)])])], 0) : null, api_element("div", stc7$1)];
+  }, null)])])], 0) : null, api_element("div", stc7$5)];
   /*LWC compiler v9.7.2*/
 }
-var _tmpl$2 = registerTemplate(tmpl$2);
-tmpl$2.slots = ["", "footer"];
-tmpl$2.stylesheets = [];
-tmpl$2.stylesheetToken = "lwc-57jdklv5k97";
-if (_implicitStylesheets$1) {
-  tmpl$2.stylesheets.push.apply(tmpl$2.stylesheets, _implicitStylesheets$1);
+var _tmpl$O = registerTemplate(tmpl$O);
+tmpl$O.slots = ["", "footer"];
+tmpl$O.stylesheets = [];
+tmpl$O.stylesheetToken = "lwc-57jdklv5k97";
+if (_implicitStylesheets$L) {
+  tmpl$O.stylesheets.push.apply(tmpl$O.stylesheets, _implicitStylesheets$L);
 }
-freezeTemplate(tmpl$2);
+freezeTemplate(tmpl$O);
 
 /**
  * Glass dialog. Controlled: the parent sets `open` and listens for `close`
@@ -10565,75 +12851,848 @@ registerDecorators(SilicaModal, {
   },
   fields: ["_open", "_returnFocus", "_needsFocus"]
 });
-const __lwc_component_class_internal$2 = registerComponent(SilicaModal, {
-  tmpl: _tmpl$2,
+const __lwc_component_class_internal$O = registerComponent(SilicaModal, {
+  tmpl: _tmpl$O,
   sel: "c-silica-modal",
   apiVersion: 66
 });
 
-function stylesheet(token, useActualHostSelector, useNativeDirPseudoclass) {
+function stylesheet$K(token, useActualHostSelector, useNativeDirPseudoclass) {
   var shadowSelector = token ? ("[" + token + "]") : "";
-  var hostSelector = token ? ("[" + token + "-host]") : "";
-  return ((useActualHostSelector ? ":host {" : hostSelector + " {")) + "display: block;}.theme" + shadowSelector + " {display: contents;}.theme--frost" + shadowSelector + " {--silica-liquid: 0;--silica-rim-opacity: 0;--silica-blur: 30px;--silica-saturate: 115%;--silica-tint: rgba(238, 236, 255, 0.14);--silica-border: rgba(255, 255, 255, 0.24);--silica-glow: rgba(255, 255, 255, 0.05);--silica-shadow: 0 16px 48px -20px rgba(24, 16, 64, 0.45);--silica-button-shadow: 0 6px 20px -10px rgba(24, 16, 64, 0.45);--silica-radius: 18px;--silica-field-radius: 12px;--silica-text: rgba(255, 255, 255, 0.94);--silica-accent: #cdbdff;--silica-on-accent: #1e1745;--silica-on-tinted: #ffffff;--silica-prominent-mix: 92%;--silica-error: #ffb4ab;--silica-field-tint: rgba(255, 255, 255, 0.07);--silica-field-tint-focus: rgba(255, 255, 255, 0.13);--silica-thumb-tint: rgba(255, 255, 255, 0.2);--silica-knob-tint: rgba(255, 255, 255, 0.9);--silica-control-track: rgba(255, 255, 255, 0.18);--silica-control-track-hover: rgba(255, 255, 255, 0.26);--silica-control-fill: rgba(255, 255, 255, 0.08);--silica-control-border: rgba(255, 255, 255, 0.4);--silica-table-head: rgba(255, 255, 255, 0.06);--silica-table-line: rgba(255, 255, 255, 0.12);--silica-table-hover: rgba(255, 255, 255, 0.06);--silica-badge-text: rgba(255, 255, 255, 0.92);--silica-badge-bg: rgba(255, 255, 255, 0.08);--silica-badge-border: rgba(255, 255, 255, 0.24);--silica-badge-dot: block;color: rgba(255, 255, 255, 0.94);text-shadow: 0 1px 2px rgba(20, 16, 60, 0.22);}.theme--frost-dark" + shadowSelector + " {--silica-liquid: 0;--silica-rim-opacity: 0;--silica-blur: 34px;--silica-saturate: 125%;--silica-tint: rgba(16, 14, 30, 0.42);--silica-clear-tint: rgba(16, 14, 30, 0.24);--silica-clear-blur: 18px;--silica-tinted-tint: color-mix(in srgb, #b9a8ff 30%, rgba(16, 14, 30, 0.42));--silica-border: rgba(255, 255, 255, 0.14);--silica-glow: rgba(255, 255, 255, 0.04);--silica-shadow: 0 20px 60px -24px rgba(0, 0, 0, 0.7);--silica-button-shadow: 0 6px 20px -10px rgba(0, 0, 0, 0.6);--silica-radius: 18px;--silica-field-radius: 12px;--silica-text: rgba(255, 255, 255, 0.95);--silica-accent: #b9a8ff;--silica-on-accent: #17122f;--silica-on-tinted: #ffffff;--silica-prominent-mix: 94%;--silica-error: #ffb4ab;--silica-field-tint: rgba(0, 0, 0, 0.22);--silica-field-tint-focus: rgba(0, 0, 0, 0.32);--silica-thumb-tint: rgba(255, 255, 255, 0.16);--silica-knob-tint: rgba(255, 255, 255, 0.92);--silica-control-track: rgba(255, 255, 255, 0.14);--silica-control-track-hover: rgba(255, 255, 255, 0.22);--silica-control-fill: rgba(0, 0, 0, 0.2);--silica-control-border: rgba(255, 255, 255, 0.36);--silica-table-head: rgba(0, 0, 0, 0.18);--silica-table-line: rgba(255, 255, 255, 0.09);--silica-table-hover: rgba(255, 255, 255, 0.05);--silica-badge-text: rgba(255, 255, 255, 0.92);--silica-badge-bg: rgba(255, 255, 255, 0.06);--silica-badge-border: rgba(255, 255, 255, 0.18);--silica-badge-dot: block;color: rgba(255, 255, 255, 0.95);text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);}.theme--frost-dark.theme--on-light" + shadowSelector + " {--silica-tint: rgba(16, 14, 30, 0.6);--silica-clear-tint: rgba(16, 14, 30, 0.48);--silica-tinted-tint: color-mix(in srgb, #b9a8ff 30%, rgba(16, 14, 30, 0.6));--silica-thumb-tint: rgba(255, 255, 255, 0.2);--silica-border: rgba(255, 255, 255, 0.18);}.theme--frost-light" + shadowSelector + " {--silica-liquid: 0;--silica-rim-opacity: 0;--silica-blur: 28px;--silica-saturate: 140%;--silica-tint: rgba(255, 255, 255, 0.42);--silica-border: rgba(255, 255, 255, 0.7);--silica-glow: rgba(255, 255, 255, 0.12);--silica-shadow: 0 16px 48px -24px rgba(30, 27, 75, 0.3);--silica-button-shadow: 0 6px 18px -10px rgba(30, 27, 75, 0.3);--silica-radius: 18px;--silica-field-radius: 12px;--silica-text: #1c1a33;--silica-accent: #5b4bdb;--silica-on-accent: #ffffff;--silica-field-tint: rgba(255, 255, 255, 0.5);--silica-field-tint-focus: rgba(255, 255, 255, 0.75);--silica-thumb-tint: rgba(255, 255, 255, 0.85);--silica-knob-tint: #ffffff;--silica-control-track: rgba(30, 27, 75, 0.12);--silica-control-track-hover: rgba(30, 27, 75, 0.18);--silica-control-fill: rgba(255, 255, 255, 0.7);--silica-control-border: rgba(30, 27, 75, 0.18);--silica-table-head: rgba(255, 255, 255, 0.45);--silica-table-line: rgba(30, 27, 75, 0.08);--silica-table-hover: rgba(255, 255, 255, 0.35);--silica-badge-text: #1c1a33;--silica-badge-bg: rgba(255, 255, 255, 0.55);--silica-badge-border: rgba(30, 27, 75, 0.1);--silica-badge-dot: block;color: #1c1a33;}";
+  var suffixToken = token ? ("-" + token) : "";
+  return ".region" + shadowSelector + " {position: fixed;z-index: 9100;display: grid;gap: 10px;width: min(380px, calc(100vw - 32px));}.region--top-right" + shadowSelector + ",.region--bottom-right" + shadowSelector + " {right: 20px;}.region--top-right" + shadowSelector + ",.region--top-center" + shadowSelector + " {top: var(--silica-toast-offset, 20px);}.region--bottom-right" + shadowSelector + ",.region--bottom-center" + shadowSelector + " {bottom: calc(var(--silica-toast-offset, 56px) + env(safe-area-inset-bottom, 0px));}.region--top-center" + shadowSelector + ",.region--bottom-center" + shadowSelector + " {left: 50%;transform: translateX(-50%);}.lg.toast" + shadowSelector + " {--_lg-radius: 18px;--_lg-tint: var(--silica-popover, rgba(255, 255, 255, 0.84));--_lg-blur: 26px;--_tone: var(--_si-accent);animation: in" + suffixToken + " 0.35s cubic-bezier(0.2, 0.9, 0.3, 1.1);}.si--dark" + shadowSelector + " .lg.toast" + shadowSelector + " {--_lg-tint: var(--silica-popover, rgba(20, 18, 34, 0.88));}.lg.toast--success" + shadowSelector + " {--_tone: var(--_si-good);}.lg.toast--warning" + shadowSelector + " {--_tone: var(--_si-warn);}.lg.toast--error" + shadowSelector + " {--_tone: var(--_si-bad);}.row" + shadowSelector + " {display: flex;align-items: center;gap: 12px;padding: 12px 8px 12px 14px;}.mark" + shadowSelector + " {display: grid;place-items: center;flex: none;width: 24px;height: 24px;border: 2px solid var(--_tone);border-radius: 50%;box-sizing: border-box;color: var(--_tone);font-size: 13px;font-weight: 700;}.text" + shadowSelector + " {flex: 1;min-width: 0;}.title" + shadowSelector + ",.action" + shadowSelector + " {font-weight: 650;}.close" + shadowSelector + " {border-color: transparent;background: transparent;font-size: 18px;}@keyframes in" + suffixToken + " {from {opacity: 0;transform: translateY(14px) scale(0.97);}}.lg.toast-in--condense" + shadowSelector + " {animation: condense" + suffixToken + " 0.6s ease-out;}.lg.toast-in--drop" + shadowSelector + " {animation: drop" + suffixToken + " 0.6s cubic-bezier(0.3, 1.6, 0.5, 1);}.lg.toast-in--unfold" + shadowSelector + " {animation: unfold" + suffixToken + " 0.45s cubic-bezier(0.2, 0.9, 0.3, 1);transform-origin: top;}.toast--busy" + shadowSelector + " .mark" + shadowSelector + " {border-right-color: transparent;animation: spin" + suffixToken + " 0.8s linear infinite;}.life" + shadowSelector + " {position: absolute;left: 0;right: 0;bottom: 0;height: 3px;background: var(--_tone);transform-origin: left;animation: life" + suffixToken + " linear both;}.region:hover" + shadowSelector + " .life" + shadowSelector + ",.region:focus-within" + shadowSelector + " .life" + shadowSelector + " {animation: none;}@keyframes condense" + suffixToken + " {from {opacity: 0;filter: blur(14px);transform: scale(1.12);}}@keyframes drop" + suffixToken + " {from {opacity: 0;transform: translateY(-70px) scale(0.9, 1.15);}}@keyframes unfold" + suffixToken + " {from {opacity: 0;transform: perspective(600px) rotateX(-85deg);}}@keyframes spin" + suffixToken + " {to {transform: rotate(360deg);}}@keyframes life" + suffixToken + " {to {transform: scaleX(0);}}@media (max-width: 480px) {.region--top-right" + shadowSelector + ", .region--bottom-right" + shadowSelector + " {right: 16px;}}@media (prefers-reduced-motion: reduce) {.life" + shadowSelector + " {display: none;}.lg.toast" + shadowSelector + " {animation: none;}}";
   /*LWC compiler v9.7.2*/
 }
-var _implicitStylesheets = [stylesheet];
+var _implicitStylesheets$K = [stylesheet0$1, stylesheet0, stylesheet$K];
 
-const stc0$1 = {
-  key: 1
+const $fragment1$L = parseFragment`<span class="lg-blur${0}"${2}></span>`;
+const $fragment2$I = parseFragment`<span class="lg-refract${0}"${2}></span>`;
+const $fragment3$G = parseFragment`<span class="lg-tint${0}"${2}></span>`;
+const $fragment4$E = parseFragment`<span class="lg-rim${0}"${2}></span>`;
+const $fragment5$u = parseFragment`<span class="mark${0}" aria-hidden="true"${2}>${"t1"}</span>`;
+const $fragment6$m = parseFragment`<div class="title${0}"${2}>${"t1"}</div>`;
+const $fragment7$d = parseFragment`<div${3}>${"t1"}</div>`;
+const $fragment8$9 = parseFragment`<button class="si-link action${0}" type="button"${"a0:data-id"}${2}>${"t1"}</button>`;
+const $fragment9$6 = parseFragment`<button class="si-icon close${0}" type="button" aria-label="Close notification"${"a0:data-id"}${2}>×</button>`;
+const $fragment10$4 = parseFragment`<span class="life${0}"${"s0"} aria-hidden="true"${2}></span>`;
+const stc0$J = {
+  "role": "region",
+  "aria-label": "Notifications"
 };
-const stc1$1 = [];
-function tmpl$1($api, $cmp, $slotset, $ctx) {
-  const {ncls: api_normalize_class_name, s: api_slot, h: api_element} = $api;
+const stc1$B = {
+  classMap: {
+    "lg-content": true,
+    "row": true
+  },
+  key: 10
+};
+const stc2$u = {
+  classMap: {
+    "text": true
+  },
+  key: 13
+};
+const stc3$j = {
+  classMap: {
+    "lg-defs": true
+  },
+  context: {
+    lwc: {
+      dom: "manual"
+    }
+  },
+  key: 28
+};
+function tmpl$N($api, $cmp, $slotset, $ctx) {
+  const {ncls: api_normalize_class_name, b: api_bind, k: api_key, st: api_static_fragment, d: api_dynamic_text, sp: api_static_part, fr: api_fragment, h: api_element, i: api_iterator} = $api;
+  const {_m0, _m1, _m2, _m3, _m4} = $ctx;
   return [api_element("div", {
-    className: api_normalize_class_name($cmp.themeClass),
-    key: 0
-  }, [api_slot("", stc0$1, stc1$1, $slotset)])];
+    className: api_normalize_class_name($cmp.regionClass),
+    attrs: stc0$J,
+    key: 0,
+    on: _m0 || ($ctx._m0 = {
+      "pointerenter": api_bind($cmp.hold),
+      "pointerleave": api_bind($cmp.release),
+      "focusin": api_bind($cmp.hold),
+      "focusout": api_bind($cmp.release)
+    })
+  }, api_iterator($cmp.toasts, function (t) {
+    return api_element("div", {
+      className: api_normalize_class_name(t.cls),
+      attrs: {
+        "role": t.role
+      },
+      key: api_key(1, t.id)
+    }, [api_static_fragment($fragment1$L, 3), api_static_fragment($fragment2$I, 5), api_static_fragment($fragment3$G, 7), api_static_fragment($fragment4$E, 9), api_element("div", stc1$B, [api_static_fragment($fragment5$u, 12, [api_static_part(1, null, api_dynamic_text(t.icon))]), api_element("div", stc2$u, [t.title ? api_fragment(14, [api_static_fragment($fragment6$m, 16, [api_static_part(1, null, api_dynamic_text(t.title))])], 0) : null, t.message ? api_fragment(17, [api_static_fragment($fragment7$d, 19, [api_static_part(1, null, api_dynamic_text(t.message))])], 0) : null]), t.actionLabel ? api_fragment(20, [api_static_fragment($fragment8$9, 22, [api_static_part(0, {
+      on: _m2 || ($ctx._m2 = {
+        "click": api_bind($cmp.handleAction)
+      }),
+      attrs: {
+        "data-id": t.id
+      }
+    }, null), api_static_part(1, null, api_dynamic_text(t.actionLabel))])], 0) : null, api_static_fragment($fragment9$6, 24, [api_static_part(0, {
+      on: _m4 || ($ctx._m4 = {
+        "click": api_bind($cmp.handleClose)
+      }),
+      attrs: {
+        "data-id": t.id
+      }
+    }, null)])]), t.timed ? api_fragment(25, [api_static_fragment($fragment10$4, 27, [api_static_part(0, {
+      style: t.life
+    }, null)])], 0) : null]);
+  })), api_element("div", stc3$j)];
   /*LWC compiler v9.7.2*/
 }
-var _tmpl$1 = registerTemplate(tmpl$1);
-tmpl$1.slots = [""];
-tmpl$1.stylesheets = [];
-tmpl$1.stylesheetToken = "lwc-1uqksi4hpfa";
-if (_implicitStylesheets) {
-  tmpl$1.stylesheets.push.apply(tmpl$1.stylesheets, _implicitStylesheets);
+var _tmpl$N = registerTemplate(tmpl$N);
+tmpl$N.stylesheets = [];
+tmpl$N.stylesheetToken = "lwc-5071di9mhg5";
+if (_implicitStylesheets$K) {
+  tmpl$N.stylesheets.push.apply(tmpl$N.stylesheets, _implicitStylesheets$K);
 }
-freezeTemplate(tmpl$1);
+freezeTemplate(tmpl$N);
 
-const THEMES = new Set(['liquid', 'frost', 'frost-dark', 'frost-light']);
+const VARIANTS$1 = {
+  __proto__: null,
+  success: '✓',
+  error: '!',
+  warning: '!',
+  info: 'i',
+  busy: ''
+};
+const EFFECTS$4 = new Set(['rise', 'condense', 'drop', 'unfold']);
+const POSITIONS = new Set(['top-right', 'top-center', 'bottom-right', 'bottom-center']);
+let toastId = 0;
 
 /**
- * Restyles every glass component inside it by setting design tokens, which inherit
- * through shadow DOM. Components need no changes.
- *
- *   liquid       default look: specular rim, refraction on Chromium
- *   frost        clean, flat frosted glass: hairline borders, no rim, no refraction.
- *                Follows `tone`: light text and a lavender accent on dark wallpapers,
- *                dark text and an indigo accent on light ones
- *   frost-dark   smoked frosted glass with light text, for photos; on tone="light"
- *                the smoke gets heavier so the text still reads on a pale wallpaper
- *   frost-light  frost with tone="light" fixed
- *
- * Any token can still be overridden on an element inside the theme.
+ * Notifications, for Experience Cloud sites and anywhere the platform toast doesn't fit.
+ * Put one near the root of the page and call show({ title, message, variant, duration,
+ * actionLabel }). It returns an id for dismiss(id) and update(id, options), so a `busy`
+ * toast can turn into the result. Fires `toastaction` { id }.
  */
-class SilicaTheme extends LightningElement {
+class SilicaToast extends SilicaSurface(LightningElement) {
   constructor(...args) {
     super(...args);
-    /** liquid | frost | frost-dark | frost-light */
-    this.name = 'liquid';
-    /** What the glass sits on: dark (default) or light. Frost picks its text colour from it. */
-    this.tone = 'dark';
+    /** top-right | top-center | bottom-right | bottom-center */
+    this.position = 'bottom-right';
+    /** How toasts arrive: rise | condense (fog clears) | drop | unfold */
+    this.effect = 'rise';
+    /** light | dark */
+    this.tone = 'light';
+    this.disableLiquid = false;
+    this._toasts = [];
+    this._timers = new Map();
   }
-  get themeClass() {
-    let name = THEMES.has(this.name) ? this.name : 'liquid';
-    if (name === 'frost' && this.tone === 'light') name = 'frost-light';
-    return `theme theme--${name}${this.tone === 'light' ? ' theme--on-light' : ''}`;
+  /** duration is in milliseconds; 0 keeps the toast until it is closed. */
+  show(options) {
+    const o = options || {};
+    const variant = VARIANTS$1[o.variant] === undefined ? 'info' : o.variant;
+    const id = ++toastId;
+    // errors and toasts with a button stay until closed: people need time to act
+    const duration = this._duration(o, variant);
+    const next = [...this._toasts, {
+      id,
+      variant,
+      duration,
+      title: o.title,
+      message: o.message,
+      actionLabel: o.actionLabel
+    }];
+    next.slice(0, -4).forEach(t => this._stop(t.id));
+    this._toasts = next.slice(-4);
+    this._start(id, duration);
+    return id;
+  }
+  /** Change a toast in place, e.g. update(id, { variant: 'success', title: 'Synced' }). */
+  update(id, options) {
+    const old = this._toasts.find(t => t.id === id);
+    if (!old) return;
+    const o = {
+      ...old,
+      duration: undefined,
+      ...options
+    };
+    const variant = VARIANTS$1[o.variant] === undefined ? 'info' : o.variant;
+    const duration = this._duration(o, variant);
+    this._toasts = this._toasts.map(t => t.id === id ? {
+      ...o,
+      id,
+      variant,
+      duration
+    } : t);
+    this._stop(id);
+    this._start(id, duration);
+  }
+  _duration(o, variant) {
+    return toNumber(o.duration, ['error', 'busy'].includes(variant) || o.actionLabel ? 0 : 5000);
+  }
+  dismiss(id) {
+    this._stop(id);
+    this._toasts = this._toasts.filter(t => t.id !== id);
+  }
+  get regionClass() {
+    const p = POSITIONS.has(this.position) ? this.position : 'bottom-right';
+    return `si region region--${p}${this.tone === 'dark' ? ' si--dark' : ''}`;
+  }
+  get toasts() {
+    return this._toasts.map(t => ({
+      ...t,
+      icon: VARIANTS$1[t.variant],
+      timed: t.duration > 0,
+      life: `animation-duration:${t.duration}ms`,
+      role: t.variant === 'error' ? 'alert' : 'status',
+      cls: `lg toast toast--${t.variant} toast-in--${EFFECTS$4.has(this.effect) ? this.effect : 'rise'}${this.tone === 'dark' ? ' lg--dark' : ''}`
+    }));
+  }
+  disconnectedCallback() {
+    this._timers.forEach(t => clearTimeout(t));
+    this._timers.clear();
+    super.disconnectedCallback();
+  }
+  _start(id, duration) {
+    if (!(duration > 0)) return;
+    // eslint-disable-next-line @lwc/lwc/no-async-operation
+    this._timers.set(id, setTimeout(() => this.dismiss(id), duration));
+  }
+  _stop(id) {
+    clearTimeout(this._timers.get(id));
+    this._timers.delete(id);
+  }
+  // the countdown stops while someone is reading or tabbing through
+  hold() {
+    this._toasts.forEach(t => this._stop(t.id));
+  }
+  release() {
+    this._toasts.forEach(t => {
+      this._stop(t.id);
+      this._start(t.id, t.duration);
+    });
+  }
+  handleClose(event) {
+    this.dismiss(Number(event.currentTarget.dataset.id));
+  }
+  handleAction(event) {
+    const id = Number(event.currentTarget.dataset.id);
+    this.dispatchEvent(new CustomEvent('toastaction', {
+      detail: {
+        id
+      }
+    }));
+    this.dismiss(id);
   }
   /*LWC compiler v9.7.2*/
 }
-registerDecorators(SilicaTheme, {
+registerDecorators(SilicaToast, {
   publicProps: {
-    name: {
+    position: {
+      config: 0
+    },
+    effect: {
+      config: 0
+    },
+    tone: {
+      config: 0
+    },
+    disableLiquid: {
+      config: 0
+    }
+  },
+  publicMethods: ["show", "update", "dismiss"],
+  fields: ["_toasts", "_timers"]
+});
+const __lwc_component_class_internal$N = registerComponent(SilicaToast, {
+  tmpl: _tmpl$N,
+  sel: "c-silica-toast",
+  apiVersion: 66
+});
+
+function stylesheet$J(token, useActualHostSelector, useNativeDirPseudoclass) {
+  var shadowSelector = token ? ("[" + token + "]") : "";
+  return ".root" + shadowSelector + " {position: relative;border-radius: var(--silica-radius, 24px);overflow: hidden;}.track" + shadowSelector + " {display: flex;overflow-x: auto;overflow-y: hidden;scroll-snap-type: x mandatory;scroll-behavior: smooth;scrollbar-width: none;}.track" + shadowSelector + "::-webkit-scrollbar {display: none;}.slide" + shadowSelector + " {position: relative;flex: 0 0 100%;scroll-snap-align: start;background: #2a2745;}.lg.caption" + shadowSelector + " {--_lg-tint: rgba(16, 14, 30, 0.5);--_lg-text: #ffffff;position: absolute;left: 20px;bottom: 20px;width: min(420px, calc(100% - 40px));}.copy" + shadowSelector + " {padding: 20px 22px;}.eyebrow" + shadowSelector + " {margin-bottom: 4px;font-size: 13px;font-weight: 600;opacity: 0.85;}.heading" + shadowSelector + " {margin: 0;font-size: 26px;line-height: 1.15;font-weight: 700;letter-spacing: -0.025em;text-wrap: balance;}.text" + shadowSelector + " {margin: 8px 0 0;font-size: 15px;}.copy" + shadowSelector + " .si-btn" + shadowSelector + " {margin-top: 16px;}.nav" + shadowSelector + " {position: absolute;right: 20px;bottom: 20px;display: flex;align-items: center;gap: 4px;}.ctl" + shadowSelector + " {background: rgba(255, 255, 255, 0.85);color: #16161d;font-size: 22px;line-height: 1;}.ctl:hover:not(:disabled)" + shadowSelector + " {background: #ffffff;}.dot" + shadowSelector + " {display: grid;place-items: center;min-width: 24px;height: 24px;padding: 0;border: 0;border-radius: 99px;background: none;cursor: pointer;}.pip" + shadowSelector + " {width: 8px;height: 8px;border-radius: 99px;background: #ffffff;opacity: 0.6;box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.25);transition: width 0.3s ease;}.dot--on" + shadowSelector + " .pip" + shadowSelector + " {width: 22px;opacity: 1;}.dot:focus-visible" + shadowSelector + " {outline: 2px solid #ffffff;}@media (max-width: 640px) {.lg.caption" + shadowSelector + " {left: 12px;bottom: 68px;width: calc(100% - 24px);}.copy" + shadowSelector + " {padding: 16px;}.heading" + shadowSelector + " {font-size: 21px;}.nav" + shadowSelector + " {left: 12px;right: 12px;bottom: 14px;justify-content: center;}}@media (prefers-reduced-motion: reduce) {.track" + shadowSelector + " {scroll-behavior: auto;}.pip" + shadowSelector + " {transition: none;}}";
+  /*LWC compiler v9.7.2*/
+}
+var _implicitStylesheets$J = [stylesheet0$1, stylesheet0, stylesheet$J];
+
+const $fragment1$K = parseFragment`<img class="si-photo${0}"${"a0:src"} alt${2}>`;
+const $fragment2$H = parseFragment`<span class="lg-blur${0}"${2}></span>`;
+const $fragment3$F = parseFragment`<span class="lg-refract${0}"${2}></span>`;
+const $fragment4$D = parseFragment`<span class="lg-tint${0}"${2}></span>`;
+const $fragment5$t = parseFragment`<span class="lg-rim${0}"${2}></span>`;
+const $fragment6$l = parseFragment`<div class="eyebrow${0}"${2}>${"t1"}</div>`;
+const $fragment7$c = parseFragment`<h2 class="heading${0}"${2}>${"t1"}</h2>`;
+const $fragment8$8 = parseFragment`<p class="text${0}"${2}>${"t1"}</p>`;
+const $fragment9$5 = parseFragment`<a class="si-btn si-btn--primary${0}"${"a0:href"}${"a0:tabindex"}${"a0:data-id"}${2}>${"t1"}</a>`;
+const $fragment10$3 = parseFragment`<button class="si-btn si-btn--primary${0}" type="button"${"a0:tabindex"}${"a0:data-id"}${2}>${"t1"}</button>`;
+const $fragment11$3 = parseFragment`<button class="si-icon ctl${0}" type="button"${"a0:aria-label"}${2}><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"${3}><path${"a2:d"} fill="currentColor"${3}/></svg></button>`;
+const $fragment12$2 = parseFragment`<button${"c0"} type="button"${"a0:aria-label"}${"a0:aria-current"}${"a0:data-i"}${2}><span class="pip${0}"${2}></span></button>`;
+const $fragment13$2 = parseFragment`<button class="si-icon ctl${0}" type="button" aria-label="Previous slide"${2}>‹</button>`;
+const $fragment14$1 = parseFragment`<button class="si-icon ctl${0}" type="button" aria-label="Next slide"${2}>›</button>`;
+const stc0$I = {
+  "si": true,
+  "root": true
+};
+const stc1$A = {
+  "track": true
+};
+const stc2$t = {
+  "slide": true
+};
+const stc3$i = {
+  classMap: {
+    "lg": true,
+    "lg--dark": true,
+    "caption": true
+  },
+  key: 6
+};
+const stc4$e = {
+  classMap: {
+    "lg-content": true,
+    "copy": true
+  },
+  key: 15
+};
+const stc5$8 = {
+  classMap: {
+    "nav": true
+  },
+  key: 31
+};
+const stc6$5 = {
+  classMap: {
+    "lg-defs": true
+  },
+  context: {
+    lwc: {
+      dom: "manual"
+    }
+  },
+  key: 41
+};
+function tmpl$M($api, $cmp, $slotset, $ctx) {
+  const {b: api_bind, k: api_key, sp: api_static_part, st: api_static_fragment, fr: api_fragment, d: api_dynamic_text, ti: api_tab_index, h: api_element, i: api_iterator, ncls: api_normalize_class_name, f: api_flatten} = $api;
+  const {_m0, _m1, _m2, _m3, _m4, _m5, _m6, _m7, _m8, _m9, _m10, _m11, _m12, _m13} = $ctx;
+  return [api_element("section", {
+    classMap: stc0$I,
+    attrs: {
+      "aria-roledescription": "carousel",
+      "aria-label": $cmp.label
+    },
+    key: 0,
+    on: _m0 || ($ctx._m0 = {
+      "pointerenter": api_bind($cmp.hold),
+      "pointerleave": api_bind($cmp.release),
+      "focusin": api_bind($cmp.hold),
+      "focusout": api_bind($cmp.release)
+    })
+  }, [api_element("div", {
+    classMap: stc1$A,
+    style: $cmp.trackStyle,
+    attrs: {
+      "aria-live": $cmp.live
+    },
+    key: 1,
+    on: _m1 || ($ctx._m1 = {
+      "scroll": api_bind($cmp.handleScroll)
+    })
+  }, api_iterator($cmp.items, function (s) {
+    return api_element("div", {
+      classMap: stc2$t,
+      attrs: {
+        "role": "group",
+        "aria-roledescription": "slide",
+        "aria-label": s.position,
+        "aria-hidden": s.hidden
+      },
+      key: api_key(2, s.id)
+    }, [s.imageUrl ? api_fragment(3, [api_static_fragment($fragment1$K, 5, [api_static_part(0, {
+      attrs: {
+        "src": s.imageUrl
+      }
+    }, null)])], 0) : null, api_element("div", stc3$i, [api_static_fragment($fragment2$H, 8), api_static_fragment($fragment3$F, 10), api_static_fragment($fragment4$D, 12), api_static_fragment($fragment5$t, 14), api_element("div", stc4$e, [s.eyebrow ? api_fragment(16, [api_static_fragment($fragment6$l, 18, [api_static_part(1, null, api_dynamic_text(s.eyebrow))])], 0) : null, api_static_fragment($fragment7$c, 20, [api_static_part(1, null, api_dynamic_text(s.heading))]), s.text ? api_fragment(21, [api_static_fragment($fragment8$8, 23, [api_static_part(1, null, api_dynamic_text(s.text))])], 0) : null, s.buttonLabel ? api_fragment(24, [s.href ? api_fragment(25, [api_static_fragment($fragment9$5, 27, [api_static_part(0, {
+      on: _m3 || ($ctx._m3 = {
+        "click": api_bind($cmp.handleAction)
+      }),
+      attrs: {
+        "href": s.href,
+        "tabindex": api_tab_index(s.tab),
+        "data-id": s.id
+      }
+    }, null), api_static_part(1, null, api_dynamic_text(s.buttonLabel))])], 0) : api_fragment(25, [api_static_fragment($fragment10$3, 29, [api_static_part(0, {
+      on: _m5 || ($ctx._m5 = {
+        "click": api_bind($cmp.handleAction)
+      }),
+      attrs: {
+        "tabindex": api_tab_index(s.tab),
+        "data-id": s.id
+      }
+    }, null), api_static_part(1, null, api_dynamic_text(s.buttonLabel))])], 0)], 0) : null])])]);
+  })), $cmp.hasMany ? api_fragment(30, [api_element("div", stc5$8, api_flatten([$cmp.canPlay ? api_fragment(32, [api_static_fragment($fragment11$3, 34, [api_static_part(0, {
+    on: _m7 || ($ctx._m7 = {
+      "click": api_bind($cmp.togglePlay)
+    }),
+    attrs: {
+      "aria-label": $cmp.playLabel
+    }
+  }, null), api_static_part(2, {
+    attrs: {
+      "d": $cmp.playIcon
+    }
+  }, null)])], 0) : null, api_iterator($cmp.items, function (s) {
+    return api_static_fragment($fragment12$2, api_key(36, s.id), [api_static_part(0, {
+      on: _m9 || ($ctx._m9 = {
+        "click": api_bind($cmp.handleDot)
+      }),
+      className: api_normalize_class_name(s.dotCls),
+      attrs: {
+        "aria-label": s.dotLabel,
+        "aria-current": s.dotCurrent,
+        "data-i": s.i
+      }
+    }, null)]);
+  }), api_static_fragment($fragment13$2, 38, [api_static_part(0, {
+    on: _m11 || ($ctx._m11 = {
+      "click": api_bind($cmp.previous)
+    })
+  }, null)]), api_static_fragment($fragment14$1, 40, [api_static_part(0, {
+    on: _m13 || ($ctx._m13 = {
+      "click": api_bind($cmp.next)
+    })
+  }, null)])]))], 0) : null]), api_element("div", stc6$5)];
+  /*LWC compiler v9.7.2*/
+}
+var _tmpl$M = registerTemplate(tmpl$M);
+tmpl$M.stylesheets = [];
+tmpl$M.stylesheetToken = "lwc-26jftk9dvfg";
+if (_implicitStylesheets$J) {
+  tmpl$M.stylesheets.push.apply(tmpl$M.stylesheets, _implicitStylesheets$J);
+}
+freezeTemplate(tmpl$M);
+
+/**
+ * Hero carousel. slides: [{ id, eyebrow, heading, text, imageUrl, buttonLabel, url }]
+ * Native scrolling, so touch swipes work. Autoplay is off unless `autoplay` (seconds) is
+ * set; it pauses on hover and focus, has a pause button, and never runs with reduced motion.
+ * Fires `slidechange` { index } and `slideclick` { id } (cancelable, for NavigationMixin).
+ */
+class SilicaCarousel extends SilicaSurface(LightningElement) {
+  constructor(...args) {
+    super(...args);
+    this.slides = [];
+    this.label = 'Featured';
+    /** Seconds per slide; 0 turns it off. */
+    this.autoplay = 0;
+    this.height = '380px';
+    this.disableLiquid = false;
+    this._index = 0;
+    this._paused = false;
+    this._hold = false;
+    this._timer = void 0;
+  }
+  get list() {
+    return toList(this.slides);
+  }
+  get items() {
+    return this.list.map((s, i) => {
+      const on = i === this._index;
+      return {
+        id: s.id,
+        eyebrow: s.eyebrow,
+        heading: s.heading,
+        text: s.text,
+        imageUrl: s.imageUrl,
+        buttonLabel: s.buttonLabel,
+        href: safeHref(s.url),
+        hidden: on ? 'false' : 'true',
+        tab: on ? '0' : '-1',
+        position: `${i + 1} of ${this.list.length}`,
+        i,
+        dotCls: `dot${on ? ' dot--on' : ''}`,
+        dotLabel: `Go to slide ${i + 1}`,
+        dotCurrent: on ? 'true' : undefined
+      };
+    });
+  }
+  get hasMany() {
+    return this.list.length > 1;
+  }
+  get trackStyle() {
+    return `height:${safeCssLength(this.height, '380px')}`;
+  }
+  get canPlay() {
+    return this.hasMany && toNumber(this.autoplay, 0) > 0 && !prefersReducedMotion();
+  }
+  get playLabel() {
+    return this._paused ? 'Start slideshow' : 'Pause slideshow';
+  }
+  get playIcon() {
+    return this._paused ? 'M8 5l11 7-11 7z' : 'M7 5h3.5v14H7zM13.5 5H17v14h-3.5z';
+  }
+  get live() {
+    return this.canPlay && !this._paused ? 'off' : 'polite';
+  }
+  connectedCallback() {
+    this._schedule();
+  }
+  renderedCallback() {
+    super.renderedCallback();
+    // slides or autoplay often arrive after the first render
+    if (!this._timer) this._schedule();
+  }
+  disconnectedCallback() {
+    clearTimeout(this._timer);
+    this._timer = undefined;
+    super.disconnectedCallback();
+  }
+  // one timer at a time, re-armed after every change of slide or state
+  _schedule() {
+    clearTimeout(this._timer);
+    this._timer = undefined;
+    if (!this.canPlay || this._paused || this._hold) return;
+    // eslint-disable-next-line @lwc/lwc/no-async-operation
+    this._timer = setTimeout(() => {
+      this._go(this._index + 1);
+      this._schedule();
+    }, Math.max(2, toNumber(this.autoplay)) * 1000);
+  }
+  _go(i) {
+    const n = this.list.length;
+    const track = this.template.querySelector('.track');
+    if (!n || !track) return;
+    const to = (i + n) % n;
+    // scrollTo({...}) throws under Lightning Web Security; CSS scroll-behavior makes this smooth
+    track.scrollLeft = to * track.clientWidth;
+  }
+  // the scroll position is the source of truth, for swipes and buttons alike
+  handleScroll(event) {
+    const track = event.currentTarget;
+    const i = Math.round(track.scrollLeft / (track.clientWidth || 1));
+    if (i === this._index || i < 0 || i >= this.list.length) return;
+    this._index = i;
+    this.dispatchEvent(new CustomEvent('slidechange', {
+      detail: {
+        index: i
+      }
+    }));
+    this._schedule();
+  }
+  previous() {
+    this._go(this._index - 1);
+  }
+  next() {
+    this._go(this._index + 1);
+  }
+  handleDot(event) {
+    this._go(Number(event.currentTarget.dataset.i));
+  }
+  togglePlay() {
+    this._paused = !this._paused;
+    this._schedule();
+  }
+  hold() {
+    this._hold = true;
+    this._schedule();
+  }
+  release() {
+    this._hold = false;
+    this._schedule();
+  }
+  handleAction(event) {
+    const go = this.dispatchEvent(new CustomEvent('slideclick', {
+      detail: {
+        id: event.currentTarget.dataset.id
+      },
+      cancelable: true
+    }));
+    if (!go) event.preventDefault();
+  }
+  /*LWC compiler v9.7.2*/
+}
+registerDecorators(SilicaCarousel, {
+  publicProps: {
+    slides: {
+      config: 0
+    },
+    label: {
+      config: 0
+    },
+    autoplay: {
+      config: 0
+    },
+    height: {
+      config: 0
+    },
+    disableLiquid: {
+      config: 0
+    }
+  },
+  fields: ["_index", "_paused", "_hold", "_timer"]
+});
+const __lwc_component_class_internal$M = registerComponent(SilicaCarousel, {
+  tmpl: _tmpl$M,
+  sel: "c-silica-carousel",
+  apiVersion: 66
+});
+
+function stylesheet$I(token, useActualHostSelector, useNativeDirPseudoclass) {
+  var shadowSelector = token ? ("[" + token + "]") : "";
+  return ".body" + shadowSelector + " {padding: 4px 20px;}.sec:not(:first-child)" + shadowSelector + " {border-top: 1px solid var(--_si-line);}.h" + shadowSelector + " {margin: 0;font: inherit;}.toggle" + shadowSelector + " {display: flex;align-items: center;justify-content: space-between;gap: 16px;width: 100%;min-height: 54px;padding: 10px 0;border: 0;background: none;color: inherit;font: inherit;font-size: 16px;font-weight: 600;text-align: left;cursor: pointer;}.toggle:focus-visible" + shadowSelector + " {outline: 2px solid var(--_si-accent);outline-offset: 2px;border-radius: 10px;}.plus" + shadowSelector + " {position: relative;flex: none;width: 14px;height: 14px;}.plus" + shadowSelector + "::before,.plus" + shadowSelector + "::after {content: '';position: absolute;left: 0;top: 6px;width: 14px;height: 2px;border-radius: 2px;background: currentColor;transition: transform 0.3s ease;}.plus" + shadowSelector + "::after {transform: rotate(90deg);}.sec--open" + shadowSelector + " .plus" + shadowSelector + "::after {transform: rotate(0deg);}.panel" + shadowSelector + " {display: grid;grid-template-rows: 0fr;visibility: hidden;transition:\n grid-template-rows 0.3s ease,\n visibility 0.3s;}.sec--open" + shadowSelector + " .panel" + shadowSelector + " {grid-template-rows: 1fr;visibility: visible;}.clip" + shadowSelector + " {min-height: 0;overflow: hidden;}.content" + shadowSelector + " {max-width: 68ch;padding-bottom: 18px;font-size: 15px;line-height: 1.55;white-space: pre-line;}@media (prefers-reduced-motion: reduce) {.panel" + shadowSelector + ", .plus" + shadowSelector + "::after {transition: none;}}";
+  /*LWC compiler v9.7.2*/
+}
+var _implicitStylesheets$I = [stylesheet0$1, stylesheet0, stylesheet$I];
+
+const $fragment1$J = parseFragment`<span class="lg-blur${0}"${2}></span>`;
+const $fragment2$G = parseFragment`<span class="lg-refract${0}"${2}></span>`;
+const $fragment3$E = parseFragment`<span class="lg-tint${0}"${2}></span>`;
+const $fragment4$C = parseFragment`<span class="lg-rim${0}"${2}></span>`;
+const $fragment5$s = parseFragment`<div${"c0"}${2}><h3 class="h${0}"${2}><button${"a2:id"} class="toggle${0}" type="button"${"a2:aria-expanded"}${"a2:aria-controls"}${"a2:data-i"}${2}><span${3}>${"t4"}</span><span class="plus${0}" aria-hidden="true"${2}></span></button></h3><div${"a6:id"} class="panel${0}" role="region"${"a6:aria-labelledby"}${2}><div class="clip${0}"${2}><div class="content${0}"${2}>${"t9"}</div></div></div></div>`;
+const stc0$H = {
+  classMap: {
+    "lg-defs": true
+  },
+  context: {
+    lwc: {
+      dom: "manual"
+    }
+  },
+  key: 12
+};
+function tmpl$L($api, $cmp, $slotset, $ctx) {
+  const {ncls: api_normalize_class_name, st: api_static_fragment, k: api_key, b: api_bind, gid: api_scoped_id, d: api_dynamic_text, sp: api_static_part, i: api_iterator, h: api_element} = $api;
+  const {_m0} = $ctx;
+  return [api_element("div", {
+    className: api_normalize_class_name($cmp.surfaceClass),
+    key: 0
+  }, [api_static_fragment($fragment1$J, 2), api_static_fragment($fragment2$G, 4), api_static_fragment($fragment3$E, 6), api_static_fragment($fragment4$C, 8), api_element("div", {
+    className: api_normalize_class_name($cmp.bodyClass),
+    key: 9
+  }, api_iterator($cmp.rows, function (s, i) {
+    return api_static_fragment($fragment5$s, api_key(11, s.id), [api_static_part(0, {
+      className: api_normalize_class_name(s.cls)
+    }, null), api_static_part(2, {
+      on: _m0 || ($ctx._m0 = {
+        "click": api_bind($cmp.handleClick)
+      }),
+      attrs: {
+        "id": api_scoped_id(s.buttonId),
+        "aria-expanded": s.expanded,
+        "aria-controls": api_scoped_id(s.panelId),
+        "data-i": i
+      }
+    }, null), api_static_part(4, null, api_dynamic_text(s.label)), api_static_part(6, {
+      attrs: {
+        "id": api_scoped_id(s.panelId),
+        "aria-labelledby": api_scoped_id(s.buttonId)
+      }
+    }, null), api_static_part(9, null, api_dynamic_text(s.content))]);
+  }))]), api_element("div", stc0$H)];
+  /*LWC compiler v9.7.2*/
+}
+var _tmpl$L = registerTemplate(tmpl$L);
+tmpl$L.stylesheets = [];
+tmpl$L.stylesheetToken = "lwc-32dlllb6job";
+if (_implicitStylesheets$I) {
+  tmpl$L.stylesheets.push.apply(tmpl$L.stylesheets, _implicitStylesheets$I);
+}
+freezeTemplate(tmpl$L);
+
+/**
+ * Expandable sections. sections: [{ id, label, content }]; content is plain text and
+ * keeps line breaks. Fires `sectiontoggle` with detail { id, open, openSections }.
+ */
+class SilicaAccordion extends SilicaSurface(LightningElement) {
+  constructor(...args) {
+    super(...args);
+    this.sections = [];
+    /** Lets several sections stay open. */
+    this.allowMultiple = false;
+    /** light | dark */
+    this.tone = 'light';
+    this.disableLiquid = false;
+    this._open = [];
+  }
+  /** Ids of the open sections. */
+  get openSections() {
+    return this._open;
+  }
+  set openSections(v) {
+    this._open = Array.isArray(v) ? [...v] : v ? [v] : [];
+  }
+  get surfaceClass() {
+    return `lg${this.tone === 'dark' ? ' lg--dark' : ''}`;
+  }
+  get bodyClass() {
+    return `si lg-content body${this.tone === 'dark' ? ' si--dark' : ''}`;
+  }
+  get rows() {
+    return toList(this.sections).map(s => {
+      const open = this._open.includes(s.id);
+      return {
+        id: s.id,
+        label: s.label,
+        content: s.content,
+        expanded: open ? 'true' : 'false',
+        buttonId: `btn-${s.id}`,
+        panelId: `panel-${s.id}`,
+        cls: `sec${open ? ' sec--open' : ''}`
+      };
+    });
+  }
+  handleClick(event) {
+    const id = toList(this.sections)[Number(event.currentTarget.dataset.i)].id;
+    const open = !this._open.includes(id);
+    const others = this.allowMultiple ? this._open.filter(x => x !== id) : [];
+    this._open = open ? [...others, id] : others;
+    this.dispatchEvent(new CustomEvent('sectiontoggle', {
+      detail: {
+        id,
+        open,
+        openSections: [...this._open]
+      }
+    }));
+  }
+  /*LWC compiler v9.7.2*/
+}
+registerDecorators(SilicaAccordion, {
+  publicProps: {
+    sections: {
+      config: 0
+    },
+    allowMultiple: {
+      config: 0
+    },
+    tone: {
+      config: 0
+    },
+    disableLiquid: {
+      config: 0
+    },
+    openSections: {
+      config: 3
+    }
+  },
+  fields: ["_open"]
+});
+const __lwc_component_class_internal$L = registerComponent(SilicaAccordion, {
+  tmpl: _tmpl$L,
+  sel: "c-silica-accordion",
+  apiVersion: 66
+});
+
+function stylesheet$H(token, useActualHostSelector, useNativeDirPseudoclass) {
+  var shadowSelector = token ? ("[" + token + "]") : "";
+  return ".card" + shadowSelector + " {height: 100%;box-sizing: border-box;}.body" + shadowSelector + " {display: flex;flex-direction: column;gap: 12px;height: 100%;padding: 10px 10px 14px;}.media" + shadowSelector + " {position: relative;aspect-ratio: 4 / 3;border-radius: calc(var(--_lg-radius) - 10px);background: var(--_si-fill);overflow: hidden;}.media" + shadowSelector + " .si-photo" + shadowSelector + " {transition: transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);}.card:hover" + shadowSelector + " .media" + shadowSelector + " .si-photo" + shadowSelector + " {transform: scale(1.04);}.badge" + shadowSelector + " {position: absolute;left: 10px;top: 10px;padding: 3px 10px;border-radius: 99px;background: rgba(12, 12, 20, 0.72);color: #ffffff;font-size: 12px;font-weight: 600;text-shadow: none;}.save" + shadowSelector + " {position: absolute;right: 8px;top: 8px;background: rgba(255, 255, 255, 0.85);color: #16161d;}.save:hover:not(:disabled)" + shadowSelector + " {background: #ffffff;}.save[aria-pressed='true']" + shadowSelector + " {color: #c81e4a;}.info" + shadowSelector + " {display: grid;align-content: start;gap: 5px;flex: 1;min-width: 0;padding: 0 6px;}.sku" + shadowSelector + " {font-size: 12px;}.name" + shadowSelector + " {margin: 0;font-size: 16px;line-height: 1.3;font-weight: 650;letter-spacing: -0.01em;}.open" + shadowSelector + " {text-decoration-color: transparent;}.actions" + shadowSelector + " {display: flex;flex-wrap: wrap;align-items: flex-start;gap: 8px;padding: 0 6px;}.add" + shadowSelector + " {flex: 1 1 120px;min-height: 44px;}.card--list" + shadowSelector + " .body" + shadowSelector + " {flex-direction: row;align-items: center;padding: 10px 14px 10px 10px;}.card--list" + shadowSelector + " .media" + shadowSelector + " {flex: 0 0 116px;aspect-ratio: 1;}.card--list" + shadowSelector + " .actions" + shadowSelector + " {flex: 0 1 auto;justify-content: flex-end;}@media (max-width: 560px) {.card--list" + shadowSelector + " .body" + shadowSelector + " {flex-wrap: wrap;}.card--list" + shadowSelector + " .media" + shadowSelector + " {flex-basis: 84px;}.card--list" + shadowSelector + " .info" + shadowSelector + " {flex: 1 1 150px;}.card--list" + shadowSelector + " .actions" + shadowSelector + " {flex: 1 1 100%;}}@media (prefers-reduced-motion: reduce) {.media" + shadowSelector + " .si-photo" + shadowSelector + " {transition: none;}.card:hover" + shadowSelector + " .media" + shadowSelector + " .si-photo" + shadowSelector + " {transform: none;}}";
+  /*LWC compiler v9.7.2*/
+}
+var _implicitStylesheets$H = [stylesheet0$1, stylesheet0, stylesheet$H];
+
+function stylesheet$G(token, useActualHostSelector, useNativeDirPseudoclass) {
+  var shadowSelector = token ? ("[" + token + "]") : "";
+  return ".line" + shadowSelector + " {display: flex;flex-wrap: wrap;align-items: baseline;gap: 2px 8px;font-variant-numeric: tabular-nums;}.now" + shadowSelector + " {font-size: 19px;font-weight: 700;letter-spacing: -0.02em;}.price--small" + shadowSelector + " .now" + shadowSelector + " {font-size: 15px;}.price--large" + shadowSelector + " .now" + shadowSelector + " {font-size: 30px;}.unit" + shadowSelector + " {margin-left: -4px;}.label" + shadowSelector + " {font-size: 12px;}.saving" + shadowSelector + " {color: var(--_si-good);font-weight: 600;}.empty" + shadowSelector + " {font-weight: 600;}";
+  /*LWC compiler v9.7.2*/
+}
+var _implicitStylesheets$G = [stylesheet0, stylesheet$G];
+
+const $fragment1$I = parseFragment`<div class="label si-muted${0}"${2}>${"t1"}</div>`;
+const $fragment2$F = parseFragment`<span class="si-sr${0}"${2}>Now </span>`;
+const $fragment3$D = parseFragment`<span class="unit si-muted${0}"${2}>${"t1"}</span>`;
+const $fragment4$B = parseFragment`<span class="was si-muted${0}"${2}><span class="si-sr${0}"${2}>Was </span><s${3}>${"t4"}</s></span>`;
+const $fragment5$r = parseFragment`<span class="saving${0}"${2}>${"t1"}</span>`;
+const $fragment6$k = parseFragment`<div class="empty${0}"${2}>${"t1"}</div>`;
+const stc0$G = {
+  classMap: {
+    "line": true
+  },
+  key: 5
+};
+const stc1$z = {
+  classMap: {
+    "now": true
+  },
+  key: 6
+};
+function tmpl$K($api, $cmp, $slotset, $ctx) {
+  const {ncls: api_normalize_class_name, d: api_dynamic_text, sp: api_static_part, st: api_static_fragment, fr: api_fragment, t: api_text, h: api_element} = $api;
+  return [api_element("div", {
+    className: api_normalize_class_name($cmp.rootClass),
+    key: 0
+  }, [$cmp.label ? api_fragment(1, [api_static_fragment($fragment1$I, 3, [api_static_part(1, null, api_dynamic_text($cmp.label))])], 0) : null, $cmp.hasPrice ? api_fragment(4, [api_element("div", stc0$G, [api_element("span", stc1$z, [$cmp.isReduced ? api_fragment(7, [api_static_fragment($fragment2$F, 9)], 0) : null, api_text(api_dynamic_text($cmp.priceText))]), $cmp.unit ? api_fragment(10, [api_static_fragment($fragment3$D, 12, [api_static_part(1, null, "/ " + api_dynamic_text($cmp.unit))])], 0) : null, $cmp.isReduced ? api_fragment(13, [api_static_fragment($fragment4$B, 15, [api_static_part(4, null, api_dynamic_text($cmp.listText))])], 0) : null, $cmp.savingText ? api_fragment(16, [api_static_fragment($fragment5$r, 18, [api_static_part(1, null, api_dynamic_text($cmp.savingText))])], 0) : null])], 0) : api_fragment(4, [api_static_fragment($fragment6$k, 20, [api_static_part(1, null, api_dynamic_text($cmp.emptyText))])], 0)])];
+  /*LWC compiler v9.7.2*/
+}
+var _tmpl$K = registerTemplate(tmpl$K);
+tmpl$K.stylesheets = [];
+tmpl$K.stylesheetToken = "lwc-1tedhhg0tok";
+if (_implicitStylesheets$G) {
+  tmpl$K.stylesheets.push.apply(tmpl$K.stylesheets, _implicitStylesheets$G);
+}
+freezeTemplate(tmpl$K);
+
+/** A price, with an optional struck-through list price, saving and unit of measure. */
+class SilicaPrice extends LightningElement {
+  constructor(...args) {
+    super(...args);
+    this.price = void 0;
+    /** Shown struck through when it is higher than the price. */
+    this.listPrice = void 0;
+    this.currencyCode = 'USD';
+    /** Unit of measure, e.g. "case". */
+    this.unit = void 0;
+    /** Small text above, e.g. "Your contract price". */
+    this.label = void 0;
+    /** Shown when there is no price, e.g. "Sign in to see prices". */
+    this.emptyText = 'Price on request';
+    this.showSavings = false;
+    /** small | medium | large */
+    this.size = 'medium';
+    /** light | dark */
+    this.tone = 'light';
+  }
+  get rootClass() {
+    const s = ['small', 'large'].includes(this.size) ? this.size : 'medium';
+    return `si price price--${s}${this.tone === 'dark' ? ' si--dark' : ''}`;
+  }
+  get hasPrice() {
+    return toNumber(this.price) !== undefined;
+  }
+  get priceText() {
+    return formatMoney(this.price, this.currencyCode);
+  }
+  get isReduced() {
+    return this.hasPrice && toNumber(this.listPrice, 0) > toNumber(this.price);
+  }
+  get listText() {
+    return formatMoney(this.listPrice, this.currencyCode);
+  }
+  get savingText() {
+    if (!this.showSavings || !this.isReduced) return '';
+    const pct = Math.round((1 - toNumber(this.price) / toNumber(this.listPrice)) * 100);
+    return pct > 0 ? `Save ${pct}%` : '';
+  }
+  /*LWC compiler v9.7.2*/
+}
+registerDecorators(SilicaPrice, {
+  publicProps: {
+    price: {
+      config: 0
+    },
+    listPrice: {
+      config: 0
+    },
+    currencyCode: {
+      config: 0
+    },
+    unit: {
+      config: 0
+    },
+    label: {
+      config: 0
+    },
+    emptyText: {
+      config: 0
+    },
+    showSavings: {
+      config: 0
+    },
+    size: {
       config: 0
     },
     tone: {
@@ -10641,37 +13700,11668 @@ registerDecorators(SilicaTheme, {
     }
   }
 });
-const __lwc_component_class_internal$1 = registerComponent(SilicaTheme, {
+const __lwc_component_class_internal$K = registerComponent(SilicaPrice, {
+  tmpl: _tmpl$K,
+  sel: "c-silica-price",
+  apiVersion: 66
+});
+
+function stylesheet$F(token, useActualHostSelector, useNativeDirPseudoclass) {
+  var shadowSelector = token ? ("[" + token + "]") : "";
+  return ".stock" + shadowSelector + " {--_tone: var(--_si-good);display: flex;flex-wrap: wrap;align-items: center;gap: 2px 8px;}.stock--low" + shadowSelector + ",.stock--backorder" + shadowSelector + " {--_tone: var(--_si-warn);}.stock--out" + shadowSelector + " {--_tone: var(--_si-bad);}.dot" + shadowSelector + " {width: 8px;height: 8px;border-radius: 50%;background: var(--_tone);}.text" + shadowSelector + " {font-weight: 600;color: var(--_tone);}.meter" + shadowSelector + " {flex-basis: 100%;height: 5px;margin-top: 4px;border-radius: 99px;background: var(--_si-line);overflow: hidden;}.level" + shadowSelector + " {display: block;height: 100%;border-radius: inherit;background: var(--_tone);transition: width 0.5s ease;}@media (prefers-reduced-motion: reduce) {.level" + shadowSelector + " {transition: none;}}";
+  /*LWC compiler v9.7.2*/
+}
+var _implicitStylesheets$F = [stylesheet0, stylesheet$F];
+
+const $fragment1$H = parseFragment`<span class="dot${0}" aria-hidden="true"${2}></span>`;
+const $fragment2$E = parseFragment`<span class="text${0}"${2}>${"t1"}</span>`;
+const $fragment3$C = parseFragment`<span class="si-muted${0}"${2}>${"t1"}</span>`;
+const $fragment4$A = parseFragment`<span class="meter${0}" aria-hidden="true"${2}><span class="level${0}"${"s1"}${2}></span></span>`;
+function tmpl$J($api, $cmp, $slotset, $ctx) {
+  const {ncls: api_normalize_class_name, st: api_static_fragment, d: api_dynamic_text, sp: api_static_part, fr: api_fragment, h: api_element} = $api;
+  return [api_element("div", {
+    className: api_normalize_class_name($cmp.rootClass),
+    key: 0
+  }, [api_static_fragment($fragment1$H, 2), api_static_fragment($fragment2$E, 4, [api_static_part(1, null, api_dynamic_text($cmp.text))]), $cmp.dateText ? api_fragment(5, [api_static_fragment($fragment3$C, 7, [api_static_part(1, null, api_dynamic_text($cmp.dateText))])], 0) : null, $cmp.hasMeter ? api_fragment(8, [api_static_fragment($fragment4$A, 10, [api_static_part(1, {
+    style: $cmp.meterStyle
+  }, null)])], 0) : null])];
+  /*LWC compiler v9.7.2*/
+}
+var _tmpl$J = registerTemplate(tmpl$J);
+tmpl$J.stylesheets = [];
+tmpl$J.stylesheetToken = "lwc-55dcsrkom5i";
+if (_implicitStylesheets$F) {
+  tmpl$J.stylesheets.push.apply(tmpl$J.stylesheets, _implicitStylesheets$F);
+}
+freezeTemplate(tmpl$J);
+
+const TEXT = {
+  __proto__: null,
+  'in-stock': 'In stock',
+  low: 'Low stock',
+  out: 'Out of stock',
+  backorder: 'On backorder'
+};
+
+/** Availability. Pass `status`, or `quantity` and let it work the status out. */
+class SilicaStockStatus extends LightningElement {
+  constructor(...args) {
+    super(...args);
+    /** in-stock | low | out | backorder */
+    this.status = void 0;
+    this.quantity = void 0;
+    /** At or below this quantity counts as low. */
+    this.lowThreshold = 10;
+    /** Restock date (YYYY-MM-DD), shown for out-of-stock and backorder. */
+    this.availableDate = void 0;
+    /** Replaces the default wording. */
+    this.message = void 0;
+    /** Full meter level; shows a small bar when set together with quantity. */
+    this.capacity = void 0;
+    /** light | dark */
+    this.tone = 'light';
+  }
+  get state() {
+    if (TEXT[this.status]) return this.status;
+    const q = toNumber(this.quantity);
+    if (q === undefined) return 'in-stock';
+    if (q <= 0) return 'out';
+    return q <= toNumber(this.lowThreshold, 10) ? 'low' : 'in-stock';
+  }
+  get rootClass() {
+    return `si stock stock--${this.state}${this.tone === 'dark' ? ' si--dark' : ''}`;
+  }
+  get text() {
+    if (this.message) return this.message;
+    const q = toNumber(this.quantity);
+    if (this.state === 'low' && q > 0) return `Only ${q.toLocaleString()} left`;
+    if (this.state === 'in-stock' && q > 0) return `${q.toLocaleString()} in stock`;
+    return TEXT[this.state];
+  }
+  get dateText() {
+    const waiting = this.state === 'out' || this.state === 'backorder';
+    return waiting && this.availableDate ? `Expected ${formatWhen(this.availableDate)}` : '';
+  }
+  get hasMeter() {
+    return toNumber(this.capacity, 0) > 0 && toNumber(this.quantity) !== undefined;
+  }
+  get meterStyle() {
+    const pct = toNumber(this.quantity, 0) / toNumber(this.capacity, 1) * 100;
+    return `width:${Math.min(100, Math.max(0, pct)).toFixed(1)}%`;
+  }
+  /*LWC compiler v9.7.2*/
+}
+registerDecorators(SilicaStockStatus, {
+  publicProps: {
+    status: {
+      config: 0
+    },
+    quantity: {
+      config: 0
+    },
+    lowThreshold: {
+      config: 0
+    },
+    availableDate: {
+      config: 0
+    },
+    message: {
+      config: 0
+    },
+    capacity: {
+      config: 0
+    },
+    tone: {
+      config: 0
+    }
+  }
+});
+const __lwc_component_class_internal$J = registerComponent(SilicaStockStatus, {
+  tmpl: _tmpl$J,
+  sel: "c-silica-stock-status",
+  apiVersion: 66
+});
+
+const $fragment1$G = parseFragment`<span class="lg-blur${0}"${2}></span>`;
+const $fragment2$D = parseFragment`<span class="lg-refract${0}"${2}></span>`;
+const $fragment3$B = parseFragment`<span class="lg-tint${0}"${2}></span>`;
+const $fragment4$z = parseFragment`<span class="lg-rim${0}"${2}></span>`;
+const $fragment5$q = parseFragment`<img class="si-photo${0}"${"a0:src"}${"a0:alt"} loading="lazy"${2}>`;
+const $fragment6$j = parseFragment`<span class="badge${0}"${2}>${"t1"}</span>`;
+const $fragment7$b = parseFragment`<button class="si-icon save${0}" type="button"${"a0:aria-label"}${"a0:aria-pressed"}${2}><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"${3}><path d="M12 20s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7a4.3 4.3 0 0 1 7.5 2.8C19.5 15.4 12 20 12 20z"${"a2:fill"} stroke="currentColor" stroke-width="2" stroke-linejoin="round"${3}/></svg></button>`;
+const $fragment8$7 = parseFragment`<div class="sku si-muted${0}"${2}>${"t1"}</div>`;
+const $fragment9$4 = parseFragment`<a class="si-link open${0}"${"a0:href"}${2}>${"t1"}</a>`;
+const $fragment10$2 = parseFragment`<button class="si-link open${0}" type="button"${2}>${"t1"}</button>`;
+const $fragment11$2 = parseFragment`<button class="si-btn si-btn--primary add${0}" type="button"${"a0:aria-label"}${"a0:disabled"}${2}>${"t1"}</button>`;
+const stc0$F = {
+  classMap: {
+    "media": true
+  },
+  key: 10
+};
+const stc1$y = {
+  classMap: {
+    "info": true
+  },
+  key: 20
+};
+const stc2$s = {
+  classMap: {
+    "name": true
+  },
+  key: 24
+};
+const stc3$h = {
+  classMap: {
+    "actions": true
+  },
+  key: 35
+};
+const stc4$d = {
+  classMap: {
+    "lg-defs": true
+  },
+  context: {
+    lwc: {
+      dom: "manual"
+    }
+  },
+  key: 40
+};
+function tmpl$I($api, $cmp, $slotset, $ctx) {
+  const {ncls: api_normalize_class_name, b: api_bind, st: api_static_fragment, sp: api_static_part, fr: api_fragment, d: api_dynamic_text, h: api_element, c: api_custom_element} = $api;
+  const {_m0, _m1, _m2, _m3, _m4, _m5, _m6, _m7, _m8, _m9} = $ctx;
+  return [api_element("article", {
+    className: api_normalize_class_name($cmp.surfaceClass),
+    key: 0,
+    on: _m0 || ($ctx._m0 = {
+      "pointermove": api_bind($cmp.handleMove),
+      "pointerleave": api_bind($cmp.handleLeave)
+    })
+  }, [api_static_fragment($fragment1$G, 2), api_static_fragment($fragment2$D, 4), api_static_fragment($fragment3$B, 6), api_static_fragment($fragment4$z, 8), api_element("div", {
+    className: api_normalize_class_name($cmp.bodyClass),
+    key: 9
+  }, [api_element("div", stc0$F, [$cmp.product.imageUrl ? api_fragment(11, [api_static_fragment($fragment5$q, 13, [api_static_part(0, {
+    attrs: {
+      "src": $cmp.product.imageUrl,
+      "alt": $cmp.product.imageAlt
+    }
+  }, null)])], 0) : null, $cmp.product.badge ? api_fragment(14, [api_static_fragment($fragment6$j, 16, [api_static_part(1, null, api_dynamic_text($cmp.product.badge))])], 0) : null, $cmp.showSave ? api_fragment(17, [api_static_fragment($fragment7$b, 19, [api_static_part(0, {
+    on: _m2 || ($ctx._m2 = {
+      "click": api_bind($cmp.handleSave)
+    }),
+    attrs: {
+      "aria-label": $cmp.saveName,
+      "aria-pressed": $cmp.savePressed
+    }
+  }, null), api_static_part(2, {
+    attrs: {
+      "fill": $cmp.heartFill
+    }
+  }, null)])], 0) : null]), api_element("div", stc1$y, [$cmp.product.sku ? api_fragment(21, [api_static_fragment($fragment8$7, 23, [api_static_part(1, null, api_dynamic_text($cmp.product.sku))])], 0) : null, api_element("h3", stc2$s, [$cmp.href ? api_fragment(25, [api_static_fragment($fragment9$4, 27, [api_static_part(0, {
+    on: _m4 || ($ctx._m4 = {
+      "click": api_bind($cmp.handleOpen)
+    }),
+    attrs: {
+      "href": $cmp.href
+    }
+  }, null), api_static_part(1, null, api_dynamic_text($cmp.product.name))])], 0) : api_fragment(25, [api_static_fragment($fragment10$2, 29, [api_static_part(0, {
+    on: _m6 || ($ctx._m6 = {
+      "click": api_bind($cmp.handleOpen)
+    })
+  }, null), api_static_part(1, null, api_dynamic_text($cmp.product.name))])], 0)]), $cmp.hasRating ? api_fragment(30, [api_custom_element("c-silica-rating", __lwc_component_class_internal$R, {
+    props: {
+      "value": $cmp.product.rating,
+      "count": $cmp.product.reviewCount,
+      "tone": $cmp.tone
+    },
+    key: 31
+  })], 0) : null, api_custom_element("c-silica-price", __lwc_component_class_internal$K, {
+    props: {
+      "price": $cmp.product.price,
+      "listPrice": $cmp.product.listPrice,
+      "currencyCode": $cmp.product.currencyCode,
+      "unit": $cmp.product.unit,
+      "tone": $cmp.tone,
+      "showSavings": true
+    },
+    key: 32
+  }), $cmp.hasStock ? api_fragment(33, [api_custom_element("c-silica-stock-status", __lwc_component_class_internal$J, {
+    props: {
+      "quantity": $cmp.product.stock,
+      "tone": $cmp.tone
+    },
+    key: 34
+  })], 0) : null]), api_element("div", stc3$h, [$cmp.canPickQuantity ? api_fragment(36, [api_custom_element("c-silica-quantity-stepper", __lwc_component_class_internal$S, {
+    props: {
+      "value": $cmp.quantity,
+      "min": $cmp.product.min,
+      "max": $cmp.product.max,
+      "step": $cmp.product.step,
+      "label": $cmp.quantityLabel,
+      "tone": $cmp.tone
+    },
+    key: 37,
+    on: _m7 || ($ctx._m7 = {
+      "change": api_bind($cmp.handleQuantity)
+    })
+  })], 0) : null, api_static_fragment($fragment11$2, 39, [api_static_part(0, {
+    on: _m9 || ($ctx._m9 = {
+      "click": api_bind($cmp.handleAdd)
+    }),
+    attrs: {
+      "aria-label": $cmp.actionName,
+      "disabled": $cmp.cannotAdd ? "" : null
+    }
+  }, null), api_static_part(1, null, api_dynamic_text($cmp.actionLabel))])])])]), api_element("div", stc4$d)];
+  /*LWC compiler v9.7.2*/
+}
+var _tmpl$I = registerTemplate(tmpl$I);
+tmpl$I.stylesheets = [];
+tmpl$I.stylesheetToken = "lwc-35jft9mkfts";
+if (_implicitStylesheets$H) {
+  tmpl$I.stylesheets.push.apply(tmpl$I.stylesheets, _implicitStylesheets$H);
+}
+freezeTemplate(tmpl$I);
+
+/**
+ * Product tile for grids and lists. product: { id, name, sku, imageUrl, imageAlt, url,
+ * price, listPrice, currencyCode, unit, rating, reviewCount, badge, stock, min, max, step }
+ * Fires `addtocart` { productId, quantity }, `productclick` { productId } (cancelable:
+ * preventDefault() stops the link, for NavigationMixin) and `savetoggle` { productId, saved }.
+ */
+class SilicaProductCard extends SilicaSurface(LightningElement) {
+  constructor(...args) {
+    super(...args);
+    /** grid | list */
+    this.layout = 'grid';
+    this.buttonLabel = 'Add to cart';
+    this.showQuantity = false;
+    this.showSave = false;
+    /** light | dark */
+    this.tone = 'light';
+    this.disableLiquid = false;
+    this._product = {};
+    this._quantity = void 0;
+    this._saved = false;
+  }
+  get product() {
+    return this._product;
+  }
+  set product(v) {
+    const next = v || {};
+    if (next.id !== this._product.id) this._quantity = undefined;
+    this._product = next;
+  }
+  get saved() {
+    return this._saved;
+  }
+  set saved(v) {
+    this._saved = Boolean(v);
+  }
+  get surfaceClass() {
+    const l = this.layout === 'list' ? 'list' : 'grid';
+    return `lg card card--${l}${this.tone === 'dark' ? ' lg--dark' : ''}`;
+  }
+  get bodyClass() {
+    return `si lg-content body${this.tone === 'dark' ? ' si--dark' : ''}`;
+  }
+  get href() {
+    return safeHref(this._product.url);
+  }
+  get hasRating() {
+    return toNumber(this._product.rating, 0) > 0;
+  }
+  get hasStock() {
+    return toNumber(this._product.stock) !== undefined;
+  }
+  get soldOut() {
+    return this.hasStock && Number(this._product.stock) <= 0;
+  }
+  get cannotAdd() {
+    return this.soldOut || toNumber(this._product.price) === undefined;
+  }
+  get actionLabel() {
+    return this.soldOut ? 'Out of stock' : this.buttonLabel;
+  }
+  get actionName() {
+    return `${this.actionLabel}: ${this._product.name}`;
+  }
+  get quantity() {
+    return this._quantity === undefined ? this._product.min || this._product.step || 1 : this._quantity;
+  }
+  get quantityLabel() {
+    return `Quantity of ${this._product.name}`;
+  }
+  get canPickQuantity() {
+    return this.showQuantity && !this.cannotAdd;
+  }
+  get savePressed() {
+    return this._saved ? 'true' : 'false';
+  }
+  get saveName() {
+    return `Save ${this._product.name}`;
+  }
+  get heartFill() {
+    return this._saved ? 'currentColor' : 'none';
+  }
+  handleOpen(event) {
+    const go = this.dispatchEvent(new CustomEvent('productclick', {
+      detail: {
+        productId: this._product.id
+      },
+      cancelable: true
+    }));
+    if (!go) event.preventDefault();
+  }
+  handleQuantity(event) {
+    event.stopPropagation();
+    this._quantity = event.detail.value;
+  }
+  handleAdd() {
+    this.dispatchEvent(new CustomEvent('addtocart', {
+      detail: {
+        productId: this._product.id,
+        quantity: Number(this.quantity)
+      }
+    }));
+  }
+  handleSave() {
+    this._saved = !this._saved;
+    this.dispatchEvent(new CustomEvent('savetoggle', {
+      detail: {
+        productId: this._product.id,
+        saved: this._saved
+      }
+    }));
+  }
+  handleMove(event) {
+    trackGlow(event);
+  }
+  handleLeave(event) {
+    resetGlow(event);
+  }
+  /*LWC compiler v9.7.2*/
+}
+registerDecorators(SilicaProductCard, {
+  publicProps: {
+    layout: {
+      config: 0
+    },
+    buttonLabel: {
+      config: 0
+    },
+    showQuantity: {
+      config: 0
+    },
+    showSave: {
+      config: 0
+    },
+    tone: {
+      config: 0
+    },
+    disableLiquid: {
+      config: 0
+    },
+    product: {
+      config: 3
+    },
+    saved: {
+      config: 3
+    }
+  },
+  fields: ["_product", "_quantity", "_saved"]
+});
+const __lwc_component_class_internal$I = registerComponent(SilicaProductCard, {
+  tmpl: _tmpl$I,
+  sel: "c-silica-product-card",
+  apiVersion: 66
+});
+
+function stylesheet$E(token, useActualHostSelector, useNativeDirPseudoclass) {
+  var shadowSelector = token ? ("[" + token + "]") : "";
+  return ".view" + shadowSelector + " {aspect-ratio: 1;margin: 8px;border-radius: calc(var(--_lg-radius) - 8px);overflow: hidden;touch-action: pan-y;}.main" + shadowSelector + " {transition: transform 0.25s ease;}.nav" + shadowSelector + " {position: absolute;z-index: 2;top: calc(50% - 18px);background: rgba(255, 255, 255, 0.85);color: #16161d;font-size: 22px;line-height: 1;}.nav:hover:not(:disabled)" + shadowSelector + " {background: #ffffff;}.nav--prev" + shadowSelector + " {left: 18px;}.nav--next" + shadowSelector + " {right: 18px;}.count" + shadowSelector + " {position: absolute;z-index: 2;right: 20px;bottom: 18px;padding: 2px 10px;border-radius: 99px;background: rgba(12, 12, 20, 0.62);color: #ffffff;font-size: 12px;font-variant-numeric: tabular-nums;}.thumbs" + shadowSelector + " {display: flex;gap: 8px;margin-top: 10px;padding: 3px;overflow-x: auto;scrollbar-width: none;}.thumb" + shadowSelector + " {flex: 0 0 60px;height: 60px;padding: 0;border: 1px solid var(--_si-line);border-radius: 12px;background: var(--_si-fill);overflow: hidden;cursor: pointer;}.thumb--on" + shadowSelector + " {box-shadow: 0 0 0 2px var(--_si-accent);}.thumb:focus-visible" + shadowSelector + " {outline: 2px solid var(--_si-accent);outline-offset: 2px;}@media (prefers-reduced-motion: reduce) {.main" + shadowSelector + " {transition: none;}}";
+  /*LWC compiler v9.7.2*/
+}
+var _implicitStylesheets$E = [stylesheet0$1, stylesheet0, stylesheet$E];
+
+const $fragment1$F = parseFragment`<span class="lg-blur${0}"${2}></span>`;
+const $fragment2$C = parseFragment`<span class="lg-refract${0}"${2}></span>`;
+const $fragment3$A = parseFragment`<span class="lg-tint${0}"${2}></span>`;
+const $fragment4$y = parseFragment`<span class="lg-rim${0}"${2}></span>`;
+const $fragment5$p = parseFragment`<div class="lg-content view${0}"${2}><img class="si-photo main${0}"${"a1:src"}${"a1:alt"} draggable="false"${2}></div>`;
+const $fragment6$i = parseFragment`<button class="si-icon nav nav--prev${0}" type="button" aria-label="Previous image"${2}>‹</button>`;
+const $fragment7$a = parseFragment`<button class="si-icon nav nav--next${0}" type="button" aria-label="Next image"${2}>›</button>`;
+const $fragment8$6 = parseFragment`<span class="count${0}" aria-live="polite"${2}>${"t1"}</span>`;
+const $fragment9$3 = parseFragment`<button${"c0"} type="button"${"a0:aria-label"}${"a0:aria-current"}${"a0:data-i"}${2}><img class="si-photo${0}"${"a1:src"} alt loading="lazy"${2}></button>`;
+const stc0$E = {
+  classMap: {
+    "thumbs": true
+  },
+  key: 21
+};
+const stc1$x = {
+  classMap: {
+    "lg-defs": true
+  },
+  context: {
+    lwc: {
+      dom: "manual"
+    }
+  },
+  key: 24
+};
+function tmpl$H($api, $cmp, $slotset, $ctx) {
+  const {ncls: api_normalize_class_name, st: api_static_fragment, b: api_bind, sp: api_static_part, fr: api_fragment, d: api_dynamic_text, h: api_element, k: api_key, i: api_iterator} = $api;
+  const {_m0, _m1, _m2, _m3, _m4, _m5, _m6, _m7} = $ctx;
+  return [api_element("div", {
+    className: api_normalize_class_name($cmp.rootClass),
+    attrs: {
+      "role": "group",
+      "aria-label": $cmp.label
+    },
+    key: 0
+  }, [api_element("div", {
+    className: api_normalize_class_name($cmp.stageClass),
+    key: 1
+  }, [api_static_fragment($fragment1$F, 3), api_static_fragment($fragment2$C, 5), api_static_fragment($fragment3$A, 7), api_static_fragment($fragment4$y, 9), $cmp.current ? api_fragment(10, [api_static_fragment($fragment5$p, 12, [api_static_part(0, {
+    on: _m1 || ($ctx._m1 = {
+      "pointerdown": api_bind($cmp.handleDown),
+      "pointerup": api_bind($cmp.handleUp),
+      "pointermove": api_bind($cmp.handleMove),
+      "pointerleave": api_bind($cmp.handleLeave)
+    })
+  }, null), api_static_part(1, {
+    attrs: {
+      "src": $cmp.current.url,
+      "alt": $cmp.current.alt
+    }
+  }, null)])], 0) : null, $cmp.hasMany ? api_fragment(13, [api_static_fragment($fragment6$i, 15, [api_static_part(0, {
+    on: _m3 || ($ctx._m3 = {
+      "click": api_bind($cmp.previous)
+    })
+  }, null)]), api_static_fragment($fragment7$a, 17, [api_static_part(0, {
+    on: _m5 || ($ctx._m5 = {
+      "click": api_bind($cmp.next)
+    })
+  }, null)]), api_static_fragment($fragment8$6, 19, [api_static_part(1, null, api_dynamic_text($cmp.position))])], 0) : null]), $cmp.hasMany ? api_fragment(20, [api_element("div", stc0$E, api_iterator($cmp.thumbs, function (t) {
+    return api_static_fragment($fragment9$3, api_key(23, t.key), [api_static_part(0, {
+      on: _m7 || ($ctx._m7 = {
+        "click": api_bind($cmp.handleThumb)
+      }),
+      className: api_normalize_class_name(t.cls),
+      attrs: {
+        "aria-label": t.name,
+        "aria-current": t.current,
+        "data-i": t.i
+      }
+    }, null), api_static_part(1, {
+      attrs: {
+        "src": t.url
+      }
+    }, null)]);
+  }))], 0) : null]), api_element("div", stc1$x)];
+  /*LWC compiler v9.7.2*/
+}
+var _tmpl$H = registerTemplate(tmpl$H);
+tmpl$H.stylesheets = [];
+tmpl$H.stylesheetToken = "lwc-245ecbqrori";
+if (_implicitStylesheets$E) {
+  tmpl$H.stylesheets.push.apply(tmpl$H.stylesheets, _implicitStylesheets$E);
+}
+freezeTemplate(tmpl$H);
+
+const SWIPE = 40;
+
+/**
+ * Product images. images: [{ url, alt }]. Thumbnails, swipe on touch, zoom on hover.
+ * Fires `imagechange` with detail { index }.
+ */
+class SilicaProductGallery extends SilicaSurface(LightningElement) {
+  constructor(...args) {
+    super(...args);
+    this.images = [];
+    this.label = 'Product images';
+    this.disableZoom = false;
+    /** light | dark */
+    this.tone = 'light';
+    this.disableLiquid = false;
+    this._index = 0;
+    this._startX = void 0;
+  }
+  get list() {
+    return toList(this.images);
+  }
+  get index() {
+    return Math.min(this._index, Math.max(0, this.list.length - 1));
+  }
+  get current() {
+    return this.list[this.index];
+  }
+  get hasMany() {
+    return this.list.length > 1;
+  }
+  get position() {
+    return `${this.index + 1} / ${this.list.length}`;
+  }
+  get rootClass() {
+    return `si${this.tone === 'dark' ? ' si--dark' : ''}`;
+  }
+  get stageClass() {
+    // never name a class "stage": Lightning's own .stage rule would take it out of the layout
+    return `lg${this.tone === 'dark' ? ' lg--dark' : ''}`;
+  }
+  get thumbs() {
+    return this.list.map((img, i) => ({
+      key: `${i}-${img.url}`,
+      i,
+      url: img.url,
+      cls: `thumb${i === this.index ? ' thumb--on' : ''}`,
+      current: i === this.index ? 'true' : undefined,
+      name: `Show image ${i + 1}${img.alt ? `: ${img.alt}` : ''}`
+    }));
+  }
+  previous() {
+    this._go(this.index - 1);
+  }
+  next() {
+    this._go(this.index + 1);
+  }
+  handleThumb(event) {
+    this._go(Number(event.currentTarget.dataset.i));
+  }
+  _go(i) {
+    const n = this.list.length;
+    const next = (i + n) % n;
+    if (next === this.index) return;
+    this._index = next;
+    this.dispatchEvent(new CustomEvent('imagechange', {
+      detail: {
+        index: next
+      }
+    }));
+  }
+  handleDown(event) {
+    if (event.pointerType !== 'mouse') this._startX = event.clientX;
+  }
+  handleUp(event) {
+    if (this._startX === undefined) return;
+    const dx = event.clientX - this._startX;
+    this._startX = undefined;
+    if (this.hasMany && Math.abs(dx) > SWIPE) this._go(this.index + (dx < 0 ? 1 : -1));
+  }
+  handleMove(event) {
+    if (this.disableZoom || event.pointerType !== 'mouse') return;
+    const box = event.currentTarget.getBoundingClientRect();
+    const x = (event.clientX - box.left) / box.width * 100;
+    const y = (event.clientY - box.top) / box.height * 100;
+    const img = this.template.querySelector('.main');
+    if (img) {
+      img.style.transformOrigin = `${x}% ${y}%`;
+      img.style.transform = 'scale(1.8)';
+    }
+  }
+  handleLeave() {
+    this._startX = undefined;
+    const img = this.template.querySelector('.main');
+    if (img) img.style.transform = '';
+  }
+  /*LWC compiler v9.7.2*/
+}
+registerDecorators(SilicaProductGallery, {
+  publicProps: {
+    images: {
+      config: 0
+    },
+    label: {
+      config: 0
+    },
+    disableZoom: {
+      config: 0
+    },
+    tone: {
+      config: 0
+    },
+    disableLiquid: {
+      config: 0
+    }
+  },
+  fields: ["_index", "_startX"]
+});
+const __lwc_component_class_internal$H = registerComponent(SilicaProductGallery, {
+  tmpl: _tmpl$H,
+  sel: "c-silica-product-gallery",
+  apiVersion: 66
+});
+
+function stylesheet$D(token, useActualHostSelector, useNativeDirPseudoclass) {
+  var shadowSelector = token ? ("[" + token + "]") : "";
+  return ".label" + shadowSelector + " {margin-bottom: 8px;font-weight: 600;}.tiers" + shadowSelector + " {display: grid;grid-template-columns: repeat(auto-fit, minmax(84px, 1fr));gap: 8px;}.tier" + shadowSelector + " {appearance: none;display: grid;gap: 1px;padding: 9px 6px;border: 1px solid var(--_si-line);border-radius: 12px;background: var(--_si-fill);color: inherit;font: inherit;font-size: 13px;font-variant-numeric: tabular-nums;text-align: center;cursor: pointer;}.tier:hover" + shadowSelector + " {background: var(--_si-fill-hover);}.tier:focus-visible" + shadowSelector + " {outline: 2px solid var(--_si-accent);outline-offset: 3px;}.tier--on" + shadowSelector + " {border-color: var(--_si-accent);box-shadow: 0 0 0 1px var(--_si-accent);}.cost" + shadowSelector + " {font-size: 15px;font-weight: 700;}.off" + shadowSelector + " {min-height: 1.45em;font-weight: 600;color: var(--_si-good);}.nudge" + shadowSelector + " {margin-top: 8px;font-size: 13px;}.nudge:empty" + shadowSelector + " {display: none;}";
+  /*LWC compiler v9.7.2*/
+}
+var _implicitStylesheets$D = [stylesheet0, stylesheet$D];
+
+const $fragment1$E = parseFragment`<div class="label${0}"${2}>${"t1"}</div>`;
+const $fragment2$B = parseFragment`<button${"c0"} type="button"${"a0:aria-pressed"}${"a0:data-min"}${2}><span class="si-muted${0}"${2}>${"t2"}</span><span class="cost${0}"${2}>${"t4"}</span><span class="off${0}"${2}>${"t6"}</span></button>`;
+const $fragment3$z = parseFragment`<div class="nudge${0}" aria-live="polite"${2}>${"t1"}</div>`;
+const stc0$D = {
+  "tiers": true
+};
+function tmpl$G($api, $cmp, $slotset, $ctx) {
+  const {ncls: api_normalize_class_name, d: api_dynamic_text, sp: api_static_part, st: api_static_fragment, k: api_key, b: api_bind, i: api_iterator, h: api_element} = $api;
+  const {_m0, _m1} = $ctx;
+  return [api_element("div", {
+    className: api_normalize_class_name($cmp.rootClass),
+    key: 0
+  }, [api_static_fragment($fragment1$E, 2, [api_static_part(1, null, api_dynamic_text($cmp.label))]), api_element("div", {
+    classMap: stc0$D,
+    attrs: {
+      "role": "group",
+      "aria-label": $cmp.label
+    },
+    key: 3
+  }, api_iterator($cmp.rows, function (t) {
+    return api_static_fragment($fragment2$B, api_key(5, t.min), [api_static_part(0, {
+      on: _m1 || ($ctx._m1 = {
+        "click": api_bind($cmp.handleClick)
+      }),
+      className: api_normalize_class_name(t.cls),
+      attrs: {
+        "aria-pressed": t.pressed,
+        "data-min": t.min
+      }
+    }, null), api_static_part(2, null, api_dynamic_text(t.range)), api_static_part(4, null, api_dynamic_text(t.price)), api_static_part(6, null, api_dynamic_text(t.off))]);
+  })), api_static_fragment($fragment3$z, 7, [api_static_part(1, null, api_dynamic_text($cmp.nudge))])])];
+  /*LWC compiler v9.7.2*/
+}
+var _tmpl$G = registerTemplate(tmpl$G);
+tmpl$G.stylesheets = [];
+tmpl$G.stylesheetToken = "lwc-6b4qukijdv5";
+if (_implicitStylesheets$D) {
+  tmpl$G.stylesheets.push.apply(tmpl$G.stylesheets, _implicitStylesheets$D);
+}
+freezeTemplate(tmpl$G);
+
+/**
+ * Volume pricing. tiers: [{ min, price }], in any order. Highlights the tier for
+ * `quantity`. Fires `tierselect` with detail { quantity } when a tier is picked.
+ */
+class SilicaTierPricing extends LightningElement {
+  constructor(...args) {
+    super(...args);
+    this.tiers = [];
+    this.quantity = 1;
+    this.currencyCode = 'USD';
+    this.label = 'Volume pricing';
+    /** Unit of measure, e.g. "case". */
+    this.unit = void 0;
+    /** light | dark */
+    this.tone = 'light';
+  }
+  get rootClass() {
+    return `si${this.tone === 'dark' ? ' si--dark' : ''}`;
+  }
+  get sorted() {
+    return toList(this.tiers).map(t => ({
+      min: toNumber(t.min, 1),
+      price: toNumber(t.price, 0)
+    })).sort((a, b) => a.min - b.min);
+  }
+  get activeIndex() {
+    const q = toNumber(this.quantity, 1);
+    return this.sorted.reduce((found, t, i) => q >= t.min ? i : found, -1);
+  }
+  get rows() {
+    const list = this.sorted;
+    const base = list.length ? list[0].price : 0;
+    return list.map((t, i) => {
+      const next = list[i + 1];
+      const last = next ? next.min - 1 : undefined;
+      const off = base > 0 ? Math.round((1 - t.price / base) * 100) : 0;
+      const on = i === this.activeIndex;
+      return {
+        min: t.min,
+        range: last === undefined ? `${t.min}+` : last > t.min ? `${t.min}–${last}` : `${t.min}`,
+        price: formatMoney(t.price, this.currencyCode),
+        off: off > 0 ? `−${off}%` : '',
+        pressed: on ? 'true' : 'false',
+        cls: `tier${on ? ' tier--on' : ''}`
+      };
+    });
+  }
+  get nudge() {
+    const next = this.sorted[this.activeIndex + 1];
+    if (!next) return '';
+    const more = next.min - toNumber(this.quantity, 1);
+    const each = this.unit ? `per ${this.unit}` : 'each';
+    return `Add ${more} more to pay ${formatMoney(next.price, this.currencyCode)} ${each}`;
+  }
+  handleClick(event) {
+    const quantity = Number(event.currentTarget.dataset.min);
+    this.dispatchEvent(new CustomEvent('tierselect', {
+      detail: {
+        quantity
+      }
+    }));
+  }
+  /*LWC compiler v9.7.2*/
+}
+registerDecorators(SilicaTierPricing, {
+  publicProps: {
+    tiers: {
+      config: 0
+    },
+    quantity: {
+      config: 0
+    },
+    currencyCode: {
+      config: 0
+    },
+    label: {
+      config: 0
+    },
+    unit: {
+      config: 0
+    },
+    tone: {
+      config: 0
+    }
+  }
+});
+const __lwc_component_class_internal$G = registerComponent(SilicaTierPricing, {
+  tmpl: _tmpl$G,
+  sel: "c-silica-tier-pricing",
+  apiVersion: 66
+});
+
+function stylesheet$C(token, useActualHostSelector, useNativeDirPseudoclass) {
+  var shadowSelector = token ? ("[" + token + "]") : "";
+  return ".group" + shadowSelector + " {border: 0;margin: 0 0 14px;padding: 0;min-width: 0;}.group:last-child" + shadowSelector + " {margin-bottom: 0;}.legend" + shadowSelector + " {margin-bottom: 8px;padding: 0;font-weight: 600;}.opts" + shadowSelector + " {display: flex;flex-wrap: wrap;gap: 8px;}.opt" + shadowSelector + " {position: relative;box-sizing: border-box;display: inline-grid;place-items: center;min-width: 44px;height: 40px;padding: 0 14px;border: 1px solid var(--_si-line);border-radius: 12px;background: var(--_si-fill);font-weight: 600;cursor: pointer;}.opt--swatch" + shadowSelector + " {min-width: 40px;width: 40px;padding: 0;border-radius: 50%;}.swatch" + shadowSelector + " {width: 28px;height: 28px;border-radius: 50%;box-shadow:\n inset 0 0 0 1px rgba(0, 0, 0, 0.15),\n 0 0 0 1px rgba(255, 255, 255, 0.35);}.opt--on" + shadowSelector + " {border-color: var(--_si-accent);box-shadow: 0 0 0 1px var(--_si-accent);}.opt--off" + shadowSelector + " {opacity: 0.45;cursor: not-allowed;}.opt--off" + shadowSelector + "::after {content: '';position: absolute;left: 12%;right: 12%;top: 50%;border-top: 1.5px solid currentColor;transform: rotate(-35deg);}.native" + shadowSelector + " {position: absolute;opacity: 0;width: 1px;height: 1px;}.opt:focus-within" + shadowSelector + " {outline: 2px solid var(--_si-accent);outline-offset: 3px;}@media (pointer: coarse) {.opt" + shadowSelector + " {height: 44px;}.opt--swatch" + shadowSelector + " {width: 44px;}}";
+  /*LWC compiler v9.7.2*/
+}
+var _implicitStylesheets$C = [stylesheet0, stylesheet$C];
+
+const $fragment1$D = parseFragment`<legend class="legend${0}"${2}>${"t1"}<span class="si-muted${0}"${2}>${"t3"}</span></legend>`;
+const $fragment2$A = parseFragment`<span class="swatch${0}"${"s0"}${2}></span>`;
+const $fragment3$y = parseFragment`<span${3}>${"t1"}</span>`;
+const stc0$C = {
+  "group": true
+};
+const stc1$w = {
+  classMap: {
+    "opts": true
+  },
+  key: 4
+};
+const stc2$r = {
+  "native": true
+};
+function tmpl$F($api, $cmp, $slotset, $ctx) {
+  const {ncls: api_normalize_class_name, k: api_key, d: api_dynamic_text, sp: api_static_part, st: api_static_fragment, b: api_bind, h: api_element, fr: api_fragment, i: api_iterator} = $api;
+  const {_m0} = $ctx;
+  return [api_element("div", {
+    className: api_normalize_class_name($cmp.rootClass),
+    key: 0
+  }, api_iterator($cmp.groups, function (g) {
+    return api_element("fieldset", {
+      classMap: stc0$C,
+      key: api_key(1, g.name)
+    }, [api_static_fragment($fragment1$D, 3, [api_static_part(1, null, api_dynamic_text(g.label) + ": "), api_static_part(3, null, api_dynamic_text(g.chosen))]), api_element("div", stc1$w, api_iterator(g.options, function (o) {
+      return api_element("label", {
+        className: api_normalize_class_name(o.cls),
+        attrs: {
+          "title": o.name
+        },
+        key: api_key(5, o.value)
+      }, [api_element("input", {
+        classMap: stc2$r,
+        attrs: {
+          "type": "radio",
+          "name": g.radioName,
+          "data-group": g.name,
+          "disabled": o.disabled ? "" : null,
+          "aria-label": o.name
+        },
+        props: {
+          "value": o.value,
+          "checked": o.checked
+        },
+        key: 6,
+        on: _m0 || ($ctx._m0 = {
+          "change": api_bind($cmp.handleChange)
+        })
+      }), o.isSwatch ? api_fragment(7, [api_static_fragment($fragment2$A, 9, [api_static_part(0, {
+        style: o.style
+      }, null)])], 0) : api_fragment(7, [api_static_fragment($fragment3$y, 11, [api_static_part(1, null, api_dynamic_text(o.label))])], 0)]);
+    }))]);
+  }))];
+  /*LWC compiler v9.7.2*/
+}
+var _tmpl$F = registerTemplate(tmpl$F);
+tmpl$F.stylesheets = [];
+tmpl$F.stylesheetToken = "lwc-63m0sg0mfu1";
+if (_implicitStylesheets$C) {
+  tmpl$F.stylesheets.push.apply(tmpl$F.stylesheets, _implicitStylesheets$C);
+}
+freezeTemplate(tmpl$F);
+
+/**
+ * Product variations. attributes: [{ name, label, options: [{ label, value, color, disabled }] }]
+ * An option with a colour shows as a swatch. value: { color: 'navy', size: 'm' }.
+ * Fires `change` with detail { name, value, selection, complete }.
+ */
+class SilicaVariantPicker extends LightningElement {
+  constructor(...args) {
+    super(...args);
+    this.attributes = [];
+    /** light | dark */
+    this.tone = 'light';
+    this._selection = {};
+    this._uid = uid('variant');
+  }
+  get value() {
+    return this._selection;
+  }
+  set value(v) {
+    this._selection = {
+      ...(v || {})
+    };
+  }
+  get rootClass() {
+    return `si${this.tone === 'dark' ? ' si--dark' : ''}`;
+  }
+  get groups() {
+    return toList(this.attributes).map(a => {
+      const chosen = toList(a.options).find(o => o.value === this._selection[a.name]);
+      return {
+        name: a.name,
+        label: a.label,
+        chosen: chosen ? chosen.label : 'Choose one',
+        radioName: `${this._uid}-${a.name}`,
+        options: toList(a.options).map(o => {
+          const color = safeCssColor(o.color);
+          return {
+            value: o.value,
+            label: o.label,
+            disabled: Boolean(o.disabled),
+            checked: o === chosen,
+            isSwatch: Boolean(color),
+            style: color ? `background:${color}` : '',
+            cls: `opt${color ? ' opt--swatch' : ''}${o === chosen ? ' opt--on' : ''}${o.disabled ? ' opt--off' : ''}`,
+            name: o.disabled ? `${o.label}, unavailable` : o.label
+          };
+        })
+      };
+    });
+  }
+  handleChange(event) {
+    const name = event.target.dataset.group;
+    const value = event.target.value;
+    this._selection = {
+      ...this._selection,
+      [name]: value
+    };
+    const complete = toList(this.attributes).every(a => this._selection[a.name] !== undefined);
+    this.dispatchEvent(new CustomEvent('change', {
+      detail: {
+        name,
+        value,
+        selection: {
+          ...this._selection
+        },
+        complete
+      }
+    }));
+  }
+  /*LWC compiler v9.7.2*/
+}
+registerDecorators(SilicaVariantPicker, {
+  publicProps: {
+    attributes: {
+      config: 0
+    },
+    tone: {
+      config: 0
+    },
+    value: {
+      config: 3
+    }
+  },
+  fields: ["_selection", "_uid"]
+});
+const __lwc_component_class_internal$F = registerComponent(SilicaVariantPicker, {
+  tmpl: _tmpl$F,
+  sel: "c-silica-variant-picker",
+  apiVersion: 66
+});
+
+function stylesheet$B(token, useActualHostSelector, useNativeDirPseudoclass) {
+  var shadowSelector = token ? ("[" + token + "]") : "";
+  var hostSelector = token ? ("[" + token + "-host]") : "";
+  return ".line" + shadowSelector + " {display: grid;grid-template-columns: 72px minmax(0, 1fr) auto minmax(84px, auto);align-items: center;gap: 14px;padding: 14px 0;border-bottom: 1px solid var(--_si-line);transition: opacity 0.2s ease;}" + ((useActualHostSelector ? ":host(:last-of-type) .line" : hostSelector + ":last-of-type .line")) + shadowSelector + " {border-bottom: 0;}.line--busy" + shadowSelector + " {opacity: 0.55;}.photo" + shadowSelector + " {width: 72px;height: 72px;border-radius: 14px;background: var(--_si-fill);overflow: hidden;}.info" + shadowSelector + " {display: grid;gap: 2px;min-width: 0;}.name" + shadowSelector + " {font-weight: 600;font-size: 15px;}.name" + shadowSelector + " .si-link" + shadowSelector + " {text-decoration-color: transparent;}.small" + shadowSelector + " {font-size: 13px;}.details:not(:first-child)" + shadowSelector + "::before {content: '·';margin: 0 6px;}.message" + shadowSelector + " {color: var(--_si-warn);font-size: 13px;font-weight: 600;}.end" + shadowSelector + " {text-align: right;}.total" + shadowSelector + " {font-size: 16px;font-weight: 700;font-variant-numeric: tabular-nums;}@media (max-width: 640px) {.line" + shadowSelector + " {grid-template-columns: 72px minmax(0, 1fr) auto;gap: 10px 14px;}.info" + shadowSelector + " {grid-column: 2 / -1;}.controls" + shadowSelector + " {grid-column: 1 / 3;}}@media (max-width: 360px) {.controls" + shadowSelector + ", .end" + shadowSelector + " {grid-column: 1 / -1;}.end" + shadowSelector + " {display: flex;align-items: baseline;justify-content: space-between;}}";
+  /*LWC compiler v9.7.2*/
+}
+var _implicitStylesheets$B = [stylesheet0, stylesheet$B];
+
+const $fragment1$C = parseFragment`<img class="si-photo${0}"${"a0:src"} alt loading="lazy"${2}>`;
+const $fragment2$z = parseFragment`<a class="si-link${0}"${"a0:href"}${2}>${"t1"}</a>`;
+const $fragment3$x = parseFragment`<span${3}>${"t1"}</span>`;
+const $fragment4$x = parseFragment`<span${3}>${"t1"}</span>`;
+const $fragment5$o = parseFragment`<span class="details${0}"${2}>${"t1"}</span>`;
+const $fragment6$h = parseFragment`<div class="message${0}"${2}>${"t1"}</div>`;
+const $fragment7$9 = parseFragment`<span class="si-muted${0}"${2}>${"t1"}</span>`;
+const $fragment8$5 = parseFragment`<div class="total${0}"${2}>${"t1"}</div>`;
+const $fragment9$2 = parseFragment`<button class="si-link small${0}" type="button"${"a0:aria-label"}${"a0:disabled"}${2}>Remove</button>`;
+const stc0$B = {
+  classMap: {
+    "photo": true
+  },
+  key: 1
+};
+const stc1$v = {
+  classMap: {
+    "info": true
+  },
+  key: 5
+};
+const stc2$q = {
+  classMap: {
+    "name": true
+  },
+  key: 6
+};
+const stc3$g = {
+  classMap: {
+    "small": true,
+    "si-muted": true
+  },
+  key: 12
+};
+const stc4$c = {
+  classMap: {
+    "controls": true
+  },
+  key: 23
+};
+const stc5$7 = {
+  classMap: {
+    "end": true
+  },
+  key: 28
+};
+function tmpl$E($api, $cmp, $slotset, $ctx) {
+  const {ncls: api_normalize_class_name, sp: api_static_part, st: api_static_fragment, fr: api_fragment, h: api_element, d: api_dynamic_text, c: api_custom_element, b: api_bind} = $api;
+  const {_m0, _m1, _m2} = $ctx;
+  return [api_element("div", {
+    className: api_normalize_class_name($cmp.rootClass),
+    attrs: {
+      "aria-busy": $cmp.ariaBusy
+    },
+    key: 0
+  }, [api_element("div", stc0$B, [$cmp.item.imageUrl ? api_fragment(2, [api_static_fragment($fragment1$C, 4, [api_static_part(0, {
+    attrs: {
+      "src": $cmp.item.imageUrl
+    }
+  }, null)])], 0) : null]), api_element("div", stc1$v, [api_element("div", stc2$q, [$cmp.href ? api_fragment(7, [api_static_fragment($fragment2$z, 9, [api_static_part(0, {
+    attrs: {
+      "href": $cmp.href
+    }
+  }, null), api_static_part(1, null, api_dynamic_text($cmp.item.name))])], 0) : api_fragment(7, [api_static_fragment($fragment3$x, 11, [api_static_part(1, null, api_dynamic_text($cmp.item.name))])], 0)]), api_element("div", stc3$g, [$cmp.item.sku ? api_fragment(13, [api_static_fragment($fragment4$x, 15, [api_static_part(1, null, api_dynamic_text($cmp.item.sku))])], 0) : null, $cmp.item.details ? api_fragment(16, [api_static_fragment($fragment5$o, 18, [api_static_part(1, null, api_dynamic_text($cmp.item.details))])], 0) : null]), api_custom_element("c-silica-price", __lwc_component_class_internal$K, {
+    props: {
+      "price": $cmp.item.price,
+      "listPrice": $cmp.item.listPrice,
+      "currencyCode": $cmp.item.currencyCode,
+      "unit": $cmp.item.unit,
+      "size": "small",
+      "tone": $cmp.tone
+    },
+    key: 19
+  }), $cmp.item.message ? api_fragment(20, [api_static_fragment($fragment6$h, 22, [api_static_part(1, null, api_dynamic_text($cmp.item.message))])], 0) : null]), api_element("div", stc4$c, [$cmp.readOnly ? api_fragment(24, [api_static_fragment($fragment7$9, 26, [api_static_part(1, null, "Qty " + api_dynamic_text($cmp.quantity))])], 0) : api_fragment(24, [api_custom_element("c-silica-quantity-stepper", __lwc_component_class_internal$S, {
+    props: {
+      "value": $cmp.quantity,
+      "min": $cmp.item.min,
+      "max": $cmp.item.max,
+      "step": $cmp.item.step,
+      "label": $cmp.quantityLabel,
+      "disabled": $cmp.busy,
+      "tone": $cmp.tone
+    },
+    key: 27,
+    on: _m0 || ($ctx._m0 = {
+      "change": api_bind($cmp.handleQuantity)
+    })
+  })], 0)]), api_element("div", stc5$7, [api_static_fragment($fragment8$5, 30, [api_static_part(1, null, api_dynamic_text($cmp.total))]), $cmp.canRemove ? api_fragment(31, [api_static_fragment($fragment9$2, 33, [api_static_part(0, {
+    on: _m2 || ($ctx._m2 = {
+      "click": api_bind($cmp.handleRemove)
+    }),
+    attrs: {
+      "aria-label": $cmp.removeLabel,
+      "disabled": $cmp.busy ? "" : null
+    }
+  }, null)])], 0) : null])])];
+  /*LWC compiler v9.7.2*/
+}
+var _tmpl$E = registerTemplate(tmpl$E);
+tmpl$E.stylesheets = [];
+tmpl$E.stylesheetToken = "lwc-ddc8fre54m";
+if (_implicitStylesheets$B) {
+  tmpl$E.stylesheets.push.apply(tmpl$E.stylesheets, _implicitStylesheets$B);
+}
+freezeTemplate(tmpl$E);
+
+/**
+ * One cart line; put several in a c-silica-panel. item: { id, name, sku, details, imageUrl,
+ * url, price, listPrice, currencyCode, unit, quantity, min, max, step, message }
+ * Fires `quantitychange` { itemId, quantity } and `itemremove` { itemId }.
+ */
+class SilicaCartItem extends LightningElement {
+  constructor(...args) {
+    super(...args);
+    /** Read-only line, e.g. on an order confirmation. */
+    this.readOnly = false;
+    /** Dims the line and blocks input while the cart updates. */
+    this.busy = false;
+    /** light | dark */
+    this.tone = 'light';
+    this._item = {};
+    this._quantity = 1;
+  }
+  get item() {
+    return this._item;
+  }
+  set item(v) {
+    this._item = v || {};
+    this._quantity = toNumber(this._item.quantity, 1);
+  }
+  get rootClass() {
+    return `si line${this.tone === 'dark' ? ' si--dark' : ''}${this.busy ? ' line--busy' : ''}`;
+  }
+  get ariaBusy() {
+    return this.busy ? 'true' : 'false';
+  }
+  get canRemove() {
+    return !this.readOnly;
+  }
+  get href() {
+    return safeHref(this._item.url);
+  }
+  get quantity() {
+    return this._quantity;
+  }
+  get total() {
+    return formatMoney(toNumber(this._item.price, 0) * this._quantity, this._item.currencyCode);
+  }
+  get quantityLabel() {
+    return `Quantity of ${this._item.name}`;
+  }
+  get removeLabel() {
+    return `Remove ${this._item.name}`;
+  }
+  handleQuantity(event) {
+    event.stopPropagation();
+    this._quantity = event.detail.value;
+    this.dispatchEvent(new CustomEvent('quantitychange', {
+      detail: {
+        itemId: this._item.id,
+        quantity: this._quantity
+      }
+    }));
+  }
+  handleRemove() {
+    this.dispatchEvent(new CustomEvent('itemremove', {
+      detail: {
+        itemId: this._item.id
+      }
+    }));
+  }
+  /*LWC compiler v9.7.2*/
+}
+registerDecorators(SilicaCartItem, {
+  publicProps: {
+    readOnly: {
+      config: 0
+    },
+    busy: {
+      config: 0
+    },
+    tone: {
+      config: 0
+    },
+    item: {
+      config: 3
+    }
+  },
+  fields: ["_item", "_quantity"]
+});
+const __lwc_component_class_internal$E = registerComponent(SilicaCartItem, {
+  tmpl: _tmpl$E,
+  sel: "c-silica-cart-item",
+  apiVersion: 66
+});
+
+function stylesheet$A(token, useActualHostSelector, useNativeDirPseudoclass) {
+  var shadowSelector = token ? ("[" + token + "]") : "";
+  return ".body" + shadowSelector + " {display: grid;gap: 14px;padding: 20px;}.rows" + shadowSelector + " {display: grid;gap: 8px;margin: 0;}.row" + shadowSelector + " {display: flex;justify-content: space-between;gap: 16px;}.amount" + shadowSelector + " {margin: 0;font-weight: 600;font-variant-numeric: tabular-nums;text-align: right;}.good" + shadowSelector + " {color: var(--_si-good);}.total" + shadowSelector + " {padding-top: 14px;border-top: 1px solid var(--_si-line);font-size: 19px;font-weight: 700;letter-spacing: -0.02em;}.total" + shadowSelector + " .amount" + shadowSelector + " {font-weight: 700;}.goal" + shadowSelector + " {display: grid;gap: 6px;font-weight: 600;}.track" + shadowSelector + " {height: 6px;border-radius: 99px;background: var(--_si-line);overflow: hidden;}.level" + shadowSelector + " {height: 100%;border-radius: inherit;background: var(--_si-good);transition: width 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);}.promo" + shadowSelector + " {display: flex;gap: 8px;}.error" + shadowSelector + " {margin-top: -8px;color: var(--_si-bad);font-size: 13px;font-weight: 600;}.error:empty" + shadowSelector + ",.codes:empty" + shadowSelector + " {display: none;}.codes" + shadowSelector + " {display: flex;flex-wrap: wrap;gap: 6px;}.code" + shadowSelector + " {min-height: 30px;padding: 4px 12px;border: 1px dashed currentColor;border-radius: 99px;background: transparent;color: var(--_si-good);font: inherit;font-size: 13px;font-weight: 600;cursor: pointer;}.code:focus-visible" + shadowSelector + " {outline: 2px solid var(--_si-accent);outline-offset: 2px;}.go" + shadowSelector + " {min-height: 48px;font-size: 16px;}.note" + shadowSelector + " {margin: 0;font-size: 12px;text-align: center;}@media (prefers-reduced-motion: reduce) {.level" + shadowSelector + " {transition: none;}}";
+  /*LWC compiler v9.7.2*/
+}
+var _implicitStylesheets$A = [stylesheet0$1, stylesheet0, stylesheet$A];
+
+const $fragment1$B = parseFragment`<span class="lg-blur${0}"${2}></span>`;
+const $fragment2$y = parseFragment`<span class="lg-refract${0}"${2}></span>`;
+const $fragment3$w = parseFragment`<span class="lg-tint${0}"${2}></span>`;
+const $fragment4$w = parseFragment`<span class="lg-rim${0}"${2}></span>`;
+const $fragment5$n = parseFragment`<h2 class="si-title${0}"${2}>${"t1"}</h2>`;
+const $fragment6$g = parseFragment`<div class="goal${0}"${2}><div${3}>${"t2"}</div><div class="track${0}" aria-hidden="true"${2}><div class="level${0}"${"s4"}${2}></div></div></div>`;
+const $fragment7$8 = parseFragment`<div class="row${0}"${2}><dt class="si-muted${0}"${2}>${"t2"}</dt><dd${"c3"}${2}>${"t4"}</dd></div>`;
+const $fragment8$4 = parseFragment`<form class="promo${0}"${2}><input class="si-field promo-input${0}" type="text" aria-label="Promo code" placeholder="Promo code" autocomplete="off"${"a1:aria-invalid"}${2}><button class="si-btn${0}" type="submit"${2}>Apply</button></form>`;
+const $fragment9$1 = parseFragment`<div class="error${0}" aria-live="polite"${2}>${"t1"}</div>`;
+const $fragment10$1 = parseFragment`<button class="code${0}" type="button"${"a0:aria-label"}${"a0:data-code"}${2}>${"t1"}<span aria-hidden="true"${3}>×</span></button>`;
+const $fragment11$1 = parseFragment`<div class="row total${0}" aria-live="polite"${2}><span${3}>${"t2"}</span><span class="amount${0}"${2}>${"t4"}</span></div>`;
+const $fragment12$1 = parseFragment`<button class="si-btn si-btn--primary go${0}" type="button"${"a0:disabled"}${2}>${"t1"}</button>`;
+const $fragment13$1 = parseFragment`<p class="note si-muted${0}"${2}>${"t1"}</p>`;
+const stc0$A = {
+  classMap: {
+    "rows": true
+  },
+  key: 15
+};
+const stc1$u = {
+  classMap: {
+    "codes": true
+  },
+  key: 23
+};
+const stc2$p = {
+  key: 28
+};
+const stc3$f = [];
+const stc4$b = {
+  classMap: {
+    "lg-defs": true
+  },
+  context: {
+    lwc: {
+      dom: "manual"
+    }
+  },
+  key: 35
+};
+function tmpl$D($api, $cmp, $slotset, $ctx) {
+  const {ncls: api_normalize_class_name, st: api_static_fragment, d: api_dynamic_text, sp: api_static_part, fr: api_fragment, k: api_key, i: api_iterator, h: api_element, b: api_bind, s: api_slot} = $api;
+  const {_m0, _m1, _m2, _m3, _m4, _m5} = $ctx;
+  return [api_element("section", {
+    className: api_normalize_class_name($cmp.surfaceClass),
+    key: 0
+  }, [api_static_fragment($fragment1$B, 2), api_static_fragment($fragment2$y, 4), api_static_fragment($fragment3$w, 6), api_static_fragment($fragment4$w, 8), api_element("div", {
+    className: api_normalize_class_name($cmp.bodyClass),
+    key: 9
+  }, [api_static_fragment($fragment5$n, 11, [api_static_part(1, null, api_dynamic_text($cmp.heading))]), $cmp.hasGoal ? api_fragment(12, [api_static_fragment($fragment6$g, 14, [api_static_part(2, null, api_dynamic_text($cmp.goalText)), api_static_part(4, {
+    style: $cmp.goalStyle
+  }, null)])], 0) : null, api_element("dl", stc0$A, api_iterator($cmp.rows, function (r) {
+    return api_static_fragment($fragment7$8, api_key(17, r.key), [api_static_part(2, null, api_dynamic_text(r.label)), api_static_part(3, {
+      className: api_normalize_class_name(r.cls)
+    }, null), api_static_part(4, null, api_dynamic_text(r.value))]);
+  })), $cmp.showPromo ? api_fragment(18, [api_static_fragment($fragment8$4, 20, [api_static_part(0, {
+    on: _m1 || ($ctx._m1 = {
+      "submit": api_bind($cmp.handleApply)
+    })
+  }, null), api_static_part(1, {
+    attrs: {
+      "aria-invalid": $cmp.promoInvalid
+    }
+  }, null)]), api_static_fragment($fragment9$1, 22, [api_static_part(1, null, api_dynamic_text($cmp.promoError))]), api_element("div", stc1$u, api_iterator($cmp.codes, function (c) {
+    return api_static_fragment($fragment10$1, api_key(25, c.code), [api_static_part(0, {
+      on: _m3 || ($ctx._m3 = {
+        "click": api_bind($cmp.handleRemove)
+      }),
+      attrs: {
+        "aria-label": c.removeLabel,
+        "data-code": c.code
+      }
+    }, null), api_static_part(1, null, api_dynamic_text(c.code) + " ")]);
+  }))], 0) : null, api_static_fragment($fragment11$1, 27, [api_static_part(2, null, api_dynamic_text($cmp.totalLabel)), api_static_part(4, null, api_dynamic_text($cmp.totalText))]), api_slot("", stc2$p, stc3$f, $slotset), $cmp.buttonLabel ? api_fragment(29, [api_static_fragment($fragment12$1, 31, [api_static_part(0, {
+    on: _m5 || ($ctx._m5 = {
+      "click": api_bind($cmp.handleCheckout)
+    }),
+    attrs: {
+      "disabled": $cmp.buttonDisabled ? "" : null
+    }
+  }, null), api_static_part(1, null, api_dynamic_text($cmp.buttonLabel))])], 0) : null, $cmp.note ? api_fragment(32, [api_static_fragment($fragment13$1, 34, [api_static_part(1, null, api_dynamic_text($cmp.note))])], 0) : null])]), api_element("div", stc4$b)];
+  /*LWC compiler v9.7.2*/
+}
+var _tmpl$D = registerTemplate(tmpl$D);
+tmpl$D.slots = [""];
+tmpl$D.stylesheets = [];
+tmpl$D.stylesheetToken = "lwc-6rdaml8u411";
+if (_implicitStylesheets$A) {
+  tmpl$D.stylesheets.push.apply(tmpl$D.stylesheets, _implicitStylesheets$A);
+}
+freezeTemplate(tmpl$D);
+
+/**
+ * Order totals. lines: [{ label, value, type }] where value is an amount or text ("Free")
+ * and type "discount" shows it in green. Totals come from your cart API; nothing is
+ * calculated here. Fires `checkout`, `applypromo` { code } and `removepromo` { code }.
+ */
+class SilicaOrderSummary extends SilicaSurface(LightningElement) {
+  constructor(...args) {
+    super(...args);
+    this.heading = 'Order summary';
+    this.lines = [];
+    this.total = void 0;
+    this.totalLabel = 'Total';
+    this.currencyCode = 'USD';
+    /** Codes already applied, shown as removable chips. */
+    this.promoCodes = [];
+    this.showPromo = false;
+    this.promoError = void 0;
+    /** Amount that earns free delivery; with `subtotal`, shows a progress bar. */
+    this.freeDeliveryAt = void 0;
+    this.subtotal = void 0;
+    /** Leave empty to hide the button. */
+    this.buttonLabel = void 0;
+    this.buttonDisabled = false;
+    /** Small print under the button. */
+    this.note = void 0;
+    /** light | dark */
+    this.tone = 'light';
+    this.disableLiquid = false;
+  }
+  get surfaceClass() {
+    return `lg${this.tone === 'dark' ? ' lg--dark' : ''}`;
+  }
+  get bodyClass() {
+    return `si lg-content body${this.tone === 'dark' ? ' si--dark' : ''}`;
+  }
+  get rows() {
+    return toList(this.lines).map((l, i) => ({
+      key: `${i}-${l.label}`,
+      label: l.label,
+      value: typeof l.value === 'number' ? formatMoney(l.value, this.currencyCode) : l.value,
+      cls: l.type === 'discount' ? 'amount good' : 'amount'
+    }));
+  }
+  get totalText() {
+    return formatMoney(this.total, this.currencyCode);
+  }
+  get codes() {
+    return toList(this.promoCodes).map(code => ({
+      code,
+      removeLabel: `Remove code ${code}`
+    }));
+  }
+  get hasGoal() {
+    return toNumber(this.freeDeliveryAt, 0) > 0 && toNumber(this.subtotal) !== undefined;
+  }
+  get goalText() {
+    const left = toNumber(this.freeDeliveryAt, 0) - toNumber(this.subtotal, 0);
+    return left > 0 ? `${formatMoney(left, this.currencyCode)} away from free delivery` : 'Your order ships free';
+  }
+  get goalStyle() {
+    const pct = toNumber(this.subtotal, 0) / toNumber(this.freeDeliveryAt, 1) * 100;
+    return `width:${Math.min(100, Math.max(0, pct)).toFixed(1)}%`;
+  }
+  get promoInvalid() {
+    return this.promoError ? 'true' : undefined;
+  }
+  handleApply(event) {
+    event.preventDefault();
+    const input = this.template.querySelector('.promo-input');
+    const code = input.value.trim();
+    if (!code) return;
+    this.dispatchEvent(new CustomEvent('applypromo', {
+      detail: {
+        code
+      }
+    }));
+    input.value = '';
+  }
+  handleRemove(event) {
+    this.dispatchEvent(new CustomEvent('removepromo', {
+      detail: {
+        code: event.currentTarget.dataset.code
+      }
+    }));
+  }
+  handleCheckout() {
+    this.dispatchEvent(new CustomEvent('checkout'));
+  }
+  /*LWC compiler v9.7.2*/
+}
+registerDecorators(SilicaOrderSummary, {
+  publicProps: {
+    heading: {
+      config: 0
+    },
+    lines: {
+      config: 0
+    },
+    total: {
+      config: 0
+    },
+    totalLabel: {
+      config: 0
+    },
+    currencyCode: {
+      config: 0
+    },
+    promoCodes: {
+      config: 0
+    },
+    showPromo: {
+      config: 0
+    },
+    promoError: {
+      config: 0
+    },
+    freeDeliveryAt: {
+      config: 0
+    },
+    subtotal: {
+      config: 0
+    },
+    buttonLabel: {
+      config: 0
+    },
+    buttonDisabled: {
+      config: 0
+    },
+    note: {
+      config: 0
+    },
+    tone: {
+      config: 0
+    },
+    disableLiquid: {
+      config: 0
+    }
+  }
+});
+const __lwc_component_class_internal$D = registerComponent(SilicaOrderSummary, {
+  tmpl: _tmpl$D,
+  sel: "c-silica-order-summary",
+  apiVersion: 66
+});
+
+function stylesheet$z(token, useActualHostSelector, useNativeDirPseudoclass) {
+  var shadowSelector = token ? ("[" + token + "]") : "";
+  var suffixToken = token ? ("-" + token) : "";
+  return ".event" + shadowSelector + " {--_tone: var(--_si-line);position: relative;display: flex;gap: 14px;padding-bottom: 20px;}.event:last-child" + shadowSelector + " {padding-bottom: 0;}.event:not(:last-child)" + shadowSelector + "::before {content: '';position: absolute;left: 11px;top: 26px;bottom: 2px;width: 2px;border-radius: 2px;background: var(--_tone);}.event--done" + shadowSelector + ",.event--current" + shadowSelector + " {--_tone: var(--_si-accent);}.event--problem" + shadowSelector + " {--_tone: var(--_si-bad);}.event--current" + shadowSelector + "::before,.event--problem" + shadowSelector + "::before {opacity: 0.35;}.mark" + shadowSelector + " {box-sizing: border-box;display: grid;place-items: center;flex: none;width: 24px;height: 24px;border: 2px solid var(--_tone);border-radius: 50%;font-size: 12px;font-weight: 700;}.event--done" + shadowSelector + " .mark" + shadowSelector + " {background: var(--_tone);color: var(--_si-on-accent);text-shadow: none;}.event--problem" + shadowSelector + " .mark" + shadowSelector + " {color: var(--_tone);}.event--current" + shadowSelector + " .mark" + shadowSelector + "::after {content: '';width: 10px;height: 10px;border-radius: 50%;background: var(--_tone);animation: pulse" + suffixToken + " 1.8s ease-in-out infinite;}.name" + shadowSelector + " {font-size: 15px;font-weight: 600;}.event--upcoming" + shadowSelector + " .text" + shadowSelector + " {opacity: 0.75;}.when" + shadowSelector + " {font-size: 13px;font-variant-numeric: tabular-nums;}@keyframes pulse" + suffixToken + " {50% {transform: scale(0.6);opacity: 0.6;}}@media (prefers-reduced-motion: reduce) {.event--current" + shadowSelector + " .mark" + shadowSelector + "::after {animation: none;}}";
+  /*LWC compiler v9.7.2*/
+}
+var _implicitStylesheets$z = [stylesheet0, stylesheet$z];
+
+const $fragment1$A = parseFragment`<span class="mark${0}" aria-hidden="true"${2}>${"t1"}</span>`;
+const $fragment2$x = parseFragment`<div class="name${0}"${2}>${"t1"}<span class="si-sr${0}"${2}>${"t3"}</span></div>`;
+const $fragment3$v = parseFragment`<div class="si-muted${0}"${2}>${"t1"}</div>`;
+const $fragment4$v = parseFragment`<div class="when si-muted${0}"${2}>${"t1"}</div>`;
+const stc0$z = {
+  classMap: {
+    "text": true
+  },
+  key: 4
+};
+function tmpl$C($api, $cmp, $slotset, $ctx) {
+  const {ncls: api_normalize_class_name, k: api_key, d: api_dynamic_text, sp: api_static_part, st: api_static_fragment, fr: api_fragment, h: api_element, i: api_iterator} = $api;
+  return [api_element("ol", {
+    className: api_normalize_class_name($cmp.rootClass),
+    attrs: {
+      "aria-label": $cmp.label
+    },
+    key: 0
+  }, api_iterator($cmp.rows, function (e) {
+    return api_element("li", {
+      className: api_normalize_class_name(e.cls),
+      attrs: {
+        "aria-current": e.current
+      },
+      key: api_key(1, e.key)
+    }, [api_static_fragment($fragment1$A, 3, [api_static_part(1, null, api_dynamic_text(e.mark))]), api_element("div", stc0$z, [api_static_fragment($fragment2$x, 6, [api_static_part(1, null, api_dynamic_text(e.label)), api_static_part(3, null, ", " + api_dynamic_text(e.statusText))]), e.description ? api_fragment(7, [api_static_fragment($fragment3$v, 9, [api_static_part(1, null, api_dynamic_text(e.description))])], 0) : null, e.when ? api_fragment(10, [api_static_fragment($fragment4$v, 12, [api_static_part(1, null, api_dynamic_text(e.when))])], 0) : null])]);
+  }))];
+  /*LWC compiler v9.7.2*/
+}
+var _tmpl$C = registerTemplate(tmpl$C);
+tmpl$C.stylesheets = [];
+tmpl$C.stylesheetToken = "lwc-7eklcqm2nei";
+if (_implicitStylesheets$z) {
+  tmpl$C.stylesheets.push.apply(tmpl$C.stylesheets, _implicitStylesheets$z);
+}
+freezeTemplate(tmpl$C);
+
+const STATUS = {
+  __proto__: null,
+  done: 'Done',
+  current: 'In progress',
+  upcoming: 'Upcoming',
+  problem: 'Needs attention'
+};
+
+/**
+ * Order tracking. events: [{ id, label, description, timestamp, status }] in order;
+ * status is done | current | upcoming | problem. timestamp is an ISO date or datetime.
+ */
+class SilicaOrderTimeline extends LightningElement {
+  constructor(...args) {
+    super(...args);
+    this.events = [];
+    this.label = 'Order progress';
+    /** light | dark */
+    this.tone = 'light';
+  }
+  get rootClass() {
+    return `si si-list${this.tone === 'dark' ? ' si--dark' : ''}`;
+  }
+  get rows() {
+    return toList(this.events).map((e, i) => {
+      const status = STATUS[e.status] ? e.status : 'upcoming';
+      return {
+        key: e.id || i,
+        label: e.label,
+        description: e.description,
+        when: formatWhen(e.timestamp),
+        statusText: STATUS[status],
+        mark: status === 'done' ? '✓' : status === 'problem' ? '!' : '',
+        cls: `event event--${status}`,
+        current: status === 'current' ? 'step' : undefined
+      };
+    });
+  }
+  /*LWC compiler v9.7.2*/
+}
+registerDecorators(SilicaOrderTimeline, {
+  publicProps: {
+    events: {
+      config: 0
+    },
+    label: {
+      config: 0
+    },
+    tone: {
+      config: 0
+    }
+  }
+});
+const __lwc_component_class_internal$C = registerComponent(SilicaOrderTimeline, {
+  tmpl: _tmpl$C,
+  sel: "c-silica-order-timeline",
+  apiVersion: 66
+});
+
+function stylesheet$y(token, useActualHostSelector, useNativeDirPseudoclass) {
+  var shadowSelector = token ? ("[" + token + "]") : "";
+  return ".body" + shadowSelector + " {display: grid;gap: 14px;padding: 20px;}.help" + shadowSelector + " {margin: 4px 0 0;}.rows" + shadowSelector + " {display: grid;gap: 8px;}.row" + shadowSelector + " {display: grid;grid-template-columns: minmax(0, 1fr) 76px auto;align-items: center;gap: 4px 8px;}.num" + shadowSelector + " {text-align: center;font-variant-numeric: tabular-nums;}.row" + shadowSelector + " .si-icon" + shadowSelector + " {font-size: 18px;line-height: 1;}.si-field[aria-invalid='true']" + shadowSelector + " {border-color: var(--_si-bad);}.error" + shadowSelector + " {grid-column: 1 / -1;color: var(--_si-bad);font-size: 13px;font-weight: 600;}.foot" + shadowSelector + " {display: flex;flex-wrap: wrap;align-items: center;justify-content: space-between;gap: 10px;}";
+  /*LWC compiler v9.7.2*/
+}
+var _implicitStylesheets$y = [stylesheet0$1, stylesheet0, stylesheet$y];
+
+const $fragment1$z = parseFragment`<span class="lg-blur${0}"${2}></span>`;
+const $fragment2$w = parseFragment`<span class="lg-refract${0}"${2}></span>`;
+const $fragment3$u = parseFragment`<span class="lg-tint${0}"${2}></span>`;
+const $fragment4$u = parseFragment`<span class="lg-rim${0}"${2}></span>`;
+const $fragment5$m = parseFragment`<div${3}><h2 class="si-title${0}"${2}>${"t2"}</h2><p class="help si-muted${0}"${2}>${"t4"}</p></div>`;
+const $fragment6$f = parseFragment`<button class="si-icon${0}" type="button"${"a0:aria-label"}${"a0:data-key"}${2}>×</button>`;
+const $fragment7$7 = parseFragment`<div class="error${0}" role="alert"${2}>${"t1"}</div>`;
+const $fragment8$3 = parseFragment`<div class="foot${0}"${2}><span class="si-muted${0}" aria-live="polite"${2}>${"t2"}</span><button class="si-btn si-btn--primary${0}" type="submit"${"a3:disabled"}${2}>${"t4"}</button></div>`;
+const stc0$y = {
+  classMap: {
+    "rows": true
+  },
+  key: 12
+};
+const stc1$t = {
+  "row": true
+};
+const stc2$o = {
+  "si-field": true
+};
+const stc3$e = {
+  "si-field": true,
+  "num": true
+};
+const stc4$a = {
+  classMap: {
+    "lg-defs": true
+  },
+  context: {
+    lwc: {
+      dom: "manual"
+    }
+  },
+  key: 23
+};
+function tmpl$B($api, $cmp, $slotset, $ctx) {
+  const {ncls: api_normalize_class_name, b: api_bind, st: api_static_fragment, d: api_dynamic_text, sp: api_static_part, k: api_key, h: api_element, fr: api_fragment, i: api_iterator} = $api;
+  const {_m0, _m1, _m2, _m3, _m4} = $ctx;
+  return [api_element("form", {
+    className: api_normalize_class_name($cmp.surfaceClass),
+    key: 0,
+    on: _m0 || ($ctx._m0 = {
+      "submit": api_bind($cmp.handleSubmit)
+    })
+  }, [api_static_fragment($fragment1$z, 2), api_static_fragment($fragment2$w, 4), api_static_fragment($fragment3$u, 6), api_static_fragment($fragment4$u, 8), api_element("div", {
+    className: api_normalize_class_name($cmp.bodyClass),
+    key: 9
+  }, [api_static_fragment($fragment5$m, 11, [api_static_part(2, null, api_dynamic_text($cmp.heading)), api_static_part(4, null, api_dynamic_text($cmp.helpText))]), api_element("div", stc0$y, api_iterator($cmp.rows, function (r) {
+    return api_element("div", {
+      classMap: stc1$t,
+      key: api_key(13, r.key)
+    }, [api_element("input", {
+      classMap: stc2$o,
+      attrs: {
+        "type": "text",
+        "placeholder": "SKU",
+        "autocomplete": "off",
+        "spellcheck": false,
+        "aria-label": r.skuLabel,
+        "aria-invalid": r.invalid,
+        "data-key": r.key,
+        "data-field": "sku"
+      },
+      props: {
+        "value": r.sku
+      },
+      key: 14,
+      on: _m1 || ($ctx._m1 = {
+        "input": api_bind($cmp.handleInput),
+        "paste": api_bind($cmp.handlePaste)
+      })
+    }), api_element("input", {
+      classMap: stc3$e,
+      attrs: {
+        "type": "text",
+        "inputmode": "decimal",
+        "autocomplete": "off",
+        "aria-label": r.quantityLabel,
+        "aria-invalid": r.invalid,
+        "data-key": r.key,
+        "data-field": "quantity"
+      },
+      props: {
+        "value": r.quantity
+      },
+      key: 15,
+      on: _m2 || ($ctx._m2 = {
+        "input": api_bind($cmp.handleInput)
+      })
+    }), api_static_fragment($fragment6$f, 17, [api_static_part(0, {
+      on: _m4 || ($ctx._m4 = {
+        "click": api_bind($cmp.handleRemove)
+      }),
+      attrs: {
+        "aria-label": r.removeLabel,
+        "data-key": r.key
+      }
+    }, null)]), r.error ? api_fragment(18, [api_static_fragment($fragment7$7, 20, [api_static_part(1, null, api_dynamic_text(r.error))])], 0) : null]);
+  })), api_static_fragment($fragment8$3, 22, [api_static_part(2, null, api_dynamic_text($cmp.status)), api_static_part(3, {
+    attrs: {
+      "disabled": $cmp.cannotSubmit ? "" : null
+    }
+  }, null), api_static_part(4, null, api_dynamic_text($cmp.buttonLabel))])])]), api_element("div", stc4$a)];
+  /*LWC compiler v9.7.2*/
+}
+var _tmpl$B = registerTemplate(tmpl$B);
+tmpl$B.stylesheets = [];
+tmpl$B.stylesheetToken = "lwc-3kvn756edrd";
+if (_implicitStylesheets$y) {
+  tmpl$B.stylesheets.push.apply(tmpl$B.stylesheets, _implicitStylesheets$y);
+}
+freezeTemplate(tmpl$B);
+
+let rowId = 0;
+const blank = (sku = '', quantity = '1') => ({
+  key: ++rowId,
+  sku,
+  quantity
+});
+
+/**
+ * B2B quick order: type SKUs or paste two columns (SKU, quantity) from a spreadsheet.
+ * Fires `quickorder` with detail { items: [{ sku, quantity }] }; repeated SKUs are merged.
+ * After your lookup, set `errors` ({ sku: message }) for lines that failed, or call clear().
+ */
+class SilicaQuickOrder extends SilicaSurface(LightningElement) {
+  constructor(...args) {
+    super(...args);
+    this.heading = 'Quick order';
+    this.helpText = 'Type SKUs, or paste two columns (SKU and quantity) from a spreadsheet.';
+    this.buttonLabel = 'Add all to cart';
+    /** { [sku]: message } */
+    this.errors = {};
+    this.maxRows = 50;
+    this.busy = false;
+    /** light | dark */
+    this.tone = 'light';
+    this.disableLiquid = false;
+    this._rows = [blank(), blank(), blank()];
+    this._note = '';
+  }
+  /** Empties the form. */
+  clear() {
+    this._rows = [blank(), blank(), blank()];
+    this._note = '';
+  }
+  get surfaceClass() {
+    return `lg${this.tone === 'dark' ? ' lg--dark' : ''}`;
+  }
+  get bodyClass() {
+    return `si lg-content body${this.tone === 'dark' ? ' si--dark' : ''}`;
+  }
+  get limit() {
+    return Math.max(1, toNumber(this.maxRows, 50));
+  }
+  get rows() {
+    const errors = this.errors || {};
+    return this._rows.map((r, i) => {
+      const sku = r.sku.trim();
+      const badQuantity = sku && !(toNumber(r.quantity, 0) > 0);
+      const error = badQuantity ? 'Enter a quantity above 0' : Object.prototype.hasOwnProperty.call(errors, sku) ? errors[sku] : '';
+      return {
+        ...r,
+        error,
+        invalid: error ? 'true' : undefined,
+        skuLabel: `SKU, line ${i + 1}`,
+        quantityLabel: `Quantity, line ${i + 1}`,
+        removeLabel: `Remove line ${i + 1}`
+      };
+    });
+  }
+  get items() {
+    const merged = new Map();
+    this._rows.forEach(r => {
+      const sku = r.sku.trim();
+      const q = toNumber(r.quantity, 0);
+      if (sku && q > 0) merged.set(sku, (merged.get(sku) || 0) + q);
+    });
+    return Array.from(merged, ([sku, quantity]) => ({
+      sku,
+      quantity
+    }));
+  }
+  get hasBadLine() {
+    return this._rows.some(r => r.sku.trim() && !(toNumber(r.quantity, 0) > 0));
+  }
+  get cannotSubmit() {
+    return this.busy || !this.items.length || this.hasBadLine;
+  }
+  get status() {
+    if (this._note) return this._note;
+    const n = this.items.length;
+    return n ? `${n} ${n === 1 ? 'item' : 'items'} ready` : '';
+  }
+  get full() {
+    return this._rows.length >= this.limit;
+  }
+  handleInput(event) {
+    const {
+      key,
+      field
+    } = event.target.dataset;
+    const value = event.target.value;
+    this._note = '';
+    this._rows = this._rows.map(r => String(r.key) === key ? {
+      ...r,
+      [field]: value
+    } : r);
+    this._spare();
+  }
+  handlePaste(event) {
+    const text = event.clipboardData ? event.clipboardData.getData('text') : '';
+    const lines = text.split(/\r?\n/).filter(l => l.trim());
+    if (lines.length < 2 && !/\t/.test(text)) return; // a single SKU pastes normally
+    event.preventDefault();
+    const pasted = lines.map(l => l.split(/[\t,;]/).map(c => c.trim())).filter(c => c[0] && !/^(sku|product code|item)$/i.test(c[0])).map(c => blank(c[0], c[1] || '1'));
+    const kept = this._rows.filter(r => r.sku.trim());
+    const room = Math.max(0, this.limit - kept.length);
+    this._rows = [...kept, ...pasted.slice(0, room)];
+    const missed = pasted.length - Math.min(room, pasted.length);
+    this._note = missed ? `Pasted ${pasted.length - missed} lines. ${missed} left out: the limit is ${this.limit}.` : `Pasted ${pasted.length} lines`;
+    this._spare();
+  }
+  // keeps one empty line at the end to type into
+  _spare() {
+    const last = this._rows[this._rows.length - 1];
+    if ((!last || last.sku.trim()) && !this.full) this._rows = [...this._rows, blank()];
+  }
+  handleRemove(event) {
+    const {
+      key
+    } = event.currentTarget.dataset;
+    this._rows = this._rows.filter(r => String(r.key) !== key);
+    this._note = '';
+    this._spare();
+  }
+  handleSubmit(event) {
+    event.preventDefault();
+    if (this.cannotSubmit) return;
+    this.dispatchEvent(new CustomEvent('quickorder', {
+      detail: {
+        items: this.items
+      }
+    }));
+  }
+  /*LWC compiler v9.7.2*/
+}
+registerDecorators(SilicaQuickOrder, {
+  publicProps: {
+    heading: {
+      config: 0
+    },
+    helpText: {
+      config: 0
+    },
+    buttonLabel: {
+      config: 0
+    },
+    errors: {
+      config: 0
+    },
+    maxRows: {
+      config: 0
+    },
+    busy: {
+      config: 0
+    },
+    tone: {
+      config: 0
+    },
+    disableLiquid: {
+      config: 0
+    }
+  },
+  publicMethods: ["clear"],
+  fields: ["_rows", "_note"]
+});
+const __lwc_component_class_internal$B = registerComponent(SilicaQuickOrder, {
+  tmpl: _tmpl$B,
+  sel: "c-silica-quick-order",
+  apiVersion: 66
+});
+
+function stylesheet$x(token, useActualHostSelector, useNativeDirPseudoclass) {
+  var shadowSelector = token ? ("[" + token + "]") : "";
+  return ".row" + shadowSelector + " {display: flex;flex-wrap: wrap;gap: 10px;}.gap" + shadowSelector + " {display: grid;grid-template-columns: minmax(0, 1fr);gap: 16px;}.pick" + shadowSelector + " {min-width: 0;text-align: center;}.shot" + shadowSelector + " {display: block;width: 100%;height: 170px;object-fit: cover;border-radius: var(--silica-radius, 24px);}.play" + shadowSelector + " {justify-self: center;}.hero" + shadowSelector + " {display: grid;gap: 4px;text-align: center;}.hero" + shadowSelector + " strong" + shadowSelector + " {font-size: clamp(26px, 4vw, 40px);letter-spacing: -0.03em;}.loaders" + shadowSelector + " {display: grid;grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));justify-items: center;gap: 20px;}.prize" + shadowSelector + " {font-size: 30px;font-weight: 800;letter-spacing: 0.02em;}";
+  /*LWC compiler v9.7.2*/
+}
+var _implicitStylesheets$x = [stylesheet0, stylesheet$x];
+
+function stylesheet$w(token, useActualHostSelector, useNativeDirPseudoclass) {
+  var shadowSelector = token ? ("[" + token + "]") : "";
+  return ".lt" + shadowSelector + " {position: relative;}.lt-canvas" + shadowSelector + " {display: block;-webkit-mask-image: linear-gradient(transparent, #000 14%, #000 90%, transparent);mask-image: linear-gradient(transparent, #000 14%, #000 90%, transparent);width: 100%;outline: 0 none var(--_si-accent);}";
+  /*LWC compiler v9.7.2*/
+}
+var _implicitStylesheets$w = [stylesheet0, stylesheet$w];
+
+const $fragment1$y = parseFragment`<div${"c0"}${2}><span class="si-sr${0}"${2}>${"t2"}</span><canvas class="lt-canvas${0}"${"s3"} aria-hidden="true"${2}></canvas></div>`;
+function tmpl$A($api, $cmp, $slotset, $ctx) {
+  const {ncls: api_normalize_class_name, d: api_dynamic_text, b: api_bind, sp: api_static_part, st: api_static_fragment} = $api;
+  const {_m0} = $ctx;
+  return [api_static_fragment($fragment1$y, 1, [api_static_part(0, {
+    className: api_normalize_class_name($cmp.rootClass)
+  }, null), api_static_part(2, null, api_dynamic_text($cmp.text)), api_static_part(3, {
+    on: _m0 || ($ctx._m0 = {
+      "pointermove": api_bind($cmp.handleMove),
+      "pointerleave": api_bind($cmp.handleLeave)
+    }),
+    style: $cmp.canvasStyle
+  }, null)])];
+  /*LWC compiler v9.7.2*/
+}
+var _tmpl$A = registerTemplate(tmpl$A);
+tmpl$A.stylesheets = [];
+tmpl$A.stylesheetToken = "lwc-3rc8cphifjf";
+if (_implicitStylesheets$w) {
+  tmpl$A.stylesheets.push.apply(tmpl$A.stylesheets, _implicitStylesheets$w);
+}
+freezeTemplate(tmpl$A);
+
+const EFFECTS$3 = new Set(['vapor', 'mesh', 'ribbon', 'sand']);
+const FONT = '-apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, sans-serif';
+
+/**
+ * A headline drawn as a material. It always settles into readable text, and the real
+ * text stays in the page for screen readers and search.
+ */
+class SilicaLettering extends LightningElement {
+  constructor(...args) {
+    super(...args);
+    this.text = 'Silica';
+    /** vapor: lifts off where you point. mesh: cut-glass facets. ribbon: folded trail. sand: grains you can brush. */
+    this.effect = 'vapor';
+    /** Letter height in px; long text shrinks to fit. */
+    this.size = 72;
+    /** light | dark */
+    this.tone = 'light';
+    this._run = void 0;
+    this._pointer = {
+      x: -999,
+      y: -999,
+      on: false
+    };
+    this._glow = 0;
+    this._mask = void 0;
+    this._key = void 0;
+    this._grains = void 0;
+    this._born = void 0;
+  }
+  get rootClass() {
+    return `si lt${this.tone === 'dark' ? ' si--dark' : ''}`;
+  }
+  get canvasStyle() {
+    return `height:${Math.round(clamp(toNumber(this.size, 72), 20, 240) * 1.7)}px`;
+  }
+  renderedCallback() {
+    this._key = undefined;
+    if (this._run) this._run.poke();else this._run = runCanvas(this.template.querySelector('canvas'), (...a) => this._draw(...a));
+  }
+  disconnectedCallback() {
+    if (this._run) this._run.stop();
+    this._run = undefined;
+  }
+  handleMove(event) {
+    const p = pointIn(event.currentTarget, event);
+    this._pointer = {
+      x: p.x,
+      y: p.y,
+      on: true
+    };
+  }
+  handleLeave() {
+    this._pointer = {
+      ...this._pointer,
+      on: false
+    };
+  }
+
+  // the text once in the text colour and once in the accent, reused every frame
+  _masks(ctx, w, h) {
+    const ink = inkOf(ctx.canvas);
+    const effect = EFFECTS$3.has(this.effect) ? this.effect : 'vapor';
+    const key = [w, h, this.text, effect, ink.text, ink.accent].join('|');
+    if (key === this._key) return;
+    this._key = key;
+    const scale = Math.min(2, window.devicePixelRatio || 1);
+    let px = clamp(toNumber(this.size, 72), 20, 240);
+    const make = color => {
+      const c = document.createElement('canvas');
+      c.width = Math.round(w * scale);
+      c.height = Math.round(h * scale);
+      const g = c.getContext('2d');
+      g.scale(scale, scale);
+      g.font = `800 ${px}px ${FONT}`;
+      const width = g.measureText(this.text || '').width;
+      if (width > w * 0.92) {
+        px *= w * 0.92 / width;
+        g.font = `800 ${px}px ${FONT}`;
+      }
+      g.textAlign = 'center';
+      g.textBaseline = 'middle';
+      g.fillStyle = color;
+      g.fillText(this.text || '', w / 2, h / 2);
+      return c;
+    };
+    this._mask = {
+      text: make(ink.text),
+      accent: make(ink.accent),
+      scale,
+      ink,
+      effect
+    };
+    this._grains = effect === 'sand' ? this._sow(w, h) : undefined;
+  }
+  _draw(ctx, w, h, t, dt) {
+    this._masks(ctx, w, h);
+    if (this._born === undefined) this._born = t;
+    this._glow += ((this._pointer.on ? 1 : 0) - this._glow) * Math.min(1, dt * 6);
+    this[`_${this._mask.effect}`](ctx, w, h, t, dt, t - this._born);
+  }
+  _vapor(ctx, w, h, t, dt, age) {
+    const {
+      text,
+      scale
+    } = this._mask;
+    const step = 3;
+    for (let x = 0; x < w; x += step) {
+      const arrive = 1 - easeOut((age - x / w * 0.7) / 1.4);
+      const near = Math.exp(-Math.pow((x - this._pointer.x) / 46, 2)) * this._glow;
+      const lift = clamp(Math.max(arrive, near * 0.85));
+      const sway = Math.sin(x * 0.09 + t * 2.4) * lift;
+      // three thinning copies rise from each sliver of the letter
+      for (let k = lift > 0.02 ? 2 : 0; k >= 0; k--) {
+        ctx.globalAlpha = (1 - lift * 0.75) * (k ? 0.35 * lift : 1);
+        const grow = 1 + lift * k * 0.9;
+        ctx.drawImage(text, x * scale, 0, step * scale, h * scale, x + sway * (4 + k * 9), -lift * h * (0.1 + k * 0.16), step * grow, h);
+      }
+    }
+    ctx.globalAlpha = 1;
+  }
+  _mesh(ctx, w, h, t) {
+    const {
+      text,
+      ink
+    } = this._mask;
+    ctx.drawImage(text, 0, 0, w, h);
+    ctx.globalCompositeOperation = 'source-atop';
+    const cell = 17;
+    const at = (i, j) => {
+      const x = i * cell;
+      const y = j * cell;
+      const dx = x - this._pointer.x;
+      const dy = y - this._pointer.y;
+      const pull = Math.exp(-(dx * dx + dy * dy) / 5200) * this._glow * 26 / (Math.hypot(dx, dy) + 14);
+      return [x + Math.sin(j * 1.3 + t * 0.9 + i) * 5 + dx * pull, y + Math.cos(i * 1.1 + t * 0.7 + j) * 5 + dy * pull];
+    };
+    const shade = (i, j, k) => 0.5 + 0.5 * Math.sin(i * 0.55 + j * 0.8 + k * 1.7 + t * 1.1);
+    ctx.fillStyle = ink.accent;
+    for (let j = -1; j * cell < h + cell; j++) {
+      for (let i = -1; i * cell < w + cell; i++) {
+        const a = at(i, j);
+        const b = at(i + 1, j);
+        const c = at(i + 1, j + 1);
+        const d = at(i, j + 1);
+        [[a, b, c], [a, c, d]].forEach((tri, k) => {
+          ctx.globalAlpha = shade(i, j, k) * 0.9;
+          ctx.beginPath();
+          tri.forEach((p, n) => n ? ctx.lineTo(p[0], p[1]) : ctx.moveTo(p[0], p[1]));
+          ctx.fill();
+        });
+      }
+    }
+    ctx.globalAlpha = 1;
+    ctx.globalCompositeOperation = 'source-over';
+  }
+  _ribbon(ctx, w, h, t) {
+    const {
+      text,
+      accent
+    } = this._mask;
+    const folds = 30;
+    const lean = this._pointer.on ? clamp((this._pointer.x - w / 2) / (w / 2), -1, 1) : 0;
+    for (let i = folds; i > 0; i--) {
+      const f = i / folds;
+      const x = Math.sin(t * 0.9 - f * 4.2) * 16 * f + lean * 26 * f;
+      const y = f * h * 0.2 + Math.cos(t * 0.7 - f * 3) * 5 * f;
+      // light and shade alternate so the trail reads as folded, not smeared
+      ctx.globalAlpha = (1 - f) * (0.2 + 0.32 * Math.pow(Math.sin(f * 9 - t * 1.3), 2));
+      ctx.drawImage(accent, x, y, w, h);
+    }
+    ctx.globalAlpha = 1;
+    ctx.drawImage(text, 0, 0, w, h);
+  }
+  _sow(w, h) {
+    const {
+      text,
+      scale
+    } = this._mask;
+    const data = text.getContext('2d').getImageData(0, 0, text.width, text.height).data;
+    const found = [];
+    const gap = Math.max(1.6, Math.sqrt(w * h / 26000));
+    for (let y = 0; y < h; y += gap) {
+      for (let x = 0; x < w; x += gap) {
+        if (data[(Math.floor(y * scale) * text.width + Math.floor(x * scale)) * 4 + 3] > 120) found.push([x, y]);
+      }
+    }
+    const r = gap * 1.05;
+    return found.map(([x, y]) => {
+      const s = Math.random();
+      return {
+        hx: x,
+        hy: y,
+        x: this._run && this._run.still ? x : x + (s - 0.5) * 60,
+        y: this._run && this._run.still ? y : h - s * 5,
+        vx: 0,
+        vy: 0,
+        r,
+        d: s * 0.9 + x / w * 0.5,
+        tint: s > 0.8
+      };
+    });
+  }
+  _sand(ctx, w, h, t, dt, age) {
+    const {
+      ink
+    } = this._mask;
+    const p = this._pointer;
+    [false, true].forEach(tint => {
+      ctx.fillStyle = tint ? ink.accent : ink.text;
+      this._grains.forEach(g => {
+        if (g.tint !== tint) return;
+        if (age > g.d || !dt) {
+          const dx = g.x - p.x;
+          const dy = g.y - p.y;
+          const dist = dx * dx + dy * dy;
+          if (p.on && dist < 1700) {
+            const push = (1700 - dist) / 1700 * 900 * dt;
+            const len = Math.sqrt(dist) || 1;
+            g.vx += dx / len * push * 2;
+            g.vy += dy / len * push;
+          }
+          g.vx = (g.vx + (g.hx - g.x) * 38 * dt) * Math.pow(0.0025, dt);
+          g.vy = (g.vy + (g.hy - g.y) * 38 * dt) * Math.pow(0.0025, dt);
+          g.x += g.vx * dt * 4;
+          g.y += g.vy * dt * 4;
+        }
+        ctx.fillRect(g.x, g.y, g.r, g.r);
+      });
+    });
+  }
+  /*LWC compiler v9.7.2*/
+}
+registerDecorators(SilicaLettering, {
+  publicProps: {
+    text: {
+      config: 0
+    },
+    effect: {
+      config: 0
+    },
+    size: {
+      config: 0
+    },
+    tone: {
+      config: 0
+    }
+  },
+  fields: ["_run", "_pointer", "_glow", "_mask", "_key", "_grains", "_born"]
+});
+const __lwc_component_class_internal$A = registerComponent(SilicaLettering, {
+  tmpl: _tmpl$A,
+  sel: "c-silica-lettering",
+  apiVersion: 66
+});
+
+function stylesheet$v(token, useActualHostSelector, useNativeDirPseudoclass) {
+  var shadowSelector = token ? ("[" + token + "]") : "";
+  var suffixToken = token ? ("-" + token) : "";
+  return ".mq" + shadowSelector + " {display: flex;align-items: center;gap: 10px;}.mq-window" + shadowSelector + " {--_mq-lens: clamp(90px, 24%, 220px);position: relative;flex: 1;min-width: 0;overflow: hidden;padding: 12px 0;border-radius: 99px;-webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);}.mq-track" + shadowSelector + " {display: flex;width: max-content;animation: mq-drift" + suffixToken + " 24s linear infinite;}.mq-set" + shadowSelector + " {display: flex;flex: none;}.mq-item" + shadowSelector + " {display: flex;align-items: center;gap: 26px;padding-right: 26px;font-size: clamp(20px, 3vw, 30px);font-weight: 700;letter-spacing: -0.03em;white-space: nowrap;}.mq-img" + shadowSelector + " {display: block;height: 34px;width: auto;}.mq-gem" + shadowSelector + " {width: 9px;height: 9px;background: var(--_si-accent);transform: rotate(45deg);}.mq-lens" + shadowSelector + " {position: absolute;inset: 0;padding: 12px 0;clip-path: inset(0 calc((100% - var(--_mq-lens)) / 2) round 99px);background: var(--_si-accent);color: var(--_si-on-accent);text-shadow: none;}.mq-lens--off" + shadowSelector + " {visibility: hidden;}.mq-lens" + shadowSelector + " .mq-gem" + shadowSelector + " {background: currentColor;}.mq-rim" + shadowSelector + " {position: absolute;top: 0;bottom: 0;left: calc((100% - var(--_mq-lens)) / 2);width: var(--_mq-lens);border-radius: 99px;box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.7), inset 0 0 0 1px rgba(255, 255, 255, 0.25), inset 0 -8px 16px -8px rgba(15, 23, 42, 0.45);pointer-events: none;}.mq-stop" + shadowSelector + " {font-size: 11px;}.mq--paused" + shadowSelector + " .mq-track" + shadowSelector + ",.mq-window:hover" + shadowSelector + " .mq-track" + shadowSelector + " {animation-play-state: paused;}@keyframes mq-drift" + suffixToken + " {to {transform: translateX(-25%);}}";
+  /*LWC compiler v9.7.2*/
+}
+var _implicitStylesheets$v = [stylesheet0, stylesheet$v];
+
+const $fragment1$x = parseFragment`<img class="mq-img${0}"${"a0:src"}${"a0:alt"}${2}>`;
+const $fragment2$v = parseFragment`<span${3}>${"t1"}</span>`;
+const $fragment3$t = parseFragment`<i class="mq-gem${0}" aria-hidden="true"${2}></i>`;
+const $fragment4$t = parseFragment`<img class="mq-img${0}"${"a0:src"} alt${2}>`;
+const $fragment5$l = parseFragment`<span${3}>${"t1"}</span>`;
+const $fragment6$e = parseFragment`<i class="mq-gem${0}" aria-hidden="true"${2}></i>`;
+const $fragment7$6 = parseFragment`<span class="mq-rim${0}" aria-hidden="true"${2}></span>`;
+const $fragment8$2 = parseFragment`<button class="si-icon mq-stop${0}" type="button"${"a0:aria-label"}${2}>${"t1"}</button>`;
+const stc0$x = {
+  classMap: {
+    "mq-window": true
+  },
+  key: 1
+};
+const stc1$s = {
+  "mq-track": true
+};
+const stc2$n = {
+  "si-list": true,
+  "mq-set": true
+};
+const stc3$d = {
+  "mq-item": true
+};
+const stc4$9 = {
+  "aria-hidden": "true"
+};
+const stc5$6 = {
+  "role": "presentation"
+};
+function tmpl$z($api, $cmp, $slotset, $ctx) {
+  const {ncls: api_normalize_class_name, k: api_key, sp: api_static_part, st: api_static_fragment, fr: api_fragment, d: api_dynamic_text, h: api_element, i: api_iterator, b: api_bind} = $api;
+  const {_m0, _m1} = $ctx;
+  return [api_element("div", {
+    className: api_normalize_class_name($cmp.rootClass),
+    attrs: {
+      "role": "group",
+      "aria-label": $cmp.label
+    },
+    key: 0
+  }, [api_element("div", stc0$x, [api_element("div", {
+    classMap: stc1$s,
+    style: $cmp.trackStyle,
+    key: 2
+  }, api_iterator($cmp.copies, function (c) {
+    return api_element("ul", {
+      classMap: stc2$n,
+      attrs: {
+        "aria-hidden": c.hidden
+      },
+      key: api_key(3, c.key)
+    }, api_iterator(c.items, function (x) {
+      return api_element("li", {
+        classMap: stc3$d,
+        key: api_key(4, x.k)
+      }, [x.imageUrl ? api_fragment(5, [api_static_fragment($fragment1$x, 7, [api_static_part(0, {
+        attrs: {
+          "src": x.imageUrl,
+          "alt": x.label
+        }
+      }, null)])], 0) : api_fragment(5, [api_static_fragment($fragment2$v, 9, [api_static_part(1, null, api_dynamic_text(x.label))])], 0), api_static_fragment($fragment3$t, 11)]);
+    }));
+  })), api_element("div", {
+    className: api_normalize_class_name($cmp.lensClass),
+    attrs: stc4$9,
+    key: 12
+  }, [api_element("div", {
+    classMap: stc1$s,
+    style: $cmp.trackStyle,
+    key: 13
+  }, api_iterator($cmp.copies, function (c) {
+    return api_element("ul", {
+      classMap: stc2$n,
+      attrs: stc5$6,
+      key: api_key(14, c.key)
+    }, api_iterator(c.items, function (x) {
+      return api_element("li", {
+        classMap: stc3$d,
+        key: api_key(15, x.k)
+      }, [x.imageUrl ? api_fragment(16, [api_static_fragment($fragment4$t, 18, [api_static_part(0, {
+        attrs: {
+          "src": x.imageUrl
+        }
+      }, null)])], 0) : api_fragment(16, [api_static_fragment($fragment5$l, 20, [api_static_part(1, null, api_dynamic_text(x.label))])], 0), api_static_fragment($fragment6$e, 22)]);
+    }));
+  }))]), $cmp.showLens ? api_fragment(23, [api_static_fragment($fragment7$6, 25)], 0) : null]), api_static_fragment($fragment8$2, 27, [api_static_part(0, {
+    on: _m1 || ($ctx._m1 = {
+      "click": api_bind($cmp.toggle)
+    }),
+    attrs: {
+      "aria-label": $cmp.buttonLabel
+    }
+  }, null), api_static_part(1, null, api_dynamic_text($cmp.buttonIcon))])])];
+  /*LWC compiler v9.7.2*/
+}
+var _tmpl$z = registerTemplate(tmpl$z);
+tmpl$z.stylesheets = [];
+tmpl$z.stylesheetToken = "lwc-3ar0i334mdf";
+if (_implicitStylesheets$v) {
+  tmpl$z.stylesheets.push.apply(tmpl$z.stylesheets, _implicitStylesheets$v);
+}
+freezeTemplate(tmpl$z);
+
+/** Words or logos drift past, changing colour as they cross the lens in the middle. */
+class SilicaMarquee extends LightningElement {
+  constructor(...args) {
+    super(...args);
+    /** Strings, or { id, label, imageUrl }. */
+    this.items = [];
+    /** Seconds for one full pass. */
+    this.duration = 24;
+    this.reverse = false;
+    /** Hide the lens in the middle. */
+    this.hideLens = false;
+    /** Accessible name for the row. */
+    this.label = 'Highlights';
+    /** light | dark */
+    this.tone = 'light';
+    this.paused = prefersReducedMotion();
+  }
+  get list() {
+    return toList(this.items).map((x, i) => {
+      const o = x && typeof x === 'object' ? x : {
+        label: x
+      };
+      return {
+        key: o.id || i,
+        label: o.label,
+        imageUrl: o.imageUrl
+      };
+    });
+  }
+  // four copies, moved by one, so a short list still fills a wide screen
+  get copies() {
+    return [0, 1, 2, 3].map(n => ({
+      key: n,
+      hidden: n ? 'true' : null,
+      items: this.list.map(x => ({
+        ...x,
+        k: `${n}-${x.key}`
+      }))
+    }));
+  }
+  get rootClass() {
+    return `si mq${this.paused ? ' mq--paused' : ''}${this.tone === 'dark' ? ' si--dark' : ''}`;
+  }
+  get trackStyle() {
+    return `animation-duration:${clamp(toNumber(this.duration, 24), 4, 300)}s;animation-direction:${this.reverse ? 'reverse' : 'normal'}`;
+  }
+  get buttonLabel() {
+    return this.paused ? 'Play movement' : 'Pause movement';
+  }
+  get buttonIcon() {
+    return this.paused ? '▶' : '❚❚';
+  }
+  // stays in the page when hidden, so both copies keep in step
+  get lensClass() {
+    return `mq-lens${this.hideLens ? ' mq-lens--off' : ''}`;
+  }
+  get showLens() {
+    return !this.hideLens;
+  }
+  toggle() {
+    this.paused = !this.paused;
+  }
+  /*LWC compiler v9.7.2*/
+}
+registerDecorators(SilicaMarquee, {
+  publicProps: {
+    items: {
+      config: 0
+    },
+    duration: {
+      config: 0
+    },
+    reverse: {
+      config: 0
+    },
+    hideLens: {
+      config: 0
+    },
+    label: {
+      config: 0
+    },
+    tone: {
+      config: 0
+    }
+  },
+  fields: ["paused"]
+});
+const __lwc_component_class_internal$z = registerComponent(SilicaMarquee, {
+  tmpl: _tmpl$z,
+  sel: "c-silica-marquee",
+  apiVersion: 66
+});
+
+function stylesheet$u(token, useActualHostSelector, useNativeDirPseudoclass) {
+  var shadowSelector = token ? ("[" + token + "]") : "";
+  return ".rv" + shadowSelector + " {--_rv: 1;--_rv-left: calc(1 - var(--_rv));}.rv--on.rv--anneal" + shadowSelector + " {opacity: calc(0.25 + var(--_rv) * 0.75);filter: blur(calc(var(--_rv-left) * 16px)) saturate(calc(1 + var(--_rv-left) * 1.6)) brightness(calc(1 + var(--_rv-left) * 0.35));}.rv--on.rv--pour" + shadowSelector + " {clip-path: polygon(\n 0 100%,\n 0 calc(var(--_rv-left) * 100%),\n 25% calc(var(--_rv-left) * 116% - 6%),\n 50% calc(var(--_rv-left) * 96%),\n 75% calc(var(--_rv-left) * 118% - 6%),\n 100% calc(var(--_rv-left) * 100%),\n 100% 100%\n );}.rv--on.rv--facet" + shadowSelector + " {clip-path: polygon(calc(var(--_rv-left) * 50%) 0, 100% calc(var(--_rv-left) * 50%), calc(100% - var(--_rv-left) * 50%) 100%, 0 calc(100% - var(--_rv-left) * 50%));transform: scale(calc(0.9 + var(--_rv) * 0.1)) rotate(calc(var(--_rv-left) * -3deg));}.rv--on.rv--rise" + shadowSelector + " {opacity: var(--_rv);transform: perspective(900px) translateY(calc(var(--_rv-left) * 56px)) rotateX(calc(var(--_rv-left) * -16deg));}";
+  /*LWC compiler v9.7.2*/
+}
+var _implicitStylesheets$u = [stylesheet0, stylesheet$u];
+
+const stc0$w = {
+  key: 1
+};
+const stc1$r = [];
+function tmpl$y($api, $cmp, $slotset, $ctx) {
+  const {ncls: api_normalize_class_name, b: api_bind, s: api_slot, h: api_element} = $api;
+  const {_m0} = $ctx;
+  return [api_element("div", {
+    className: api_normalize_class_name($cmp.rootClass),
+    key: 0,
+    on: _m0 || ($ctx._m0 = {
+      "focusin": api_bind($cmp.handleFocus)
+    })
+  }, [api_slot("", stc0$w, stc1$r, $slotset)])];
+  /*LWC compiler v9.7.2*/
+}
+var _tmpl$y = registerTemplate(tmpl$y);
+tmpl$y.slots = [""];
+tmpl$y.stylesheets = [];
+tmpl$y.stylesheetToken = "lwc-5joqf8l9e2k";
+if (_implicitStylesheets$u) {
+  tmpl$y.stylesheets.push.apply(tmpl$y.stylesheets, _implicitStylesheets$u);
+}
+freezeTemplate(tmpl$y);
+
+const EFFECTS$2 = new Set(['anneal', 'pour', 'facet', 'rise']);
+
+/** Ties whatever is in the slot to the scroll position as it comes into view. */
+class SilicaReveal extends LightningElement {
+  constructor(...args) {
+    super(...args);
+    /** anneal: frosted to clear. pour: fills like liquid. facet: opens along a cut. rise: lifts in. */
+    this.effect = 'anneal';
+    /** Share of the screen height the effect takes, 0.1 to 1. */
+    this.distance = 0.35;
+    /** Play backwards when scrolled out again. */
+    this.replay = false;
+    this._best = 0;
+    this._frame = void 0;
+    this._still = prefersReducedMotion();
+    this._onScroll = () => {
+      if (this._frame) return;
+      // eslint-disable-next-line @lwc/lwc/no-async-operation
+      this._frame = requestAnimationFrame(() => {
+        this._frame = undefined;
+        this._measure();
+      });
+    };
+  }
+  get rootClass() {
+    return `rv rv--${EFFECTS$2.has(this.effect) ? this.effect : 'anneal'}`;
+  }
+  connectedCallback() {
+    if (this._still) return;
+    // capture: scroll events from inner scroll areas don't bubble
+    window.addEventListener('scroll', this._onScroll, {
+      capture: true,
+      passive: true
+    });
+    window.addEventListener('resize', this._onScroll);
+  }
+  disconnectedCallback() {
+    window.removeEventListener('scroll', this._onScroll, {
+      capture: true
+    });
+    window.removeEventListener('resize', this._onScroll);
+    cancelAnimationFrame(this._frame);
+    this._frame = undefined;
+  }
+  renderedCallback() {
+    if (!this._still) this._onScroll();
+  }
+  /** Keyboard users can land on something not yet revealed, so show it at once. */
+  handleFocus() {
+    this._apply(1);
+    this._best = 1;
+  }
+  /** Play from the start, over 0.9 seconds, without scrolling. */
+  play() {
+    if (this._still) return;
+    let start;
+    const tick = now => {
+      if (start === undefined) start = now;
+      const t = (now - start) / 900;
+      this._apply(clamp(t));
+      // eslint-disable-next-line @lwc/lwc/no-async-operation
+      if (t < 1 && this.template.isConnected !== false) requestAnimationFrame(tick);
+    };
+    // eslint-disable-next-line @lwc/lwc/no-async-operation
+    requestAnimationFrame(tick);
+  }
+  _measure() {
+    const el = this.template.querySelector('.rv');
+    if (!el) return;
+    const vh = window.innerHeight;
+    const top = el.getBoundingClientRect().top;
+    const p = clamp((vh * 0.96 - top) / (vh * clamp(toNumber(this.distance, 0.35), 0.1, 1)));
+    this._best = this.replay ? p : Math.max(this._best, p);
+    this._apply(this._best);
+  }
+  _apply(p) {
+    const el = this.template.querySelector('.rv');
+    if (!el) return;
+    el.style.setProperty('--_rv', easeOut(p).toFixed(4));
+    // a finished element carries no filter or clip: either would disable glass inside it
+    el.classList.toggle('rv--on', p < 1);
+  }
+  /*LWC compiler v9.7.2*/
+}
+registerDecorators(SilicaReveal, {
+  publicProps: {
+    effect: {
+      config: 0
+    },
+    distance: {
+      config: 0
+    },
+    replay: {
+      config: 0
+    }
+  },
+  publicMethods: ["play"],
+  fields: ["_best", "_frame", "_still", "_onScroll"]
+});
+const __lwc_component_class_internal$y = registerComponent(SilicaReveal, {
+  tmpl: _tmpl$y,
+  sel: "c-silica-reveal",
+  apiVersion: 66
+});
+
+function stylesheet$t(token, useActualHostSelector, useNativeDirPseudoclass) {
+  var shadowSelector = token ? ("[" + token + "]") : "";
+  return ".hv" + shadowSelector + " {--_hv-dx: 0;--_hv-dy: 0;perspective: 900px;}.hv-body" + shadowSelector + " {position: relative;height: 100%;transition: transform 0.25s ease-out;}.hv--tilt" + shadowSelector + " .hv-body" + shadowSelector + " {transform: rotateY(calc(var(--_hv-dx) * 9deg)) rotateX(calc(var(--_hv-dy) * -9deg));}.hv--magnet" + shadowSelector + " .hv-body" + shadowSelector + " {transform: translate(calc(var(--_hv-dx) * 12px), calc(var(--_hv-dy) * 9px));}.hv-frost" + shadowSelector + ",.hv-sheen" + shadowSelector + " {position: absolute;inset: 0;border-radius: var(--silica-radius, 24px);pointer-events: none;}.hv-frost" + shadowSelector + " {display: none;}@media (hover: hover) {.hv-frost" + shadowSelector + " {display: block;background: rgba(255, 255, 255, 0.22);-webkit-backdrop-filter: blur(9px);backdrop-filter: blur(9px);transition: opacity 0.3s ease;}}.hv--on" + shadowSelector + " .hv-frost" + shadowSelector + " {-webkit-mask-image: radial-gradient(circle at var(--_hv-x) var(--_hv-y), transparent 60px, #000 130px);mask-image: radial-gradient(circle at var(--_hv-x) var(--_hv-y), transparent 60px, #000 130px);}.hv:focus-within" + shadowSelector + " .hv-frost" + shadowSelector + " {opacity: 0;}.hv-sheen" + shadowSelector + " {opacity: 0;background: radial-gradient(220px circle at var(--_hv-x, 50%) var(--_hv-y, 50%), rgba(255, 255, 255, 0.55), rgba(190, 220, 255, 0.18) 45%, transparent 70%);mix-blend-mode: soft-light;transition: opacity 0.3s ease;}.hv--on" + shadowSelector + " .hv-sheen" + shadowSelector + " {opacity: 1;}.hv--sheen" + shadowSelector + " .hv-sheen" + shadowSelector + " {mix-blend-mode: normal;box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.6);}@media (prefers-reduced-motion: reduce) {.hv-body" + shadowSelector + " {transition: none;}}";
+  /*LWC compiler v9.7.2*/
+}
+var _implicitStylesheets$t = [stylesheet0, stylesheet$t];
+
+const $fragment1$w = parseFragment`<span class="hv-frost${0}" aria-hidden="true"${2}></span>`;
+const $fragment2$u = parseFragment`<span class="hv-sheen${0}" aria-hidden="true"${2}></span>`;
+const stc0$v = {
+  classMap: {
+    "hv-body": true
+  },
+  key: 1
+};
+const stc1$q = {
+  key: 2
+};
+const stc2$m = [];
+function tmpl$x($api, $cmp, $slotset, $ctx) {
+  const {ncls: api_normalize_class_name, b: api_bind, s: api_slot, st: api_static_fragment, fr: api_fragment, h: api_element} = $api;
+  const {_m0} = $ctx;
+  return [api_element("div", {
+    className: api_normalize_class_name($cmp.rootClass),
+    key: 0,
+    on: _m0 || ($ctx._m0 = {
+      "pointermove": api_bind($cmp.handleMove),
+      "pointerleave": api_bind($cmp.handleLeave)
+    })
+  }, [api_element("div", stc0$v, [api_slot("", stc1$q, stc2$m, $slotset), $cmp.hasFrost ? api_fragment(3, [api_static_fragment($fragment1$w, 5)], 0) : null, $cmp.hasSheen ? api_fragment(6, [api_static_fragment($fragment2$u, 8)], 0) : null])])];
+  /*LWC compiler v9.7.2*/
+}
+var _tmpl$x = registerTemplate(tmpl$x);
+tmpl$x.slots = [""];
+tmpl$x.stylesheets = [];
+tmpl$x.stylesheetToken = "lwc-78pfn7pngna";
+if (_implicitStylesheets$t) {
+  tmpl$x.stylesheets.push.apply(tmpl$x.stylesheets, _implicitStylesheets$t);
+}
+freezeTemplate(tmpl$x);
+
+const EFFECTS$1 = new Set(['thaw', 'tilt', 'sheen', 'magnet']);
+
+/** Wraps any content and answers the pointer. It never hides content from touch or keyboard users. */
+class SilicaHover extends LightningElement {
+  constructor(...args) {
+    super(...args);
+    /** thaw: frost clears around the pointer. tilt: leans in depth. sheen: light follows. magnet: drifts towards the pointer. */
+    this.effect = 'tilt';
+    this._still = prefersReducedMotion();
+  }
+  get name() {
+    return EFFECTS$1.has(this.effect) ? this.effect : 'tilt';
+  }
+  get rootClass() {
+    return `hv hv--${this.name}`;
+  }
+  get hasFrost() {
+    return this.name === 'thaw';
+  }
+  get hasSheen() {
+    return this.name === 'sheen' || this.name === 'tilt';
+  }
+  handleMove(event) {
+    if (event.pointerType === 'touch') return;
+    const el = event.currentTarget;
+    const p = pointIn(el, event);
+    const lean = this._still ? 0 : 1;
+    const set = (k, v) => el.style.setProperty(k, v);
+    set('--_hv-x', `${p.x.toFixed(1)}px`);
+    set('--_hv-y', `${p.y.toFixed(1)}px`);
+    set('--_hv-dx', ((p.fx - 0.5) * 2 * lean).toFixed(3));
+    set('--_hv-dy', ((p.fy - 0.5) * 2 * lean).toFixed(3));
+    el.classList.add('hv--on');
+  }
+  handleLeave(event) {
+    const el = event.currentTarget;
+    el.style.setProperty('--_hv-dx', '0');
+    el.style.setProperty('--_hv-dy', '0');
+    el.classList.remove('hv--on');
+  }
+  /*LWC compiler v9.7.2*/
+}
+registerDecorators(SilicaHover, {
+  publicProps: {
+    effect: {
+      config: 0
+    }
+  },
+  fields: ["_still"]
+});
+const __lwc_component_class_internal$x = registerComponent(SilicaHover, {
+  tmpl: _tmpl$x,
+  sel: "c-silica-hover",
+  apiVersion: 66
+});
+
+function stylesheet$s(token, useActualHostSelector, useNativeDirPseudoclass) {
+  var shadowSelector = token ? ("[" + token + "]") : "";
+  return ".pn" + shadowSelector + " {display: flex;gap: 6px;height: var(--_pn-h);}.pn-pane" + shadowSelector + " {appearance: none;position: relative;flex: 0.8 1 0;min-width: 0;margin: 0;padding: 0;overflow: hidden;border: 1px solid var(--_si-line);border-radius: 20px;background: #20222e;color: #ffffff;font: inherit;text-align: left;text-shadow: none;cursor: pointer;transition: flex-grow 0.35s cubic-bezier(0.2, 0.8, 0.3, 1);}.pn-pane--on" + shadowSelector + " {flex-grow: 3.6;}.pn-img" + shadowSelector + " {position: absolute;top: 0;left: 50%;width: max(100%, 420px);max-width: none;height: 100%;object-fit: cover;transform: translateX(-50%);transition: filter 0.35s ease;}.pn-pane:not(.pn-pane--on)" + shadowSelector + " .pn-img" + shadowSelector + " {filter: saturate(0.65) brightness(0.8);}.pn-edge" + shadowSelector + " {position: absolute;inset: 0;border-radius: inherit;background: linear-gradient(180deg, transparent 45%, rgba(8, 9, 18, 0.82));box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.35), inset 12px 0 22px -14px rgba(255, 255, 255, 0.7), inset -12px 0 22px -14px rgba(8, 9, 18, 0.7);}.pn-text" + shadowSelector + " {position: absolute;left: 16px;bottom: 14px;display: grid;gap: 2px;width: 220px;opacity: 0;transform: translateY(10px);transition: opacity 0.25s ease, transform 0.25s ease;}.pn-pane--on" + shadowSelector + " .pn-text" + shadowSelector + " {opacity: 1;transform: none;}.pn-head" + shadowSelector + " {font-size: 17px;font-weight: 700;letter-spacing: -0.02em;}.pn-pane:focus-visible" + shadowSelector + " {outline: 3px solid var(--_si-accent);outline-offset: 2px;}@media (max-width: 600px) {.pn" + shadowSelector + " {flex-direction: column;height: calc(var(--_pn-h) * 1.35);}.pn-img" + shadowSelector + " {width: 100%;}.pn-text" + shadowSelector + " {right: 16px;width: auto;}}@media (prefers-reduced-motion: reduce) {.pn-pane" + shadowSelector + ", .pn-img" + shadowSelector + ", .pn-text" + shadowSelector + " {transition: none;}}";
+  /*LWC compiler v9.7.2*/
+}
+var _implicitStylesheets$s = [stylesheet0, stylesheet$s];
+
+const $fragment1$v = parseFragment`<img class="pn-img${0}"${"a0:src"}${"a0:alt"} draggable="false"${2}>`;
+const $fragment2$t = parseFragment`<span class="pn-edge${0}"${2}></span>`;
+const $fragment3$s = parseFragment`<span class="pn-head${0}"${2}>${"t1"}</span>`;
+const $fragment4$s = parseFragment`<span class="pn-more${0}"${2}>${"t1"}</span>`;
+const stc0$u = {
+  classMap: {
+    "pn-text": true
+  },
+  key: 6
+};
+function tmpl$w($api, $cmp, $slotset, $ctx) {
+  const {ncls: api_normalize_class_name, b: api_bind, k: api_key, sp: api_static_part, st: api_static_fragment, d: api_dynamic_text, fr: api_fragment, h: api_element, i: api_iterator} = $api;
+  const {_m0, _m1} = $ctx;
+  return [api_element("div", {
+    className: api_normalize_class_name($cmp.rootClass),
+    style: $cmp.rootStyle,
+    attrs: {
+      "role": "group",
+      "aria-label": $cmp.label
+    },
+    key: 0,
+    on: _m0 || ($ctx._m0 = {
+      "pointermove": api_bind($cmp.handleMove),
+      "pointerleave": api_bind($cmp.handleLeave)
+    })
+  }, api_iterator($cmp.panes, function (p) {
+    return api_element("button", {
+      className: api_normalize_class_name(p.cls),
+      attrs: {
+        "type": "button",
+        "aria-current": p.current,
+        "data-i": p.i
+      },
+      key: api_key(1, p.key),
+      on: _m1 || ($ctx._m1 = {
+        "focus": api_bind($cmp.handleFocus),
+        "click": api_bind($cmp.handleClick)
+      })
+    }, [api_static_fragment($fragment1$v, 3, [api_static_part(0, {
+      attrs: {
+        "src": p.imageUrl,
+        "alt": p.alt
+      }
+    }, null)]), api_static_fragment($fragment2$t, 5), api_element("span", stc0$u, [api_static_fragment($fragment3$s, 8, [api_static_part(1, null, api_dynamic_text(p.heading))]), p.text ? api_fragment(9, [api_static_fragment($fragment4$s, 11, [api_static_part(1, null, api_dynamic_text(p.text))])], 0) : null])]);
+  }))];
+  /*LWC compiler v9.7.2*/
+}
+var _tmpl$w = registerTemplate(tmpl$w);
+tmpl$w.stylesheets = [];
+tmpl$w.stylesheetToken = "lwc-1q85lraid6h";
+if (_implicitStylesheets$s) {
+  tmpl$w.stylesheets.push.apply(tmpl$w.stylesheets, _implicitStylesheets$s);
+}
+freezeTemplate(tmpl$w);
+
+/**
+ * Accordion gallery. Panes widen by how close the pointer is, so the row flows like soft
+ * glass instead of snapping open. Fires `paneselect` { id, index }.
+ */
+class SilicaPaneGallery extends LightningElement {
+  constructor(...args) {
+    super(...args);
+    /** [{ id, imageUrl, alt, heading, text }] */
+    this.items = [];
+    this.label = 'Gallery';
+    /** One CSS length. */
+    this.height = '340px';
+    /** light | dark */
+    this.tone = 'light';
+    this.active = 0;
+  }
+  get panes() {
+    return toList(this.items).map((x, i) => ({
+      ...x,
+      key: x.id || i,
+      i,
+      alt: x.alt || '',
+      current: i === this.active ? 'true' : null,
+      cls: `pn-pane${i === this.active ? ' pn-pane--on' : ''}`
+    }));
+  }
+  get rootClass() {
+    return `si pn${this.tone === 'dark' ? ' si--dark' : ''}`;
+  }
+  get rootStyle() {
+    return `--_pn-h:${safeCssLength(this.height, '340px')}`;
+  }
+  get _els() {
+    return [...this.template.querySelectorAll('.pn-pane')];
+  }
+  // flex-grow falls away smoothly on both sides of the pointer
+  handleMove(event) {
+    if (event.pointerType === 'touch') return;
+    const els = this._els;
+    const at = pointIn(event.currentTarget, event).fx * els.length - 0.5;
+    els.forEach((el, i) => {
+      el.style.flexGrow = (0.55 + 4.2 * Math.exp(-Math.pow((i - at) / 0.75, 2))).toFixed(3);
+    });
+    const near = clamp(Math.round(at), 0, els.length - 1);
+    if (near !== this.active) this.active = near;
+  }
+  handleLeave() {
+    this._els.forEach(el => {
+      el.style.flexGrow = '';
+    });
+  }
+  handleFocus(event) {
+    this.active = Number(event.currentTarget.dataset.i);
+  }
+  handleClick(event) {
+    const i = Number(event.currentTarget.dataset.i);
+    this.active = i;
+    this.dispatchEvent(new CustomEvent('paneselect', {
+      detail: {
+        id: toList(this.items)[i].id,
+        index: i
+      }
+    }));
+  }
+  /*LWC compiler v9.7.2*/
+}
+registerDecorators(SilicaPaneGallery, {
+  publicProps: {
+    items: {
+      config: 0
+    },
+    label: {
+      config: 0
+    },
+    height: {
+      config: 0
+    },
+    tone: {
+      config: 0
+    }
+  },
+  fields: ["active"]
+});
+const __lwc_component_class_internal$w = registerComponent(SilicaPaneGallery, {
+  tmpl: _tmpl$w,
+  sel: "c-silica-pane-gallery",
+  apiVersion: 66
+});
+
+function stylesheet$r(token, useActualHostSelector, useNativeDirPseudoclass) {
+  var shadowSelector = token ? ("[" + token + "]") : "";
+  return ".st-scroll" + shadowSelector + " {height: 100%;overflow-y: auto;overscroll-behavior: auto;scroll-behavior: smooth;scrollbar-width: none;border-radius: var(--silica-radius, 24px);}.st-scroll:focus-visible" + shadowSelector + " {outline: 2px solid var(--_si-accent);outline-offset: 3px;}.st-pin" + shadowSelector + " {position: sticky;top: 0;overflow: hidden;border-radius: inherit;}.st-slide" + shadowSelector + " {position: absolute;inset: 0 0 auto;overflow: hidden;border-radius: 22px;background: #20222e;color: #ffffff;text-shadow: none;box-shadow: 0 -10px 26px -12px rgba(8, 9, 18, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.6);will-change: transform;}.st-slide" + shadowSelector + "::after {content: '';position: absolute;inset: 0;border-radius: inherit;border-top: 2px solid rgba(255, 255, 255, 0.55);background: linear-gradient(180deg, rgba(255, 255, 255, 0.35), rgba(8, 9, 18, 0.5) 60%);opacity: var(--_st-press, 0);pointer-events: none;}.st-lip" + shadowSelector + " {appearance: none;position: absolute;z-index: 2;inset: 0 0 auto;height: 14px;padding: 0;border: 0;background: transparent;cursor: pointer;}.st-lip:focus-visible" + shadowSelector + " {outline: 2px solid #ffffff;outline-offset: -3px;}.st-text" + shadowSelector + " {position: absolute;left: 14px;bottom: 14px;max-width: calc(100% - 28px);box-sizing: border-box;padding: 12px 18px;border: 1px solid rgba(255, 255, 255, 0.28);border-radius: 16px;background: rgba(14, 14, 28, 0.6);-webkit-backdrop-filter: blur(14px);backdrop-filter: blur(14px);}.st-more" + shadowSelector + " {margin: 2px 0 0;}@media (prefers-reduced-motion: reduce) {.st-scroll" + shadowSelector + " {scroll-behavior: auto;}}";
+  /*LWC compiler v9.7.2*/
+}
+var _implicitStylesheets$r = [stylesheet0, stylesheet$r];
+
+const $fragment1$u = parseFragment`<img class="si-photo${0}"${"a0:src"}${"a0:alt"}${2}>`;
+const $fragment2$s = parseFragment`<button class="st-lip${0}" type="button"${"a0:aria-label"}${"a0:data-i"}${2}></button>`;
+const $fragment3$r = parseFragment`<h3 class="si-title${0}"${2}>${"t1"}</h3>`;
+const $fragment4$r = parseFragment`<p class="st-more${0}"${2}>${"t1"}</p>`;
+const stc0$t = {
+  "st-scroll": true
+};
+const stc1$p = {
+  "st-runway": true
+};
+const stc2$l = {
+  classMap: {
+    "st-pin": true
+  },
+  key: 3
+};
+const stc3$c = {
+  "st-slide": true
+};
+const stc4$8 = {
+  classMap: {
+    "st-text": true
+  },
+  key: 9
+};
+function tmpl$v($api, $cmp, $slotset, $ctx) {
+  const {ncls: api_normalize_class_name, b: api_bind, k: api_key, sp: api_static_part, st: api_static_fragment, d: api_dynamic_text, fr: api_fragment, h: api_element, i: api_iterator} = $api;
+  const {_m0, _m1, _m2} = $ctx;
+  return [api_element("div", {
+    className: api_normalize_class_name($cmp.rootClass),
+    style: $cmp.rootStyle,
+    key: 0
+  }, [api_element("div", {
+    classMap: stc0$t,
+    attrs: {
+      "tabindex": "0",
+      "role": "group",
+      "aria-label": $cmp.label
+    },
+    key: 1,
+    on: _m0 || ($ctx._m0 = {
+      "scroll": api_bind($cmp.handleScroll)
+    })
+  }, [api_element("div", {
+    classMap: stc1$p,
+    style: $cmp.runwayStyle,
+    key: 2
+  }, [api_element("div", stc2$l, api_iterator($cmp.slides, function (s) {
+    return api_element("article", {
+      classMap: stc3$c,
+      style: s.style,
+      key: api_key(4, s.key)
+    }, [api_static_fragment($fragment1$u, 6, [api_static_part(0, {
+      attrs: {
+        "src": s.imageUrl,
+        "alt": s.alt
+      }
+    }, null)]), api_static_fragment($fragment2$s, 8, [api_static_part(0, {
+      on: _m2 || ($ctx._m2 = {
+        "click": api_bind($cmp.handleJump)
+      }),
+      attrs: {
+        "aria-label": s.name,
+        "data-i": s.i
+      }
+    }, null)]), api_element("div", stc4$8, [api_static_fragment($fragment3$r, 11, [api_static_part(1, null, api_dynamic_text(s.heading))]), s.text ? api_fragment(12, [api_static_fragment($fragment4$r, 14, [api_static_part(1, null, api_dynamic_text(s.text))])], 0) : null])]);
+  }))])])])];
+  /*LWC compiler v9.7.2*/
+}
+var _tmpl$v = registerTemplate(tmpl$v);
+tmpl$v.stylesheets = [];
+tmpl$v.stylesheetToken = "lwc-4dja0nt4kao";
+if (_implicitStylesheets$r) {
+  tmpl$v.stylesheets.push.apply(tmpl$v.stylesheets, _implicitStylesheets$r);
+}
+freezeTemplate(tmpl$v);
+
+const EDGE = 13;
+
+/**
+ * Scroll inside it: each slide you pass presses down into a thin layer at the top, like
+ * sediment. Press a layer to go back to it. Fires `layerchange` { id, index }.
+ */
+class SilicaStrataGallery extends LightningElement {
+  constructor(...args) {
+    super(...args);
+    /** [{ id, imageUrl, alt, heading, text }] */
+    this.items = [];
+    this.label = 'Layered gallery';
+    /** One CSS length. */
+    this.height = '360px';
+    /** light | dark */
+    this.tone = 'light';
+    this._index = 0;
+    this._frame = void 0;
+  }
+  get slides() {
+    return toList(this.items).map((x, i) => ({
+      ...x,
+      key: x.id || i,
+      i,
+      alt: x.alt || '',
+      name: `Show ${x.heading || `layer ${i + 1}`}`,
+      style: `z-index:${i + 1}`
+    }));
+  }
+  get rootClass() {
+    return `si st${this.tone === 'dark' ? ' si--dark' : ''}`;
+  }
+  get rootStyle() {
+    return `height:${safeCssLength(this.height, '360px')}`;
+  }
+  get runwayStyle() {
+    return `height:${Math.max(1, toList(this.items).length) * 100}%`;
+  }
+  renderedCallback() {
+    this._place();
+  }
+  disconnectedCallback() {
+    cancelAnimationFrame(this._frame);
+    this._frame = undefined;
+  }
+  handleScroll() {
+    if (this._frame) return;
+    // eslint-disable-next-line @lwc/lwc/no-async-operation
+    this._frame = requestAnimationFrame(() => {
+      this._frame = undefined;
+      this._place();
+    });
+  }
+  _place() {
+    const view = this.template.querySelector('.st-scroll');
+    const h = view.clientHeight;
+    if (!h) return;
+    const s = view.scrollTop / h;
+    this.template.querySelector('.st-pin').style.height = `${h}px`;
+    this.template.querySelectorAll('.st-slide').forEach((el, i) => {
+      const d = i - s;
+      const depth = clamp(-d, 0, 6);
+      el.style.height = `${h - i * EDGE}px`;
+      // waiting slides sit below; passed ones stay put and get covered to a thin edge
+      el.style.transform = `translateY(${(i * EDGE + Math.max(0, d) * h).toFixed(1)}px) scale(${(1 - depth * 0.012).toFixed(4)})`;
+      el.style.setProperty('--_st-press', clamp(-d).toFixed(3));
+    });
+    const index = clamp(Math.round(s), 0, Math.max(0, toList(this.items).length - 1));
+    if (index !== this._index) {
+      this._index = index;
+      this.dispatchEvent(new CustomEvent('layerchange', {
+        detail: {
+          id: toList(this.items)[index].id,
+          index
+        }
+      }));
+    }
+  }
+  handleJump(event) {
+    const view = this.template.querySelector('.st-scroll');
+    view.scrollTop = Number(event.currentTarget.dataset.i) * view.clientHeight;
+  }
+  /*LWC compiler v9.7.2*/
+}
+registerDecorators(SilicaStrataGallery, {
+  publicProps: {
+    items: {
+      config: 0
+    },
+    label: {
+      config: 0
+    },
+    height: {
+      config: 0
+    },
+    tone: {
+      config: 0
+    }
+  },
+  fields: ["_index", "_frame"]
+});
+const __lwc_component_class_internal$v = registerComponent(SilicaStrataGallery, {
+  tmpl: _tmpl$v,
+  sel: "c-silica-strata-gallery",
+  apiVersion: 66
+});
+
+function stylesheet$q(token, useActualHostSelector, useNativeDirPseudoclass) {
+  var shadowSelector = token ? ("[" + token + "]") : "";
+  var suffixToken = token ? ("-" + token) : "";
+  return ".rd-frame" + shadowSelector + " {display: flex;overflow: hidden;border-radius: var(--silica-radius, 24px);background: #20222e;}.rd-reed" + shadowSelector + " {--_rd-bend: 0;position: relative;flex: 1 1 0;min-width: 0;overflow: hidden;margin-right: -0.5px;}.rd-img" + shadowSelector + " {position: absolute;top: 0;max-width: none;height: 100%;object-fit: cover;transform: scaleX(calc(1 + var(--_rd-bend) * 0.16)) translateX(calc(var(--_rd-bend) * 1.2%));transition: transform 0.25s ease;}.rd-new" + shadowSelector + " {position: absolute;inset: 0;overflow: hidden;}.rd--turning" + shadowSelector + " .rd-new" + shadowSelector + " {animation: rd-turn" + suffixToken + " 0.62s cubic-bezier(0.3, 0.7, 0.2, 1) both;}.rd-shine" + shadowSelector + " {position: absolute;inset: 0;background: linear-gradient(90deg, rgba(255, 255, 255, 0.5), rgba(255, 255, 255, 0.05) 28%, rgba(8, 9, 18, 0.04) 70%, rgba(8, 9, 18, 0.36));opacity: calc(0.22 + var(--_rd-bend) * 0.6);transition: opacity 0.25s ease;}.rd-bar" + shadowSelector + " {display: flex;align-items: center;gap: 10px;margin-top: 10px;}.rd-name" + shadowSelector + " {flex: 1;min-width: 0;font-weight: 700;}@keyframes rd-turn" + suffixToken + " {from {clip-path: inset(0 50% 0 50%);filter: brightness(1.7);}to {clip-path: inset(0);filter: none;}}@media (prefers-reduced-motion: reduce) {.rd--turning" + shadowSelector + " .rd-new" + shadowSelector + " {animation: none;}.rd-img" + shadowSelector + ", .rd-shine" + shadowSelector + " {transition: none;}}";
+  /*LWC compiler v9.7.2*/
+}
+var _implicitStylesheets$q = [stylesheet0, stylesheet$q];
+
+const $fragment1$t = parseFragment`<span class="rd-reed${0}"${2}><img class="rd-img${0}"${"s1"}${"a1:src"} alt draggable="false"${2}><span class="rd-new${0}"${"s2"}${2}><img class="rd-img${0}"${"s3"}${"a3:src"} alt draggable="false"${2}></span><i class="rd-shine${0}"${2}></i></span>`;
+const $fragment2$r = parseFragment`<span class="rd-name${0}" aria-live="polite"${2}>${"t1"}</span>`;
+const $fragment3$q = parseFragment`<span class="si-muted${0}"${2}>${"t1"}</span>`;
+const $fragment4$q = parseFragment`<button class="si-icon${0}" type="button" aria-label="Previous image"${2}>‹</button>`;
+const $fragment5$k = parseFragment`<button class="si-icon${0}" type="button" aria-label="Next image"${2}>›</button>`;
+const stc0$s = {
+  "rd-frame": true
+};
+const stc1$o = {
+  classMap: {
+    "rd-bar": true
+  },
+  key: 4
+};
+function tmpl$u($api, $cmp, $slotset, $ctx) {
+  const {ncls: api_normalize_class_name, b: api_bind, k: api_key, sp: api_static_part, st: api_static_fragment, i: api_iterator, h: api_element, d: api_dynamic_text, fr: api_fragment} = $api;
+  const {_m0, _m1, _m2, _m3, _m4, _m5} = $ctx;
+  return [api_element("div", {
+    className: api_normalize_class_name($cmp.rootClass),
+    attrs: {
+      "role": "group",
+      "aria-label": $cmp.label
+    },
+    key: 0,
+    on: _m0 || ($ctx._m0 = {
+      "keydown": api_bind($cmp.handleKey)
+    })
+  }, [api_element("div", {
+    classMap: stc0$s,
+    style: $cmp.frameStyle,
+    attrs: {
+      "role": "img",
+      "aria-label": $cmp.spoken
+    },
+    key: 1,
+    on: _m1 || ($ctx._m1 = {
+      "pointermove": api_bind($cmp.handleMove),
+      "pointerleave": api_bind($cmp.handleLeave)
+    })
+  }, api_iterator($cmp.strips, function (s) {
+    return api_static_fragment($fragment1$t, api_key(3, s.key), [api_static_part(1, {
+      style: s.shift,
+      attrs: {
+        "src": s.from
+      }
+    }, null), api_static_part(2, {
+      style: s.style
+    }, null), api_static_part(3, {
+      style: s.shift,
+      attrs: {
+        "src": s.to
+      }
+    }, null)]);
+  })), api_element("div", stc1$o, [api_static_fragment($fragment2$r, 6, [api_static_part(1, null, api_dynamic_text($cmp.current.heading))]), $cmp.hasMany ? api_fragment(7, [api_static_fragment($fragment3$q, 9, [api_static_part(1, null, api_dynamic_text($cmp.position))]), api_static_fragment($fragment4$q, 11, [api_static_part(0, {
+    on: _m3 || ($ctx._m3 = {
+      "click": api_bind($cmp.previous)
+    })
+  }, null)]), api_static_fragment($fragment5$k, 13, [api_static_part(0, {
+    on: _m5 || ($ctx._m5 = {
+      "click": api_bind($cmp.next)
+    })
+  }, null)])], 0) : null])])];
+  /*LWC compiler v9.7.2*/
+}
+var _tmpl$u = registerTemplate(tmpl$u);
+tmpl$u.stylesheets = [];
+tmpl$u.stylesheetToken = "lwc-4ag6pgrattf";
+if (_implicitStylesheets$q) {
+  tmpl$u.stylesheets.push.apply(tmpl$u.stylesheets, _implicitStylesheets$q);
+}
+freezeTemplate(tmpl$u);
+
+/**
+ * Pictures change as reeds of fluted glass turn one after another, starting from the side
+ * you came from. The reeds near the pointer bend the picture. Fires `imagechange` { id, index }.
+ */
+class SilicaReedGallery extends LightningElement {
+  constructor(...args) {
+    super(...args);
+    /** [{ id, imageUrl, alt, heading }] */
+    this.items = [];
+    this.label = 'Image gallery';
+    /** Number of reeds, 4 to 24. */
+    this.reeds = 12;
+    /** One CSS length. */
+    this.height = '320px';
+    /** light | dark */
+    this.tone = 'light';
+    this.index = 0;
+    this._before = 0;
+    this._forward = true;
+    this._turn = 0;
+  }
+  get list() {
+    return toList(this.items);
+  }
+  get _count() {
+    return Math.round(clamp(toNumber(this.reeds, 12), 4, 24));
+  }
+  get current() {
+    return this.list[this.index] || {};
+  }
+  get strips() {
+    const n = this._count;
+    const from = this.list[this._before] || {};
+    const to = this.current;
+    return Array.from({
+      length: n
+    }, (_, i) => ({
+      // a new key per turn restarts the animation
+      key: `${this._turn}-${i}`,
+      style: `animation-delay:${(this._forward ? i : n - 1 - i) * 38}ms`,
+      shift: `width:${n * 100}%;left:${-i * 100}%`,
+      from: from.imageUrl,
+      to: to.imageUrl
+    }));
+  }
+  get position() {
+    return `${this.index + 1} / ${this.list.length}`;
+  }
+  get spoken() {
+    return `${this.current.heading || this.current.alt || 'Image'}, ${this.index + 1} of ${this.list.length}`;
+  }
+  get hasMany() {
+    return this.list.length > 1;
+  }
+  get rootClass() {
+    return `si rd${this._turn ? ' rd--turning' : ''}${this.tone === 'dark' ? ' si--dark' : ''}`;
+  }
+  get frameStyle() {
+    return `height:${safeCssLength(this.height, '320px')}`;
+  }
+  _go(step) {
+    const n = this.list.length;
+    if (n < 2) return;
+    this._before = this.index;
+    this._forward = step > 0;
+    this._turn += 1;
+    this.index = (this.index + step + n) % n;
+    this.dispatchEvent(new CustomEvent('imagechange', {
+      detail: {
+        id: this.current.id,
+        index: this.index
+      }
+    }));
+  }
+  next() {
+    this._go(1);
+  }
+  previous() {
+    this._go(-1);
+  }
+  handleKey(event) {
+    if (event.key === 'ArrowRight') this._go(1);
+    if (event.key === 'ArrowLeft') this._go(-1);
+  }
+  handleMove(event) {
+    const at = pointIn(event.currentTarget, event).fx * this._count - 0.5;
+    this.template.querySelectorAll('.rd-reed').forEach((el, i) => {
+      el.style.setProperty('--_rd-bend', Math.exp(-Math.pow((i - at) / 1.6, 2)).toFixed(3));
+    });
+  }
+  handleLeave() {
+    this.template.querySelectorAll('.rd-reed').forEach(el => el.style.setProperty('--_rd-bend', '0'));
+  }
+  /*LWC compiler v9.7.2*/
+}
+registerDecorators(SilicaReedGallery, {
+  publicProps: {
+    items: {
+      config: 0
+    },
+    label: {
+      config: 0
+    },
+    reeds: {
+      config: 0
+    },
+    height: {
+      config: 0
+    },
+    tone: {
+      config: 0
+    }
+  },
+  fields: ["index", "_before", "_forward", "_turn"]
+});
+const __lwc_component_class_internal$u = registerComponent(SilicaReedGallery, {
+  tmpl: _tmpl$u,
+  sel: "c-silica-reed-gallery",
+  apiVersion: 66
+});
+
+function stylesheet$p(token, useActualHostSelector, useNativeDirPseudoclass) {
+  var shadowSelector = token ? ("[" + token + "]") : "";
+  var hostSelector = token ? ("[" + token + "-host]") : "";
+  var suffixToken = token ? ("-" + token) : "";
+  return ((useActualHostSelector ? ":host {" : hostSelector + " {")) + "display: inline-block;vertical-align: middle;}.ab-btn" + shadowSelector + " {position: relative;min-height: 44px;padding: 10px 24px;font-size: 15px;box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.5), 0 8px 20px -10px rgba(15, 23, 42, 0.45);}.ab-btn.ab--done" + shadowSelector + ",.ab-btn.ab--done:hover:not(:disabled)" + shadowSelector + " {border-color: transparent;background: #11683a;color: #ffffff;text-shadow: none;}.ab-btn.ab--error" + shadowSelector + ",.ab-btn.ab--error:hover:not(:disabled)" + shadowSelector + " {border-color: transparent;background: #b3261e;color: #ffffff;text-shadow: none;}.ab--error" + shadowSelector + " {animation: ab-shake" + suffixToken + " 0.35s ease;}.ab--busy" + shadowSelector + " {cursor: progress;}.ab-text" + shadowSelector + ",.ab-icon" + shadowSelector + ",.ab-spin" + shadowSelector + " {position: relative;}.ab-spin" + shadowSelector + " {width: 14px;height: 14px;border: 2px solid currentColor;border-right-color: transparent;border-radius: 50%;animation: ab-spin" + suffixToken + " 0.8s linear infinite;}.ab-clip" + shadowSelector + " {position: absolute;inset: 0;border-radius: inherit;pointer-events: none;}.ab-bit" + shadowSelector + " {position: absolute;pointer-events: none;}.ab-bit--ripple" + shadowSelector + " {width: var(--_ab-s);height: var(--_ab-s);margin: calc(var(--_ab-s) / -2);border: 2px solid currentColor;border-radius: 50%;animation: ab-ripple" + suffixToken + " 0.75s ease-out both;}.ab-bit--pour" + shadowSelector + " {width: var(--_ab-s);height: var(--_ab-s);margin: calc(var(--_ab-s) / -2);border-radius: 42% 58% 55% 45%;background: currentColor;animation: ab-pour" + suffixToken + " 0.9s ease-out both;}.ab-clip:has(.ab-bit--ripple)" + shadowSelector + ",.ab-clip:has(.ab-bit--pour)" + shadowSelector + " {overflow: hidden;}.ab-bit--shatter" + shadowSelector + " {width: 16px;height: 16px;margin: -8px;background: linear-gradient(135deg, #ffffff, var(--_si-accent));clip-path: polygon(50% 0, 100% 80%, 12% 100%);animation: ab-fly" + suffixToken + " 0.8s cubic-bezier(0.1, 0.8, 0.3, 1) both;}.ab-bit--spark" + shadowSelector + " {width: 5px;height: 5px;margin: -2px;border-radius: 1px;background: var(--_si-accent);animation: ab-grain" + suffixToken + " 0.85s cubic-bezier(0.1, 0.7, 0.4, 1) both;}@keyframes ab-ripple" + suffixToken + " {from {transform: scale(0);opacity: 0.8;}to {transform: scale(1);opacity: 0;}}@keyframes ab-pour" + suffixToken + " {from {transform: scale(0) rotate(0);opacity: 0.4;}to {transform: scale(1) rotate(90deg);opacity: 0;}}@keyframes ab-fly" + suffixToken + " {from {transform: rotate(var(--_ab-r)) scale(0.4);opacity: 1;}to {transform: translate(var(--_ab-x), var(--_ab-y)) rotate(calc(var(--_ab-r) + 200deg));opacity: 0;}}@keyframes ab-grain" + suffixToken + " {from {opacity: 1;}55% {transform: translate(var(--_ab-x), var(--_ab-y));opacity: 1;}to {transform: translate(var(--_ab-x), calc(var(--_ab-y) + 30px));opacity: 0;}}@keyframes ab-spin" + suffixToken + " {to {transform: rotate(360deg);}}@keyframes ab-shake" + suffixToken + " {25% {transform: translateX(-5px);}75% {transform: translateX(5px);}}@media (prefers-reduced-motion: reduce) {.ab--error" + shadowSelector + " {animation: none;}.ab-spin" + shadowSelector + " {animation-duration: 3s;}}";
+  /*LWC compiler v9.7.2*/
+}
+var _implicitStylesheets$p = [stylesheet0, stylesheet$p];
+
+const $fragment1$s = parseFragment`<i${"c0"}${"s0"}${2}></i>`;
+const $fragment2$q = parseFragment`<i class="ab-spin${0}" aria-hidden="true"${2}></i>`;
+const $fragment3$p = parseFragment`<span class="ab-icon${0}" aria-hidden="true"${2}>${"t1"}</span>`;
+const $fragment4$p = parseFragment`<span class="ab-text${0}" aria-live="polite"${2}>${"t1"}</span>`;
+const stc0$r = {
+  classMap: {
+    "ab-clip": true
+  },
+  attrs: {
+    "aria-hidden": "true"
+  },
+  key: 2
+};
+function tmpl$t($api, $cmp, $slotset, $ctx) {
+  const {ncls: api_normalize_class_name, b: api_bind, k: api_key, sp: api_static_part, st: api_static_fragment, i: api_iterator, h: api_element, fr: api_fragment, d: api_dynamic_text} = $api;
+  const {_m0} = $ctx;
+  return [api_element("div", {
+    className: api_normalize_class_name($cmp.rootClass),
+    key: 0
+  }, [api_element("button", {
+    className: api_normalize_class_name($cmp.buttonClass),
+    attrs: {
+      "type": "button",
+      "disabled": $cmp.disabled ? "" : null,
+      "aria-busy": $cmp.busyText
+    },
+    key: 1,
+    on: _m0 || ($ctx._m0 = {
+      "click": api_bind($cmp.handleClick)
+    })
+  }, [api_element("span", stc0$r, api_iterator($cmp.bits, function (b) {
+    return api_static_fragment($fragment1$s, api_key(4, b.key), [api_static_part(0, {
+      className: api_normalize_class_name(b.cls),
+      style: b.style
+    }, null)]);
+  })), $cmp.isBusy ? api_fragment(5, [api_static_fragment($fragment2$q, 7)], 0) : null, $cmp.icon ? api_fragment(8, [api_static_fragment($fragment3$p, 10, [api_static_part(1, null, api_dynamic_text($cmp.icon))])], 0) : null, api_static_fragment($fragment4$p, 12, [api_static_part(1, null, api_dynamic_text($cmp.text))])])])];
+  /*LWC compiler v9.7.2*/
+}
+var _tmpl$t = registerTemplate(tmpl$t);
+tmpl$t.stylesheets = [];
+tmpl$t.stylesheetToken = "lwc-231haqocopp";
+if (_implicitStylesheets$p) {
+  tmpl$t.stylesheets.push.apply(tmpl$t.stylesheets, _implicitStylesheets$p);
+}
+freezeTemplate(tmpl$t);
+
+const EFFECTS = new Set(['ripple', 'shatter', 'pour', 'spark']);
+const STATES$1 = {
+  __proto__: null,
+  busy: 'Working',
+  done: 'Done',
+  error: 'Failed, try again'
+};
+
+/**
+ * A button that shows what happened to its action. Set state to busy, done or error and the
+ * label changes with it. Listen for `press` (not fired while busy).
+ */
+class SilicaActionButton extends LightningElement {
+  constructor(...args) {
+    super(...args);
+    this.label = 'Save';
+    /** ripple | shatter | pour | spark */
+    this.effect = 'ripple';
+    /** '' | busy | done | error */
+    this.state = '';
+    this.busyLabel = void 0;
+    this.doneLabel = void 0;
+    this.errorLabel = void 0;
+    /** Solid accent instead of clear glass. */
+    this.primary = false;
+    this.disabled = false;
+    /** light | dark */
+    this.tone = 'light';
+    this.bits = [];
+    this._burst = 0;
+    this._timer = void 0;
+  }
+  get _state() {
+    return STATES$1[this.state] ? this.state : '';
+  }
+  get rootClass() {
+    return `si ab${this.tone === 'dark' ? ' si--dark' : ''}`;
+  }
+  get buttonClass() {
+    return `si-btn ab-btn${this.primary ? ' si-btn--primary' : ''}${this._state ? ` ab--${this._state}` : ''}`;
+  }
+  get text() {
+    const s = this._state;
+    return s ? this[`${s}Label`] || STATES$1[s] : this.label;
+  }
+  get icon() {
+    return {
+      done: '✓',
+      error: '!'
+    }[this._state];
+  }
+  get isBusy() {
+    return this._state === 'busy';
+  }
+  get busyText() {
+    return this.isBusy ? 'true' : 'false';
+  }
+  focus() {
+    const b = this.template.querySelector('button');
+    if (b) b.focus();
+  }
+  disconnectedCallback() {
+    clearTimeout(this._timer);
+  }
+  handleClick(event) {
+    event.stopPropagation();
+    if (this.isBusy) return;
+    const el = event.currentTarget;
+    // a keyboard press has no position, so start from the middle
+    const p = event.detail ? pointIn(el, event) : {
+      x: el.offsetWidth / 2,
+      y: el.offsetHeight / 2
+    };
+    if (!prefersReducedMotion()) this._play(p, el);
+    this.dispatchEvent(new CustomEvent('press'));
+  }
+  _play(p, el) {
+    const kind = EFFECTS.has(this.effect) ? this.effect : 'ripple';
+    const n = {
+      ripple: 3,
+      shatter: 12,
+      pour: 1,
+      spark: 18
+    }[kind];
+    const reach = Math.max(p.x, el.offsetWidth - p.x) * 2.3;
+    this._burst += 1;
+    this.bits = Array.from({
+      length: n
+    }, (_, i) => {
+      const a = i / n * Math.PI * 2 + i % 3 * 0.3;
+      const far = kind === 'shatter' ? 34 + i % 4 * 14 : 30 + i % 5 * 11;
+      const style = [`left:${p.x.toFixed(1)}px`, `top:${p.y.toFixed(1)}px`, `--_ab-x:${(Math.cos(a) * far).toFixed(1)}px`, `--_ab-y:${(Math.sin(a) * far).toFixed(1)}px`, `--_ab-r:${i * 67 % 360}deg`, `--_ab-s:${reach.toFixed(0)}px`, `animation-delay:${kind === 'ripple' ? i * 90 : 0}ms`].join(';');
+      return {
+        key: `${this._burst}-${i}`,
+        style,
+        cls: `ab-bit ab-bit--${kind}`
+      };
+    });
+    clearTimeout(this._timer);
+    // eslint-disable-next-line @lwc/lwc/no-async-operation
+    this._timer = setTimeout(() => {
+      this.bits = [];
+    }, 950);
+  }
+  /*LWC compiler v9.7.2*/
+}
+registerDecorators(SilicaActionButton, {
+  publicProps: {
+    label: {
+      config: 0
+    },
+    effect: {
+      config: 0
+    },
+    state: {
+      config: 0
+    },
+    busyLabel: {
+      config: 0
+    },
+    doneLabel: {
+      config: 0
+    },
+    errorLabel: {
+      config: 0
+    },
+    primary: {
+      config: 0
+    },
+    disabled: {
+      config: 0
+    },
+    tone: {
+      config: 0
+    }
+  },
+  publicMethods: ["focus"],
+  fields: ["bits", "_burst", "_timer"]
+});
+const __lwc_component_class_internal$t = registerComponent(SilicaActionButton, {
+  tmpl: _tmpl$t,
+  sel: "c-silica-action-button",
+  apiVersion: 66
+});
+
+function stylesheet$o(token, useActualHostSelector, useNativeDirPseudoclass) {
+  var shadowSelector = token ? ("[" + token + "]") : "";
+  var hostSelector = token ? ("[" + token + "-host]") : "";
+  return ((useActualHostSelector ? ":host {" : hostSelector + " {")) + "display: inline-block;vertical-align: middle;}.hb" + shadowSelector + " {--_hb-ink: var(--_si-bad);}.hb--accent" + shadowSelector + " {--_hb-ink: var(--_si-accent);}.hb-btn" + shadowSelector + " {position: relative;overflow: hidden;min-height: 44px;padding: 10px 24px;border-color: var(--_hb-ink);user-select: none;-webkit-user-select: none;touch-action: manipulation;}.hb-fill" + shadowSelector + " {--_hb: 0;position: absolute;inset: 0;background: color-mix(in srgb, var(--_hb-ink) 42%, transparent);clip-path: polygon(\n 0 calc(100% - var(--_hb) * 100%),\n 50% calc(100% - var(--_hb) * 100% - (1 - var(--_hb)) * var(--_hb) * 60%),\n 100% calc(100% - var(--_hb) * 100% + (1 - var(--_hb)) * var(--_hb) * 40%),\n 100% 100%,\n 0 100%\n );}.hb-text" + shadowSelector + " {position: relative;}";
+  /*LWC compiler v9.7.2*/
+}
+var _implicitStylesheets$o = [stylesheet0, stylesheet$o];
+
+const $fragment1$r = parseFragment`<div${"c0"}${2}><button class="si-btn hb-btn${0}" type="button"${"a1:disabled"}${2}><span class="hb-fill${0}" aria-hidden="true"${2}></span><span class="hb-text${0}" aria-live="polite"${2}>${"t4"}</span></button></div>`;
+function tmpl$s($api, $cmp, $slotset, $ctx) {
+  const {ncls: api_normalize_class_name, b: api_bind, d: api_dynamic_text, sp: api_static_part, st: api_static_fragment} = $api;
+  const {_m0} = $ctx;
+  return [api_static_fragment($fragment1$r, 1, [api_static_part(0, {
+    className: api_normalize_class_name($cmp.rootClass)
+  }, null), api_static_part(1, {
+    on: _m0 || ($ctx._m0 = {
+      "pointerdown": api_bind($cmp.handleDown),
+      "pointerup": api_bind($cmp.handleUp),
+      "pointerleave": api_bind($cmp.handleUp),
+      "pointercancel": api_bind($cmp.handleUp),
+      "keydown": api_bind($cmp.handleKeyDown),
+      "keyup": api_bind($cmp.handleKeyUp),
+      "blur": api_bind($cmp.handleUp),
+      "click": api_bind($cmp.handleClick),
+      "contextmenu": api_bind($cmp.handleMenu)
+    }),
+    attrs: {
+      "disabled": $cmp.disabled ? "" : null
+    }
+  }, null), api_static_part(4, null, api_dynamic_text($cmp.text))])];
+  /*LWC compiler v9.7.2*/
+}
+var _tmpl$s = registerTemplate(tmpl$s);
+tmpl$s.stylesheets = [];
+tmpl$s.stylesheetToken = "lwc-1sro7hhcc0p";
+if (_implicitStylesheets$o) {
+  tmpl$s.stylesheets.push.apply(tmpl$s.stylesheets, _implicitStylesheets$o);
+}
+freezeTemplate(tmpl$s);
+
+/**
+ * Fills like sand while held and fires `confirm` when full; letting go early pours it back.
+ * Space or Enter can be held too. A click from assistive technology, which cannot hold,
+ * asks for a second click instead.
+ */
+class SilicaHoldButton extends LightningElement {
+  constructor(...args) {
+    super(...args);
+    this.label = 'Hold to delete';
+    this.doneLabel = 'Done';
+    /** Seconds to hold, 0.4 to 5. */
+    this.seconds = 1.2;
+    /** danger | accent */
+    this.variant = 'danger';
+    this.disabled = false;
+    /** light | dark */
+    this.tone = 'light';
+    this.done = false;
+    this.armed = false;
+    this._level = 0;
+    this._held = false;
+    this._wasHeld = false;
+    this._frame = void 0;
+    this._last = void 0;
+  }
+  get rootClass() {
+    return `si hb hb--${this.variant === 'accent' ? 'accent' : 'danger'}${this.tone === 'dark' ? ' si--dark' : ''}`;
+  }
+  get text() {
+    return this.done ? this.doneLabel : this.armed ? 'Press again to confirm' : this.label;
+  }
+  /** Make it usable again after a confirm. */
+  reset() {
+    this.done = false;
+    this.armed = false;
+    this._level = 0;
+    this._paint();
+  }
+  disconnectedCallback() {
+    cancelAnimationFrame(this._frame);
+    this._frame = undefined;
+  }
+  handleDown(event) {
+    if (event.button) return;
+    this._press();
+  }
+  handleUp() {
+    this._held = false;
+  }
+  handleKeyDown(event) {
+    if (event.key !== ' ' && event.key !== 'Enter') return;
+    event.preventDefault();
+    if (!event.repeat) this._press();
+  }
+  handleKeyUp(event) {
+    if (event.key === ' ' || event.key === 'Enter') this._held = false;
+  }
+  // a click with no press before it came from assistive technology
+  handleClick(event) {
+    event.stopPropagation();
+    if (this._wasHeld) {
+      this._wasHeld = false;
+      return;
+    }
+    if (this.done) return;
+    if (this.armed) this._finish();else this.armed = true;
+  }
+  handleMenu(event) {
+    event.preventDefault();
+  }
+  _press() {
+    if (this.done || this.disabled) return;
+    this._held = true;
+    this._wasHeld = true;
+    this._last = undefined;
+    if (!this._frame) this._tick();
+  }
+  _tick() {
+    // eslint-disable-next-line @lwc/lwc/no-async-operation
+    this._frame = requestAnimationFrame(now => {
+      const dt = this._last === undefined ? 0 : (now - this._last) / 1000;
+      this._last = now;
+      const rate = 1 / clamp(toNumber(this.seconds, 1.2), 0.4, 5);
+      this._level = clamp(this._level + (this._held ? rate : -rate * 2.5) * dt);
+      this._paint();
+      this._frame = undefined;
+      if (this._level >= 1) this._finish();else if (this._held || this._level > 0) this._tick();
+    });
+  }
+  _paint() {
+    const b = this.template.querySelector('.hb-fill');
+    if (b) b.style.setProperty('--_hb', this._level.toFixed(3));
+  }
+  _finish() {
+    this._held = false;
+    this._level = 1;
+    this._paint();
+    this.done = true;
+    this.armed = false;
+    this.dispatchEvent(new CustomEvent('confirm'));
+  }
+  /*LWC compiler v9.7.2*/
+}
+registerDecorators(SilicaHoldButton, {
+  publicProps: {
+    label: {
+      config: 0
+    },
+    doneLabel: {
+      config: 0
+    },
+    seconds: {
+      config: 0
+    },
+    variant: {
+      config: 0
+    },
+    disabled: {
+      config: 0
+    },
+    tone: {
+      config: 0
+    }
+  },
+  publicMethods: ["reset"],
+  fields: ["done", "armed", "_level", "_held", "_wasHeld", "_frame", "_last"]
+});
+const __lwc_component_class_internal$s = registerComponent(SilicaHoldButton, {
+  tmpl: _tmpl$s,
+  sel: "c-silica-hold-button",
+  apiVersion: 66
+});
+
+function stylesheet$n(token, useActualHostSelector, useNativeDirPseudoclass) {
+  var shadowSelector = token ? ("[" + token + "]") : "";
+  return ".ll-list" + shadowSelector + " {position: relative;display: grid;gap: 8px;}.ll-row" + shadowSelector + " {display: flex;align-items: center;gap: 10px;padding: 6px 16px 6px 6px;border: 1px solid var(--_si-line);border-radius: 18px;background: var(--_si-fill);transition: transform 0.32s cubic-bezier(0.3, 1.5, 0.5, 1);}.ll-row--held" + shadowSelector + " {position: relative;z-index: 2;border-color: var(--_si-accent);border-radius: 24px;background: var(--silica-popover, rgba(255, 255, 255, 0.94));box-shadow: 0 16px 34px -14px rgba(15, 23, 42, 0.55);transition: transform 0.06s linear;}.si--dark" + shadowSelector + " .ll-row--held" + shadowSelector + " {background: var(--silica-popover, rgba(32, 30, 50, 0.95));}.ll-grip" + shadowSelector + " {appearance: none;flex: none;display: grid;place-items: center;width: 40px;height: 44px;margin: 0;padding: 0;border: 0;border-radius: 14px;background: transparent;color: inherit;cursor: grab;touch-action: none;}.ll-grip:active" + shadowSelector + " {cursor: grabbing;}.ll-grip:focus-visible" + shadowSelector + " {outline: 2px solid var(--_si-accent);}.ll-dots" + shadowSelector + " {width: 12px;height: 18px;background: radial-gradient(circle, currentColor 1.7px, transparent 2.1px) 0 0 / 6px 6px;opacity: 0.65;}.ll-num" + shadowSelector + " {width: 1.4em;font-weight: 700;font-variant-numeric: tabular-nums;}.ll-text" + shadowSelector + " {flex: 1;min-width: 0;display: grid;}@media (max-width: 340px) {.ll-row" + shadowSelector + " {gap: 4px;padding-right: 10px;}}.ll-label" + shadowSelector + " {overflow-wrap: anywhere;font-weight: 600;}.ll-sub" + shadowSelector + " {font-size: 13px;}.ll-meta" + shadowSelector + " {font-weight: 600;font-variant-numeric: tabular-nums;}@media (prefers-reduced-motion: reduce) {.ll-row" + shadowSelector + " {transition: none;}}";
+  /*LWC compiler v9.7.2*/
+}
+var _implicitStylesheets$n = [stylesheet0, stylesheet$n];
+
+const $fragment1$q = parseFragment`<button class="ll-grip${0}" type="button"${"a0:aria-label"}${"a0:data-i"}${2}><i class="ll-dots${0}"${2}></i></button>`;
+const $fragment2$p = parseFragment`<span class="ll-num${0}"${2}>${"t1"}</span>`;
+const $fragment3$o = parseFragment`<span class="ll-label${0}"${2}>${"t1"}</span>`;
+const $fragment4$o = parseFragment`<span class="si-muted ll-sub${0}"${2}>${"t1"}</span>`;
+const $fragment5$j = parseFragment`<span class="ll-meta${0}"${2}>${"t1"}</span>`;
+const $fragment6$d = parseFragment`<span class="si-sr${0}" aria-live="assertive"${2}>${"t1"}</span>`;
+const stc0$q = {
+  "si-list": true,
+  "ll-list": true
+};
+const stc1$n = {
+  "ll-row": true
+};
+const stc2$k = {
+  classMap: {
+    "ll-text": true
+  },
+  key: 8
+};
+function tmpl$r($api, $cmp, $slotset, $ctx) {
+  const {ncls: api_normalize_class_name, k: api_key, b: api_bind, sp: api_static_part, st: api_static_fragment, d: api_dynamic_text, fr: api_fragment, h: api_element, i: api_iterator} = $api;
+  const {_m0, _m1} = $ctx;
+  return [api_element("div", {
+    className: api_normalize_class_name($cmp.rootClass),
+    key: 0
+  }, [api_element("ul", {
+    classMap: stc0$q,
+    attrs: {
+      "aria-label": $cmp.label
+    },
+    key: 1
+  }, api_iterator($cmp.rows, function (r) {
+    return api_element("li", {
+      classMap: stc1$n,
+      key: api_key(2, r.id)
+    }, [api_static_fragment($fragment1$q, 4, [api_static_part(0, {
+      on: _m1 || ($ctx._m1 = {
+        "pointerdown": api_bind($cmp.handleDown),
+        "keydown": api_bind($cmp.handleKey)
+      }),
+      attrs: {
+        "aria-label": r.name,
+        "data-i": r.i
+      }
+    }, null)]), $cmp.numbered ? api_fragment(5, [api_static_fragment($fragment2$p, 7, [api_static_part(1, null, api_dynamic_text(r.n))])], 0) : null, api_element("span", stc2$k, [api_static_fragment($fragment3$o, 10, [api_static_part(1, null, api_dynamic_text(r.label))]), r.sublabel ? api_fragment(11, [api_static_fragment($fragment4$o, 13, [api_static_part(1, null, api_dynamic_text(r.sublabel))])], 0) : null]), r.meta ? api_fragment(14, [api_static_fragment($fragment5$j, 16, [api_static_part(1, null, api_dynamic_text(r.meta))])], 0) : null]);
+  })), api_static_fragment($fragment6$d, 18, [api_static_part(1, null, api_dynamic_text($cmp.note))])])];
+  /*LWC compiler v9.7.2*/
+}
+var _tmpl$r = registerTemplate(tmpl$r);
+tmpl$r.stylesheets = [];
+tmpl$r.stylesheetToken = "lwc-55ikfl56pj2";
+if (_implicitStylesheets$n) {
+  tmpl$r.stylesheets.push.apply(tmpl$r.stylesheets, _implicitStylesheets$n);
+}
+freezeTemplate(tmpl$r);
+
+/**
+ * Reorder by dragging. The held row stretches with speed and the others part around it.
+ * Arrow keys on the handle do the same. Fires `reorder` { ids, id, from, to }.
+ */
+class SilicaLiquidList extends LightningElement {
+  constructor(...args) {
+    super(...args);
+    this.label = 'Reorderable list';
+    /** Number the rows. */
+    this.numbered = false;
+    /** light | dark */
+    this.tone = 'light';
+    this.order = [];
+    this.note = '';
+    this._drag = void 0;
+    this._focus = void 0;
+  }
+  /** [{ id, label, sublabel, meta }] */
+  get items() {
+    return this.order;
+  }
+  set items(v) {
+    this.order = toList(v).map((x, i) => ({
+      ...x,
+      id: x.id === undefined ? i : x.id
+    }));
+  }
+  get rows() {
+    return this.order.map((x, i) => ({
+      ...x,
+      i,
+      n: i + 1,
+      name: `Move ${x.label}, position ${i + 1} of ${this.order.length}`
+    }));
+  }
+  get rootClass() {
+    return `si ll${this.tone === 'dark' ? ' si--dark' : ''}`;
+  }
+  renderedCallback() {
+    if (this._focus === undefined) return;
+    const h = this.template.querySelector(`.ll-grip[data-i="${this._focus}"]`);
+    this._focus = undefined;
+    if (h) h.focus();
+  }
+  handleDown(event) {
+    if (event.button) return;
+    const grip = event.currentTarget;
+    const from = Number(grip.dataset.i);
+    const els = [...this.template.querySelectorAll('.ll-row')];
+    const boxes = els.map(el => ({
+      top: el.offsetTop,
+      h: el.offsetHeight
+    }));
+    this._drag = {
+      from,
+      to: from,
+      els,
+      boxes,
+      y0: event.clientY,
+      y: event.clientY,
+      still: prefersReducedMotion()
+    };
+    trackPointer(event, e => this.handleMove(e), e => e.type === 'pointercancel' ? this.handleCancel() : this.handleUp());
+    els[from].classList.add('ll-row--held');
+    event.preventDefault();
+    grip.focus();
+  }
+  handleMove(event) {
+    const d = this._drag;
+    if (!d) return;
+    const speed = event.clientY - d.y;
+    d.y = event.clientY;
+    const me = d.boxes[d.from];
+    const last = d.boxes[d.boxes.length - 1];
+    const shift = clamp(d.y - d.y0, -me.top - 10, last.top + last.h - me.top - me.h + 10);
+    const mid = me.top + shift + me.h / 2;
+    d.to = d.from;
+    d.boxes.forEach((b, i) => {
+      const c = b.top + b.h / 2;
+      if (i < d.from && mid < c + b.h * 0.1) d.to = Math.min(d.to, i);
+      if (i > d.from && mid > c - b.h * 0.1) d.to = Math.max(d.to, i);
+    });
+    const step = me.h + 8;
+    const pull = d.still ? 0 : clamp(Math.abs(speed) / 40, 0, 0.22);
+    d.els.forEach((el, i) => {
+      if (i === d.from) {
+        el.style.transform = `translateY(${shift.toFixed(1)}px) scale(${(1.02 - pull * 0.35).toFixed(3)}, ${(1 + pull).toFixed(3)})`;
+        return;
+      }
+      const move = i > d.from && i <= d.to ? -step : i < d.from && i >= d.to ? step : 0;
+      const gap = d.boxes[i].top + move + d.boxes[i].h / 2 - mid;
+      // neighbours narrow a little where the held row passes
+      const squeeze = d.still ? 0 : Math.exp(-Math.pow(gap / 46, 2)) * 0.05;
+      el.style.transform = `translateY(${move}px) scaleX(${(1 - squeeze).toFixed(3)})`;
+    });
+  }
+  handleUp() {
+    const d = this._drag;
+    if (!d) return;
+    this._drag = undefined;
+    d.els.forEach(el => {
+      el.style.transform = '';
+      el.classList.remove('ll-row--held');
+    });
+    this._move(d.from, d.to, false);
+  }
+  handleCancel() {
+    if (this._drag) this._drag.to = this._drag.from;
+    this.handleUp();
+  }
+  handleKey(event) {
+    if (event.key === 'Escape') {
+      this.handleCancel();
+      return;
+    }
+    const step = {
+      ArrowUp: -1,
+      ArrowDown: 1
+    }[event.key];
+    if (!step || this._drag) return;
+    event.preventDefault();
+    const from = Number(event.currentTarget.dataset.i);
+    this._move(from, from + step, true);
+  }
+  _move(from, to, refocus) {
+    if (to === from || to < 0 || to >= this.order.length) return;
+    const next = [...this.order];
+    const [row] = next.splice(from, 1);
+    next.splice(to, 0, row);
+    this.order = next;
+    this.note = `${row.label} moved to position ${to + 1}`;
+    if (refocus) this._focus = to;
+    this.dispatchEvent(new CustomEvent('reorder', {
+      detail: {
+        ids: next.map(x => x.id),
+        id: row.id,
+        from,
+        to
+      }
+    }));
+  }
+  /*LWC compiler v9.7.2*/
+}
+registerDecorators(SilicaLiquidList, {
+  publicProps: {
+    label: {
+      config: 0
+    },
+    numbered: {
+      config: 0
+    },
+    tone: {
+      config: 0
+    },
+    items: {
+      config: 3
+    }
+  },
+  fields: ["order", "note", "_drag", "_focus"]
+});
+const __lwc_component_class_internal$r = registerComponent(SilicaLiquidList, {
+  tmpl: _tmpl$r,
+  sel: "c-silica-liquid-list",
+  apiVersion: 66
+});
+
+function stylesheet$m(token, useActualHostSelector, useNativeDirPseudoclass) {
+  var shadowSelector = token ? ("[" + token + "]") : "";
+  return ".gh-label" + shadowSelector + " {display: block;margin-bottom: 6px;font-size: 13px;font-weight: 650;}.gh-box" + shadowSelector + " {position: relative;display: block;border: 1px solid var(--_si-line);border-radius: 16px;background: var(--_si-fill);}.gh-box:focus-within" + shadowSelector + " {outline: 2px solid var(--_si-accent);outline-offset: 1px;}.gh-type" + shadowSelector + " {box-sizing: border-box;display: block;width: 100%;margin: 0;padding: 12px 14px;border: 0;font: inherit;font-size: 16px;line-height: 1.5;letter-spacing: normal;white-space: pre-wrap;overflow-wrap: break-word;scrollbar-width: none;}.gh-mirror" + shadowSelector + " {position: absolute;inset: 0;overflow: hidden;pointer-events: none;}.gh-typed" + shadowSelector + " {visibility: hidden;}.gh-ghost" + shadowSelector + " {opacity: 0.58;}.gh-area" + shadowSelector + " {position: relative;outline: none;background: transparent;color: inherit;resize: none;}.gh-area" + shadowSelector + "::placeholder {color: inherit;opacity: 0.6;}.gh-foot" + shadowSelector + " {display: flex;flex-wrap: wrap;justify-content: space-between;gap: 4px 12px;min-height: 26px;margin-top: 6px;font-size: 13px;}.gh-key" + shadowSelector + " {padding: 1px 6px;border: 1px solid var(--_si-line);border-radius: 6px;background: var(--_si-fill);color: inherit;font: inherit;font-size: 12px;}@media (hover: none) {.gh-tips" + shadowSelector + " {display: none;}}";
+  /*LWC compiler v9.7.2*/
+}
+var _implicitStylesheets$m = [stylesheet0, stylesheet$m];
+
+const $fragment1$p = parseFragment`<label class="gh-wrap${0}"${2}><span class="gh-label${0}"${2}>${"t2"}</span><span class="gh-box${0}"${2}><span class="gh-mirror gh-type${0}" aria-hidden="true"${2}><span class="gh-typed${0}"${2}>${"t6"}</span><span class="gh-ghost${0}"${2}>${"t8"}</span></span><textarea class="gh-area gh-type${0}"${"a9:rows"}${"a9:placeholder"}${2}></textarea></span></label>`;
+const $fragment2$o = parseFragment`<span class="si-sr${0}" aria-live="polite"${2}>${"t1"}</span>`;
+const $fragment3$n = parseFragment`<span class="gh-tips${0}"${2}><kbd class="gh-key${0}"${2}>Tab</kbd> accept <kbd class="gh-key${0}"${2}>→</kbd> one word <kbd class="gh-key${0}"${2}>Esc</kbd> hide</span>`;
+const $fragment4$n = parseFragment`<button class="si-link${0}" type="button"${2}>Use suggestion</button>`;
+const stc0$p = {
+  classMap: {
+    "gh-foot": true
+  },
+  key: 3
+};
+function tmpl$q($api, $cmp, $slotset, $ctx) {
+  const {ncls: api_normalize_class_name, d: api_dynamic_text, b: api_bind, sp: api_static_part, st: api_static_fragment, fr: api_fragment, h: api_element} = $api;
+  const {_m0, _m1, _m2} = $ctx;
+  return [api_element("div", {
+    className: api_normalize_class_name($cmp.rootClass),
+    key: 0
+  }, [api_static_fragment($fragment1$p, 2, [api_static_part(2, null, api_dynamic_text($cmp.label)), api_static_part(6, null, api_dynamic_text($cmp.value)), api_static_part(8, null, api_dynamic_text($cmp.ghost)), api_static_part(9, {
+    on: _m0 || ($ctx._m0 = {
+      "input": api_bind($cmp.handleInput),
+      "keydown": api_bind($cmp.handleKey),
+      "scroll": api_bind($cmp.handleScroll)
+    }),
+    attrs: {
+      "rows": $cmp.rows,
+      "placeholder": $cmp.placeholder
+    }
+  }, null)]), api_element("div", stc0$p, [api_static_fragment($fragment2$o, 5, [api_static_part(1, null, api_dynamic_text($cmp.spoken))]), $cmp.ghost ? api_fragment(6, [api_static_fragment($fragment3$n, 8), api_static_fragment($fragment4$n, 10, [api_static_part(0, {
+    on: _m2 || ($ctx._m2 = {
+      "click": api_bind($cmp.acceptAll)
+    })
+  }, null)])], 0) : null])])];
+  /*LWC compiler v9.7.2*/
+}
+var _tmpl$q = registerTemplate(tmpl$q);
+tmpl$q.stylesheets = [];
+tmpl$q.stylesheetToken = "lwc-28smlo9ach0";
+if (_implicitStylesheets$m) {
+  tmpl$q.stylesheets.push.apply(tmpl$q.stylesheets, _implicitStylesheets$m);
+}
+freezeTemplate(tmpl$q);
+
+/**
+ * Suggests how the sentence might continue. Tab accepts it, Right Arrow at the end takes one
+ * word, Escape hides it. Give it `phrases` to match against, or set `completion` yourself
+ * from a prompt or Apex on `draftchange` { value }. Fires `accept` { text, value }.
+ */
+class SilicaGhostInput extends LightningElement {
+  constructor(...args) {
+    super(...args);
+    this.label = 'Reply';
+    this.placeholder = '';
+    /** Ready-made sentences to complete from. */
+    this.phrases = [];
+    /** Text to offer after the current value; wins over phrases. */
+    this.completion = '';
+    this.rows = 3;
+    /** light | dark */
+    this.tone = 'light';
+    this._value = '';
+    this._dismissed = '';
+  }
+  get value() {
+    return this._value;
+  }
+  set value(v) {
+    this._value = v === undefined || v === null ? '' : String(v);
+  }
+  get ghost() {
+    if (this._dismissed && this._dismissed === this._value) return '';
+    if (this.completion) return this.completion;
+    // complete the sentence being typed, so it keeps working after the first one
+    const part = this._value.split(/[.!?\n]\s*/).pop();
+    if (part.trim().length < 2) return '';
+    const low = part.toLowerCase();
+    const hit = toList(this.phrases).find(p => p.length > part.length && p.toLowerCase().startsWith(low));
+    return hit ? hit.slice(part.length) : '';
+  }
+  get spoken() {
+    return this.ghost ? `Suggestion: ${this.ghost}. Press Tab to accept.` : '';
+  }
+  get rootClass() {
+    return `si gh${this.tone === 'dark' ? ' si--dark' : ''}`;
+  }
+  focus() {
+    this.template.querySelector('textarea').focus();
+  }
+  renderedCallback() {
+    const t = this.template.querySelector('textarea');
+    if (t && t.value !== this._value) t.value = this._value;
+  }
+  handleInput(event) {
+    this._set(event.target.value);
+  }
+  handleScroll(event) {
+    this.template.querySelector('.gh-mirror').scrollTop = event.target.scrollTop;
+  }
+  handleKey(event) {
+    const g = this.ghost;
+    if (!g) return;
+    const t = event.target;
+    const atEnd = t.selectionStart === this._value.length && t.selectionEnd === t.selectionStart;
+    if (event.key === 'Tab' && !event.shiftKey && atEnd) {
+      event.preventDefault();
+      this._accept(g);
+    } else if (event.key === 'ArrowRight' && atEnd) {
+      event.preventDefault();
+      this._accept(g.match(/^\s*\S+/)[0]);
+    } else if (event.key === 'Escape') {
+      event.stopPropagation();
+      this._dismissed = this._value;
+    }
+  }
+  acceptAll() {
+    this._accept(this.ghost);
+    this.focus();
+  }
+  _accept(text) {
+    this._set(this._value + text);
+    this.dispatchEvent(new CustomEvent('accept', {
+      detail: {
+        text,
+        value: this._value
+      }
+    }));
+  }
+  _set(v) {
+    this._value = v;
+    this.dispatchEvent(new CustomEvent('draftchange', {
+      detail: {
+        value: v
+      }
+    }));
+  }
+  /*LWC compiler v9.7.2*/
+}
+registerDecorators(SilicaGhostInput, {
+  publicProps: {
+    label: {
+      config: 0
+    },
+    placeholder: {
+      config: 0
+    },
+    phrases: {
+      config: 0
+    },
+    completion: {
+      config: 0
+    },
+    rows: {
+      config: 0
+    },
+    tone: {
+      config: 0
+    },
+    value: {
+      config: 3
+    }
+  },
+  publicMethods: ["focus"],
+  fields: ["_value", "_dismissed"]
+});
+const __lwc_component_class_internal$q = registerComponent(SilicaGhostInput, {
+  tmpl: _tmpl$q,
+  sel: "c-silica-ghost-input",
+  apiVersion: 66
+});
+
+function stylesheet$l(token, useActualHostSelector, useNativeDirPseudoclass) {
+  var shadowSelector = token ? ("[" + token + "]") : "";
+  var suffixToken = token ? ("-" + token) : "";
+  return ".bn-strip" + shadowSelector + " {--_bn: var(--_si-accent);position: relative;display: flex;flex-wrap: wrap;align-items: center;gap: 8px 12px;overflow: hidden;padding: 10px 12px 10px 18px;border: 1px solid color-mix(in srgb, var(--_bn) 45%, transparent);border-radius: 18px;background: linear-gradient(90deg, color-mix(in srgb, var(--_bn) 24%, transparent), transparent 55%), var(--silica-popover, rgba(255, 255, 255, 0.82));animation: bn-in" + suffixToken + " 0.45s cubic-bezier(0.2, 0.9, 0.3, 1);}.si--dark" + shadowSelector + " .bn-strip" + shadowSelector + " {background: linear-gradient(90deg, color-mix(in srgb, var(--_bn) 30%, transparent), transparent 55%), var(--silica-popover, rgba(20, 18, 34, 0.86));}.bn-strip" + shadowSelector + "::after {content: '';position: absolute;inset: 0;background: linear-gradient(105deg, transparent 40%, rgba(255, 255, 255, 0.6) 50%, transparent 60%);transform: translateX(-100%);animation: bn-glint" + suffixToken + " 1s 0.25s ease-out;pointer-events: none;}.bn-strip.bn--success" + shadowSelector + " {--_bn: var(--_si-good);}.bn-strip.bn--warning" + shadowSelector + " {--_bn: var(--_si-warn);}.bn-strip.bn--error" + shadowSelector + " {--_bn: var(--_si-bad);}.bn-mark" + shadowSelector + " {display: grid;place-items: center;flex: none;box-sizing: border-box;width: 24px;height: 24px;border: 2px solid var(--_bn);border-radius: 50%;color: var(--_bn);font-size: 13px;font-weight: 700;}.bn-text" + shadowSelector + " {flex: 1 1 200px;min-width: 0;}.bn-act" + shadowSelector + " {font-weight: 650;}.bn-steps" + shadowSelector + " {display: flex;align-items: center;gap: 6px;font-size: 13px;}.bn-step" + shadowSelector + " {border-color: transparent;font-size: 18px;}@media (max-width: 600px) {.bn-text" + shadowSelector + " {flex-basis: calc(100% - 110px);}.bn-act" + shadowSelector + ", .bn-steps" + shadowSelector + " {order: 1;}.bn-steps" + shadowSelector + " {margin-left: auto;}}@keyframes bn-in" + suffixToken + " {from {opacity: 0;transform: translateY(-12px);}}@keyframes bn-glint" + suffixToken + " {to {transform: translateX(100%);}}@media (prefers-reduced-motion: reduce) {.bn-strip" + shadowSelector + ", .bn-strip" + shadowSelector + "::after {animation: none;}}";
+  /*LWC compiler v9.7.2*/
+}
+var _implicitStylesheets$l = [stylesheet0, stylesheet$l];
+
+const $fragment1$o = parseFragment`<span class="bn-mark${0}" aria-hidden="true"${2}>${"t1"}</span>`;
+const $fragment2$n = parseFragment`<strong${3}>${"t1"}</strong>`;
+const $fragment3$m = parseFragment`<a class="si-link bn-act${0}"${"a0:href"}${2}>${"t1"}</a>`;
+const $fragment4$m = parseFragment`<button class="si-link bn-act${0}" type="button"${2}>${"t1"}</button>`;
+const $fragment5$i = parseFragment`<div class="bn-steps${0}"${2}><button class="si-icon bn-step${0}" type="button" aria-label="Previous message"${2}>‹</button><span${3}>${"t4"}</span><button class="si-icon bn-step${0}" type="button" aria-label="Next message"${2}>›</button></div>`;
+const $fragment6$c = parseFragment`<button class="si-icon bn-step bn-close${0}" type="button" aria-label="Dismiss message"${2}>×</button>`;
+const stc0$o = {
+  classMap: {
+    "bn-text": true
+  },
+  key: 4
+};
+function tmpl$p($api, $cmp, $slotset, $ctx) {
+  const {ncls: api_normalize_class_name, k: api_key, d: api_dynamic_text, sp: api_static_part, st: api_static_fragment, fr: api_fragment, t: api_text, h: api_element, b: api_bind, i: api_iterator} = $api;
+  const {_m0, _m1, _m2, _m3, _m4, _m5, _m6, _m7} = $ctx;
+  return [api_element("div", {
+    className: api_normalize_class_name($cmp.rootClass),
+    key: 0
+  }, api_iterator($cmp.shown, function (m) {
+    return api_element("div", {
+      className: api_normalize_class_name(m.cls),
+      attrs: {
+        "role": m.role
+      },
+      key: api_key(1, m.id)
+    }, [api_static_fragment($fragment1$o, 3, [api_static_part(1, null, api_dynamic_text(m.icon))]), api_element("div", stc0$o, [m.title ? api_fragment(5, [api_static_fragment($fragment2$n, 7, [api_static_part(1, null, api_dynamic_text(m.title) + " ")])], 0) : null, api_text(api_dynamic_text(m.message))]), m.href ? api_fragment(8, [api_static_fragment($fragment3$m, 10, [api_static_part(0, {
+      on: _m1 || ($ctx._m1 = {
+        "click": api_bind($cmp.handleAction)
+      }),
+      attrs: {
+        "href": m.href
+      }
+    }, null), api_static_part(1, null, api_dynamic_text(m.actionLabel))])], 0) : null, m.asButton ? api_fragment(11, [api_static_fragment($fragment4$m, 13, [api_static_part(0, {
+      on: _m3 || ($ctx._m3 = {
+        "click": api_bind($cmp.handleAction)
+      })
+    }, null), api_static_part(1, null, api_dynamic_text(m.actionLabel))])], 0) : null, $cmp.many ? api_fragment(14, [api_static_fragment($fragment5$i, 16, [api_static_part(1, {
+      on: _m4 || ($ctx._m4 = {
+        "click": api_bind($cmp.previous)
+      })
+    }, null), api_static_part(4, null, api_dynamic_text($cmp.position)), api_static_part(5, {
+      on: _m5 || ($ctx._m5 = {
+        "click": api_bind($cmp.next)
+      })
+    }, null)])], 0) : null, m.closable ? api_fragment(17, [api_static_fragment($fragment6$c, 19, [api_static_part(0, {
+      on: _m7 || ($ctx._m7 = {
+        "click": api_bind($cmp.handleClose)
+      })
+    }, null)])], 0) : null]);
+  }))];
+  /*LWC compiler v9.7.2*/
+}
+var _tmpl$p = registerTemplate(tmpl$p);
+tmpl$p.stylesheets = [];
+tmpl$p.stylesheetToken = "lwc-7c5cdqs7u2e";
+if (_implicitStylesheets$l) {
+  tmpl$p.stylesheets.push.apply(tmpl$p.stylesheets, _implicitStylesheets$l);
+}
+freezeTemplate(tmpl$p);
+
+const VARIANTS = {
+  __proto__: null,
+  info: 'i',
+  success: '✓',
+  warning: '!',
+  error: '!'
+};
+
+/**
+ * A notice across the page: outages, renewals, announcements. Several messages share one
+ * strip and people step through them; nothing moves on its own. Fires `bannerdismiss` { id }
+ * and `banneraction` { id }.
+ */
+class SilicaBanner extends LightningElement {
+  constructor(...args) {
+    super(...args);
+    /** [{ id, variant, title, message, actionLabel, url, sticky }] sticky messages can't be closed */
+    this.messages = [];
+    /** light | dark */
+    this.tone = 'light';
+    this.index = 0;
+    this.gone = [];
+  }
+  get open() {
+    return toList(this.messages).map((m, i) => ({
+      ...m,
+      id: m.id === undefined ? i : m.id
+    })).filter(m => !this.gone.includes(m.id));
+  }
+  get at() {
+    return Math.min(this.index, Math.max(0, this.open.length - 1));
+  }
+  // a list of one: a new key replays the entrance when the message changes
+  get shown() {
+    const m = this.open[this.at];
+    if (!m) return [];
+    const variant = VARIANTS[m.variant] ? m.variant : 'info';
+    return [{
+      ...m,
+      icon: VARIANTS[variant],
+      role: variant === 'error' ? 'alert' : 'status',
+      cls: `bn-strip bn--${variant}`,
+      href: safeHref(m.url),
+      asButton: Boolean(m.actionLabel && !safeHref(m.url)),
+      closable: !m.sticky
+    }];
+  }
+  get rootClass() {
+    return `si bn${this.tone === 'dark' ? ' si--dark' : ''}`;
+  }
+  get many() {
+    return this.open.length > 1;
+  }
+  get position() {
+    return `${this.at + 1} of ${this.open.length}`;
+  }
+  next() {
+    this.index = (this.at + 1) % this.open.length;
+  }
+  previous() {
+    this.index = (this.at - 1 + this.open.length) % this.open.length;
+  }
+  handleAction() {
+    this.dispatchEvent(new CustomEvent('banneraction', {
+      detail: {
+        id: this.open[this.at].id
+      }
+    }));
+  }
+  handleClose() {
+    const {
+      id
+    } = this.open[this.at];
+    this.index = this.at;
+    this.gone = [...this.gone, id];
+    this.dispatchEvent(new CustomEvent('bannerdismiss', {
+      detail: {
+        id
+      }
+    }));
+  }
+  /*LWC compiler v9.7.2*/
+}
+registerDecorators(SilicaBanner, {
+  publicProps: {
+    messages: {
+      config: 0
+    },
+    tone: {
+      config: 0
+    }
+  },
+  fields: ["index", "gone"]
+});
+const __lwc_component_class_internal$p = registerComponent(SilicaBanner, {
+  tmpl: _tmpl$p,
+  sel: "c-silica-banner",
+  apiVersion: 66
+});
+
+function stylesheet$k(token, useActualHostSelector, useNativeDirPseudoclass) {
+  var shadowSelector = token ? ("[" + token + "]") : "";
+  var suffixToken = token ? ("-" + token) : "";
+  return [".ld", shadowSelector, " {display: inline-flex;flex-direction: column;align-items: center;gap: 10px;}.ld--bar", shadowSelector, " {display: flex;align-items: stretch;}.ld-art", shadowSelector, " {position: relative;display: block;width: var(--_ld-size);height: var(--_ld-size);}.ld-label", shadowSelector, " {font-weight: 600;font-variant-numeric: tabular-nums;}.ld-glass", shadowSelector, " {fill: var(--_si-fill);stroke: currentColor;stroke-width: 4;stroke-linejoin: round;}.ld-sand", shadowSelector, ",.ld-pile", shadowSelector, ",.ld-drop", shadowSelector, ",.ld-grain", shadowSelector, " {fill: var(--_si-accent);background: var(--_si-accent);}.ld-stream", shadowSelector, " {stroke: var(--_si-accent);stroke-width: 3;stroke-dasharray: 3 4;animation: ld-pour", suffixToken, " 0.5s linear infinite;}.ld-turn", shadowSelector, " {animation: ld-turn", suffixToken, " 3.2s cubic-bezier(0.7, 0, 0.2, 1) infinite;}.ld-top", shadowSelector, " {transform-origin: 50px 48px;animation: ld-drain", suffixToken, " 3.2s linear infinite;}.ld-low", shadowSelector, " {transform-origin: 50px 86px;animation: ld-fill", suffixToken, " 3.2s linear infinite;}.ld--known", shadowSelector, " .ld-turn", shadowSelector, ",.ld--known", shadowSelector, " .ld-top", shadowSelector, ",.ld--known", shadowSelector, " .ld-low", shadowSelector, " {animation: none;}.ld--known", shadowSelector, " .ld-top", shadowSelector, " {transform: scale(calc(1 - var(--_ld-p)));}.ld--known", shadowSelector, " .ld-low", shadowSelector, " {transform: scale(var(--_ld-p));}.ld-facet", shadowSelector, " {transform-origin: 50px 50px;fill: var(--_si-accent);stroke: var(--_si-fill-hover);stroke-width: 1.5;animation: ld-grow", suffixToken, " 1.8s ease-in-out infinite;}.ld-sift", shadowSelector, " {border-bottom: 2px solid var(--_si-line);}.ld-grain", shadowSelector, " {position: absolute;top: 0;width: 7%;height: 7%;border-radius: 2px;animation: ld-fall", suffixToken, " 1.15s cubic-bezier(0.5, 0, 0.9, 0.6) infinite;}.ld-pile", shadowSelector, " {position: absolute;left: 6%;right: 6%;bottom: 0;height: 34%;clip-path: polygon(0 100%, 24% 45%, 50% 0, 74% 40%, 100% 100%);transform-origin: bottom;animation: ld-heap", suffixToken, " 2.3s ease-in-out infinite alternate;}.ld-ring", shadowSelector, " {position: absolute;inset: 0;border: 2px solid var(--_si-accent);border-radius: 50%;animation: ld-ring", suffixToken, " 1.8s ease-out infinite both;}.ld-drop", shadowSelector, " {position: absolute;inset: 42%;border-radius: 50%;animation: ld-drop", suffixToken, " 0.6s ease-in infinite alternate;}.ld-track", shadowSelector, " {display: block;height: 12px;overflow: hidden;border: 1px solid var(--_si-line);border-radius: 99px;background: var(--_si-fill);}.ld-melt", shadowSelector, " {display: block;width: 38%;height: 100%;border-radius: inherit;background: linear-gradient(90deg, var(--_si-accent) 40%, #ffb35c 88%, #fff3d6);animation: ld-sweep", suffixToken, " 1.7s ease-in-out infinite;}.ld--known", shadowSelector, " .ld-melt", shadowSelector, " {width: max(12px, calc(var(--_ld-p) * 100%));animation: none;transition: width 0.5s ease;}@keyframes ld-turn", suffixToken, " {0%, 82% {transform: rotate(0);}100% {transform: rotate(180deg);}}@keyframes ld-drain", suffixToken, " {0% {transform: scale(1);}82%, 100% {transform: scale(0);}}@keyframes ld-fill", suffixToken, " {0% {transform: scale(0);}82%, 100% {transform: scale(1);}}@keyframes ld-pour", suffixToken, " {to {stroke-dashoffset: -7;}}@keyframes ld-grow", suffixToken, " {0%, 100% {opacity: 0.18;}45% {opacity: 1;}}@keyframes ld-fall", suffixToken, " {0% {transform: translateY(0);opacity: 0;}15% {opacity: 1;}100% {transform: translateY(1100%);opacity: 0.6;}}@keyframes ld-heap", suffixToken, " {from {transform: scaleY(0.45);}}@keyframes ld-ring", suffixToken, " {from {transform: scale(0.12);opacity: 1;}to {transform: scale(1);opacity: 0;}}@keyframes ld-drop", suffixToken, " {from {transform: scale(0.7);}}@keyframes ld-sweep", suffixToken, " {from {transform: translateX(-100%);}to {transform: translateX(265%);}}@media (prefers-reduced-motion: reduce) {.ld-art", shadowSelector, ", .ld-art", shadowSelector, " *", shadowSelector, ", .ld-melt", shadowSelector, " {animation: none;}.ld:not(.ld--known)", shadowSelector, " .ld-art", shadowSelector, ", .ld:not(.ld--known)", shadowSelector, " .ld-track", shadowSelector, " {animation: ld-grow", suffixToken, " 2.4s ease-in-out infinite;}}"].join('');
+  /*LWC compiler v9.7.2*/
+}
+var _implicitStylesheets$k = [stylesheet0, stylesheet$k];
+
+const $fragment1$n = parseFragment`<svg class="ld-art ld-turn${0}" viewBox="0 0 100 100" aria-hidden="true"${2}><path class="ld-glass${0}" d="M26 10h48v8c0 16-18 22-18 32s18 16 18 32v8H26v-8c0-16 18-22 18-32S26 34 26 18z"${2}/><path class="ld-sand ld-top${0}" d="M31 24h38c-3 10-15 16-19 24-4-8-16-14-19-24z"${2}/><path class="ld-sand ld-low${0}" d="M30 86c1-10 14-14 20-22 6 8 19 12 20 22z"${2}/><path class="ld-stream${0}" d="M50 47v38"${2}/></svg>`;
+const $fragment2$m = parseSVGFragment`<path class="ld-facet${0}"${"s0"}${"a0:d"}${2}/>`;
+const $fragment3$l = parseFragment`<i class="ld-grain${0}"${"s0"}${2}></i>`;
+const $fragment4$l = parseFragment`<b class="ld-pile${0}"${2}></b>`;
+const $fragment5$h = parseFragment`<i class="ld-ring${0}"${"s0"}${2}></i>`;
+const $fragment6$b = parseFragment`<b class="ld-drop${0}"${2}></b>`;
+const $fragment7$5 = parseFragment`<span class="ld-track${0}" aria-hidden="true"${2}><b class="ld-melt${0}"${2}></b></span>`;
+const $fragment8$1 = parseFragment`<span${"c0"}${2}>${"t1"}</span>`;
+const stc0$n = {
+  classMap: {
+    "ld-art": true
+  },
+  attrs: {
+    "viewBox": "0 0 100 100",
+    "aria-hidden": "true"
+  },
+  key: 5,
+  svg: true
+};
+const stc1$m = {
+  classMap: {
+    "ld-art": true,
+    "ld-sift": true
+  },
+  attrs: {
+    "aria-hidden": "true"
+  },
+  key: 9
+};
+const stc2$j = {
+  classMap: {
+    "ld-art": true,
+    "ld-ripple": true
+  },
+  attrs: {
+    "aria-hidden": "true"
+  },
+  key: 15
+};
+function tmpl$o($api, $cmp, $slotset, $ctx) {
+  const {ncls: api_normalize_class_name, st: api_static_fragment, fr: api_fragment, k: api_key, sp: api_static_part, i: api_iterator, h: api_element, f: api_flatten, d: api_dynamic_text} = $api;
+  return [api_element("div", {
+    className: api_normalize_class_name($cmp.rootClass),
+    style: $cmp.rootStyle,
+    attrs: {
+      "role": $cmp.role,
+      "aria-label": $cmp.label,
+      "aria-valuenow": $cmp.percent,
+      "aria-valuemin": $cmp.min,
+      "aria-valuemax": $cmp.max
+    },
+    key: 0
+  }, [$cmp.isHourglass ? api_fragment(1, [api_static_fragment($fragment1$n, 3)], 0) : null, $cmp.isCrystal ? api_fragment(4, [api_element("svg", stc0$n, api_iterator($cmp.facets, function (f) {
+    return api_static_fragment($fragment2$m, api_key(7, f.key), [api_static_part(0, {
+      style: f.style,
+      attrs: {
+        "d": f.d
+      }
+    }, null)]);
+  }))], 0) : null, $cmp.isSift ? api_fragment(8, [api_element("span", stc1$m, api_flatten([api_iterator($cmp.grains, function (g) {
+    return api_static_fragment($fragment3$l, api_key(11, g.key), [api_static_part(0, {
+      style: g.style
+    }, null)]);
+  }), api_static_fragment($fragment4$l, 13)]))], 0) : null, $cmp.isRipple ? api_fragment(14, [api_element("span", stc2$j, api_flatten([api_iterator($cmp.rings, function (r) {
+    return api_static_fragment($fragment5$h, api_key(17, r.key), [api_static_part(0, {
+      style: r.style
+    }, null)]);
+  }), api_static_fragment($fragment6$b, 19)]))], 0) : null, $cmp.isAnneal ? api_fragment(20, [api_static_fragment($fragment7$5, 22)], 0) : null, api_static_fragment($fragment8$1, 24, [api_static_part(0, {
+    className: api_normalize_class_name($cmp.labelClass)
+  }, null), api_static_part(1, null, api_dynamic_text($cmp.text))])])];
+  /*LWC compiler v9.7.2*/
+}
+var _tmpl$o = registerTemplate(tmpl$o);
+tmpl$o.stylesheets = [];
+tmpl$o.stylesheetToken = "lwc-643tas6l140";
+if (_implicitStylesheets$k) {
+  tmpl$o.stylesheets.push.apply(tmpl$o.stylesheets, _implicitStylesheets$k);
+}
+freezeTemplate(tmpl$o);
+
+const KINDS = new Set(['hourglass', 'crystal', 'sift', 'ripple', 'anneal']);
+
+/** A loading indicator. Give it a value (0 to 100) and it reports real progress. */
+class SilicaLoader extends LightningElement {
+  constructor(...args) {
+    super(...args);
+    /** hourglass | crystal | sift | ripple | anneal (a bar that cools as it fills) */
+    this.kind = 'hourglass';
+    this.label = 'Loading';
+    /** Hide the label visually; it is still announced. */
+    this.hideLabel = false;
+    this.value = void 0;
+    /** Icon size in px. */
+    this.size = 56;
+    /** light | dark */
+    this.tone = 'light';
+    this.facets = [0, 1, 2, 3, 4, 5].map(i => ({
+      key: i,
+      style: `transform:rotate(${i * 60}deg);animation-delay:${i * 0.14}s`,
+      d: 'M50 50 L32 19 L50 8 L68 19 Z'
+    }));
+    this.grains = Array.from({
+      length: 9
+    }, (_, i) => ({
+      key: i,
+      style: `left:${8 + i * 10}%;animation-delay:${i * 5 % 9 * 0.13}s`
+    }));
+    this.rings = [0, 1, 2].map(i => ({
+      key: i,
+      style: `animation-delay:${i * 0.6}s`
+    }));
+  }
+  get type() {
+    return KINDS.has(this.kind) ? this.kind : 'hourglass';
+  }
+  get isHourglass() {
+    return this.type === 'hourglass';
+  }
+  get isCrystal() {
+    return this.type === 'crystal';
+  }
+  get isSift() {
+    return this.type === 'sift';
+  }
+  get isRipple() {
+    return this.type === 'ripple';
+  }
+  get isAnneal() {
+    return this.type === 'anneal';
+  }
+  get percent() {
+    const v = toNumber(this.value);
+    return v === undefined ? undefined : Math.round(clamp(v, 0, 100));
+  }
+  get role() {
+    return this.percent === undefined ? 'status' : 'progressbar';
+  }
+  get min() {
+    return this.percent === undefined ? null : '0';
+  }
+  get max() {
+    return this.percent === undefined ? null : '100';
+  }
+  get rootClass() {
+    return `si ld${this.percent === undefined ? '' : ' ld--known'}${this.isAnneal ? ' ld--bar' : ''}${this.tone === 'dark' ? ' si--dark' : ''}`;
+  }
+  get rootStyle() {
+    const p = this.percent;
+    return `--_ld-size:${clamp(toNumber(this.size, 56), 16, 240)}px;--_ld-p:${p === undefined ? 0 : p / 100}`;
+  }
+  get text() {
+    return this.percent === undefined ? this.label : `${this.label} ${this.percent}%`;
+  }
+  get labelClass() {
+    return this.hideLabel ? 'si-sr' : 'ld-label';
+  }
+  /*LWC compiler v9.7.2*/
+}
+registerDecorators(SilicaLoader, {
+  publicProps: {
+    kind: {
+      config: 0
+    },
+    label: {
+      config: 0
+    },
+    hideLabel: {
+      config: 0
+    },
+    value: {
+      config: 0
+    },
+    size: {
+      config: 0
+    },
+    tone: {
+      config: 0
+    }
+  },
+  fields: ["facets", "grains", "rings"]
+});
+const __lwc_component_class_internal$o = registerComponent(SilicaLoader, {
+  tmpl: _tmpl$o,
+  sel: "c-silica-loader",
+  apiVersion: 66
+});
+
+function stylesheet$j(token, useActualHostSelector, useNativeDirPseudoclass) {
+  var shadowSelector = token ? ("[" + token + "]") : "";
+  return ".pc" + shadowSelector + " {appearance: none;display: block;width: 100%;max-width: 360px;margin: 0 auto;padding: 0;border: 0;border-radius: 20px;background: none;color: inherit;font-family: var(--silica-font, -apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, sans-serif);text-align: left;text-shadow: none;perspective: 1000px;cursor: pointer;}.pc:focus-visible" + shadowSelector + " {outline: 3px solid var(--silica-accent, #0a84ff);outline-offset: 4px;}.pc-card" + shadowSelector + " {--_pc-turn: 0deg;display: block;position: relative;aspect-ratio: 1.586;transform-style: preserve-3d;transform: rotateX(var(--_pc-rx, 0deg)) rotateY(calc(var(--_pc-ry, 0deg) + var(--_pc-turn)));transition: transform 0.5s cubic-bezier(0.2, 0.8, 0.3, 1);}.pc-card--back" + shadowSelector + " {--_pc-turn: 180deg;}.pc-face" + shadowSelector + " {position: absolute;inset: 0;display: flex;flex-direction: column;box-sizing: border-box;overflow: hidden;padding: 6% 7%;border-radius: 20px;background: var(--_pc-bg);color: var(--_pc-ink);box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.6), 0 22px 44px -20px rgba(10, 12, 30, 0.7);-webkit-backface-visibility: hidden;backface-visibility: hidden;}.pc-rear" + shadowSelector + " {padding: 0;transform: rotateY(180deg);}.pc--aurora" + shadowSelector + " {--_pc-bg: linear-gradient(125deg, #1f3c88 0%, #5a3fa8 45%, #a13c7a 100%);--_pc-ink: #ffffff;}.pc--obsidian" + shadowSelector + " {--_pc-bg: radial-gradient(130% 160% at 20% 0%, #474b5c 0%, #1a1c26 45%, #0b0c12 100%);--_pc-ink: #f3f4fa;}.pc--frost" + shadowSelector + " {--_pc-bg: linear-gradient(135deg, #fbfdff 0%, #dbe7f4 50%, #c3d3e6 100%);--_pc-ink: #14263d;}.pc--sandstone" + shadowSelector + " {--_pc-bg: linear-gradient(135deg, #f3dcc0 0%, #dcae84 55%, #c08a62 100%);--_pc-ink: #33190a;}.pc-row" + shadowSelector + " {display: flex;align-items: baseline;justify-content: space-between;gap: 12px;}.pc-issuer" + shadowSelector + " {font-size: 17px;font-weight: 750;letter-spacing: -0.02em;}.pc-tag" + shadowSelector + " {padding: 1px 10px;border: 1px solid currentColor;border-radius: 99px;font-size: 12px;font-weight: 650;}.pc-chip" + shadowSelector + " {width: 42px;height: 32px;margin: 7% 0 auto;border-radius: 8px;background:\n linear-gradient(90deg, transparent 32%, rgba(60, 40, 0, 0.45) 33%, transparent 35%, transparent 65%, rgba(60, 40, 0, 0.45) 66%, transparent 68%),\n linear-gradient(transparent 47%, rgba(60, 40, 0, 0.45) 49%, transparent 52%),\n linear-gradient(135deg, #f7e3a6, #c99b45);}.pc-number" + shadowSelector + " {margin-bottom: 5%;font-size: clamp(16px, 5.2vw, 21px);font-variant-numeric: tabular-nums;letter-spacing: 0.08em;white-space: nowrap;}.pc-foot" + shadowSelector + " {font-size: 13px;font-weight: 600;}.pc-holder" + shadowSelector + " {flex: 1;min-width: 0;overflow: hidden;text-overflow: ellipsis;white-space: nowrap;}.pc-net" + shadowSelector + " {font-size: 16px;font-weight: 800;font-style: italic;}.pc-strip" + shadowSelector + " {height: 20%;margin-top: 9%;background: rgba(10, 10, 18, 0.82);}.pc-note" + shadowSelector + " {padding: 6% 7%;font-size: 13px;}.pc-foil" + shadowSelector + " {position: absolute;inset: 0;background:\n radial-gradient(circle at calc(var(--_pc-x, 0.25) * 100%) calc(var(--_pc-y, 0.1) * 100%), rgba(255, 255, 255, 0.5), transparent 42%),\n repeating-linear-gradient(115deg, rgba(120, 220, 255, 0.2) 0 9%, rgba(255, 160, 220, 0.2) 14%, rgba(255, 235, 150, 0.2) 20%, rgba(120, 220, 255, 0.2) 27%);background-position: 0 0, calc(var(--_pc-x, 0.2) * 190px) 0;mix-blend-mode: soft-light;pointer-events: none;}.pc-card--frozen" + shadowSelector + " .pc-foil" + shadowSelector + " {background: radial-gradient(120% 120% at 50% 50%, transparent 30%, rgba(225, 242, 255, 0.95)), rgba(200, 228, 250, 0.35);mix-blend-mode: normal;}@media (prefers-reduced-motion: reduce) {.pc-card" + shadowSelector + " {transition: none;}}";
+  /*LWC compiler v9.7.2*/
+}
+var _implicitStylesheets$j = [stylesheet0, stylesheet$j];
+
+const $fragment1$m = parseFragment`<span class="pc-issuer${0}"${2}>${"t1"}</span>`;
+const $fragment2$l = parseFragment`<span class="pc-tag${0}"${2}>Frozen</span>`;
+const $fragment3$k = parseFragment`<span class="pc-chip${0}"${2}></span>`;
+const $fragment4$k = parseFragment`<span class="pc-number${0}"${2}>${"t1"}</span>`;
+const $fragment5$g = parseFragment`<span class="pc-row pc-foot${0}"${2}><span class="pc-holder${0}"${2}>${"t2"}</span><span${3}>${"t4"}</span><span class="pc-net${0}"${2}>${"t6"}</span></span>`;
+const $fragment6$a = parseFragment`<span class="pc-foil${0}"${2}></span>`;
+const $fragment7$4 = parseFragment`<span class="pc-face pc-rear${0}"${2}><span class="pc-strip${0}"${2}></span><span class="pc-note${0}"${2}>${"t3"}</span><span class="pc-foil${0}"${2}></span></span>`;
+const stc0$m = {
+  "pc": true
+};
+const stc1$l = {
+  classMap: {
+    "pc-face": true,
+    "pc-front": true
+  },
+  key: 2
+};
+const stc2$i = {
+  classMap: {
+    "pc-row": true
+  },
+  key: 3
+};
+function tmpl$n($api, $cmp, $slotset, $ctx) {
+  const {b: api_bind, ncls: api_normalize_class_name, d: api_dynamic_text, sp: api_static_part, st: api_static_fragment, fr: api_fragment, h: api_element} = $api;
+  const {_m0} = $ctx;
+  return [api_element("button", {
+    classMap: stc0$m,
+    attrs: {
+      "type": "button",
+      "aria-label": $cmp.spoken
+    },
+    key: 0,
+    on: _m0 || ($ctx._m0 = {
+      "click": api_bind($cmp.handleFlip),
+      "pointermove": api_bind($cmp.handleMove),
+      "pointerleave": api_bind($cmp.handleLeave)
+    })
+  }, [api_element("span", {
+    className: api_normalize_class_name($cmp.cardClass),
+    key: 1
+  }, [api_element("span", stc1$l, [api_element("span", stc2$i, [api_static_fragment($fragment1$m, 5, [api_static_part(1, null, api_dynamic_text($cmp.issuer))]), $cmp.frozen ? api_fragment(6, [api_static_fragment($fragment2$l, 8)], 0) : null]), api_static_fragment($fragment3$k, 10), api_static_fragment($fragment4$k, 12, [api_static_part(1, null, "•••• •••• •••• " + api_dynamic_text($cmp.digits))]), api_static_fragment($fragment5$g, 14, [api_static_part(2, null, api_dynamic_text($cmp.holder)), api_static_part(4, null, api_dynamic_text($cmp.expiry)), api_static_part(6, null, api_dynamic_text($cmp.network))]), api_static_fragment($fragment6$a, 16)]), api_static_fragment($fragment7$4, 18, [api_static_part(3, null, api_dynamic_text($cmp.backText))])])])];
+  /*LWC compiler v9.7.2*/
+}
+var _tmpl$n = registerTemplate(tmpl$n);
+tmpl$n.stylesheets = [];
+tmpl$n.stylesheetToken = "lwc-7urrve38ia7";
+if (_implicitStylesheets$j) {
+  tmpl$n.stylesheets.push.apply(tmpl$n.stylesheets, _implicitStylesheets$j);
+}
+freezeTemplate(tmpl$n);
+
+const FINISHES = new Set(['frost', 'obsidian', 'aurora', 'sandstone']);
+
+/**
+ * A stored payment method. By design it only takes the last four digits and has no property
+ * for a full number or security code, so card data never reaches the page through it.
+ */
+class SilicaPaymentCard extends LightningElement {
+  constructor(...args) {
+    super(...args);
+    this.holder = '';
+    /** Last four digits. Anything longer is cut to its last four. */
+    this.last4 = '';
+    /** e.g. 08/29 */
+    this.expiry = '';
+    /** Issuer or programme name, top left. */
+    this.issuer = '';
+    /** Network name as text, bottom right. */
+    this.network = '';
+    /** frost | obsidian | aurora | sandstone */
+    this.finish = 'aurora';
+    /** Shown on the back, e.g. a support number. */
+    this.backText = '';
+    this.frozen = false;
+    this.flipped = false;
+  }
+  get digits() {
+    return String(this.last4 || '').replace(/\D/g, '').slice(-4).padStart(4, '•');
+  }
+  get spoken() {
+    return `${this.network || 'Card'} ending in ${this.digits}${this.frozen ? ', frozen' : ''}. Press to see the ${this.flipped ? 'front' : 'back'}.`;
+  }
+  get cardClass() {
+    const f = FINISHES.has(this.finish) ? this.finish : 'aurora';
+    return `pc-card pc--${f}${this.flipped ? ' pc-card--back' : ''}${this.frozen ? ' pc-card--frozen' : ''}`;
+  }
+  handleFlip() {
+    this.flipped = !this.flipped;
+  }
+  handleMove(event) {
+    if (event.pointerType === 'touch') return;
+    const p = pointIn(event.currentTarget, event);
+    const el = this.template.querySelector('.pc-card');
+    el.style.setProperty('--_pc-x', p.fx.toFixed(3));
+    el.style.setProperty('--_pc-y', p.fy.toFixed(3));
+    if (prefersReducedMotion()) return;
+    el.style.setProperty('--_pc-ry', `${((p.fx - 0.5) * 22).toFixed(1)}deg`);
+    el.style.setProperty('--_pc-rx', `${((0.5 - p.fy) * 18).toFixed(1)}deg`);
+  }
+  handleLeave() {
+    const el = this.template.querySelector('.pc-card');
+    ['--_pc-x', '--_pc-y', '--_pc-rx', '--_pc-ry'].forEach(k => el.style.removeProperty(k));
+  }
+  /*LWC compiler v9.7.2*/
+}
+registerDecorators(SilicaPaymentCard, {
+  publicProps: {
+    holder: {
+      config: 0
+    },
+    last4: {
+      config: 0
+    },
+    expiry: {
+      config: 0
+    },
+    issuer: {
+      config: 0
+    },
+    network: {
+      config: 0
+    },
+    finish: {
+      config: 0
+    },
+    backText: {
+      config: 0
+    },
+    frozen: {
+      config: 0
+    }
+  },
+  fields: ["flipped"]
+});
+const __lwc_component_class_internal$n = registerComponent(SilicaPaymentCard, {
+  tmpl: _tmpl$n,
+  sel: "c-silica-payment-card",
+  apiVersion: 66
+});
+
+function stylesheet$i(token, useActualHostSelector, useNativeDirPseudoclass) {
+  var shadowSelector = token ? ("[" + token + "]") : "";
+  return ".sk" + shadowSelector + " {display: grid;grid-template-columns: minmax(0, 1fr);gap: 10px;}.sk-card" + shadowSelector + " {position: relative;display: grid;place-items: center;overflow: hidden;border: 1px solid var(--_si-line);border-radius: 20px;background: var(--_si-fill);}.sk-under" + shadowSelector + " {padding: 20px;text-align: center;}.sk-frost" + shadowSelector + " {position: absolute;inset: 0;width: 100%;height: 100%;cursor: crosshair;touch-action: none;transition: opacity 0.7s ease, filter 0.7s ease;}.sk--clear" + shadowSelector + " .sk-frost" + shadowSelector + " {opacity: 0;filter: blur(14px);pointer-events: none;}.sk-skip" + shadowSelector + " {justify-self: center;font-size: 13px;}@media (prefers-reduced-motion: reduce) {.sk-frost" + shadowSelector + " {transition: none;}}";
+  /*LWC compiler v9.7.2*/
+}
+var _implicitStylesheets$i = [stylesheet0, stylesheet$i];
+
+const $fragment1$l = parseFragment`<canvas class="sk-frost${0}" aria-hidden="true"${2}></canvas>`;
+const $fragment2$k = parseFragment`<button class="si-link sk-skip${0}" type="button"${2}>${"t1"}</button>`;
+const stc0$l = {
+  "sk-card": true
+};
+const stc1$k = {
+  "sk-under": true
+};
+const stc2$h = {
+  key: 3
+};
+const stc3$b = [];
+function tmpl$m($api, $cmp, $slotset, $ctx) {
+  const {ncls: api_normalize_class_name, s: api_slot, h: api_element, b: api_bind, sp: api_static_part, st: api_static_fragment, d: api_dynamic_text, fr: api_fragment} = $api;
+  const {_m0, _m1, _m2, _m3} = $ctx;
+  return [api_element("div", {
+    className: api_normalize_class_name($cmp.rootClass),
+    key: 0
+  }, [api_element("div", {
+    classMap: stc0$l,
+    style: $cmp.rootStyle,
+    key: 1
+  }, [api_element("div", {
+    classMap: stc1$k,
+    attrs: {
+      "aria-hidden": $cmp.hiddenText
+    },
+    key: 2
+  }, [api_slot("", stc2$h, stc3$b, $slotset)]), api_static_fragment($fragment1$l, 5, [api_static_part(0, {
+    on: _m1 || ($ctx._m1 = {
+      "pointerdown": api_bind($cmp.handleDown)
+    })
+  }, null)])]), $cmp.hiddenText ? api_fragment(6, [api_static_fragment($fragment2$k, 8, [api_static_part(0, {
+    on: _m3 || ($ctx._m3 = {
+      "click": api_bind($cmp.reveal)
+    })
+  }, null), api_static_part(1, null, api_dynamic_text($cmp.revealLabel))])], 0) : null])];
+  /*LWC compiler v9.7.2*/
+}
+var _tmpl$m = registerTemplate(tmpl$m);
+tmpl$m.slots = [""];
+tmpl$m.stylesheets = [];
+tmpl$m.stylesheetToken = "lwc-1d2oe0fq0ea";
+if (_implicitStylesheets$i) {
+  tmpl$m.stylesheets.push.apply(tmpl$m.stylesheets, _implicitStylesheets$i);
+}
+freezeTemplate(tmpl$m);
+
+/**
+ * Frost covers the slot until enough is scraped away, then the rest melts. Fires
+ * `reveal`. The covered content is already in the page, so decide prizes on the server.
+ */
+class SilicaScratchCard extends LightningElement {
+  constructor(...args) {
+    super(...args);
+    /** Written in the frost. */
+    this.prompt = 'Scratch to reveal';
+    this.revealLabel = 'Reveal without scratching';
+    /** Share to scrape before it clears itself, 0.1 to 0.9. */
+    this.threshold = 0.45;
+    /** One CSS length. */
+    this.minHeight = '180px';
+    /** light | dark */
+    this.tone = 'light';
+    this.revealed = false;
+    this._cells = new Set();
+    this._last = void 0;
+    this._size = void 0;
+  }
+  get rootClass() {
+    return `si sk${this.revealed ? ' sk--clear' : ''}${this.tone === 'dark' ? ' si--dark' : ''}`;
+  }
+  get rootStyle() {
+    return `min-height:${safeCssLength(this.minHeight, '180px')}`;
+  }
+  get hiddenText() {
+    return this.revealed ? null : 'true';
+  }
+  renderedCallback() {
+    const c = this.template.querySelector('canvas');
+    if (c && !this.revealed && (!this._size || this._size.w !== c.clientWidth)) this._frost(c);
+  }
+  /** Cover it again. */
+  reset() {
+    this.revealed = false;
+    this._size = undefined;
+    this._cells.clear();
+    const c = this.template.querySelector('canvas');
+    if (c) this._frost(c);
+  }
+  reveal() {
+    if (this.revealed) return;
+    this.revealed = true;
+    this.dispatchEvent(new CustomEvent('reveal'));
+  }
+  _frost(canvas) {
+    const w = canvas.clientWidth;
+    const h = canvas.clientHeight;
+    if (!w || !h) return;
+    const dpr = Math.min(2, window.devicePixelRatio || 1);
+    canvas.width = w * dpr;
+    canvas.height = h * dpr;
+    this._size = {
+      w,
+      h
+    };
+    const g = canvas.getContext('2d');
+    g.setTransform(dpr, 0, 0, dpr, 0, 0);
+    // stripes, not a canvas gradient: Lightning Web Security ignores gradient fills
+    for (let x = 0; x < w; x += 2) {
+      const f = Math.abs(x / w * 2 - 1);
+      g.fillStyle = `rgb(${Math.round(lerp(207, 236, f))}, ${Math.round(lerp(223, 243, f))}, ${Math.round(lerp(238, 251, f))})`;
+      g.fillRect(x, 0, 2, h);
+    }
+    // frost ferns: short branching strokes grown from the edges
+    g.strokeStyle = 'rgba(255, 255, 255, 0.85)';
+    const grow = (x, y, a, len, depth) => {
+      const x2 = x + Math.cos(a) * len;
+      const y2 = y + Math.sin(a) * len;
+      g.lineWidth = depth * 0.5;
+      g.beginPath();
+      g.moveTo(x, y);
+      g.lineTo(x2, y2);
+      g.stroke();
+      if (depth < 2) return;
+      [-0.7, 0, 0.7].forEach(d => grow(x2, y2, a + d + (Math.random() - 0.5) * 0.3, len * (d ? 0.55 : 0.82), depth - (d ? 2 : 1)));
+    };
+    for (let i = 0; i < 12; i++) {
+      const top = i % 2;
+      grow(i / 12 * w + 10, top ? 0 : h, (top ? 1 : -1) * (1.1 + Math.random() * 0.9), 15 + Math.random() * 9, 6);
+    }
+    g.fillStyle = '#234';
+    g.font = '650 16px -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, sans-serif';
+    g.textAlign = 'center';
+    g.fillText(this.prompt || '', w / 2, h / 2 + 5);
+    g.globalCompositeOperation = 'destination-out';
+    g.lineCap = 'round';
+    g.lineJoin = 'round';
+    g.lineWidth = 38;
+    g.strokeStyle = '#000';
+  }
+  handleDown(event) {
+    const canvas = event.currentTarget;
+    this._last = pointIn(canvas, event);
+    trackPointer(event, e => this._last && this._scrape(canvas, pointIn(canvas, e)), () => {
+      this._last = undefined;
+    });
+    this._scrape(canvas, this._last);
+  }
+  _scrape(canvas, p) {
+    const g = canvas.getContext('2d');
+    g.beginPath();
+    g.moveTo(this._last.x, this._last.y);
+    g.lineTo(p.x + 0.1, p.y);
+    g.stroke();
+    // coarse grid instead of reading pixels back, which is slow
+    const {
+      w,
+      h
+    } = this._size;
+    const steps = Math.max(1, Math.ceil(Math.hypot(p.x - this._last.x, p.y - this._last.y) / 12));
+    for (let i = 0; i <= steps; i++) {
+      const x = this._last.x + (p.x - this._last.x) * i / steps;
+      const y = this._last.y + (p.y - this._last.y) * i / steps;
+      [-12, 0, 12].forEach(dx => [-12, 0, 12].forEach(dy => {
+        const cx = Math.floor((x + dx) / w * 16);
+        const cy = Math.floor((y + dy) / h * 8);
+        if (cx >= 0 && cx < 16 && cy >= 0 && cy < 8) this._cells.add(cy * 16 + cx);
+      }));
+    }
+    this._last = p;
+    if (this._cells.size / 128 >= clamp(toNumber(this.threshold, 0.45), 0.1, 0.9)) {
+      this._last = undefined;
+      this.reveal();
+    }
+  }
+  /*LWC compiler v9.7.2*/
+}
+registerDecorators(SilicaScratchCard, {
+  publicProps: {
+    prompt: {
+      config: 0
+    },
+    revealLabel: {
+      config: 0
+    },
+    threshold: {
+      config: 0
+    },
+    minHeight: {
+      config: 0
+    },
+    tone: {
+      config: 0
+    }
+  },
+  publicMethods: ["reset", "reveal"],
+  fields: ["revealed", "_cells", "_last", "_size"]
+});
+const __lwc_component_class_internal$m = registerComponent(SilicaScratchCard, {
+  tmpl: _tmpl$m,
+  sel: "c-silica-scratch-card",
+  apiVersion: 66
+});
+
+function stylesheet$h(token, useActualHostSelector, useNativeDirPseudoclass) {
+  var shadowSelector = token ? ("[" + token + "]") : "";
+  var suffixToken = token ? ("-" + token) : "";
+  return ".kr-top" + shadowSelector + " {display: flex;justify-content: space-between;gap: 10px;margin-bottom: 6px;font-size: 13px;}.kr-label" + shadowSelector + " {font-weight: 650;}.kr-box" + shadowSelector + " {position: relative;display: flex;flex-wrap: wrap;align-items: center;justify-content: flex-end;gap: 4px 12px;overflow: hidden;padding: 6px 6px 6px 16px;border: 1px solid var(--_si-line);border-radius: 16px;background: var(--_si-fill);}.kr-value" + shadowSelector + " {flex: 1 1 auto;min-width: 0;max-width: 100%;font: 600 15px/1.5 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;overflow-wrap: anywhere;}.kr-c" + shadowSelector + " {display: inline-block;min-width: 0.62em;animation: kr-clear" + suffixToken + " 0.4s ease-out both;}.kr-c--masked" + shadowSelector + " {opacity: 0.5;filter: blur(1.6px);animation: none;}.kr-act" + shadowSelector + " {font-weight: 600;}.kr-btn" + shadowSelector + " {flex: none;}.kr-life" + shadowSelector + " {position: absolute;left: 0;right: 0;bottom: 0;height: 3px;background: var(--_si-accent);transform-origin: left;animation: kr-life" + suffixToken + " linear both;}@keyframes kr-clear" + suffixToken + " {from {opacity: 0;filter: blur(7px);transform: translateY(-5px);}}@keyframes kr-life" + suffixToken + " {to {transform: scaleX(0);}}@media (prefers-reduced-motion: reduce) {.kr-c" + shadowSelector + " {animation: none;}}";
+  /*LWC compiler v9.7.2*/
+}
+var _implicitStylesheets$h = [stylesheet0, stylesheet$h];
+
+const $fragment1$k = parseFragment`<div class="kr-top${0}"${2}><span class="kr-label${0}"${2}>${"t2"}</span><span class="kr-note${0}" aria-live="polite"${2}>${"t4"}</span></div>`;
+const $fragment2$j = parseFragment`<span class="si-sr${0}" aria-live="polite"${2}>${"t1"}</span>`;
+const $fragment3$j = parseFragment`<span${"c0"}${"s0"}${2}>${"t1"}</span>`;
+const $fragment4$j = parseFragment`<button class="si-link kr-act${0}" type="button"${2}>Copy</button>`;
+const $fragment5$f = parseFragment`<button class="si-btn kr-btn${0}" type="button"${2}>${"t1"}</button>`;
+const $fragment6$9 = parseFragment`<span class="kr-life${0}"${"s0"} aria-hidden="true"${2}></span>`;
+const stc0$k = {
+  classMap: {
+    "kr-box": true
+  },
+  key: 3
+};
+const stc1$j = {
+  classMap: {
+    "kr-value": true
+  },
+  attrs: {
+    "aria-hidden": "true"
+  },
+  key: 6
+};
+function tmpl$l($api, $cmp, $slotset, $ctx) {
+  const {ncls: api_normalize_class_name, d: api_dynamic_text, sp: api_static_part, st: api_static_fragment, k: api_key, i: api_iterator, h: api_element, b: api_bind, fr: api_fragment} = $api;
+  const {_m0, _m1, _m2, _m3} = $ctx;
+  return [api_element("div", {
+    className: api_normalize_class_name($cmp.rootClass),
+    key: 0
+  }, [api_static_fragment($fragment1$k, 2, [api_static_part(2, null, api_dynamic_text($cmp.label)), api_static_part(4, null, api_dynamic_text($cmp.note))]), api_element("div", stc0$k, [api_static_fragment($fragment2$j, 5, [api_static_part(1, null, api_dynamic_text($cmp.spoken))]), api_element("span", stc1$j, api_iterator($cmp.cells, function (c) {
+    return api_static_fragment($fragment3$j, api_key(8, c.key), [api_static_part(0, {
+      className: api_normalize_class_name(c.cls),
+      style: c.style
+    }, null), api_static_part(1, null, api_dynamic_text(c.c))]);
+  })), $cmp.copyable ? api_fragment(9, [api_static_fragment($fragment4$j, 11, [api_static_part(0, {
+    on: _m1 || ($ctx._m1 = {
+      "click": api_bind($cmp.handleCopy)
+    })
+  }, null)])], 0) : null, api_static_fragment($fragment5$f, 13, [api_static_part(0, {
+    on: _m3 || ($ctx._m3 = {
+      "click": api_bind($cmp.toggle)
+    })
+  }, null), api_static_part(1, null, api_dynamic_text($cmp.buttonText))]), $cmp.timed ? api_fragment(14, [api_static_fragment($fragment6$9, 16, [api_static_part(0, {
+    style: $cmp.lifeStyle
+  }, null)])], 0) : null])])];
+  /*LWC compiler v9.7.2*/
+}
+var _tmpl$l = registerTemplate(tmpl$l);
+tmpl$l.stylesheets = [];
+tmpl$l.stylesheetToken = "lwc-3m2bl31goq9";
+if (_implicitStylesheets$h) {
+  tmpl$l.stylesheets.push.apply(tmpl$l.stylesheets, _implicitStylesheets$h);
+}
+freezeTemplate(tmpl$l);
+
+const GLYPHS = '▚▞▓▒░◆◇▪▫';
+
+/**
+ * API keys, member IDs and other values people should not leave on screen. It clears one
+ * character at a time and frosts over after a few seconds. Fires `reveal` and `conceal`, so
+ * you can log access. Masking is visual: only pass values this user may see.
+ */
+class SilicaKeyReveal extends LightningElement {
+  constructor(...args) {
+    super(...args);
+    this.label = 'Key';
+    this.value = '';
+    /** Characters left readable at the end. */
+    this.keep = 4;
+    /** Seconds before it hides again, 0 to stay open. */
+    this.seconds = 10;
+    /** Show a copy button. */
+    this.copyable = false;
+    /** light | dark */
+    this.tone = 'light';
+    this.open = false;
+    this.note = '';
+    this._timer = void 0;
+  }
+  get _chars() {
+    return [...String(this.value === undefined || this.value === null ? '' : this.value)];
+  }
+  get cells() {
+    const all = this._chars;
+    const keep = clamp(toNumber(this.keep, 4), 0, Math.max(0, all.length - 1));
+    return all.map((c, i) => {
+      const shown = this.open || i >= all.length - keep;
+      return {
+        key: `${i}-${shown}`,
+        c: shown ? c : GLYPHS[(i * 7 + 3) % GLYPHS.length],
+        cls: `kr-c${shown ? '' : ' kr-c--masked'}`,
+        style: `animation-delay:${Math.min(i * 28, 900)}ms`
+      };
+    });
+  }
+  get spoken() {
+    const all = this._chars;
+    if (this.open) return all.join('');
+    const keep = clamp(toNumber(this.keep, 4), 0, Math.max(0, all.length - 1));
+    return keep ? `Hidden, ends in ${all.slice(-keep).join('')}` : 'Hidden';
+  }
+  get rootClass() {
+    return `si kr${this.open ? ' kr--open' : ''}${this.tone === 'dark' ? ' si--dark' : ''}`;
+  }
+  get buttonText() {
+    return this.open ? 'Hide' : 'Reveal';
+  }
+  get lifeStyle() {
+    return `animation-duration:${toNumber(this.seconds, 10)}s`;
+  }
+  get timed() {
+    return this.open && toNumber(this.seconds, 10) > 0;
+  }
+  // Lightning can move or cache a page; never come back with the value still showing
+  disconnectedCallback() {
+    clearTimeout(this._timer);
+    this.open = false;
+    this.note = '';
+  }
+  toggle() {
+    clearTimeout(this._timer);
+    this.open = !this.open;
+    this.note = '';
+    this.dispatchEvent(new CustomEvent(this.open ? 'reveal' : 'conceal'));
+    if (this.timed) {
+      // eslint-disable-next-line @lwc/lwc/no-async-operation
+      this._timer = setTimeout(() => this.toggle(), toNumber(this.seconds, 10) * 1000);
+    }
+  }
+  async handleCopy() {
+    try {
+      await navigator.clipboard.writeText(this._chars.join(''));
+      this.note = 'Copied';
+    } catch (e) {
+      this.note = 'Copying is blocked here';
+    }
+  }
+  /*LWC compiler v9.7.2*/
+}
+registerDecorators(SilicaKeyReveal, {
+  publicProps: {
+    label: {
+      config: 0
+    },
+    value: {
+      config: 0
+    },
+    keep: {
+      config: 0
+    },
+    seconds: {
+      config: 0
+    },
+    copyable: {
+      config: 0
+    },
+    tone: {
+      config: 0
+    }
+  },
+  fields: ["open", "note", "_timer"]
+});
+const __lwc_component_class_internal$l = registerComponent(SilicaKeyReveal, {
+  tmpl: _tmpl$l,
+  sel: "c-silica-key-reveal",
+  apiVersion: 66
+});
+
+function stylesheet$g(token, useActualHostSelector, useNativeDirPseudoclass) {
+  var shadowSelector = token ? ("[" + token + "]") : "";
+  return ".cm" + shadowSelector + " {--_cm: var(--_si-accent-ink);display: flex;align-items: stretch;gap: 18px;}.cm--warn" + shadowSelector + " {--_cm: var(--_si-warn);}.cm--full" + shadowSelector + " {--_cm: var(--_si-bad);}.cm-vessel" + shadowSelector + " {position: relative;display: flex;flex-direction: column-reverse;flex: none;width: 58px;min-height: 170px;overflow: hidden;border: 2px solid var(--_si-line);border-top-width: 5px;border-radius: 12px 12px 26px 26px;background: var(--_si-fill);}.cm-vessel" + shadowSelector + "::after {content: '';position: absolute;inset: 0;background: linear-gradient(90deg, rgba(255, 255, 255, 0.55), transparent 32%, transparent 72%, rgba(8, 9, 18, 0.2));}.cm--warn" + shadowSelector + " .cm-vessel" + shadowSelector + ",.cm--full" + shadowSelector + " .cm-vessel" + shadowSelector + " {border-color: var(--_cm);}.cm-layer" + shadowSelector + " {flex: none;background-image: radial-gradient(rgba(255, 255, 255, 0.45) 0.7px, transparent 1px), radial-gradient(rgba(0, 0, 0, 0.22) 0.7px, transparent 1px);background-size: 5px 5px, 7px 7px;background-position: 0 0, 3px 2px;box-shadow: 0 -1px 0 rgba(255, 255, 255, 0.5);transition: height 0.6s cubic-bezier(0.3, 0.8, 0.3, 1), opacity 0.2s ease;}.cm-layer--dim" + shadowSelector + " {opacity: 0.3;}.cm-side" + shadowSelector + " {flex: 1;min-width: 0;}.cm-label" + shadowSelector + " {font-weight: 650;}.cm-big" + shadowSelector + " {font-size: 28px;font-weight: 750;letter-spacing: -0.03em;line-height: 1.2;}.cm-status" + shadowSelector + " {color: var(--_cm);font-size: 14px;letter-spacing: 0;}.cm-list" + shadowSelector + " {margin-top: 8px;}.cm-row" + shadowSelector + " {appearance: none;display: flex;align-items: center;gap: 8px;width: 100%;min-height: 30px;margin: 0;padding: 2px 8px;border: 0;border-radius: 9px;background: none;color: inherit;font: inherit;font-size: 13px;font-variant-numeric: tabular-nums;text-align: left;cursor: pointer;}.cm-row:hover" + shadowSelector + ",.cm-row--on" + shadowSelector + " {background: var(--_si-fill-hover);}.cm-row:focus-visible" + shadowSelector + " {outline: 2px solid var(--_si-accent);}.cm-dot" + shadowSelector + " {flex: none;width: 10px;height: 10px;border-radius: 3px;}.cm-name" + shadowSelector + " {flex: 1;min-width: 0;overflow-wrap: break-word;}.cm-share" + shadowSelector + " {flex: none;width: 2.7em;font-weight: 650;text-align: right;}@media (max-width: 600px) {.cm" + shadowSelector + " {gap: 12px;}.cm-vessel" + shadowSelector + " {width: 46px;}.cm-row" + shadowSelector + " {gap: 6px;padding: 2px;}}@media (max-width: 340px) {.cm-name" + shadowSelector + " + span" + shadowSelector + " {display: none;}}@media (pointer: coarse) {.cm-row" + shadowSelector + " {min-height: 40px;}}@media (prefers-reduced-motion: reduce) {.cm-layer" + shadowSelector + " {transition: none;}}";
+  /*LWC compiler v9.7.2*/
+}
+var _implicitStylesheets$g = [stylesheet0, stylesheet$g];
+
+const $fragment1$j = parseFragment`<span${"c0"}${"s0"}${2}></span>`;
+const $fragment2$i = parseFragment`<div class="cm-label${0}"${2}>${"t1"}</div>`;
+const $fragment3$i = parseFragment`<span class="cm-status${0}" role="status"${2}>${"t1"}</span>`;
+const $fragment4$i = parseFragment`<div class="si-muted${0}"${2}>${"t1"}</div>`;
+const $fragment5$e = parseFragment`<li${3}><button${"c1"} type="button"${"a1:aria-pressed"}${"a1:data-i"}${2}><i class="cm-dot${0}"${"s2"}${2}></i><span class="cm-name${0}"${2}>${"t4"}</span><span${3}>${"t6"}</span><span class="cm-share${0}"${2}>${"t8"}</span></button></li>`;
+const stc0$j = {
+  classMap: {
+    "cm-vessel": true
+  },
+  attrs: {
+    "aria-hidden": "true"
+  },
+  key: 1
+};
+const stc1$i = {
+  classMap: {
+    "cm-side": true
+  },
+  key: 4
+};
+const stc2$g = {
+  classMap: {
+    "cm-big": true
+  },
+  key: 7
+};
+const stc3$a = {
+  classMap: {
+    "si-list": true,
+    "cm-list": true
+  },
+  key: 13
+};
+function tmpl$k($api, $cmp, $slotset, $ctx) {
+  const {ncls: api_normalize_class_name, k: api_key, sp: api_static_part, st: api_static_fragment, i: api_iterator, h: api_element, d: api_dynamic_text, t: api_text, fr: api_fragment, b: api_bind} = $api;
+  const {_m0} = $ctx;
+  return [api_element("div", {
+    className: api_normalize_class_name($cmp.rootClass),
+    key: 0
+  }, [api_element("div", stc0$j, api_iterator($cmp.layers, function (l) {
+    return api_static_fragment($fragment1$j, api_key(3, l.id), [api_static_part(0, {
+      className: api_normalize_class_name(l.cls),
+      style: l.style
+    }, null)]);
+  })), api_element("div", stc1$i, [api_static_fragment($fragment2$i, 6, [api_static_part(1, null, api_dynamic_text($cmp.label))]), api_element("div", stc2$g, [api_text(api_dynamic_text($cmp.percentText) + " "), $cmp.status ? api_fragment(8, [api_static_fragment($fragment3$i, 10, [api_static_part(1, null, api_dynamic_text($cmp.status))])], 0) : null]), api_static_fragment($fragment4$i, 12, [api_static_part(1, null, api_dynamic_text($cmp.leftText))]), api_element("ul", stc3$a, api_iterator($cmp.rows, function (l) {
+    return api_static_fragment($fragment5$e, api_key(15, l.id), [api_static_part(1, {
+      on: _m0 || ($ctx._m0 = {
+        "click": api_bind($cmp.handlePick)
+      }),
+      className: api_normalize_class_name(l.rowCls),
+      attrs: {
+        "aria-pressed": l.pressed,
+        "data-i": l.i
+      }
+    }, null), api_static_part(2, {
+      style: l.dot
+    }, null), api_static_part(4, null, api_dynamic_text(l.label)), api_static_part(6, null, api_dynamic_text(l.amount)), api_static_part(8, null, api_dynamic_text(l.share))]);
+  }))])])];
+  /*LWC compiler v9.7.2*/
+}
+var _tmpl$k = registerTemplate(tmpl$k);
+tmpl$k.stylesheets = [];
+tmpl$k.stylesheetToken = "lwc-2u6m87j2m9r";
+if (_implicitStylesheets$g) {
+  tmpl$k.stylesheets.push.apply(tmpl$k.stylesheets, _implicitStylesheets$g);
+}
+freezeTemplate(tmpl$k);
+
+const COLORS$1 = ['#3f7df0', '#8a63d8', '#1d9a8a', '#d9822b', '#c74a7e', '#6b7a90'];
+
+/**
+ * A glass vessel filled with coloured sand, one layer per source. Built for an AI agent's
+ * context window; works for storage, API calls or any limit. Fires `segmentselect` { id }.
+ */
+class SilicaContextMeter extends LightningElement {
+  constructor(...args) {
+    super(...args);
+    this.label = 'Context used';
+    /** [{ id, label, value, color }] */
+    this.segments = [];
+    this.limit = 100;
+    /** e.g. "tokens" */
+    this.unit = '';
+    /** Share at which it warns, 0 to 1. */
+    this.warnAt = 0.8;
+    /** light | dark */
+    this.tone = 'light';
+    this.picked = void 0;
+  }
+  get _limit() {
+    return Math.max(1, toNumber(this.limit, 100));
+  }
+  get used() {
+    return toList(this.segments).reduce((n, s) => n + Math.max(0, toNumber(s.value, 0)), 0);
+  }
+  get ratio() {
+    return this.used / this._limit;
+  }
+  _n(v) {
+    return v.toLocaleString(undefined, v >= 10000 ? {
+      notation: 'compact',
+      maximumFractionDigits: 1
+    } : {
+      maximumFractionDigits: 1
+    });
+  }
+  get layers() {
+    // over the limit, layers share the full vessel instead of spilling out
+    const total = Math.max(this._limit, this.used);
+    return toList(this.segments).map((s, i) => {
+      const v = Math.max(0, toNumber(s.value, 0));
+      const color = safeCssColor(s.color) || COLORS$1[i % COLORS$1.length];
+      const id = s.id === undefined ? i : s.id;
+      const on = this.picked === id;
+      return {
+        id,
+        label: s.label,
+        amount: this._n(v),
+        share: (v / this._limit).toLocaleString(undefined, {
+          style: 'percent',
+          maximumFractionDigits: 0
+        }),
+        pressed: on ? 'true' : 'false',
+        style: `height:${(v / total * 100).toFixed(2)}%;background-color:${color}`,
+        dot: `background-color:${color}`,
+        cls: `cm-layer${this.picked !== undefined && !on ? ' cm-layer--dim' : ''}`,
+        rowCls: `cm-row${on ? ' cm-row--on' : ''}`
+      };
+    });
+  }
+  get percentText() {
+    return this.ratio.toLocaleString(undefined, {
+      style: 'percent',
+      maximumFractionDigits: 0
+    });
+  }
+  get leftText() {
+    const left = this._limit - this.used;
+    const unit = this.unit ? ` ${this.unit}` : '';
+    return left >= 0 ? `${this._n(left)}${unit} left of ${this._n(this._limit)}` : `${this._n(-left)}${unit} over the limit of ${this._n(this._limit)}`;
+  }
+  get status() {
+    return this.ratio >= 1 ? 'Full' : this.ratio >= toNumber(this.warnAt, 0.8) ? 'Nearly full' : '';
+  }
+  get rootClass() {
+    const s = this.ratio >= 1 ? ' cm--full' : this.status ? ' cm--warn' : '';
+    return `si cm${s}${this.tone === 'dark' ? ' si--dark' : ''}`;
+  }
+  handlePick(event) {
+    const id = this.layers[Number(event.currentTarget.dataset.i)]?.id;
+    this.picked = this.picked === id ? undefined : id;
+    this.dispatchEvent(new CustomEvent('segmentselect', {
+      detail: {
+        id: this.picked
+      }
+    }));
+  }
+  get rows() {
+    return this.layers.map((l, i) => ({
+      ...l,
+      i
+    }));
+  }
+  /*LWC compiler v9.7.2*/
+}
+registerDecorators(SilicaContextMeter, {
+  publicProps: {
+    label: {
+      config: 0
+    },
+    segments: {
+      config: 0
+    },
+    limit: {
+      config: 0
+    },
+    unit: {
+      config: 0
+    },
+    warnAt: {
+      config: 0
+    },
+    tone: {
+      config: 0
+    }
+  },
+  fields: ["picked"]
+});
+const __lwc_component_class_internal$k = registerComponent(SilicaContextMeter, {
+  tmpl: _tmpl$k,
+  sel: "c-silica-context-meter",
+  apiVersion: 66
+});
+
+function stylesheet$f(token, useActualHostSelector, useNativeDirPseudoclass) {
+  var shadowSelector = token ? ("[" + token + "]") : "";
+  var hostSelector = token ? ("[" + token + "-host]") : "";
+  return ((useActualHostSelector ? ":host {" : hostSelector + " {")) + "margin-bottom: 18px;}.fc" + shadowSelector + " {min-width: 0;margin: 0;padding: 0;border: 0;}.fc-legend" + shadowSelector + " {margin-bottom: 10px;padding: 0;font-size: 16px;font-weight: 700;}.fc-req" + shadowSelector + " {margin-right: 4px;color: var(--_si-bad);text-decoration: none;}.fc-grid" + shadowSelector + " {display: grid;grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr));gap: 10px;}.fc-card" + shadowSelector + " {position: relative;display: flex;gap: 12px;min-height: 48px;padding: 14px 16px;border: 1px solid var(--_si-line);border-radius: 18px;background: var(--_si-fill);cursor: pointer;transition: transform 0.2s ease, box-shadow 0.2s ease;}.fc-card:hover" + shadowSelector + " {background: var(--_si-fill-hover);}.fc-card--on" + shadowSelector + " {border-color: var(--_si-accent);box-shadow: inset 0 0 0 1px var(--_si-accent), 0 10px 24px -16px var(--_si-accent);}.fc-card:focus-within" + shadowSelector + " {outline: 2px solid var(--_si-accent);outline-offset: 2px;}.fc-mark" + shadowSelector + " {flex: none;width: 14px;height: 14px;margin: 4px 3px;border: 2px solid currentColor;border-radius: 3px;opacity: 0.55;transition: transform 0.35s cubic-bezier(0.3, 1.6, 0.5, 1);}.fc-card--on" + shadowSelector + " .fc-mark" + shadowSelector + " {border-color: var(--_si-accent);background: var(--_si-accent);opacity: 1;transform: rotate(45deg);}.fc-text" + shadowSelector + " {display: grid;min-width: 0;}.fc-label" + shadowSelector + " {font-weight: 650;}@media (prefers-reduced-motion: reduce) {.fc-card" + shadowSelector + ", .fc-mark" + shadowSelector + " {transition: none;}}";
+  /*LWC compiler v9.7.2*/
+}
+var _implicitStylesheets$f = [stylesheet0, stylesheet$f];
+
+const $fragment1$i = parseFragment`<abbr class="fc-req${0}" title="required"${2}>*</abbr>`;
+const $fragment2$h = parseFragment`<span class="fc-mark${0}" aria-hidden="true"${2}></span>`;
+const $fragment3$h = parseFragment`<span class="fc-label${0}"${2}>${"t1"}</span>`;
+const $fragment4$h = parseFragment`<span class="si-muted${0}"${2}>${"t1"}</span>`;
+const stc0$i = {
+  classMap: {
+    "fc-legend": true
+  },
+  key: 1
+};
+const stc1$h = {
+  classMap: {
+    "fc-grid": true
+  },
+  key: 5
+};
+const stc2$f = {
+  "si-sr": true,
+  "fc-native": true
+};
+const stc3$9 = {
+  classMap: {
+    "fc-text": true
+  },
+  key: 10
+};
+function tmpl$j($api, $cmp, $slotset, $ctx) {
+  const {ncls: api_normalize_class_name, st: api_static_fragment, fr: api_fragment, d: api_dynamic_text, t: api_text, h: api_element, k: api_key, b: api_bind, sp: api_static_part, i: api_iterator} = $api;
+  const {_m0} = $ctx;
+  return [api_element("fieldset", {
+    className: api_normalize_class_name($cmp.rootClass),
+    key: 0
+  }, [api_element("legend", stc0$i, [$cmp.required ? api_fragment(2, [api_static_fragment($fragment1$i, 4)], 0) : null, api_text(api_dynamic_text($cmp.label))]), api_element("div", stc1$h, api_iterator($cmp.cards, function (c) {
+    return api_element("label", {
+      className: api_normalize_class_name(c.cls),
+      key: api_key(6, c.key)
+    }, [api_element("input", {
+      classMap: stc2$f,
+      attrs: {
+        "type": $cmp.type,
+        "name": $cmp.name
+      },
+      props: {
+        "value": c.value,
+        "checked": c.on
+      },
+      key: 7,
+      on: _m0 || ($ctx._m0 = {
+        "change": api_bind($cmp.handleChange)
+      })
+    }), api_static_fragment($fragment2$h, 9), api_element("span", stc3$9, [api_static_fragment($fragment3$h, 12, [api_static_part(1, null, api_dynamic_text(c.label))]), c.description ? api_fragment(13, [api_static_fragment($fragment4$h, 15, [api_static_part(1, null, api_dynamic_text(c.description))])], 0) : null])]);
+  }))])];
+  /*LWC compiler v9.7.2*/
+}
+var _tmpl$j = registerTemplate(tmpl$j);
+tmpl$j.stylesheets = [];
+tmpl$j.stylesheetToken = "lwc-57pb82s9jh2";
+if (_implicitStylesheets$f) {
+  tmpl$j.stylesheets.push.apply(tmpl$j.stylesheets, _implicitStylesheets$f);
+}
+freezeTemplate(tmpl$j);
+
+// Stand-in for Salesforce's lightning/flowSupport, so Flow components run in the preview.
+class FlowEvent extends CustomEvent {
+  constructor(type, detail) {
+    super(type, {
+      composed: true,
+      cancelable: true,
+      bubbles: true,
+      detail
+    });
+  }
+  /*LWC compiler v9.7.2*/
+}
+class FlowAttributeChangeEvent extends FlowEvent {
+  constructor(attributeName, attributeValue) {
+    super('lightning__flowattributechange', {
+      attributeName,
+      attributeValue
+    });
+  }
+  /*LWC compiler v9.7.2*/
+}
+const nav = action => class extends FlowEvent {
+  constructor() {
+    super('lightning__flownavigation', {
+      navigationTarget: action
+    });
+  }
+  /*LWC compiler v9.7.2*/
+};
+const FlowNavigationNextEvent = nav('NEXT');
+const FlowNavigationBackEvent = nav('BACK');
+const FlowNavigationFinishEvent = nav('FINISH');
+
+/** Screen Flow input: large choice cards. Each option is "Label | description | value". */
+class SilicaFlowChoice extends LightningElement {
+  constructor(...args) {
+    super(...args);
+    this.label = void 0;
+    this.options = [];
+    this.multiple = false;
+    this.required = false;
+    this.tone = 'light';
+    this._name = uid('fc');
+    this._value = '';
+  }
+  /** The chosen value; several are joined with ";" like a multi-select picklist. */
+  get value() {
+    return this._value;
+  }
+  set value(v) {
+    this._value = v === undefined || v === null ? '' : String(v);
+  }
+  get _picked() {
+    return this._value ? this._value.split(';') : [];
+  }
+  get cards() {
+    const picked = this._picked;
+    return toList(this.options).map((o, i) => {
+      const [label, description, value] = String(o).split('|').map(x => x.trim());
+      const v = value || label;
+      const on = picked.includes(v);
+      return {
+        key: i,
+        label,
+        description,
+        value: v,
+        on,
+        cls: `fc-card${on ? ' fc-card--on' : ''}`
+      };
+    });
+  }
+  get type() {
+    return this.multiple ? 'checkbox' : 'radio';
+  }
+  get rootClass() {
+    return `si fc${this.tone === 'dark' ? ' si--dark' : ''}`;
+  }
+  get name() {
+    return this._name;
+  }
+  handleChange(event) {
+    const v = event.target.value;
+    if (this.multiple) {
+      const picked = this._picked;
+      // keep the order of the options, whatever order they were ticked in
+      this._value = this.cards.map(c => c.value).filter(c => c === v ? event.target.checked : picked.includes(c)).join(';');
+    } else {
+      this._value = v;
+    }
+    this.dispatchEvent(new FlowAttributeChangeEvent('value', this._value));
+  }
+  /** Called by Flow when the user presses Next. */
+  validate() {
+    const ok = !this.required || Boolean(this._value);
+    return ok ? {
+      isValid: true
+    } : {
+      isValid: false,
+      errorMessage: 'Choose an option to continue.'
+    };
+  }
+  /*LWC compiler v9.7.2*/
+}
+registerDecorators(SilicaFlowChoice, {
+  publicProps: {
+    label: {
+      config: 0
+    },
+    options: {
+      config: 0
+    },
+    multiple: {
+      config: 0
+    },
+    required: {
+      config: 0
+    },
+    tone: {
+      config: 0
+    },
+    value: {
+      config: 3
+    }
+  },
+  publicMethods: ["validate"],
+  fields: ["_name", "_value"]
+});
+const __lwc_component_class_internal$j = registerComponent(SilicaFlowChoice, {
+  tmpl: _tmpl$j,
+  sel: "c-silica-flow-choice",
+  apiVersion: 66
+});
+
+function stylesheet$e(token, useActualHostSelector, useNativeDirPseudoclass) {
+  var shadowSelector = token ? ("[" + token + "]") : "";
+  var hostSelector = token ? ("[" + token + "-host]") : "";
+  return ((useActualHostSelector ? ":host {" : hostSelector + " {")) + "margin-bottom: 18px;}.fs" + shadowSelector + " {min-width: 0;margin: 0;padding: 0;border: 0;}.fs-legend" + shadowSelector + " {margin-bottom: 10px;padding: 0;font-size: 16px;font-weight: 700;}.fs-req" + shadowSelector + " {margin-right: 4px;color: var(--_si-bad);text-decoration: none;}.fs-row" + shadowSelector + " {display: flex;align-items: flex-end;gap: 4px;}.fs-col" + shadowSelector + " {position: relative;flex: 1 1 0;display: grid;gap: 4px;min-width: 0;padding: 4px 0;border-radius: 10px;text-align: center;cursor: pointer;}.fs-col:focus-within" + shadowSelector + " {outline: 2px solid var(--_si-accent);}.fs-bar" + shadowSelector + " {border: 1px solid var(--_si-line);border-radius: 8px;background: linear-gradient(0deg, var(--_si-accent) 50%, var(--_si-fill) 50%) 0 0 / 100% 200% border-box;transition: background-position 0.35s ease;}.fs-col:hover" + shadowSelector + " .fs-bar" + shadowSelector + " {border-color: var(--_si-accent);}.fs-col--on" + shadowSelector + " .fs-bar" + shadowSelector + " {border-color: var(--_si-accent);background-position: 0 100%;}.fs-num" + shadowSelector + " {font-size: 13px;font-weight: 650;font-variant-numeric: tabular-nums;}.fs-ends" + shadowSelector + " {display: flex;justify-content: space-between;gap: 12px;margin-top: 2px;font-size: 13px;}@media (prefers-reduced-motion: reduce) {.fs-bar" + shadowSelector + " {transition: none;}}";
+  /*LWC compiler v9.7.2*/
+}
+var _implicitStylesheets$e = [stylesheet0, stylesheet$e];
+
+const $fragment1$h = parseFragment`<abbr class="fs-req${0}" title="required"${2}>*</abbr>`;
+const $fragment2$g = parseFragment`<span class="fs-bar${0}"${"s0"}${2}></span>`;
+const $fragment3$g = parseFragment`<span class="fs-num${0}"${2}>${"t1"}</span>`;
+const $fragment4$g = parseFragment`<div class="fs-ends${0}"${2}><span${3}>${"t2"}</span><span${3}>${"t4"}</span></div>`;
+const stc0$h = {
+  classMap: {
+    "fs-legend": true
+  },
+  key: 1
+};
+const stc1$g = {
+  classMap: {
+    "fs-row": true
+  },
+  key: 5
+};
+const stc2$e = {
+  "si-sr": true
+};
+function tmpl$i($api, $cmp, $slotset, $ctx) {
+  const {ncls: api_normalize_class_name, st: api_static_fragment, fr: api_fragment, d: api_dynamic_text, t: api_text, h: api_element, k: api_key, b: api_bind, sp: api_static_part, i: api_iterator} = $api;
+  const {_m0} = $ctx;
+  return [api_element("fieldset", {
+    className: api_normalize_class_name($cmp.rootClass),
+    key: 0
+  }, [api_element("legend", stc0$h, [$cmp.required ? api_fragment(2, [api_static_fragment($fragment1$h, 4)], 0) : null, api_text(api_dynamic_text($cmp.label))]), api_element("div", stc1$g, api_iterator($cmp.points, function (p) {
+    return api_element("label", {
+      className: api_normalize_class_name(p.cls),
+      key: api_key(6, p.v)
+    }, [api_element("input", {
+      classMap: stc2$e,
+      attrs: {
+        "type": "radio",
+        "name": $cmp.name
+      },
+      props: {
+        "value": p.v,
+        "checked": p.checked
+      },
+      key: 7,
+      on: _m0 || ($ctx._m0 = {
+        "change": api_bind($cmp.handleChange)
+      })
+    }), api_static_fragment($fragment2$g, 9, [api_static_part(0, {
+      style: p.style
+    }, null)]), api_static_fragment($fragment3$g, 11, [api_static_part(1, null, api_dynamic_text(p.v))])]);
+  })), api_static_fragment($fragment4$g, 13, [api_static_part(2, null, api_dynamic_text($cmp.lowLabel)), api_static_part(4, null, api_dynamic_text($cmp.highLabel))])])];
+  /*LWC compiler v9.7.2*/
+}
+var _tmpl$i = registerTemplate(tmpl$i);
+tmpl$i.stylesheets = [];
+tmpl$i.stylesheetToken = "lwc-258fgip2rnf";
+if (_implicitStylesheets$e) {
+  tmpl$i.stylesheets.push.apply(tmpl$i.stylesheets, _implicitStylesheets$e);
+}
+freezeTemplate(tmpl$i);
+
+/** Screen Flow input: columns of glass that fill up to the chosen score. */
+class SilicaFlowScale extends LightningElement {
+  constructor(...args) {
+    super(...args);
+    this.label = void 0;
+    this.min = 0;
+    this.max = 10;
+    this.lowLabel = void 0;
+    this.highLabel = void 0;
+    this.required = false;
+    this.tone = 'light';
+    this._value = void 0;
+    this._name = uid('fs');
+  }
+  get value() {
+    return this._value;
+  }
+  set value(v) {
+    this._value = toNumber(v);
+  }
+  get points() {
+    const lo = Math.round(toNumber(this.min, 0));
+    const n = clamp(Math.round(toNumber(this.max, 10)) - lo + 1, 2, 11);
+    return Array.from({
+      length: n
+    }, (_, i) => {
+      const v = lo + i;
+      const on = this._value !== undefined && v <= this._value;
+      return {
+        v,
+        checked: v === this._value,
+        cls: `fs-col${on ? ' fs-col--on' : ''}`,
+        style: `height:${Math.round(26 + i / (n - 1) * 46)}px;transition-delay:${i * 18}ms`
+      };
+    });
+  }
+  get name() {
+    return this._name;
+  }
+  get rootClass() {
+    return `si fs${this.tone === 'dark' ? ' si--dark' : ''}`;
+  }
+  handleChange(event) {
+    this._value = Number(event.target.value);
+    this.dispatchEvent(new FlowAttributeChangeEvent('value', this._value));
+  }
+  validate() {
+    const ok = !this.required || this._value !== undefined;
+    return ok ? {
+      isValid: true
+    } : {
+      isValid: false,
+      errorMessage: 'Choose a number to continue.'
+    };
+  }
+  /*LWC compiler v9.7.2*/
+}
+registerDecorators(SilicaFlowScale, {
+  publicProps: {
+    label: {
+      config: 0
+    },
+    min: {
+      config: 0
+    },
+    max: {
+      config: 0
+    },
+    lowLabel: {
+      config: 0
+    },
+    highLabel: {
+      config: 0
+    },
+    required: {
+      config: 0
+    },
+    tone: {
+      config: 0
+    },
+    value: {
+      config: 3
+    }
+  },
+  publicMethods: ["validate"],
+  fields: ["_value", "_name"]
+});
+const __lwc_component_class_internal$i = registerComponent(SilicaFlowScale, {
+  tmpl: _tmpl$i,
+  sel: "c-silica-flow-scale",
+  apiVersion: 66
+});
+
+function stylesheet$d(token, useActualHostSelector, useNativeDirPseudoclass) {
+  var shadowSelector = token ? ("[" + token + "]") : "";
+  var hostSelector = token ? ("[" + token + "-host]") : "";
+  return ((useActualHostSelector ? ":host {" : hostSelector + " {")) + "margin-bottom: 18px;}.sg" + shadowSelector + " {max-width: 560px;display: grid;gap: 8px;}.sg-top" + shadowSelector + " {display: flex;justify-content: space-between;gap: 12px;font-size: 13px;}.sg-label" + shadowSelector + " {font-size: 14px;font-weight: 650;}.sg-req" + shadowSelector + " {margin-right: 4px;color: var(--_si-bad);text-decoration: none;}.sg-pad" + shadowSelector + " {position: relative;overflow: hidden;border: 1px solid var(--_si-line);border-radius: 18px;background: linear-gradient(160deg, #ffffff, #e9f0f8);box-shadow: inset 0 2px 10px rgba(15, 23, 42, 0.1);}.sg--signed" + shadowSelector + " .sg-pad" + shadowSelector + " {border-color: var(--_si-accent);}.sg-ink" + shadowSelector + " {display: block;width: 100%;height: auto;aspect-ratio: 3;cursor: crosshair;touch-action: none;}.sg-line" + shadowSelector + " {position: absolute;left: 8%;right: 8%;bottom: 24%;border-bottom: 1px dashed rgba(20, 33, 61, 0.45);pointer-events: none;}";
+  /*LWC compiler v9.7.2*/
+}
+var _implicitStylesheets$d = [stylesheet0, stylesheet$d];
+
+const $fragment1$g = parseFragment`<abbr class="sg-req${0}" title="required"${2}>*</abbr>`;
+const $fragment2$f = parseFragment`<button class="si-link${0}" type="button"${2}>${"t1"}</button>`;
+const $fragment3$f = parseFragment`<div class="sg-pad${0}"${2}><canvas class="sg-ink${0}" width="600" height="200" role="img" aria-label="Signature area"${2}></canvas><span class="sg-line${0}" aria-hidden="true"${2}></span></div>`;
+const $fragment4$f = parseFragment`<span class="si-muted${0}"${2}>${"t1"}</span>`;
+const $fragment5$d = parseFragment`<button class="si-link${0}" type="button"${2}>Clear</button>`;
+const stc0$g = {
+  classMap: {
+    "sg-top": true
+  },
+  key: 1
+};
+const stc1$f = {
+  classMap: {
+    "sg-label": true
+  },
+  key: 2
+};
+const stc2$d = {
+  "si-field": true,
+  "sg-name": true
+};
+const stc3$8 = {
+  "type": "text",
+  "aria-label": "Full name",
+  "autocomplete": "name"
+};
+const stc4$7 = {
+  classMap: {
+    "sg-top": true
+  },
+  key: 12
+};
+function tmpl$h($api, $cmp, $slotset, $ctx) {
+  const {ncls: api_normalize_class_name, st: api_static_fragment, fr: api_fragment, d: api_dynamic_text, t: api_text, h: api_element, b: api_bind, sp: api_static_part} = $api;
+  const {_m0, _m1, _m2, _m3, _m4, _m5} = $ctx;
+  return [api_element("div", {
+    className: api_normalize_class_name($cmp.rootClass),
+    key: 0
+  }, [api_element("div", stc0$g, [api_element("span", stc1$f, [$cmp.required ? api_fragment(3, [api_static_fragment($fragment1$g, 5)], 0) : null, api_text(api_dynamic_text($cmp.label))]), api_static_fragment($fragment2$f, 7, [api_static_part(0, {
+    on: _m1 || ($ctx._m1 = {
+      "click": api_bind($cmp.toggleMode)
+    })
+  }, null), api_static_part(1, null, api_dynamic_text($cmp.modeText))])]), $cmp.typing ? api_fragment(8, [api_element("input", {
+    classMap: stc2$d,
+    attrs: stc3$8,
+    props: {
+      "value": $cmp.signerName
+    },
+    key: 9,
+    on: _m2 || ($ctx._m2 = {
+      "input": api_bind($cmp.handleName)
+    })
+  })], 0) : null, api_static_fragment($fragment3$f, 11, [api_static_part(1, {
+    on: _m3 || ($ctx._m3 = {
+      "pointerdown": api_bind($cmp.handleDown)
+    })
+  }, null)]), api_element("div", stc4$7, [api_static_fragment($fragment4$f, 14, [api_static_part(1, null, api_dynamic_text($cmp.hint))]), $cmp.signed ? api_fragment(15, [api_static_fragment($fragment5$d, 17, [api_static_part(0, {
+    on: _m5 || ($ctx._m5 = {
+      "click": api_bind($cmp.clear)
+    })
+  }, null)])], 0) : null])])];
+  /*LWC compiler v9.7.2*/
+}
+var _tmpl$h = registerTemplate(tmpl$h);
+tmpl$h.stylesheets = [];
+tmpl$h.stylesheetToken = "lwc-kf4dgqm7kn";
+if (_implicitStylesheets$d) {
+  tmpl$h.stylesheets.push.apply(tmpl$h.stylesheets, _implicitStylesheets$d);
+}
+freezeTemplate(tmpl$h);
+
+const W = 600;
+const H = 200;
+
+/**
+ * Screen Flow input: draw a signature, or type it. Hands back a PNG data URL and the time.
+ * It records a mark; whether that is legally enough depends on your process.
+ */
+class SilicaFlowSignature extends LightningElement {
+  constructor(...args) {
+    super(...args);
+    this.label = 'Signature';
+    this.required = false;
+    this.tone = 'light';
+    this.signature = void 0;
+    this.signedAt = void 0;
+    this.typing = false;
+    this.signed = false;
+    this._signerName = '';
+    this._last = void 0;
+    this._ready = false;
+  }
+  get signerName() {
+    return this._signerName;
+  }
+  set signerName(v) {
+    this._signerName = v || '';
+  }
+  // coming Back to the screen: Flow hands the signature in again, so redraw it
+  renderedCallback() {
+    if (this._ready) return;
+    this._ready = true;
+    const src = String(this.signature || '');
+    if (!src.startsWith('data:image/png;base64,')) return;
+    const image = new Image();
+    image.onload = () => {
+      if (this.signed) return;
+      this._ctx.drawImage(image, 0, 0, W, H);
+      this.signed = true;
+    };
+    image.src = src;
+  }
+  get rootClass() {
+    return `si sg${this.signed ? ' sg--signed' : ''}${this.tone === 'dark' ? ' si--dark' : ''}`;
+  }
+  get modeText() {
+    return this.typing ? 'Draw instead' : 'Type instead';
+  }
+  get hint() {
+    return this.typing ? 'Type your full name' : 'Sign above the line';
+  }
+  get _ctx() {
+    const g = this.template.querySelector('canvas').getContext('2d');
+    // always dark ink on a light pad, so the saved image is readable anywhere
+    g.strokeStyle = '#14213d';
+    g.fillStyle = '#14213d';
+    g.lineCap = 'round';
+    g.lineJoin = 'round';
+    return g;
+  }
+  _at(event) {
+    const p = pointIn(this.template.querySelector('canvas'), event);
+    return {
+      x: p.fx * W,
+      y: p.fy * H,
+      t: event.timeStamp,
+      w: 4
+    };
+  }
+  handleDown(event) {
+    if (this.typing || event.button) return;
+    this._last = this._at(event);
+    trackPointer(event, e => this.handleMove(e), () => this.handleUp());
+    const g = this._ctx;
+    g.beginPath();
+    g.arc(this._last.x, this._last.y, 2, 0, Math.PI * 2);
+    g.fill();
+  }
+  handleMove(event) {
+    if (!this._last) return;
+    const p = this._at(event);
+    const a = this._last;
+    // slower strokes lay down more ink
+    const speed = Math.hypot(p.x - a.x, p.y - a.y) / Math.max(1, p.t - a.t);
+    p.w = a.w * 0.7 + Math.max(1.6, 5.5 - speed * 1.6) * 0.3;
+    const g = this._ctx;
+    g.lineWidth = p.w;
+    g.beginPath();
+    g.moveTo(a.x, a.y);
+    g.lineTo(p.x, p.y);
+    g.stroke();
+    this._last = p;
+  }
+  handleUp() {
+    if (!this._last) return;
+    this._last = undefined;
+    this._save();
+  }
+  handleName(event) {
+    this._signerName = event.target.value;
+    this.dispatchEvent(new FlowAttributeChangeEvent('signerName', this._signerName));
+    const g = this._ctx;
+    g.clearRect(0, 0, W, H);
+    const name = this._signerName.trim();
+    if (!name) {
+      this._forget();
+      return;
+    }
+    g.font = 'italic 64px "Snell Roundhand", "Segoe Script", "Brush Script MT", cursive';
+    g.textAlign = 'center';
+    g.fillText(name, W / 2, 128, W - 40);
+    this._save();
+  }
+  _save() {
+    this.signed = true;
+    this.signature = this.template.querySelector('canvas').toDataURL('image/png');
+    this.signedAt = new Date().toISOString();
+    this._tell();
+  }
+  _forget() {
+    this.signed = false;
+    this.signature = '';
+    this.signedAt = null;
+    this._tell();
+  }
+  _tell() {
+    this.dispatchEvent(new FlowAttributeChangeEvent('signature', this.signature));
+    this.dispatchEvent(new FlowAttributeChangeEvent('signedAt', this.signedAt));
+  }
+  clear() {
+    this._ctx.clearRect(0, 0, W, H);
+    this._forget();
+  }
+  toggleMode() {
+    this.clear();
+    this.typing = !this.typing;
+  }
+  validate() {
+    const ok = !this.required || this.signed;
+    return ok ? {
+      isValid: true
+    } : {
+      isValid: false,
+      errorMessage: 'Add your signature to continue.'
+    };
+  }
+  /*LWC compiler v9.7.2*/
+}
+registerDecorators(SilicaFlowSignature, {
+  publicProps: {
+    label: {
+      config: 0
+    },
+    required: {
+      config: 0
+    },
+    tone: {
+      config: 0
+    },
+    signature: {
+      config: 0
+    },
+    signedAt: {
+      config: 0
+    },
+    signerName: {
+      config: 3
+    }
+  },
+  publicMethods: ["validate"],
+  fields: ["typing", "signed", "_signerName", "_last", "_ready"]
+});
+const __lwc_component_class_internal$h = registerComponent(SilicaFlowSignature, {
+  tmpl: _tmpl$h,
+  sel: "c-silica-flow-signature",
+  apiVersion: 66
+});
+
+function stylesheet$c(token, useActualHostSelector, useNativeDirPseudoclass) {
+  var shadowSelector = token ? ("[" + token + "]") : "";
+  return ".fn" + shadowSelector + " {display: flex;flex-wrap: wrap;align-items: center;justify-content: space-between;gap: 12px 24px;}.fn-path" + shadowSelector + " {flex: 1 1 220px;}.fn-text" + shadowSelector + " {margin-bottom: 6px;font-weight: 650;}.fn-beads" + shadowSelector + " {display: flex;gap: 5px;}.fn-bead" + shadowSelector + " {flex: 1 1 0;height: 8px;border: 1px solid var(--_si-line);border-radius: 99px;background: var(--_si-fill);}.fn-bead--done" + shadowSelector + " {border-color: transparent;background: var(--_si-accent);}.fn-bead--now" + shadowSelector + " {flex-grow: 2;border-color: var(--_si-accent);background: linear-gradient(90deg, var(--_si-accent) 50%, transparent 50%);}.fn-btns" + shadowSelector + " {display: flex;flex: 0 1 auto;gap: 8px;margin-left: auto;}.fn-go" + shadowSelector + " {min-width: 96px;}";
+  /*LWC compiler v9.7.2*/
+}
+var _implicitStylesheets$c = [stylesheet0, stylesheet$c];
+
+const $fragment1$f = parseFragment`<div class="fn-text${0}"${2}>${"t1"}</div>`;
+const $fragment2$e = parseFragment`<li${"c0"}${"a0:aria-current"}${2}><span class="si-sr${0}"${2}>${"t2"}</span></li>`;
+const $fragment3$e = parseFragment`<button class="si-btn${0}" type="button"${2}>${"t1"}</button>`;
+const $fragment4$e = parseFragment`<button class="si-btn si-btn--primary fn-go${0}" type="button"${2}>${"t1"}</button>`;
+const $fragment5$c = parseFragment`<button class="si-btn si-btn--primary fn-go${0}" type="button"${2}>${"t1"}</button>`;
+const stc0$f = {
+  classMap: {
+    "fn-path": true
+  },
+  key: 2
+};
+const stc1$e = {
+  classMap: {
+    "si-list": true,
+    "fn-beads": true
+  },
+  key: 5
+};
+const stc2$c = {
+  classMap: {
+    "fn-btns": true
+  },
+  key: 8
+};
+function tmpl$g($api, $cmp, $slotset, $ctx) {
+  const {ncls: api_normalize_class_name, d: api_dynamic_text, sp: api_static_part, st: api_static_fragment, k: api_key, i: api_iterator, h: api_element, fr: api_fragment, b: api_bind} = $api;
+  const {_m0, _m1, _m2, _m3, _m4, _m5} = $ctx;
+  return [api_element("div", {
+    className: api_normalize_class_name($cmp.rootClass),
+    key: 0
+  }, [$cmp.hasSteps ? api_fragment(1, [api_element("div", stc0$f, [api_static_fragment($fragment1$f, 4, [api_static_part(1, null, api_dynamic_text($cmp.stepText))]), api_element("ol", stc1$e, api_iterator($cmp.beads, function (b) {
+    return api_static_fragment($fragment2$e, api_key(7, b.key), [api_static_part(0, {
+      className: api_normalize_class_name(b.cls),
+      attrs: {
+        "aria-current": b.current
+      }
+    }, null), api_static_part(2, null, api_dynamic_text(b.label))]);
+  }))])], 0) : null, api_element("div", stc2$c, [$cmp.canBack ? api_fragment(9, [api_static_fragment($fragment3$e, 11, [api_static_part(0, {
+    on: _m1 || ($ctx._m1 = {
+      "click": api_bind($cmp.back)
+    })
+  }, null), api_static_part(1, null, api_dynamic_text($cmp.backLabel))])], 0) : null, $cmp.canNext ? api_fragment(12, [api_static_fragment($fragment4$e, 14, [api_static_part(0, {
+    on: _m3 || ($ctx._m3 = {
+      "click": api_bind($cmp.next)
+    })
+  }, null), api_static_part(1, null, api_dynamic_text($cmp.nextLabel))])], 0) : null, $cmp.canFinish ? api_fragment(15, [api_static_fragment($fragment5$c, 17, [api_static_part(0, {
+    on: _m5 || ($ctx._m5 = {
+      "click": api_bind($cmp.finish)
+    })
+  }, null), api_static_part(1, null, api_dynamic_text($cmp.finishLabel))])], 0) : null])])];
+  /*LWC compiler v9.7.2*/
+}
+var _tmpl$g = registerTemplate(tmpl$g);
+tmpl$g.stylesheets = [];
+tmpl$g.stylesheetToken = "lwc-21o0iph3qlj";
+if (_implicitStylesheets$c) {
+  tmpl$g.stylesheets.push.apply(tmpl$g.stylesheets, _implicitStylesheets$c);
+}
+freezeTemplate(tmpl$g);
+
+/**
+ * Screen Flow navigation. Hide the standard footer on the screen and place this last. Only
+ * the moves Flow allows on that screen are offered.
+ */
+class SilicaFlowNav extends LightningElement {
+  constructor(...args) {
+    super(...args);
+    this.steps = [];
+    /** Starts at 1. */
+    this.current = 1;
+    this.nextLabel = 'Next';
+    this.backLabel = 'Back';
+    this.finishLabel = 'Finish';
+    this.tone = 'light';
+    /** Filled in by Flow. */
+    this.availableActions = [];
+  }
+  get _at() {
+    return clamp(Math.round(toNumber(this.current, 1)), 1, Math.max(1, toList(this.steps).length));
+  }
+  get beads() {
+    return toList(this.steps).map((label, i) => ({
+      key: i,
+      label,
+      current: i + 1 === this._at ? 'step' : null,
+      cls: `fn-bead${i + 1 < this._at ? ' fn-bead--done' : i + 1 === this._at ? ' fn-bead--now' : ''}`
+    }));
+  }
+  get hasSteps() {
+    return toList(this.steps).length > 1;
+  }
+  get stepText() {
+    return `Step ${this._at} of ${toList(this.steps).length}: ${toList(this.steps)[this._at - 1]}`;
+  }
+  _can(action) {
+    return toList(this.availableActions).includes(action);
+  }
+  get canBack() {
+    return this._can('BACK');
+  }
+  get canNext() {
+    return this._can('NEXT');
+  }
+  get canFinish() {
+    return this._can('FINISH');
+  }
+  get rootClass() {
+    return `si fn${this.tone === 'dark' ? ' si--dark' : ''}`;
+  }
+  back() {
+    this.dispatchEvent(new FlowNavigationBackEvent());
+  }
+  next() {
+    this.dispatchEvent(new FlowNavigationNextEvent());
+  }
+  finish() {
+    this.dispatchEvent(new FlowNavigationFinishEvent());
+  }
+  /*LWC compiler v9.7.2*/
+}
+registerDecorators(SilicaFlowNav, {
+  publicProps: {
+    steps: {
+      config: 0
+    },
+    current: {
+      config: 0
+    },
+    nextLabel: {
+      config: 0
+    },
+    backLabel: {
+      config: 0
+    },
+    finishLabel: {
+      config: 0
+    },
+    tone: {
+      config: 0
+    },
+    availableActions: {
+      config: 0
+    }
+  }
+});
+const __lwc_component_class_internal$g = registerComponent(SilicaFlowNav, {
+  tmpl: _tmpl$g,
+  sel: "c-silica-flow-nav",
+  apiVersion: 66
+});
+
+function stylesheet$b(token, useActualHostSelector, useNativeDirPseudoclass) {
+  var shadowSelector = token ? ("[" + token + "]") : "";
+  var suffixToken = token ? ("-" + token) : "";
+  return ".sla" + shadowSelector + " {--_sla-ink: var(--_si-accent);display: flex;align-items: center;gap: 16px;}.sla--warn" + shadowSelector + " {--_sla-ink: var(--_si-warn);}.sla--late" + shadowSelector + ",.sla--missed" + shadowSelector + " {--_sla-ink: var(--_si-bad);}.sla--met" + shadowSelector + " {--_sla-ink: var(--_si-good);}.sla-glass" + shadowSelector + " {flex: none;width: 54px;height: 76px;}.sla-case" + shadowSelector + " {fill: none;stroke: currentColor;stroke-width: 3;stroke-linecap: round;stroke-linejoin: round;}.sla-top" + shadowSelector + ",.sla-low" + shadowSelector + " {fill: var(--_sla-ink);transition: transform 1s linear;}.sla-top" + shadowSelector + " {transform: scale(var(--_sla));transform-origin: 30px 40px;}.sla-low" + shadowSelector + " {transform: scale(calc(1 - var(--_sla)));transform-origin: 30px 74px;}.sla-fall" + shadowSelector + " {stroke: var(--_sla-ink);stroke-width: 2;stroke-dasharray: 2 3;animation: sla-run" + suffixToken + " 0.5s linear infinite;}.sla--late" + shadowSelector + " .sla-fall" + shadowSelector + ",.sla--met" + shadowSelector + " .sla-fall" + shadowSelector + ",.sla--missed" + shadowSelector + " .sla-fall" + shadowSelector + ",.sla--none" + shadowSelector + " .sla-fall" + shadowSelector + ",.sla--paused" + shadowSelector + " .sla-fall" + shadowSelector + " {display: none;}.sla-label" + shadowSelector + " {font-weight: 650;}.sla-time" + shadowSelector + " {font-size: 30px;font-weight: 750;font-variant-numeric: tabular-nums;letter-spacing: -0.03em;line-height: 1.15;}.sla-status" + shadowSelector + " {color: var(--_sla-ink);font-weight: 650;}.sla--ok" + shadowSelector + " .sla-status" + shadowSelector + " {color: inherit;}@keyframes sla-run" + suffixToken + " {to {stroke-dashoffset: -5;}}@media (prefers-reduced-motion: reduce) {.sla-fall" + shadowSelector + " {animation: none;}}";
+  /*LWC compiler v9.7.2*/
+}
+var _implicitStylesheets$b = [stylesheet0, stylesheet$b];
+
+const $fragment1$e = parseFragment`<div${"c0"}${"s0"} role="group"${"a0:aria-label"}${2}><svg class="sla-glass${0}" viewBox="0 0 60 84" aria-hidden="true"${2}><path class="sla-top${0}" d="M12 12h36c-1 12-11 18-18 28C23 30 13 24 12 12z"${2}/><path class="sla-low${0}" d="M12 74c1-14 11-18 18-26 7 8 17 12 18 26z"${2}/><path class="sla-fall${0}" d="M30 40v32"${2}/><path class="sla-case${0}" d="M8 6h44M8 78h44M12 6v6c0 14 14 20 14 30S12 58 12 72v6M48 6v6c0 14-14 20-14 30s14 16 14 30v6"${2}/></svg><div class="sla-body${0}"${2}><div class="sla-label${0}"${2}>${"t8"}</div><div class="sla-time${0}" role="timer"${2}>${"t10"}</div><div class="sla-status${0}" aria-live="polite"${2}>${"t12"}</div></div></div>`;
+function tmpl$f($api, $cmp, $slotset, $ctx) {
+  const {ncls: api_normalize_class_name, d: api_dynamic_text, sp: api_static_part, st: api_static_fragment} = $api;
+  return [api_static_fragment($fragment1$e, 1, [api_static_part(0, {
+    className: api_normalize_class_name($cmp.rootClass),
+    style: $cmp.rootStyle,
+    attrs: {
+      "aria-label": $cmp.label
+    }
+  }, null), api_static_part(8, null, api_dynamic_text($cmp.label)), api_static_part(10, null, api_dynamic_text($cmp.time)), api_static_part(12, null, api_dynamic_text($cmp.status))])];
+  /*LWC compiler v9.7.2*/
+}
+var _tmpl$f = registerTemplate(tmpl$f);
+tmpl$f.stylesheets = [];
+tmpl$f.stylesheetToken = "lwc-28egq5lv3lf";
+if (_implicitStylesheets$b) {
+  tmpl$f.stylesheets.push.apply(tmpl$f.stylesheets, _implicitStylesheets$b);
+}
+freezeTemplate(tmpl$f);
+
+const two = n => String(n).padStart(2, '0');
+
+/**
+ * Counts down to a case milestone as sand running through glass. Fires `warn` and `breach`
+ * once each. Times come from you, e.g. CaseMilestone.TargetDate; business hours are not
+ * worked out here.
+ */
+class SilicaSlaTimer extends LightningElement {
+  constructor(...args) {
+    super(...args);
+    this.label = 'First response';
+    /** When the clock started and when it is due: ISO dates. */
+    this.startedAt = void 0;
+    this.targetAt = void 0;
+    /** Set when met; the clock stops there. */
+    this.completedAt = void 0;
+    /** Share of time left at which it warns. */
+    this.warnAt = 0.25;
+    this.paused = false;
+    /** light | dark */
+    this.tone = 'light';
+    this.now = Date.now();
+    this._clock = void 0;
+    this._said = {};
+  }
+  connectedCallback() {
+    // eslint-disable-next-line @lwc/lwc/no-async-operation
+    this._clock = setInterval(() => {
+      if (this.paused || this.completedAt) return;
+      this.now = Date.now();
+      this._announce();
+    }, 1000);
+  }
+  disconnectedCallback() {
+    clearInterval(this._clock);
+  }
+  _announce() {
+    const s = this.state;
+    if ((s === 'warn' || s === 'late') && !this._said[s]) {
+      this._said[s] = true;
+      this.dispatchEvent(new CustomEvent(s === 'warn' ? 'warn' : 'breach'));
+    }
+  }
+  get _left() {
+    const end = this.completedAt ? new Date(this.completedAt).getTime() : this.now;
+    return new Date(this.targetAt).getTime() - end;
+  }
+  get share() {
+    const total = new Date(this.targetAt).getTime() - new Date(this.startedAt).getTime();
+    return total > 0 ? clamp(this._left / total) : 0;
+  }
+  get valid() {
+    return Number.isFinite(this._left);
+  }
+  get state() {
+    if (!this.valid) return 'none';
+    if (this.completedAt) return this._left >= 0 ? 'met' : 'missed';
+    if (this._left < 0) return 'late';
+    return this.share <= toNumber(this.warnAt, 0.25) ? 'warn' : 'ok';
+  }
+  get time() {
+    if (!this.valid) return '–';
+    const s = Math.floor(Math.abs(this._left) / 1000);
+    const d = Math.floor(s / 86400);
+    const h = Math.floor(s % 86400 / 3600);
+    const m = Math.floor(s % 3600 / 60);
+    return d ? `${d}d ${h}h ${two(m)}m` : `${h}:${two(m)}:${two(s % 60)}`;
+  }
+  get status() {
+    if (this.paused && !this.completedAt) return 'Paused';
+    return {
+      none: 'No target set',
+      met: 'Met, with this to spare',
+      missed: 'Met late, by',
+      late: 'Overdue by',
+      warn: 'Due soon',
+      ok: 'Time left'
+    }[this.state];
+  }
+  get rootClass() {
+    return `si sla sla--${this.state}${this.paused ? ' sla--paused' : ''}${this.tone === 'dark' ? ' si--dark' : ''}`;
+  }
+  get rootStyle() {
+    return `--_sla:${this.share.toFixed(3)}`;
+  }
+  /*LWC compiler v9.7.2*/
+}
+registerDecorators(SilicaSlaTimer, {
+  publicProps: {
+    label: {
+      config: 0
+    },
+    startedAt: {
+      config: 0
+    },
+    targetAt: {
+      config: 0
+    },
+    completedAt: {
+      config: 0
+    },
+    warnAt: {
+      config: 0
+    },
+    paused: {
+      config: 0
+    },
+    tone: {
+      config: 0
+    }
+  },
+  fields: ["now", "_clock", "_said"]
+});
+const __lwc_component_class_internal$f = registerComponent(SilicaSlaTimer, {
+  tmpl: _tmpl$f,
+  sel: "c-silica-sla-timer",
+  apiVersion: 66
+});
+
+function stylesheet$a(token, useActualHostSelector, useNativeDirPseudoclass) {
+  var shadowSelector = token ? ("[" + token + "]") : "";
+  return ".ct-tabs" + shadowSelector + " {display: flex;flex-wrap: wrap;gap: 6px;margin-bottom: 14px;}.ct-tab" + shadowSelector + " {appearance: none;min-height: 36px;margin: 0;padding: 4px 14px;border: 1px solid var(--_si-line);border-radius: 99px;background: transparent;color: inherit;font: inherit;font-size: 13px;font-weight: 600;cursor: pointer;}.ct-tab--on" + shadowSelector + " {border-color: var(--_si-accent);background: var(--_si-fill-hover);}.ct-tab:focus-visible" + shadowSelector + " {outline: 2px solid var(--_si-accent);outline-offset: 2px;}.ct-list" + shadowSelector + " {display: grid;gap: 12px;}.ct-row" + shadowSelector + " {display: flex;align-items: flex-end;gap: 8px;padding-right: 10%;}.ct-row--agent" + shadowSelector + " {flex-direction: row-reverse;padding: 0 0 0 10%;}.ct-icon" + shadowSelector + " {display: grid;place-items: center;flex: none;width: 28px;height: 28px;border: 1px solid var(--_si-line);border-radius: 50%;font-size: 13px;}.ct-bubble" + shadowSelector + " {min-width: 0;padding: 10px 14px;border: 1px solid var(--_si-line);border-radius: 18px 18px 18px 5px;background: var(--_si-fill);overflow-wrap: anywhere;}.ct-row--agent" + shadowSelector + " .ct-bubble" + shadowSelector + " {border-color: color-mix(in srgb, var(--_si-accent) 45%, transparent);border-radius: 18px 18px 5px 18px;background: color-mix(in srgb, var(--_si-accent) 20%, var(--_si-fill));}.ct-row--note" + shadowSelector + " {padding: 0;}.ct-row--note" + shadowSelector + " .ct-bubble" + shadowSelector + " {flex: 1;border: 1px dashed var(--_si-warn);border-radius: 14px;background: repeating-linear-gradient(115deg, color-mix(in srgb, var(--_si-warn) 13%, transparent) 0 10px, transparent 10px 20px);}.ct-row--system" + shadowSelector + " .ct-bubble" + shadowSelector + " {border-color: transparent;background: none;font-size: 13px;}.ct-meta" + shadowSelector + " {display: flex;flex-wrap: wrap;gap: 0 10px;margin-bottom: 2px;font-size: 13px;}.ct-meta" + shadowSelector + " span" + shadowSelector + " {opacity: 0.78;}.ct-meta" + shadowSelector + " span" + shadowSelector + "::first-letter {text-transform: uppercase;}.ct-text" + shadowSelector + " {white-space: pre-line;}.ct-reply" + shadowSelector + " {margin-top: 6px;font-size: 13px;font-weight: 600;}";
+  /*LWC compiler v9.7.2*/
+}
+var _implicitStylesheets$a = [stylesheet0, stylesheet$a];
+
+const $fragment1$d = parseFragment`<button${"c0"} type="button"${"a0:aria-pressed"}${"a0:data-value"}${2}>${"t1"}</button>`;
+const $fragment2$d = parseFragment`<p class="si-muted${0}"${2}>Nothing here yet.</p>`;
+const $fragment3$d = parseFragment`<span class="ct-icon${0}" aria-hidden="true"${2}>${"t1"}</span>`;
+const $fragment4$d = parseFragment`<div class="ct-meta${0}"${2}><strong${3}>${"t2"}</strong><span${3}>${"t4"}</span><span${3}>${"t6"}</span></div>`;
+const $fragment5$b = parseFragment`<div class="ct-text${0}"${2}>${"t1"}</div>`;
+const $fragment6$8 = parseFragment`<button class="si-link ct-reply${0}" type="button"${"a0:data-id"}${2}>Reply<span class="si-sr${0}"${2}>${"t3"}</span></button>`;
+const stc0$e = {
+  classMap: {
+    "ct-tabs": true
+  },
+  attrs: {
+    "role": "group",
+    "aria-label": "Show"
+  },
+  key: 1
+};
+const stc1$d = {
+  classMap: {
+    "si-list": true,
+    "ct-list": true
+  },
+  key: 7
+};
+const stc2$b = {
+  classMap: {
+    "ct-bubble": true
+  },
+  key: 11
+};
+function tmpl$e($api, $cmp, $slotset, $ctx) {
+  const {ncls: api_normalize_class_name, k: api_key, b: api_bind, d: api_dynamic_text, sp: api_static_part, st: api_static_fragment, i: api_iterator, h: api_element, fr: api_fragment} = $api;
+  const {_m0, _m1, _m2, _m3} = $ctx;
+  return [api_element("section", {
+    className: api_normalize_class_name($cmp.rootClass),
+    attrs: {
+      "aria-label": $cmp.label
+    },
+    key: 0
+  }, [api_element("div", stc0$e, api_iterator($cmp.filters, function (f) {
+    return api_static_fragment($fragment1$d, api_key(3, f.value), [api_static_part(0, {
+      on: _m1 || ($ctx._m1 = {
+        "click": api_bind($cmp.handleFilter)
+      }),
+      className: api_normalize_class_name(f.cls),
+      attrs: {
+        "aria-pressed": f.pressed,
+        "data-value": f.value
+      }
+    }, null), api_static_part(1, null, api_dynamic_text(f.label))]);
+  })), $cmp.isEmpty ? api_fragment(4, [api_static_fragment($fragment2$d, 6)], 0) : null, api_element("ol", stc1$d, api_iterator($cmp.rows, function (m) {
+    return api_element("li", {
+      className: api_normalize_class_name(m.cls),
+      key: api_key(8, m.key)
+    }, [api_static_fragment($fragment3$d, 10, [api_static_part(1, null, api_dynamic_text(m.icon))]), api_element("div", stc2$b, [api_static_fragment($fragment4$d, 13, [api_static_part(2, null, api_dynamic_text(m.author)), api_static_part(4, null, api_dynamic_text(m.channelName)), api_static_part(6, null, api_dynamic_text(m.when))]), api_static_fragment($fragment5$b, 15, [api_static_part(1, null, api_dynamic_text(m.text))]), m.canReply ? api_fragment(16, [api_static_fragment($fragment6$8, 18, [api_static_part(0, {
+      on: _m3 || ($ctx._m3 = {
+        "click": api_bind($cmp.handleReply)
+      }),
+      attrs: {
+        "data-id": m.id
+      }
+    }, null), api_static_part(3, null, " to " + api_dynamic_text(m.author))])], 0) : null])]);
+  }))])];
+  /*LWC compiler v9.7.2*/
+}
+var _tmpl$e = registerTemplate(tmpl$e);
+tmpl$e.stylesheets = [];
+tmpl$e.stylesheetToken = "lwc-7vlkbuq3sd";
+if (_implicitStylesheets$a) {
+  tmpl$e.stylesheets.push.apply(tmpl$e.stylesheets, _implicitStylesheets$a);
+}
+freezeTemplate(tmpl$e);
+
+const CHANNELS = {
+  __proto__: null,
+  email: '✉',
+  chat: '…',
+  phone: '☏',
+  social: '#',
+  web: '⌂',
+  note: '✎',
+  system: '•'
+};
+
+/**
+ * One timeline for a case: email, chat, calls and internal notes. Notes look frosted and are
+ * labelled, so nobody mistakes them for something the customer can see. Fires `reply`
+ * { id } from customer messages.
+ */
+class SilicaCaseThread extends LightningElement {
+  constructor(...args) {
+    super(...args);
+    /** [{ id, author, from: customer|agent|system, channel, timestamp, text, internal }] */
+    this.messages = [];
+    this.label = 'Case conversation';
+    /** Hide the Reply buttons. */
+    this.readOnly = false;
+    /** light | dark */
+    this.tone = 'light';
+    this.filter = 'all';
+  }
+  get filters() {
+    const list = toList(this.messages);
+    const notes = list.filter(m => m.internal).length;
+    return [{
+      value: 'all',
+      label: `All ${list.length}`
+    }, {
+      value: 'public',
+      label: `Customer view ${list.length - notes}`
+    }, {
+      value: 'notes',
+      label: `Internal ${notes}`
+    }].map(f => ({
+      ...f,
+      pressed: f.value === this.filter ? 'true' : 'false',
+      cls: `ct-tab${f.value === this.filter ? ' ct-tab--on' : ''}`
+    }));
+  }
+  get rows() {
+    return toList(this.messages).filter(m => this.filter === 'all' || Boolean(m.internal) === (this.filter === 'notes')).map((m, i) => {
+      const side = m.internal ? 'note' : ['agent', 'system'].includes(m.from) ? m.from : 'customer';
+      return {
+        ...m,
+        key: m.id || i,
+        when: formatWhen(m.timestamp),
+        icon: CHANNELS[m.internal ? 'note' : m.channel] || CHANNELS.web,
+        channelName: m.internal ? 'Internal note' : m.channel,
+        cls: `ct-row ct-row--${side}`,
+        canReply: side === 'customer' && !this.readOnly
+      };
+    });
+  }
+  get isEmpty() {
+    return !this.rows.length;
+  }
+  get rootClass() {
+    return `si ct${this.tone === 'dark' ? ' si--dark' : ''}`;
+  }
+  handleFilter(event) {
+    this.filter = event.currentTarget.dataset.value;
+  }
+  handleReply(event) {
+    this.dispatchEvent(new CustomEvent('reply', {
+      detail: {
+        id: event.currentTarget.dataset.id
+      }
+    }));
+  }
+  /*LWC compiler v9.7.2*/
+}
+registerDecorators(SilicaCaseThread, {
+  publicProps: {
+    messages: {
+      config: 0
+    },
+    label: {
+      config: 0
+    },
+    readOnly: {
+      config: 0
+    },
+    tone: {
+      config: 0
+    }
+  },
+  fields: ["filter"]
+});
+const __lwc_component_class_internal$e = registerComponent(SilicaCaseThread, {
+  tmpl: _tmpl$e,
+  sel: "c-silica-case-thread",
+  apiVersion: 66
+});
+
+function stylesheet$9(token, useActualHostSelector, useNativeDirPseudoclass) {
+  var shadowSelector = token ? ("[" + token + "]") : "";
+  return ".dp-path" + shadowSelector + " {display: flex;flex-wrap: wrap;gap: 4px 3px;padding: 3px;}.dp-step" + shadowSelector + " {flex: 1 1 auto;max-width: 100%;}.dp-btn" + shadowSelector + " {appearance: none;width: 100%;min-height: 44px;margin: 0;padding: 8px 24px;border: 0;background:\n linear-gradient(90deg, color-mix(in srgb, var(--_si-accent) 34%, transparent) calc(var(--_dp) * 100%), transparent calc(var(--_dp) * 100%)),\n var(--_si-fill);clip-path: polygon(0 0, calc(100% - 13px) 0, 100% 50%, calc(100% - 13px) 100%, 0 100%, 13px 50%);color: inherit;font: inherit;font-weight: 600;cursor: pointer;}.dp-step:first-child" + shadowSelector + " .dp-btn" + shadowSelector + " {clip-path: polygon(0 0, calc(100% - 13px) 0, 100% 50%, calc(100% - 13px) 100%, 0 100%);border-radius: 14px 0 0 14px;}.dp-step--done" + shadowSelector + " .dp-btn" + shadowSelector + " {background: var(--_si-accent);color: var(--_si-on-accent);text-shadow: none;}.dp-step--open" + shadowSelector + " .dp-name" + shadowSelector + " {text-decoration: underline;text-decoration-thickness: 2px;text-underline-offset: 5px;}.dp-btn:focus-visible" + shadowSelector + " {outline: none;}.dp-btn:focus-visible" + shadowSelector + " .dp-name" + shadowSelector + " {outline: 2px solid currentColor;outline-offset: 4px;border-radius: 4px;}.dp-step--now" + shadowSelector + " .dp-name" + shadowSelector + "::before {content: '';display: inline-block;width: 8px;height: 8px;margin-right: 8px;background: var(--_si-accent);transform: rotate(45deg) translateY(-1px);}.dp-detail" + shadowSelector + " {display: grid;justify-items: start;gap: 10px;margin-top: 14px;}.dp-head" + shadowSelector + " {display: flex;flex-wrap: wrap;align-items: baseline;gap: 2px 12px;}.dp-stall" + shadowSelector + " {margin: 0;color: var(--_si-warn);font-weight: 650;}.dp-check" + shadowSelector + " {display: flex;align-items: center;gap: 10px;min-height: 34px;cursor: pointer;}.dp-check" + shadowSelector + " input" + shadowSelector + " {flex: none;width: 18px;height: 18px;margin: 0;accent-color: var(--_si-accent);}";
+  /*LWC compiler v9.7.2*/
+}
+var _implicitStylesheets$9 = [stylesheet0, stylesheet$9];
+
+const $fragment1$c = parseFragment`<li${"c0"}${"s0"}${"a0:aria-current"}${2}><button class="dp-btn${0}" type="button"${"a1:aria-pressed"}${"a1:data-value"}${2}><span class="dp-name${0}"${2}>${"t3"}</span></button></li>`;
+const $fragment2$c = parseFragment`<div class="dp-head${0}"${2}><h3 class="si-title${0}"${2}>${"t2"}</h3><span aria-live="polite"${3}>${"t4"}</span></div>`;
+const $fragment3$c = parseFragment`<p class="dp-stall${0}"${2}>${"t1"}</p>`;
+const $fragment4$c = parseFragment`<span${3}>${"t1"}</span>`;
+const $fragment5$a = parseFragment`<button class="si-btn si-btn--primary${0}" type="button"${"a0:disabled"}${2}>${"t1"}</button>`;
+const stc0$d = {
+  classMap: {
+    "si-list": true,
+    "dp-path": true
+  },
+  key: 1
+};
+const stc1$c = {
+  classMap: {
+    "dp-detail": true
+  },
+  key: 4
+};
+const stc2$a = {
+  classMap: {
+    "si-list": true,
+    "dp-list": true
+  },
+  key: 10
+};
+const stc3$7 = {
+  classMap: {
+    "dp-check": true
+  },
+  key: 12
+};
+const stc4$6 = {
+  "type": "checkbox"
+};
+function tmpl$d($api, $cmp, $slotset, $ctx) {
+  const {ncls: api_normalize_class_name, k: api_key, b: api_bind, d: api_dynamic_text, sp: api_static_part, st: api_static_fragment, i: api_iterator, h: api_element, fr: api_fragment} = $api;
+  const {_m0, _m1, _m2, _m3} = $ctx;
+  return [api_element("div", {
+    className: api_normalize_class_name($cmp.rootClass),
+    key: 0
+  }, [api_element("ol", stc0$d, api_iterator($cmp.steps, function (s) {
+    return api_static_fragment($fragment1$c, api_key(3, s.value), [api_static_part(0, {
+      className: api_normalize_class_name(s.cls),
+      style: s.style,
+      attrs: {
+        "aria-current": s.current
+      }
+    }, null), api_static_part(1, {
+      on: _m0 || ($ctx._m0 = {
+        "click": api_bind($cmp.handleView)
+      }),
+      attrs: {
+        "aria-pressed": s.open,
+        "data-value": s.value
+      }
+    }, null), api_static_part(3, null, api_dynamic_text(s.label))]);
+  })), api_element("div", stc1$c, [api_static_fragment($fragment2$c, 6, [api_static_part(2, null, api_dynamic_text($cmp.stage.label)), api_static_part(4, null, api_dynamic_text($cmp.readText))]), $cmp.stalled ? api_fragment(7, [api_static_fragment($fragment3$c, 9, [api_static_part(1, null, api_dynamic_text($cmp.stalled))])], 0) : null, api_element("ul", stc2$a, api_iterator($cmp.criteria, function (c) {
+    return api_element("li", {
+      key: api_key(11, c.id)
+    }, [api_element("label", stc3$7, [api_element("input", {
+      attrs: stc4$6,
+      props: {
+        "value": c.id,
+        "checked": c.done
+      },
+      key: 13,
+      on: _m1 || ($ctx._m1 = {
+        "change": api_bind($cmp.handleCheck)
+      })
+    }), api_static_fragment($fragment4$c, 15, [api_static_part(1, null, api_dynamic_text(c.label))])])]);
+  })), $cmp.nextStage ? api_fragment(16, [api_static_fragment($fragment5$a, 18, [api_static_part(0, {
+    on: _m3 || ($ctx._m3 = {
+      "click": api_bind($cmp.handleAdvance)
+    }),
+    attrs: {
+      "disabled": $cmp.blocked ? "" : null
+    }
+  }, null), api_static_part(1, null, api_dynamic_text($cmp.nextText))])], 0) : null])])];
+  /*LWC compiler v9.7.2*/
+}
+var _tmpl$d = registerTemplate(tmpl$d);
+tmpl$d.stylesheets = [];
+tmpl$d.stylesheetToken = "lwc-1hrtpslmtta";
+if (_implicitStylesheets$9) {
+  tmpl$d.stylesheets.push.apply(tmpl$d.stylesheets, _implicitStylesheets$9);
+}
+freezeTemplate(tmpl$d);
+
+/**
+ * Sales path. Each stage lists what must be true before moving on, and time in stage shows
+ * when a deal is stalling. Fires `criterionchange` { stage, id, done } and `advance`
+ * { from, to }; you save the change and pass the new value back.
+ */
+class SilicaDealPath extends LightningElement {
+  constructor(...args) {
+    super(...args);
+    /** [{ value, label, criteria: [{ id, label, done }], typicalDays }] */
+    this.stages = [];
+    /** Current stage value. */
+    this.value = void 0;
+    this.daysInStage = void 0;
+    /** Let people move on with open criteria. */
+    this.allowSkip = false;
+    /** light | dark */
+    this.tone = 'light';
+    this._viewed = void 0;
+  }
+  get _list() {
+    return toList(this.stages);
+  }
+  get _at() {
+    return Math.max(0, this._list.findIndex(s => s.value === this.value));
+  }
+  get _open() {
+    const i = this._list.findIndex(s => s.value === this._viewed);
+    return i < 0 ? this._at : i;
+  }
+  get steps() {
+    return this._list.map((s, i) => {
+      const c = toList(s.criteria);
+      const state = i < this._at ? 'done' : i === this._at ? 'now' : 'next';
+      return {
+        ...s,
+        current: i === this._at ? 'step' : null,
+        open: i === this._open ? 'true' : 'false',
+        style: `--_dp:${state === 'done' ? 1 : c.length ? c.filter(x => x.done).length / c.length : 0}`,
+        cls: `dp-step dp-step--${state}${i === this._open ? ' dp-step--open' : ''}`
+      };
+    });
+  }
+  get stage() {
+    return this._list[this._open] || {};
+  }
+  get isCurrent() {
+    return this._open === this._at;
+  }
+  get criteria() {
+    return toList(this.stage.criteria);
+  }
+  get _missing() {
+    return this.criteria.filter(c => !c.done).length;
+  }
+  get readText() {
+    if (!this.criteria.length) return 'No exit criteria for this stage.';
+    return this._missing ? `${this._missing} of ${this.criteria.length} still open` : 'Ready to move on';
+  }
+  get stalled() {
+    const typical = toNumber(this.stage.typicalDays);
+    const days = toNumber(this.daysInStage);
+    return this.isCurrent && typical && days > typical ? `${days} days in this stage; most deals take ${typical}` : '';
+  }
+  get nextStage() {
+    return this.isCurrent ? this._list[this._at + 1] : undefined;
+  }
+  get nextText() {
+    return `Move to ${this.nextStage.label}`;
+  }
+  get blocked() {
+    return !this.allowSkip && this._missing > 0;
+  }
+  get rootClass() {
+    return `si dp${this.tone === 'dark' ? ' si--dark' : ''}`;
+  }
+  handleView(event) {
+    this._viewed = event.currentTarget.dataset.value;
+  }
+  handleCheck(event) {
+    this.dispatchEvent(new CustomEvent('criterionchange', {
+      detail: {
+        stage: this.stage.value,
+        id: event.target.value,
+        done: event.target.checked
+      }
+    }));
+  }
+  handleAdvance() {
+    const to = this.nextStage.value;
+    this._viewed = undefined;
+    this.dispatchEvent(new CustomEvent('advance', {
+      detail: {
+        from: this.value,
+        to
+      }
+    }));
+  }
+  /*LWC compiler v9.7.2*/
+}
+registerDecorators(SilicaDealPath, {
+  publicProps: {
+    stages: {
+      config: 0
+    },
+    value: {
+      config: 0
+    },
+    daysInStage: {
+      config: 0
+    },
+    allowSkip: {
+      config: 0
+    },
+    tone: {
+      config: 0
+    }
+  },
+  fields: ["_viewed"]
+});
+const __lwc_component_class_internal$d = registerComponent(SilicaDealPath, {
+  tmpl: _tmpl$d,
+  sel: "c-silica-deal-path",
+  apiVersion: 66
+});
+
+function stylesheet$8(token, useActualHostSelector, useNativeDirPseudoclass) {
+  var shadowSelector = token ? ("[" + token + "]") : "";
+  return ".fp-label" + shadowSelector + " {font-weight: 650;}.fp-total" + shadowSelector + " {font-size: 32px;font-weight: 750;letter-spacing: -0.03em;line-height: 1.2;}.fp-beam" + shadowSelector + " {position: relative;margin: 18px 0 14px;}.fp-light" + shadowSelector + " {display: flex;height: 34px;overflow: hidden;border: 1px solid var(--_si-line);border-radius: 12px;background: var(--_si-fill);}.fp-band" + shadowSelector + " {flex: none;box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.55), inset 0 -10px 14px -10px rgba(8, 9, 18, 0.4);transition: opacity 0.25s ease, width 0.5s ease;}.fp-band--off" + shadowSelector + " {opacity: 0.28;}.fp-band--closed" + shadowSelector + " {background-color: #1d8a5a;}.fp-band--commit" + shadowSelector + " {background-color: #2f74d8;}.fp-band--best" + shadowSelector + " {background-color: #8c62cf;}.fp-band--pipeline" + shadowSelector + " {background-color: #c9803a;}.fp-quota" + shadowSelector + " {position: absolute;top: -7px;bottom: -7px;width: 3px;margin-left: -2px;border-radius: 3px;background: currentColor;}.fp-keys" + shadowSelector + " {display: grid;grid-template-columns: repeat(auto-fit, minmax(118px, 1fr));gap: 8px;}.fp-key" + shadowSelector + " {appearance: none;display: grid;gap: 2px;min-height: 52px;margin: 0;padding: 8px 12px;border: 1px solid var(--_si-line);border-radius: 14px;background: transparent;color: inherit;font: inherit;text-align: left;cursor: pointer;}.fp-key--on" + shadowSelector + " {background: var(--_si-fill);}.fp-key:hover" + shadowSelector + " {background: var(--_si-fill-hover);}.fp-key:focus-visible" + shadowSelector + " {outline: 2px solid var(--_si-accent);outline-offset: 2px;}.fp-name" + shadowSelector + " {display: flex;align-items: center;gap: 7px;font-size: 13px;}.fp-dot" + shadowSelector + " {width: 10px;height: 10px;border-radius: 3px;}";
+  /*LWC compiler v9.7.2*/
+}
+var _implicitStylesheets$8 = [stylesheet0, stylesheet$8];
+
+const $fragment1$b = parseFragment`<div class="fp-label${0}"${2}>${"t1"}</div>`;
+const $fragment2$b = parseFragment`<div aria-live="polite"${3}><div class="fp-total${0}"${2}>${"t2"}</div><div${3}>${"t4"}</div></div>`;
+const $fragment3$b = parseFragment`<span${"c0"}${"s0"}${2}></span>`;
+const $fragment4$b = parseFragment`<span class="fp-quota${0}"${"s0"}${2}></span>`;
+const $fragment5$9 = parseFragment`<button${"c0"} type="button"${"a0:aria-pressed"}${"a0:data-key"}${2}><span class="fp-name${0}"${2}><i${"c2"}${2}></i>${"t3"}</span><strong${3}>${"t5"}</strong></button>`;
+const stc0$c = {
+  classMap: {
+    "fp-beam": true
+  },
+  attrs: {
+    "aria-hidden": "true"
+  },
+  key: 5
+};
+const stc1$b = {
+  classMap: {
+    "fp-light": true
+  },
+  key: 6
+};
+const stc2$9 = {
+  classMap: {
+    "fp-keys": true
+  },
+  key: 12
+};
+function tmpl$c($api, $cmp, $slotset, $ctx) {
+  const {ncls: api_normalize_class_name, d: api_dynamic_text, sp: api_static_part, st: api_static_fragment, k: api_key, i: api_iterator, h: api_element, fr: api_fragment, b: api_bind} = $api;
+  const {_m0, _m1} = $ctx;
+  return [api_element("div", {
+    className: api_normalize_class_name($cmp.rootClass),
+    attrs: {
+      "role": "group",
+      "aria-label": $cmp.label
+    },
+    key: 0
+  }, [api_static_fragment($fragment1$b, 2, [api_static_part(1, null, api_dynamic_text($cmp.label))]), api_static_fragment($fragment2$b, 4, [api_static_part(2, null, api_dynamic_text($cmp.totalText)), api_static_part(4, null, api_dynamic_text($cmp.gapText))]), api_element("div", stc0$c, [api_element("div", stc1$b, api_iterator($cmp.bands, function (b) {
+    return api_static_fragment($fragment3$b, api_key(8, b.key), [api_static_part(0, {
+      className: api_normalize_class_name(b.cls),
+      style: b.style
+    }, null)]);
+  })), $cmp.hasQuota ? api_fragment(9, [api_static_fragment($fragment4$b, 11, [api_static_part(0, {
+    style: $cmp.quotaStyle
+  }, null)])], 0) : null]), api_element("div", stc2$9, api_iterator($cmp.bands, function (b) {
+    return api_static_fragment($fragment5$9, api_key(14, b.key), [api_static_part(0, {
+      on: _m1 || ($ctx._m1 = {
+        "click": api_bind($cmp.handlePick)
+      }),
+      className: api_normalize_class_name(b.rowCls),
+      attrs: {
+        "aria-pressed": b.pressed,
+        "data-key": b.key
+      }
+    }, null), api_static_part(2, {
+      className: api_normalize_class_name(b.dot)
+    }, null), api_static_part(3, null, api_dynamic_text(b.label)), api_static_part(5, null, api_dynamic_text(b.amount))]);
+  }))])];
+  /*LWC compiler v9.7.2*/
+}
+var _tmpl$c = registerTemplate(tmpl$c);
+tmpl$c.stylesheets = [];
+tmpl$c.stylesheetToken = "lwc-49t8app21gk";
+if (_implicitStylesheets$8) {
+  tmpl$c.stylesheets.push.apply(tmpl$c.stylesheets, _implicitStylesheets$8);
+}
+freezeTemplate(tmpl$c);
+
+const BANDS = [{
+  key: 'closed',
+  label: 'Closed'
+}, {
+  key: 'commit',
+  label: 'Commit'
+}, {
+  key: 'best',
+  label: 'Best case'
+}, {
+  key: 'pipeline',
+  label: 'Pipeline'
+}];
+
+/**
+ * One beam of light split by certainty. Each amount is what that category adds, not a
+ * running total. Press a band to count up to it and see the gap to quota.
+ */
+class SilicaForecastPrism extends LightningElement {
+  constructor(...args) {
+    super(...args);
+    this.label = 'This quarter';
+    this.quota = 0;
+    this.closed = 0;
+    this.commit = 0;
+    this.best = 0;
+    this.pipeline = 0;
+    this.currencyCode = 'USD';
+    /** light | dark */
+    this.tone = 'light';
+    this.through = 'commit';
+  }
+  _money(n) {
+    return formatMoney(n, this.currencyCode, Math.max(toNumber(this.quota, 0), n) >= 100000 ? {
+      notation: 'compact',
+      maximumFractionDigits: 1,
+      minimumFractionDigits: 0
+    } : {
+      maximumFractionDigits: 0,
+      minimumFractionDigits: 0
+    });
+  }
+  _amount(key) {
+    return Math.max(0, toNumber(this[key], 0));
+  }
+  get _scale() {
+    return Math.max(1, toNumber(this.quota, 0), BANDS.reduce((n, b) => n + this._amount(b.key), 0));
+  }
+  get _limit() {
+    return BANDS.findIndex(b => b.key === this.through);
+  }
+  get bands() {
+    return BANDS.map((b, i) => ({
+      ...b,
+      amount: this._money(this._amount(b.key)),
+      pressed: i === this._limit ? 'true' : 'false',
+      style: `width:${(this._amount(b.key) / this._scale * 100).toFixed(2)}%`,
+      cls: `fp-band fp-band--${b.key}${i > this._limit ? ' fp-band--off' : ''}`,
+      rowCls: `fp-key${i <= this._limit ? ' fp-key--on' : ''}`,
+      dot: `fp-dot fp-band--${b.key}`
+    }));
+  }
+  get total() {
+    return BANDS.slice(0, this._limit + 1).reduce((n, b) => n + this._amount(b.key), 0);
+  }
+  get totalText() {
+    return this._money(this.total);
+  }
+  get quotaStyle() {
+    return `left:${clamp(toNumber(this.quota, 0) / this._scale * 100, 0, 100).toFixed(2)}%`;
+  }
+  get hasQuota() {
+    return toNumber(this.quota, 0) > 0;
+  }
+  get gapText() {
+    const q = toNumber(this.quota, 0);
+    if (!q) return '';
+    const gap = q - this.total;
+    const pct = (this.total / q).toLocaleString(undefined, {
+      style: 'percent',
+      maximumFractionDigits: 0
+    });
+    return gap > 0 ? `${pct} of ${this._money(q)} quota, ${this._money(gap)} to go` : `${pct} of ${this._money(q)} quota, ${this._money(-gap)} above`;
+  }
+  get rootClass() {
+    return `si fp${this.tone === 'dark' ? ' si--dark' : ''}`;
+  }
+  handlePick(event) {
+    this.through = event.currentTarget.dataset.key;
+  }
+  /*LWC compiler v9.7.2*/
+}
+registerDecorators(SilicaForecastPrism, {
+  publicProps: {
+    label: {
+      config: 0
+    },
+    quota: {
+      config: 0
+    },
+    closed: {
+      config: 0
+    },
+    commit: {
+      config: 0
+    },
+    best: {
+      config: 0
+    },
+    pipeline: {
+      config: 0
+    },
+    currencyCode: {
+      config: 0
+    },
+    tone: {
+      config: 0
+    }
+  },
+  fields: ["through"]
+});
+const __lwc_component_class_internal$c = registerComponent(SilicaForecastPrism, {
+  tmpl: _tmpl$c,
+  sel: "c-silica-forecast-prism",
+  apiVersion: 66
+});
+
+function stylesheet$7(token, useActualHostSelector, useNativeDirPseudoclass) {
+  var shadowSelector = token ? ("[" + token + "]") : "";
+  return ".dg" + shadowSelector + " {--_dg: var(--_si-good);}.dg--1" + shadowSelector + " {--_dg: var(--_si-accent-ink);}.dg--2" + shadowSelector + " {--_dg: var(--_si-warn);}.dg--3" + shadowSelector + " {--_dg: var(--_si-bad);}.dg-top" + shadowSelector + " {display: flex;align-items: baseline;justify-content: space-between;}.dg-label" + shadowSelector + " {font-weight: 650;}.dg-value" + shadowSelector + " {font-size: 28px;font-weight: 750;font-variant-numeric: tabular-nums;letter-spacing: -0.03em;}.dg-rail" + shadowSelector + " {position: relative;height: 44px;}.dg-zones" + shadowSelector + " {position: absolute;inset: 15px 0;display: flex;gap: 3px;}.dg-zone" + shadowSelector + " {border-radius: 5px;opacity: 0.35;transition: opacity 0.2s ease;}.dg-zone--on" + shadowSelector + " {opacity: 1;}.dg-zone--0" + shadowSelector + " {background: var(--_si-good);}.dg-zone--1" + shadowSelector + " {background: var(--_si-accent);}.dg-zone--2" + shadowSelector + " {background: var(--_si-warn);}.dg-zone--3" + shadowSelector + " {background: var(--_si-bad);}.dg-input" + shadowSelector + " {appearance: none;-webkit-appearance: none;position: absolute;inset: 0;width: 100%;height: 100%;margin: 0;background: transparent;cursor: pointer;}.dg-input" + shadowSelector + "::-webkit-slider-thumb {-webkit-appearance: none;width: 24px;height: 34px;border: 2px solid var(--_dg);border-radius: 12px;background: linear-gradient(160deg, #ffffff, #dfe8f2);box-shadow: 0 5px 14px -4px rgba(8, 9, 18, 0.55);}.dg-input" + shadowSelector + "::-moz-range-thumb {box-sizing: border-box;width: 24px;height: 34px;border: 2px solid var(--_dg);border-radius: 12px;background: linear-gradient(160deg, #ffffff, #dfe8f2);}.dg-input:focus-visible" + shadowSelector + " {outline: 2px solid var(--_si-accent);outline-offset: 2px;border-radius: 12px;}.dg-who" + shadowSelector + " {color: var(--_dg);font-weight: 650;}.dg-figs" + shadowSelector + " {display: flex;gap: 28px;margin-top: 12px;}.dg-fig" + shadowSelector + " {display: grid;}.dg-fig" + shadowSelector + " span" + shadowSelector + " {font-size: 13px;}.dg-fig" + shadowSelector + " strong" + shadowSelector + " {font-size: 19px;letter-spacing: -0.02em;}.dg-fig--bad" + shadowSelector + " strong" + shadowSelector + " {color: var(--_si-bad);}";
+  /*LWC compiler v9.7.2*/
+}
+var _implicitStylesheets$7 = [stylesheet0, stylesheet$7];
+
+const $fragment1$a = parseFragment`<div class="dg-top${0}"${2}><span class="dg-label${0}"${2}>${"t2"}</span><span class="dg-value${0}"${2}>${"t4"}</span></div>`;
+const $fragment2$a = parseFragment`<span${"c0"}${"s0"}${2}></span>`;
+const $fragment3$a = parseFragment`<div class="dg-who${0}" role="status"${2}>${"t1"}</div>`;
+const $fragment4$a = parseFragment`<div class="dg-fig${0}"${2}><span${3}>Net price</span><strong${3}>${"t4"}</strong></div>`;
+const $fragment5$8 = parseFragment`<div${"c0"}${2}><span${3}>Margin</span><strong${3}>${"t4"}</strong></div>`;
+const stc0$b = {
+  classMap: {
+    "dg-rail": true
+  },
+  key: 3
+};
+const stc1$a = {
+  classMap: {
+    "dg-zones": true
+  },
+  attrs: {
+    "aria-hidden": "true"
+  },
+  key: 4
+};
+const stc2$8 = {
+  "dg-input": true
+};
+const stc3$6 = {
+  classMap: {
+    "dg-figs": true
+  },
+  key: 10
+};
+function tmpl$b($api, $cmp, $slotset, $ctx) {
+  const {ncls: api_normalize_class_name, d: api_dynamic_text, sp: api_static_part, st: api_static_fragment, k: api_key, i: api_iterator, h: api_element, b: api_bind, fr: api_fragment} = $api;
+  const {_m0} = $ctx;
+  return [api_element("div", {
+    className: api_normalize_class_name($cmp.rootClass),
+    key: 0
+  }, [api_static_fragment($fragment1$a, 2, [api_static_part(2, null, api_dynamic_text($cmp.label)), api_static_part(4, null, api_dynamic_text($cmp.valueText))]), api_element("div", stc0$b, [api_element("div", stc1$a, api_iterator($cmp.zones, function (z) {
+    return api_static_fragment($fragment2$a, api_key(6, z.key), [api_static_part(0, {
+      className: api_normalize_class_name(z.cls),
+      style: z.style
+    }, null)]);
+  })), api_element("input", {
+    classMap: stc2$8,
+    attrs: {
+      "type": "range",
+      "min": "0",
+      "max": $cmp.max,
+      "step": "0.5",
+      "aria-label": $cmp.label,
+      "aria-valuetext": $cmp.valueText
+    },
+    props: {
+      "value": $cmp.value
+    },
+    key: 7,
+    on: _m0 || ($ctx._m0 = {
+      "input": api_bind($cmp.handleInput)
+    })
+  })]), api_static_fragment($fragment3$a, 9, [api_static_part(1, null, api_dynamic_text($cmp.approver))]), api_element("div", stc3$6, [api_static_fragment($fragment4$a, 12, [api_static_part(4, null, api_dynamic_text($cmp.netText))]), $cmp.hasMargin ? api_fragment(13, [api_static_fragment($fragment5$8, 15, [api_static_part(0, {
+    className: api_normalize_class_name($cmp.marginClass)
+  }, null), api_static_part(4, null, api_dynamic_text($cmp.marginText))])], 0) : null])])];
+  /*LWC compiler v9.7.2*/
+}
+var _tmpl$b = registerTemplate(tmpl$b);
+tmpl$b.stylesheets = [];
+tmpl$b.stylesheetToken = "lwc-jpc0i284mo";
+if (_implicitStylesheets$7) {
+  tmpl$b.stylesheets.push.apply(tmpl$b.stylesheets, _implicitStylesheets$7);
+}
+freezeTemplate(tmpl$b);
+
+/**
+ * Shows, before a quote is sent, what a discount does to margin and whose approval it needs.
+ * Fires `discountchange` { discount, net, approver }. It informs; enforce limits in your
+ * approval process.
+ */
+class SilicaDiscountGuard extends LightningElement {
+  constructor(...args) {
+    super(...args);
+    this.label = 'Discount';
+    this.listPrice = 0;
+    /** Leave out to hide margin from people who should not see it. */
+    this.cost = void 0;
+    this.currencyCode = 'USD';
+    this.max = 50;
+    /** [{ upTo: 10, label: 'No approval needed' }, { upTo: 25, label: 'Manager' }] in rising order */
+    this.levels = [];
+    /** light | dark */
+    this.tone = 'light';
+    this._value = 0;
+  }
+  /** Discount in percent. */
+  get value() {
+    return this._value;
+  }
+  set value(v) {
+    this._value = toNumber(v, 0);
+  }
+  get _max() {
+    return clamp(toNumber(this.max, 50), 1, 100);
+  }
+  get zones() {
+    let from = 0;
+    return toList(this.levels).map((l, i) => {
+      const to = Math.min(this._max, toNumber(l.upTo, this._max));
+      const zone = {
+        key: i,
+        label: l.label,
+        on: this._level === i,
+        style: `width:${(Math.max(0, to - from) / this._max * 100).toFixed(2)}%`,
+        cls: `dg-zone dg-zone--${Math.min(i, 3)}${this._level === i ? ' dg-zone--on' : ''}`
+      };
+      from = Math.max(from, to);
+      return zone;
+    });
+  }
+  get _level() {
+    const list = toList(this.levels);
+    const i = list.findIndex(l => this._value <= toNumber(l.upTo, this._max));
+    return i < 0 ? list.length - 1 : i;
+  }
+  get approver() {
+    return (toList(this.levels)[this._level] || {}).label || '';
+  }
+  get _net() {
+    return Math.round(toNumber(this.listPrice, 0) * (100 - this._value)) / 100;
+  }
+  get netText() {
+    return formatMoney(this._net, this.currencyCode);
+  }
+  get valueText() {
+    return `${this._value.toLocaleString(undefined, {
+      maximumFractionDigits: 1
+    })}%`;
+  }
+  get hasMargin() {
+    return toNumber(this.cost) !== undefined;
+  }
+  get marginText() {
+    const m = this._net > 0 ? (this._net - toNumber(this.cost)) / this._net : -1;
+    return this._net > 0 ? m.toLocaleString(undefined, {
+      style: 'percent',
+      maximumFractionDigits: 0
+    }) : 'None';
+  }
+  get marginClass() {
+    return this._net < toNumber(this.cost, -Infinity) ? 'dg-fig dg-fig--bad' : 'dg-fig';
+  }
+  get rootClass() {
+    return `si dg dg--${Math.min(Math.max(0, this._level), 3)}${this.tone === 'dark' ? ' si--dark' : ''}`;
+  }
+  handleInput(event) {
+    this._value = Number(event.target.value);
+    this.dispatchEvent(new CustomEvent('discountchange', {
+      detail: {
+        discount: this._value,
+        net: this._net,
+        approver: this.approver
+      }
+    }));
+  }
+  /*LWC compiler v9.7.2*/
+}
+registerDecorators(SilicaDiscountGuard, {
+  publicProps: {
+    label: {
+      config: 0
+    },
+    listPrice: {
+      config: 0
+    },
+    cost: {
+      config: 0
+    },
+    currencyCode: {
+      config: 0
+    },
+    max: {
+      config: 0
+    },
+    levels: {
+      config: 0
+    },
+    tone: {
+      config: 0
+    },
+    value: {
+      config: 3
+    }
+  },
+  fields: ["_value"]
+});
+const __lwc_component_class_internal$b = registerComponent(SilicaDiscountGuard, {
+  tmpl: _tmpl$b,
+  sel: "c-silica-discount-guard",
+  apiVersion: 66
+});
+
+function stylesheet$6(token, useActualHostSelector, useNativeDirPseudoclass) {
+  var shadowSelector = token ? ("[" + token + "]") : "";
+  return ".bb" + shadowSelector + " {display: grid;gap: 18px;}.bb-head" + shadowSelector + " {display: flex;flex-wrap: wrap;align-items: baseline;justify-content: space-between;gap: 2px 12px;margin-bottom: 8px;}.bb-rule" + shadowSelector + " {font-size: 13px;}.bb-rule--open" + shadowSelector + " {color: var(--_si-warn);font-weight: 650;}.bb-grid" + shadowSelector + " {display: grid;grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr));gap: 8px;}.bb-opt" + shadowSelector + " {appearance: none;display: grid;grid-template-columns: 1fr auto;align-content: start;gap: 2px 10px;min-height: 48px;margin: 0;padding: 12px 14px;border: 1px solid var(--_si-line);border-radius: 16px;background: var(--_si-fill);color: inherit;font: inherit;text-align: left;cursor: pointer;}.bb-opt:hover:not(:disabled)" + shadowSelector + " {background: var(--_si-fill-hover);}.bb-opt--on" + shadowSelector + " {border-color: var(--_si-accent);box-shadow: inset 0 0 0 1px var(--_si-accent);}.bb-opt--off" + shadowSelector + " {border-style: dashed;background: transparent;cursor: not-allowed;}.bb-opt--off" + shadowSelector + " .bb-name" + shadowSelector + ",.bb-opt--off" + shadowSelector + " .bb-price" + shadowSelector + ",.bb-opt--off" + shadowSelector + " .bb-desc" + shadowSelector + " {opacity: 0.55;}.bb-opt:focus-visible" + shadowSelector + " {outline: 2px solid var(--_si-accent);outline-offset: 2px;}.bb-name" + shadowSelector + ",.bb-price" + shadowSelector + " {font-weight: 650;}.bb-desc" + shadowSelector + ",.bb-note" + shadowSelector + " {grid-column: 1 / -1;font-size: 13px;}.bb-note" + shadowSelector + " {color: var(--_si-warn);font-weight: 600;}.bb-foot" + shadowSelector + " {display: flex;flex-wrap: wrap;align-items: center;justify-content: space-between;gap: 6px 16px;padding-top: 14px;border-top: 1px solid var(--_si-line);}.bb-status" + shadowSelector + " {color: var(--_si-warn);font-weight: 650;}.bb-status--ok" + shadowSelector + " {color: var(--_si-good);}.bb-total" + shadowSelector + " {font-size: 24px;font-weight: 750;letter-spacing: -0.03em;}";
+  /*LWC compiler v9.7.2*/
+}
+var _implicitStylesheets$6 = [stylesheet0, stylesheet$6];
+
+const $fragment1$9 = parseFragment`<div class="bb-head${0}"${2}><h3 class="si-title${0}"${2}>${"t2"}</h3><span${"c3"}${2}>${"t4"}</span></div>`;
+const $fragment2$9 = parseFragment`<span class="bb-name${0}"${2}>${"t1"}</span>`;
+const $fragment3$9 = parseFragment`<span class="bb-price${0}"${2}>${"t1"}</span>`;
+const $fragment4$9 = parseFragment`<span class="bb-desc${0}"${2}>${"t1"}</span>`;
+const $fragment5$7 = parseFragment`<span class="bb-note${0}"${2}>${"t1"}</span>`;
+const $fragment6$7 = parseFragment`<div class="bb-foot${0}" aria-live="polite"${2}><span${"c1"}${2}>${"t2"}</span><span class="bb-total${0}"${2}>${"t4"}</span></div>`;
+const stc0$a = {
+  "bb-group": true
+};
+const stc1$9 = {
+  classMap: {
+    "bb-grid": true
+  },
+  key: 4
+};
+function tmpl$a($api, $cmp, $slotset, $ctx) {
+  const {ncls: api_normalize_class_name, k: api_key, d: api_dynamic_text, sp: api_static_part, st: api_static_fragment, b: api_bind, fr: api_fragment, h: api_element, i: api_iterator, f: api_flatten} = $api;
+  const {_m0} = $ctx;
+  return [api_element("section", {
+    className: api_normalize_class_name($cmp.rootClass),
+    attrs: {
+      "aria-label": $cmp.label
+    },
+    key: 0
+  }, api_flatten([api_iterator($cmp.sections, function (g) {
+    return api_element("div", {
+      classMap: stc0$a,
+      attrs: {
+        "role": "group",
+        "aria-label": g.label
+      },
+      key: api_key(1, g.id)
+    }, [api_static_fragment($fragment1$9, 3, [api_static_part(2, null, api_dynamic_text(g.label)), api_static_part(3, {
+      className: api_normalize_class_name(g.ruleCls)
+    }, null), api_static_part(4, null, api_dynamic_text(g.rule))]), api_element("div", stc1$9, api_iterator(g.options, function (o) {
+      return api_element("button", {
+        className: api_normalize_class_name(o.cls),
+        attrs: {
+          "type": "button",
+          "aria-pressed": o.on,
+          "disabled": o.blocked ? "" : null,
+          "data-id": o.id,
+          "data-group": o.group
+        },
+        key: api_key(5, o.id),
+        on: _m0 || ($ctx._m0 = {
+          "click": api_bind($cmp.handleToggle)
+        })
+      }, [api_static_fragment($fragment2$9, 7, [api_static_part(1, null, api_dynamic_text(o.label))]), api_static_fragment($fragment3$9, 9, [api_static_part(1, null, api_dynamic_text(o.priceText))]), o.description ? api_fragment(10, [api_static_fragment($fragment4$9, 12, [api_static_part(1, null, api_dynamic_text(o.description))])], 0) : null, o.note ? api_fragment(13, [api_static_fragment($fragment5$7, 15, [api_static_part(1, null, api_dynamic_text(o.note))])], 0) : null]);
+    }))]);
+  }), api_static_fragment($fragment6$7, 17, [api_static_part(1, {
+    className: api_normalize_class_name($cmp.statusClass)
+  }, null), api_static_part(2, null, api_dynamic_text($cmp.statusText)), api_static_part(4, null, api_dynamic_text($cmp.totalText))])]))];
+  /*LWC compiler v9.7.2*/
+}
+var _tmpl$a = registerTemplate(tmpl$a);
+tmpl$a.stylesheets = [];
+tmpl$a.stylesheetToken = "lwc-37oo0bebrn";
+if (_implicitStylesheets$6) {
+  tmpl$a.stylesheets.push.apply(tmpl$a.stylesheets, _implicitStylesheets$6);
+}
+freezeTemplate(tmpl$a);
+
+/**
+ * Configure a bundle. Choices that need something else say so, and conflicts are explained
+ * instead of silently greyed out. Fires `configchange` { selection, total, valid }. Prices
+ * are for display: price the quote on the server.
+ */
+class SilicaBundleBuilder extends LightningElement {
+  constructor(...args) {
+    super(...args);
+    this.label = 'Configure bundle';
+    this.basePrice = 0;
+    this.currencyCode = 'USD';
+    /** [{ id, label, min, max, options: [{ id, label, description, price, requires: [], excludes: [] }] }] */
+    this.groups = [];
+    /** light | dark */
+    this.tone = 'light';
+    this._picked = [];
+  }
+  /** Chosen option ids. */
+  get selection() {
+    return this._picked;
+  }
+  set selection(v) {
+    this._picked = [...toList(v)];
+  }
+  get _all() {
+    return toList(this.groups).flatMap(g => toList(g.options));
+  }
+  get _byId() {
+    return new Map(this._all.map(o => [o.id, o]));
+  }
+  // a rule can be written on either product, so look both ways for conflicts
+  _clash(o, byId) {
+    return this._picked.find(id => {
+      const other = byId.get(id);
+      return id !== o.id && (toList(o.excludes).includes(id) || other && toList(other.excludes).includes(o.id));
+    });
+  }
+  get sections() {
+    const byId = this._byId;
+    const name = id => byId.has(id) ? byId.get(id).label : id;
+    return toList(this.groups).map(g => {
+      const max = toNumber(g.max, Infinity);
+      const min = toNumber(g.min, 0);
+      const one = max === 1;
+      const count = toList(g.options).filter(o => this._picked.includes(o.id)).length;
+      const rule = one ? min ? 'Choose 1' : 'Choose up to 1' : min && max < Infinity ? `Choose ${min} to ${max}` : min ? `Choose at least ${min}` : max < Infinity ? `Choose up to ${max}` : 'Optional';
+      return {
+        id: g.id,
+        label: g.label,
+        rule,
+        ruleCls: `bb-rule${count < min ? ' bb-rule--open' : ''}`,
+        options: toList(g.options).map(o => {
+          const on = this._picked.includes(o.id);
+          const clash = this._clash(o, byId);
+          const needs = toList(o.requires).filter(id => !this._picked.includes(id));
+          const full = !on && !one && count >= max;
+          const blocked = !on && (clash !== undefined || full);
+          const note = clash !== undefined ? `Not available with ${name(clash)}` : needs.length ? `${on ? 'Needs' : 'Adds'} ${needs.map(name).join(', ')}` : full ? 'Limit reached' : '';
+          const price = toNumber(o.price, 0);
+          return {
+            ...o,
+            on,
+            blocked,
+            note,
+            group: g.id,
+            priceText: price ? `+${formatMoney(price, this.currencyCode)}` : 'Included',
+            cls: `bb-opt${on ? ' bb-opt--on' : ''}${blocked ? ' bb-opt--off' : ''}`
+          };
+        })
+      };
+    });
+  }
+  get _total() {
+    return this._all.filter(o => this._picked.includes(o.id)).reduce((n, o) => n + toNumber(o.price, 0), toNumber(this.basePrice, 0));
+  }
+  get totalText() {
+    return formatMoney(this._total, this.currencyCode);
+  }
+  get _problems() {
+    const byId = this._byId;
+    const chosen = this._all.filter(o => this._picked.includes(o.id));
+    const open = toList(this.groups).filter(g => toList(g.options).filter(o => this._picked.includes(o.id)).length < toNumber(g.min, 0)).map(g => g.label);
+    const needs = chosen.flatMap(o => toList(o.requires).filter(id => !this._picked.includes(id)).map(id => byId.has(id) ? byId.get(id).label : id));
+    const clash = chosen.some(o => this._clash(o, byId) !== undefined);
+    return {
+      todo: [...new Set([...open, ...needs])],
+      clash
+    };
+  }
+  get statusText() {
+    const {
+      todo,
+      clash
+    } = this._problems;
+    return clash ? 'Two choices do not work together' : todo.length ? `Still needed: ${todo.join(', ')}` : 'Configuration complete';
+  }
+  get statusClass() {
+    const {
+      todo,
+      clash
+    } = this._problems;
+    return todo.length || clash ? 'bb-status' : 'bb-status bb-status--ok';
+  }
+  get rootClass() {
+    return `si bb${this.tone === 'dark' ? ' si--dark' : ''}`;
+  }
+  handleToggle(event) {
+    const {
+      dataset
+    } = event.currentTarget;
+    const byId = this._byId;
+    // dataset values are strings; work with the ids as they were given
+    const g = toList(this.groups).find(x => String(x.id) === dataset.group);
+    const option = toList(g.options).find(o => String(o.id) === dataset.id);
+    const {
+      id
+    } = option;
+    if (this._picked.includes(id)) {
+      this._picked = this._picked.filter(x => x !== id);
+    } else {
+      const one = toNumber(g.max, Infinity) === 1;
+      const siblings = one ? toList(g.options).map(o => o.id) : [];
+      const next = [...this._picked.filter(x => !siblings.includes(x)), id];
+      // bring along what it needs, unless that would break another rule
+      toList(option.requires).forEach(need => {
+        const home = toList(this.groups).find(x => toList(x.options).some(o => o.id === need));
+        const used = home ? toList(home.options).filter(o => next.includes(o.id)).length : 0;
+        const needed = byId.get(need);
+        if (needed && !next.includes(need) && used < toNumber(home.max, Infinity) && this._clash(needed, byId) === undefined) next.push(need);
+      });
+      this._picked = next;
+    }
+    const {
+      todo,
+      clash
+    } = this._problems;
+    this.dispatchEvent(new CustomEvent('configchange', {
+      detail: {
+        selection: [...this._picked],
+        total: this._total,
+        valid: !todo.length && !clash
+      }
+    }));
+  }
+  /*LWC compiler v9.7.2*/
+}
+registerDecorators(SilicaBundleBuilder, {
+  publicProps: {
+    label: {
+      config: 0
+    },
+    basePrice: {
+      config: 0
+    },
+    currencyCode: {
+      config: 0
+    },
+    groups: {
+      config: 0
+    },
+    tone: {
+      config: 0
+    },
+    selection: {
+      config: 3
+    }
+  },
+  fields: ["_picked"]
+});
+const __lwc_component_class_internal$a = registerComponent(SilicaBundleBuilder, {
+  tmpl: _tmpl$a,
+  sel: "c-silica-bundle-builder",
+  apiVersion: 66
+});
+
+function stylesheet$5(token, useActualHostSelector, useNativeDirPseudoclass) {
+  var shadowSelector = token ? ("[" + token + "]") : "";
+  return ".vt" + shadowSelector + " {display: grid;gap: 4px;}.vt-row" + shadowSelector + " {--_vt: var(--_si-good);display: grid;grid-template-columns: minmax(0, 1fr) 84px;align-items: center;gap: 6px 14px;padding: 12px 0;}.vt-row" + shadowSelector + " + .vt-row" + shadowSelector + " {border-top: 1px solid var(--_si-line);}.vt-row--low" + shadowSelector + ",.vt-row--high" + shadowSelector + " {--_vt: var(--_si-bad);}.vt-row--none" + shadowSelector + " {--_vt: currentColor;}.vt-label" + shadowSelector + " {font-weight: 650;}.vt-value" + shadowSelector + " {font-size: 26px;font-weight: 750;font-variant-numeric: tabular-nums;letter-spacing: -0.03em;}.vt-line" + shadowSelector + " {width: 84px;height: 28px;}.vt-line" + shadowSelector + " polyline" + shadowSelector + " {fill: none;stroke: var(--_vt);stroke-width: 2;stroke-linecap: round;stroke-linejoin: round;}.vt-scale" + shadowSelector + " {grid-column: 1 / -1;}.vt-rail" + shadowSelector + " {position: relative;height: 10px;margin-bottom: 8px;border: 1px solid var(--_si-line);border-radius: 99px;background: linear-gradient(90deg, transparent 25%, color-mix(in srgb, var(--_si-good) 48%, transparent) 25% 75%, transparent 75%), var(--_si-fill);}.vt-pin" + shadowSelector + " {position: absolute;top: 50%;width: 14px;height: 14px;margin: -7px;border: 2px solid #ffffff;border-radius: 3px;background: var(--_vt);box-shadow: 0 2px 6px rgba(8, 9, 18, 0.45);box-sizing: border-box;transform: rotate(45deg);transition: left 0.6s cubic-bezier(0.3, 1.3, 0.5, 1);}.vt-foot" + shadowSelector + " {display: flex;flex-wrap: wrap;gap: 0 14px;font-size: 13px;}.vt-word" + shadowSelector + " {color: var(--_vt);}@media (prefers-reduced-motion: reduce) {.vt-pin" + shadowSelector + " {transition: none;}}";
+  /*LWC compiler v9.7.2*/
+}
+var _implicitStylesheets$5 = [stylesheet0, stylesheet$5];
+
+const $fragment1$8 = parseFragment`<div class="vt-main${0}"${2}><div class="vt-label${0}"${2}>${"t2"}</div><div${3}><span class="vt-value${0}"${2}>${"t5"}</span><span class="si-muted${0}"${2}>${"t7"}</span></div></div>`;
+const $fragment2$8 = parseFragment`<svg class="vt-line${0}" viewBox="-2 0 84 28" aria-hidden="true"${2}><polyline${"a1:points"}${3}/></svg>`;
+const $fragment3$8 = parseFragment`<div class="vt-rail${0}" aria-hidden="true"${2}><i class="vt-pin${0}"${"s1"}${2}></i></div>`;
+const $fragment4$8 = parseFragment`<div class="vt-foot${0}"${2}><strong class="vt-word${0}"${2}>${"t2"}</strong><span${3}>${"t4"}</span><span${3}>${"t6"}</span></div>`;
+const stc0$9 = {
+  classMap: {
+    "vt-scale": true
+  },
+  key: 7
+};
+function tmpl$9($api, $cmp, $slotset, $ctx) {
+  const {ncls: api_normalize_class_name, k: api_key, d: api_dynamic_text, sp: api_static_part, st: api_static_fragment, fr: api_fragment, h: api_element, i: api_iterator} = $api;
+  return [api_element("section", {
+    className: api_normalize_class_name($cmp.rootClass),
+    attrs: {
+      "aria-label": $cmp.label
+    },
+    key: 0
+  }, api_iterator($cmp.rows, function (r) {
+    return api_element("div", {
+      className: api_normalize_class_name(r.cls),
+      key: api_key(1, r.key)
+    }, [api_static_fragment($fragment1$8, 3, [api_static_part(2, null, api_dynamic_text(r.label)), api_static_part(5, null, api_dynamic_text(r.valueText)), api_static_part(7, null, api_dynamic_text(r.unit))]), r.points ? api_fragment(4, [api_static_fragment($fragment2$8, 6, [api_static_part(1, {
+      attrs: {
+        "points": r.points
+      }
+    }, null)])], 0) : null, api_element("div", stc0$9, [r.ranged ? api_fragment(8, [api_static_fragment($fragment3$8, 10, [api_static_part(1, {
+      style: r.pin
+    }, null)])], 0) : null, api_static_fragment($fragment4$8, 12, [api_static_part(2, null, api_dynamic_text(r.word)), api_static_part(4, null, api_dynamic_text(r.rangeText)), api_static_part(6, null, api_dynamic_text(r.when))])])]);
+  }))];
+  /*LWC compiler v9.7.2*/
+}
+var _tmpl$9 = registerTemplate(tmpl$9);
+tmpl$9.stylesheets = [];
+tmpl$9.stylesheetToken = "lwc-5nmttcflfne";
+if (_implicitStylesheets$5) {
+  tmpl$9.stylesheets.push.apply(tmpl$9.stylesheets, _implicitStylesheets$5);
+}
+freezeTemplate(tmpl$9);
+
+/**
+ * Readings for a care team. Each sits on its reference range, with a word as well as a
+ * colour when it falls outside. Ranges come from you; this does not interpret results.
+ */
+class SilicaVitals extends LightningElement {
+  constructor(...args) {
+    super(...args);
+    this.label = 'Vitals';
+    /** [{ id, label, value, unit, low, high, history: [numbers], takenAt }] */
+    this.readings = [];
+    /** light | dark */
+    this.tone = 'light';
+  }
+  get rows() {
+    return toList(this.readings).map((r, i) => {
+      const v = toNumber(r.value);
+      const low = toNumber(r.low);
+      const high = toNumber(r.high);
+      const ranged = low !== undefined && high !== undefined && high > low;
+      const state = v === undefined ? 'none' : ranged && v < low ? 'low' : ranged && v > high ? 'high' : 'ok';
+      // the range fills the middle half, leaving equal room to be under or over
+      const at = ranged && v !== undefined ? clamp(25 + (v - low) / (high - low) * 50, 2, 98) : 50;
+      const h = toList(r.history).map(Number).filter(Number.isFinite);
+      const [lo, hi] = extent(h);
+      const span = hi - lo || 1;
+      const points = h.length > 1 ? h.map((n, k) => `${(k / (h.length - 1) * 80).toFixed(1)},${(24 - (n - lo) / span * 20).toFixed(1)}`).join(' ') : '';
+      return {
+        key: r.id || i,
+        label: r.label,
+        unit: r.unit,
+        valueText: v === undefined ? '–' : v.toLocaleString(),
+        word: {
+          low: 'Below range',
+          high: 'Above range',
+          ok: ranged ? 'In range' : '',
+          none: 'No reading'
+        }[state],
+        rangeText: ranged ? `Range ${low.toLocaleString()} to ${high.toLocaleString()}` : '',
+        when: formatWhen(r.takenAt),
+        ranged,
+        points,
+        pin: `left:${at.toFixed(1)}%`,
+        cls: `vt-row vt-row--${state}`
+      };
+    });
+  }
+  get rootClass() {
+    return `si vt${this.tone === 'dark' ? ' si--dark' : ''}`;
+  }
+  /*LWC compiler v9.7.2*/
+}
+registerDecorators(SilicaVitals, {
+  publicProps: {
+    label: {
+      config: 0
+    },
+    readings: {
+      config: 0
+    },
+    tone: {
+      config: 0
+    }
+  }
+});
+const __lwc_component_class_internal$9 = registerComponent(SilicaVitals, {
+  tmpl: _tmpl$9,
+  sel: "c-silica-vitals",
+  apiVersion: 66
+});
+
+function stylesheet$4(token, useActualHostSelector, useNativeDirPseudoclass) {
+  var shadowSelector = token ? ("[" + token + "]") : "";
+  return ".dd-top" + shadowSelector + " {display: flex;flex-wrap: wrap;align-items: baseline;justify-content: space-between;gap: 2px 12px;margin-bottom: 10px;}.dd-slot" + shadowSelector + " {display: grid;grid-template-columns: 74px minmax(0, 1fr);gap: 10px;padding: 5px 0;}.dd-time" + shadowSelector + " {padding-top: 14px;font-size: 13px;font-weight: 650;font-variant-numeric: tabular-nums;}.dd-doses" + shadowSelector + " {display: grid;gap: 6px;}.dd-dose" + shadowSelector + " {--_dd: currentColor;appearance: none;display: flex;align-items: center;gap: 12px;width: 100%;min-height: 48px;margin: 0;padding: 8px 14px;border: 1px solid var(--_si-line);border-radius: 16px;background: var(--_si-fill);color: inherit;font: inherit;text-align: left;cursor: pointer;}.dd-dose:disabled" + shadowSelector + " {cursor: default;}.dd-dose:hover:not(:disabled)" + shadowSelector + " {background: var(--_si-fill-hover);}.dd-dose:focus-visible" + shadowSelector + " {outline: 2px solid var(--_si-accent);outline-offset: 2px;}.dd-dose--taken" + shadowSelector + " {--_dd: var(--_si-good);}.dd-dose--missed" + shadowSelector + " {--_dd: var(--_si-warn);}.dd-dose--due" + shadowSelector + " {--_dd: var(--_si-accent-ink);border-color: var(--_si-accent);}.dd-pill" + shadowSelector + " {flex: none;width: 34px;height: 16px;border: 2px solid var(--_dd);border-radius: 99px;background: linear-gradient(90deg, var(--_dd) 50%, transparent 50%) 100% 0 / 200% 100%;box-sizing: border-box;transform: rotate(-28deg);transition: background-position 0.4s ease;}.dd-dose--taken" + shadowSelector + " .dd-pill" + shadowSelector + " {background-position: 0 0;}.dd-text" + shadowSelector + " {flex: 1;min-width: 0;display: grid;}.dd-name" + shadowSelector + " {font-weight: 650;}.dd-amount" + shadowSelector + " {font-weight: 400;}.dd-note" + shadowSelector + ",.dd-word" + shadowSelector + " {font-size: 13px;}.dd-word" + shadowSelector + " {color: var(--_dd);font-weight: 650;text-align: right;}@media (max-width: 420px) {.dd-slot" + shadowSelector + " {grid-template-columns: minmax(0, 1fr);gap: 2px;}.dd-time" + shadowSelector + " {padding-top: 4px;}}";
+  /*LWC compiler v9.7.2*/
+}
+var _implicitStylesheets$4 = [stylesheet0, stylesheet$4];
+
+const $fragment1$7 = parseFragment`<div class="dd-top${0}"${2}><h3 class="si-title${0}"${2}>${"t2"}</h3><span aria-live="polite"${3}>${"t4"}</span></div>`;
+const $fragment2$7 = parseFragment`<div class="dd-time${0}"${2}>${"t1"}</div>`;
+const $fragment3$7 = parseFragment`<span class="dd-pill${0}" aria-hidden="true"${2}></span>`;
+const $fragment4$7 = parseFragment`<span class="dd-name${0}"${2}>${"t1"}<span class="dd-amount${0}"${2}>${"t3"}</span></span>`;
+const $fragment5$6 = parseFragment`<span class="dd-note${0}"${2}>${"t1"}</span>`;
+const $fragment6$6 = parseFragment`<span class="dd-word${0}"${2}>${"t1"}</span>`;
+const stc0$8 = {
+  "dd-slot": true
+};
+const stc1$8 = {
+  classMap: {
+    "dd-doses": true
+  },
+  key: 6
+};
+const stc2$7 = {
+  classMap: {
+    "dd-text": true
+  },
+  key: 10
+};
+function tmpl$8($api, $cmp, $slotset, $ctx) {
+  const {ncls: api_normalize_class_name, d: api_dynamic_text, sp: api_static_part, st: api_static_fragment, k: api_key, b: api_bind, fr: api_fragment, h: api_element, i: api_iterator, f: api_flatten} = $api;
+  const {_m0} = $ctx;
+  return [api_element("section", {
+    className: api_normalize_class_name($cmp.rootClass),
+    attrs: {
+      "aria-label": $cmp.label
+    },
+    key: 0
+  }, api_flatten([api_static_fragment($fragment1$7, 2, [api_static_part(2, null, api_dynamic_text($cmp.label)), api_static_part(4, null, api_dynamic_text($cmp.summary))]), api_iterator($cmp.slots, function (s) {
+    return api_element("div", {
+      classMap: stc0$8,
+      key: api_key(3, s.time)
+    }, [api_static_fragment($fragment2$7, 5, [api_static_part(1, null, api_dynamic_text(s.text))]), api_element("div", stc1$8, api_iterator(s.doses, function (d) {
+      return api_element("button", {
+        className: api_normalize_class_name(d.cls),
+        attrs: {
+          "type": "button",
+          "aria-pressed": d.pressed,
+          "disabled": $cmp.readOnly ? "" : null,
+          "data-id": d.id
+        },
+        key: api_key(7, d.id),
+        on: _m0 || ($ctx._m0 = {
+          "click": api_bind($cmp.handleToggle)
+        })
+      }, [api_static_fragment($fragment3$7, 9), api_element("span", stc2$7, [api_static_fragment($fragment4$7, 12, [api_static_part(1, null, api_dynamic_text(d.name) + " "), api_static_part(3, null, api_dynamic_text(d.amount))]), d.note ? api_fragment(13, [api_static_fragment($fragment5$6, 15, [api_static_part(1, null, api_dynamic_text(d.note))])], 0) : null]), api_static_fragment($fragment6$6, 17, [api_static_part(1, null, api_dynamic_text(d.word))])]);
+    }))]);
+  })]))];
+  /*LWC compiler v9.7.2*/
+}
+var _tmpl$8 = registerTemplate(tmpl$8);
+tmpl$8.stylesheets = [];
+tmpl$8.stylesheetToken = "lwc-1qq09opli49";
+if (_implicitStylesheets$4) {
+  tmpl$8.stylesheets.push.apply(tmpl$8.stylesheets, _implicitStylesheets$4);
+}
+freezeTemplate(tmpl$8);
+
+const minutes = t => {
+  const m = /^(\d{1,2}):(\d{2})$/.exec(String(t || ''));
+  return m ? Number(m[1]) * 60 + Number(m[2]) : 0;
+};
+const nowTime = () => {
+  const d = new Date();
+  return `${d.getHours()}:${String(d.getMinutes()).padStart(2, '0')}`;
+};
+
+/**
+ * Today's medication for a patient or caregiver. Fires `dosechange` { id, taken }. It shows
+ * the schedule you pass and never works out or suggests a dose.
+ */
+class SilicaDoseDay extends LightningElement {
+  constructor(...args) {
+    super(...args);
+    this.label = "Today's medication";
+    /** [{ id, time: '08:00', name, amount, note, taken }] */
+    this.doses = [];
+    /** Current time as HH:MM; defaults to the device clock. */
+    this.now = void 0;
+    this.readOnly = false;
+    /** light | dark */
+    this.tone = 'light';
+  }
+  get slots() {
+    const at = minutes(this.now || nowTime());
+    const groups = new Map();
+    [...toList(this.doses)].sort((a, b) => minutes(a.time) - minutes(b.time)).forEach(d => {
+      const due = minutes(d.time);
+      const state = d.taken ? 'taken' : due + 60 < at ? 'missed' : due <= at + 30 ? 'due' : 'later';
+      const row = {
+        ...d,
+        state,
+        word: {
+          taken: 'Taken',
+          missed: 'Not marked',
+          due: 'Due now',
+          later: 'Later'
+        }[state],
+        pressed: d.taken ? 'true' : 'false',
+        cls: `dd-dose dd-dose--${state}`
+      };
+      if (!groups.has(d.time)) groups.set(d.time, []);
+      groups.get(d.time).push(row);
+    });
+    return [...groups].map(([time, doses]) => ({
+      time,
+      doses,
+      text: this._clock(time)
+    }));
+  }
+  _clock(time) {
+    const m = minutes(time);
+    return new Date(2000, 0, 1, Math.floor(m / 60), m % 60).toLocaleTimeString(undefined, {
+      hour: 'numeric',
+      minute: '2-digit'
+    });
+  }
+  get summary() {
+    const all = toList(this.doses);
+    return `${all.filter(d => d.taken).length} of ${all.length} taken`;
+  }
+  get rootClass() {
+    return `si dd${this.tone === 'dark' ? ' si--dark' : ''}`;
+  }
+  handleToggle(event) {
+    const {
+      id
+    } = event.currentTarget.dataset;
+    const dose = toList(this.doses).find(d => String(d.id) === id);
+    this.dispatchEvent(new CustomEvent('dosechange', {
+      detail: {
+        id: dose.id,
+        taken: !dose.taken
+      }
+    }));
+  }
+  /*LWC compiler v9.7.2*/
+}
+registerDecorators(SilicaDoseDay, {
+  publicProps: {
+    label: {
+      config: 0
+    },
+    doses: {
+      config: 0
+    },
+    now: {
+      config: 0
+    },
+    readOnly: {
+      config: 0
+    },
+    tone: {
+      config: 0
+    }
+  }
+});
+const __lwc_component_class_internal$8 = registerComponent(SilicaDoseDay, {
+  tmpl: _tmpl$8,
+  sel: "c-silica-dose-day",
+  apiVersion: 66
+});
+
+function stylesheet$3(token, useActualHostSelector, useNativeDirPseudoclass) {
+  var shadowSelector = token ? ("[" + token + "]") : "";
+  return ".dm-top" + shadowSelector + " {display: flex;flex-wrap: wrap;align-items: baseline;justify-content: space-between;gap: 2px 12px;}.dm-bar" + shadowSelector + " {height: 8px;margin: 8px 0 16px;overflow: hidden;border: 1px solid var(--_si-line);border-radius: 99px;background: var(--_si-fill);}.dm-bar" + shadowSelector + " i" + shadowSelector + " {display: block;height: 100%;border-radius: inherit;background: var(--_si-good);}.dm-terms" + shadowSelector + " {display: grid;grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));gap: 14px;}.dm-term" + shadowSelector + " {display: grid;align-content: start;gap: 8px;}.dm-head" + shadowSelector + " {display: flex;justify-content: space-between;gap: 8px;font-size: 13px;}.dm-course" + shadowSelector + " {--_dm: var(--_si-line);appearance: none;display: grid;gap: 1px;width: 100%;min-height: 48px;margin: 0;padding: 10px 12px 10px 16px;border: 1px solid var(--_si-line);border-radius: 14px;background: linear-gradient(90deg, var(--_dm) 5px, transparent 5px) border-box, var(--_si-fill);color: inherit;font: inherit;text-align: left;cursor: pointer;transition: opacity 0.2s ease, transform 0.25s ease;}.dm-course:hover" + shadowSelector + " {transform: translateY(-2px);}.dm-course:focus-visible" + shadowSelector + " {outline: 2px solid var(--_si-accent);outline-offset: 2px;}.dm-course--done" + shadowSelector + " {--_dm: var(--_si-good);}.dm-course--active" + shadowSelector + " {--_dm: var(--_si-accent);}.dm-course--risk" + shadowSelector + " {--_dm: var(--_si-bad);}.dm-course--dim" + shadowSelector + " {opacity: 0.4;}.dm-course--self" + shadowSelector + " {border-color: var(--_si-accent);box-shadow: 0 0 0 2px var(--_si-accent);}.dm-course--before" + shadowSelector + ",.dm-course--after" + shadowSelector + " {border-color: var(--_si-accent);box-shadow: 0 0 22px -6px var(--_si-accent);}.dm-course--after" + shadowSelector + " {border-style: dashed;}.dm-code" + shadowSelector + " {font-size: 13px;}.dm-name" + shadowSelector + " {font-weight: 650;}.dm-word" + shadowSelector + " {font-size: 13px;}.dm-course--risk" + shadowSelector + " .dm-word" + shadowSelector + " {color: var(--_si-bad);font-weight: 650;}@media (prefers-reduced-motion: reduce) {.dm-course" + shadowSelector + " {transition: none;}}";
+  /*LWC compiler v9.7.2*/
+}
+var _implicitStylesheets$3 = [stylesheet0, stylesheet$3];
+
+const $fragment1$6 = parseFragment`<div class="dm-top${0}"${2}><h3 class="si-title${0}"${2}>${"t2"}</h3><span${3}>${"t4"}</span></div>`;
+const $fragment2$6 = parseFragment`<div class="dm-bar${0}" aria-hidden="true"${2}><i${"s1"}${3}></i></div>`;
+const $fragment3$6 = parseFragment`<div class="dm-head${0}"${2}><strong${3}>${"t2"}</strong><span${3}>${"t4"}</span></div>`;
+const $fragment4$6 = parseFragment`<button${"c0"} type="button"${"a0:aria-pressed"}${"a0:data-id"}${2}><span class="dm-code${0}"${2}>${"t2"}</span><span class="dm-name${0}"${2}>${"t4"}</span><span class="dm-word${0}"${2}>${"t6"}</span></button>`;
+const stc0$7 = {
+  classMap: {
+    "dm-terms": true
+  },
+  key: 5
+};
+const stc1$7 = {
+  "dm-term": true
+};
+function tmpl$7($api, $cmp, $slotset, $ctx) {
+  const {ncls: api_normalize_class_name, d: api_dynamic_text, sp: api_static_part, st: api_static_fragment, k: api_key, b: api_bind, i: api_iterator, f: api_flatten, h: api_element} = $api;
+  const {_m0, _m1} = $ctx;
+  return [api_element("section", {
+    className: api_normalize_class_name($cmp.rootClass),
+    attrs: {
+      "aria-label": $cmp.label
+    },
+    key: 0
+  }, [api_static_fragment($fragment1$6, 2, [api_static_part(2, null, api_dynamic_text($cmp.label)), api_static_part(4, null, api_dynamic_text($cmp.creditText))]), api_static_fragment($fragment2$6, 4, [api_static_part(1, {
+    style: $cmp.barStyle
+  }, null)]), api_element("div", stc0$7, api_iterator($cmp.columns, function (t) {
+    return api_element("div", {
+      classMap: stc1$7,
+      attrs: {
+        "role": "group",
+        "aria-label": t.label
+      },
+      key: api_key(6, t.key)
+    }, api_flatten([api_static_fragment($fragment3$6, 8, [api_static_part(2, null, api_dynamic_text(t.label)), api_static_part(4, null, api_dynamic_text(t.credits))]), api_iterator(t.courses, function (c) {
+      return api_static_fragment($fragment4$6, api_key(10, c.id), [api_static_part(0, {
+        on: _m1 || ($ctx._m1 = {
+          "click": api_bind($cmp.handlePick)
+        }),
+        className: api_normalize_class_name(c.cls),
+        attrs: {
+          "aria-pressed": c.pressed,
+          "data-id": c.id
+        }
+      }, null), api_static_part(2, null, api_dynamic_text(c.code)), api_static_part(4, null, api_dynamic_text(c.name)), api_static_part(6, null, api_dynamic_text(c.word))]);
+    })]));
+  }))])];
+  /*LWC compiler v9.7.2*/
+}
+var _tmpl$7 = registerTemplate(tmpl$7);
+tmpl$7.stylesheets = [];
+tmpl$7.stylesheetToken = "lwc-3726s8egu37";
+if (_implicitStylesheets$3) {
+  tmpl$7.stylesheets.push.apply(tmpl$7.stylesheets, _implicitStylesheets$3);
+}
+freezeTemplate(tmpl$7);
+
+const STATES = {
+  __proto__: null,
+  done: 'Completed',
+  active: 'In progress',
+  planned: 'Planned',
+  risk: 'At risk'
+};
+
+/**
+ * A student's plan. Pick a course to light up what it needs and what it opens. Fires
+ * `courseselect` { id }.
+ */
+class SilicaDegreeMap extends LightningElement {
+  constructor(...args) {
+    super(...args);
+    this.label = 'Degree plan';
+    /** [{ id, label, courses: [{ id, code, name, credits, status: done|active|planned|risk, requires: [] }] }] */
+    this.terms = [];
+    this.creditsRequired = 120;
+    /** light | dark */
+    this.tone = 'light';
+    this.picked = void 0;
+  }
+  get _all() {
+    return toList(this.terms).flatMap(t => toList(t.courses));
+  }
+  // follow links (course id -> ids) as far as they go; loops are fine
+  _follow(id, links) {
+    const seen = new Set();
+    const queue = [id];
+    while (queue.length) {
+      toList(links.get(queue.pop())).forEach(r => {
+        if (!seen.has(r)) {
+          seen.add(r);
+          queue.push(r);
+        }
+      });
+    }
+    return seen;
+  }
+  get columns() {
+    const needs = new Map();
+    const opens = new Map();
+    if (this.picked !== undefined) {
+      this._all.forEach(c => {
+        needs.set(c.id, toList(c.requires));
+        toList(c.requires).forEach(r => opens.set(r, [...(opens.get(r) || []), c.id]));
+      });
+    }
+    const before = this._follow(this.picked, needs);
+    const after = this._follow(this.picked, opens);
+    return toList(this.terms).map((t, i) => ({
+      key: t.id || i,
+      label: t.label,
+      credits: `${toList(t.courses).reduce((n, c) => n + toNumber(c.credits, 0), 0)} credits`,
+      courses: toList(t.courses).map(c => {
+        const state = STATES[c.status] ? c.status : 'planned';
+        const link = c.id === this.picked ? 'self' : before.has(c.id) ? 'before' : after.has(c.id) ? 'after' : '';
+        const dim = this.picked !== undefined && !link;
+        return {
+          ...c,
+          word: link === 'before' ? 'Needed first' : link === 'after' ? 'Opens up' : STATES[state],
+          pressed: link === 'self' ? 'true' : 'false',
+          cls: `dm-course dm-course--${state}${link ? ` dm-course--${link}` : ''}${dim ? ' dm-course--dim' : ''}`
+        };
+      })
+    }));
+  }
+  get _done() {
+    return this._all.filter(c => c.status === 'done').reduce((n, c) => n + toNumber(c.credits, 0), 0);
+  }
+  get creditText() {
+    return `${this._done} of ${toNumber(this.creditsRequired, 120)} credits completed`;
+  }
+  get barStyle() {
+    return `width:${(clamp(this._done / Math.max(1, toNumber(this.creditsRequired, 120))) * 100).toFixed(1)}%`;
+  }
+  get rootClass() {
+    return `si dm${this.tone === 'dark' ? ' si--dark' : ''}`;
+  }
+  handlePick(event) {
+    // dataset values are strings; hand back the id as it was given
+    const {
+      id
+    } = this._all.find(c => String(c.id) === event.currentTarget.dataset.id);
+    this.picked = this.picked === id ? undefined : id;
+    this.dispatchEvent(new CustomEvent('courseselect', {
+      detail: {
+        id: this.picked
+      }
+    }));
+  }
+  /*LWC compiler v9.7.2*/
+}
+registerDecorators(SilicaDegreeMap, {
+  publicProps: {
+    label: {
+      config: 0
+    },
+    terms: {
+      config: 0
+    },
+    creditsRequired: {
+      config: 0
+    },
+    tone: {
+      config: 0
+    }
+  },
+  fields: ["picked"]
+});
+const __lwc_component_class_internal$7 = registerComponent(SilicaDegreeMap, {
+  tmpl: _tmpl$7,
+  sel: "c-silica-degree-map",
+  apiVersion: 66
+});
+
+function stylesheet$2(token, useActualHostSelector, useNativeDirPseudoclass) {
+  var shadowSelector = token ? ("[" + token + "]") : "";
+  return ".fl-weeks" + shadowSelector + " {display: flex;margin: 10px 12px 2px;font-size: 12px;opacity: 0.8;}.fl-weeks" + shadowSelector + " span" + shadowSelector + " {flex: 1 1 0;min-width: 0;padding-left: 4px;border-left: 1px solid var(--_si-line);white-space: nowrap;overflow: hidden;}@media (max-width: 600px) {.fl-weeks" + shadowSelector + " span" + shadowSelector + " {overflow: visible;}.fl-weeks" + shadowSelector + " span:nth-child(even)" + shadowSelector + " {font-size: 0;}}.fl-row" + shadowSelector + " {--_fl: var(--_si-accent-ink);appearance: none;display: grid;gap: 5px;width: 100%;margin: 0;padding: 10px 12px;border: 1px solid transparent;border-radius: 14px;background: none;color: inherit;font: inherit;text-align: left;cursor: pointer;}.fl-row:hover" + shadowSelector + " {background: var(--_si-fill);}.fl-row--on" + shadowSelector + " {border-color: var(--_si-accent);background: var(--_si-fill);}.fl-row:focus-visible" + shadowSelector + " {outline: 2px solid var(--_si-accent);}.fl-row--under" + shadowSelector + " {--_fl: var(--_si-warn);}.fl-row--full" + shadowSelector + " {--_fl: var(--_si-good);}.fl-info" + shadowSelector + " {display: flex;flex-wrap: wrap;gap: 0 12px;font-size: 13px;}.fl-info" + shadowSelector + " strong" + shadowSelector + " {font-size: 14px;}.fl-lane" + shadowSelector + " {position: relative;display: block;height: 22px;border-radius: 9px;background: var(--_si-fill);}.fl-bar" + shadowSelector + " {position: absolute;top: 0;bottom: 0;box-sizing: border-box;border: 1.5px solid var(--_fl);border-radius: 9px;}.fl-fill" + shadowSelector + " {position: absolute;inset: 0 auto 0 0;border-radius: 7px;background: var(--_fl);box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.5);opacity: 0.85;}.fl-mark" + shadowSelector + " {position: absolute;top: -5px;bottom: -5px;width: 3px;margin-left: -1.5px;border-radius: 3px;background: currentColor;}.fl-word" + shadowSelector + " {color: var(--_fl);font-weight: 650;}.fl-row--soon" + shadowSelector + " .fl-word" + shadowSelector + " {color: inherit;}";
+  /*LWC compiler v9.7.2*/
+}
+var _implicitStylesheets$2 = [stylesheet0, stylesheet$2];
+
+const $fragment1$5 = parseFragment`<h3 class="si-title${0}"${2}>${"t1"}</h3>`;
+const $fragment2$5 = parseFragment`<p class="si-muted${0}"${2}>No flights booked.</p>`;
+const $fragment3$5 = parseFragment`<span${3}>${"t1"}</span>`;
+const $fragment4$5 = parseFragment`<span class="fl-info${0}"${2}><strong${3}>${"t2"}</strong><span${3}>${"t4"}</span><span${3}>${"t6"}</span></span>`;
+const $fragment5$5 = parseFragment`<i class="fl-fill${0}"${"s0"}${2}></i>`;
+const $fragment6$5 = parseFragment`<i class="fl-mark${0}"${"s0"}${2}></i>`;
+const $fragment7$3 = parseFragment`<span class="fl-info${0}"${2}><span class="fl-word${0}"${2}>${"t2"}</span><span${3}>${"t4"}</span></span>`;
+const stc0$6 = {
+  classMap: {
+    "fl-weeks": true
+  },
+  attrs: {
+    "aria-hidden": "true"
+  },
+  key: 6
+};
+const stc1$6 = {
+  classMap: {
+    "fl-lane": true
+  },
+  attrs: {
+    "aria-hidden": "true"
+  },
+  key: 12
+};
+const stc2$6 = {
+  "fl-bar": true
+};
+function tmpl$6($api, $cmp, $slotset, $ctx) {
+  const {ncls: api_normalize_class_name, d: api_dynamic_text, sp: api_static_part, st: api_static_fragment, fr: api_fragment, k: api_key, i: api_iterator, h: api_element, b: api_bind, f: api_flatten} = $api;
+  const {_m0} = $ctx;
+  return [api_element("section", {
+    className: api_normalize_class_name($cmp.rootClass),
+    attrs: {
+      "aria-label": $cmp.label
+    },
+    key: 0
+  }, api_flatten([api_static_fragment($fragment1$5, 2, [api_static_part(1, null, api_dynamic_text($cmp.label))]), $cmp.isEmpty ? api_fragment(3, [api_static_fragment($fragment2$5, 5)], 0) : null, api_element("div", stc0$6, api_iterator($cmp.weeks, function (w) {
+    return api_static_fragment($fragment3$5, api_key(8, w.key), [api_static_part(1, null, api_dynamic_text(w.label))]);
+  })), api_iterator($cmp.rows, function (f) {
+    return api_element("button", {
+      className: api_normalize_class_name(f.cls),
+      attrs: {
+        "type": "button",
+        "aria-pressed": f.pressed,
+        "data-id": f.id
+      },
+      key: api_key(9, f.id),
+      on: _m0 || ($ctx._m0 = {
+        "click": api_bind($cmp.handlePick)
+      })
+    }, [api_static_fragment($fragment4$5, 11, [api_static_part(2, null, api_dynamic_text(f.label)), api_static_part(4, null, api_dynamic_text(f.channel)), api_static_part(6, null, api_dynamic_text(f.dates))]), api_element("span", stc1$6, [api_element("span", {
+      classMap: stc2$6,
+      style: f.style,
+      key: 13
+    }, [api_static_fragment($fragment5$5, 15, [api_static_part(0, {
+      style: f.fill
+    }, null)]), f.running ? api_fragment(16, [api_static_fragment($fragment6$5, 18, [api_static_part(0, {
+      style: f.mark
+    }, null)])], 0) : null])]), api_static_fragment($fragment7$3, 20, [api_static_part(2, null, api_dynamic_text(f.word)), api_static_part(4, null, api_dynamic_text(f.amount))])]);
+  })]))];
+  /*LWC compiler v9.7.2*/
+}
+var _tmpl$6 = registerTemplate(tmpl$6);
+tmpl$6.stylesheets = [];
+tmpl$6.stylesheetToken = "lwc-1pmg5h2l2qm";
+if (_implicitStylesheets$2) {
+  tmpl$6.stylesheets.push.apply(tmpl$6.stylesheets, _implicitStylesheets$2);
+}
+freezeTemplate(tmpl$6);
+
+const DAY = 86400000;
+// dates without a time are calendar days, so read them all as UTC
+const day = v => {
+  const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(v || ''));
+  return m ? Date.UTC(Number(m[1]), Number(m[2]) - 1, Number(m[3])) : NaN;
+};
+const show = t => new Date(t).toLocaleDateString(undefined, {
+  timeZone: 'UTC',
+  month: 'short',
+  day: 'numeric'
+});
+
+/**
+ * Ad placements across a campaign. The filled part of a bar is what has been delivered; the
+ * mark is where it should be today. Fires `flightselect` { id }.
+ */
+class SilicaFlightPlanner extends LightningElement {
+  constructor(...args) {
+    super(...args);
+    this.label = 'Campaign flights';
+    /** [{ id, label, channel, start: 'YYYY-MM-DD', end, booked, delivered }] */
+    this.flights = [];
+    /** Today as YYYY-MM-DD; defaults to the device date. */
+    this.today = void 0;
+    /** light | dark */
+    this.tone = 'light';
+    this.picked = void 0;
+  }
+  get _list() {
+    return toList(this.flights).filter(f => day(f.end) >= day(f.start));
+  }
+  /** The first day of the plan and its length, in ms. */
+  _range(list) {
+    const from = extent(list.map(f => day(f.start)))[0];
+    return {
+      from,
+      span: extent(list.map(f => day(f.end)))[1] + DAY - from
+    };
+  }
+  get _today() {
+    const d = new Date();
+    const given = day(this.today);
+    return Number.isFinite(given) ? given : Date.UTC(d.getFullYear(), d.getMonth(), d.getDate());
+  }
+  get rows() {
+    const list = this._list;
+    const {
+      from,
+      span
+    } = this._range(list);
+    const today = this._today;
+    return list.map(f => {
+      const s = day(f.start);
+      const e = day(f.end) + DAY;
+      const booked = Math.max(0, toNumber(f.booked, 0));
+      const got = booked ? toNumber(f.delivered, 0) / booked : 0;
+      const due = clamp((today + DAY - s) / (e - s));
+      const pace = due ? got / due : 0;
+      const state = today < s ? 'soon' : got >= 1 ? 'full' : pace < 0.9 ? 'under' : pace > 1.1 ? 'over' : 'on';
+      return {
+        ...f,
+        dates: `${show(s)} – ${show(e - DAY)}`,
+        word: {
+          soon: 'Not started',
+          full: 'Delivered in full',
+          under: 'Behind pace',
+          over: 'Ahead of pace',
+          on: 'On pace'
+        }[state],
+        amount: `${Math.round(got * 100)}% of ${booked.toLocaleString(undefined, {
+          notation: 'compact',
+          maximumFractionDigits: 1
+        })}`,
+        style: `left:${((s - from) / span * 100).toFixed(2)}%;width:${((e - s) / span * 100).toFixed(2)}%`,
+        fill: `width:${(clamp(got) * 100).toFixed(1)}%`,
+        mark: `left:${(due * 100).toFixed(1)}%`,
+        running: due > 0 && due < 1,
+        pressed: this.picked === f.id ? 'true' : 'false',
+        cls: `fl-row fl-row--${state}${this.picked === f.id ? ' fl-row--on' : ''}`
+      };
+    });
+  }
+  get weeks() {
+    const list = this._list;
+    if (!list.length) return [];
+    const {
+      from,
+      span
+    } = this._range(list);
+    const n = Math.min(6, Math.max(1, Math.round(span / (7 * DAY))));
+    return Array.from({
+      length: n
+    }, (_, i) => ({
+      key: i,
+      label: show(from + span * i / n)
+    }));
+  }
+  get isEmpty() {
+    return !this._list.length;
+  }
+  get rootClass() {
+    return `si fl${this.tone === 'dark' ? ' si--dark' : ''}`;
+  }
+  handlePick(event) {
+    // dataset values are strings; hand back the id as it was given
+    const {
+      id
+    } = this._list.find(f => String(f.id) === event.currentTarget.dataset.id);
+    this.picked = this.picked === id ? undefined : id;
+    this.dispatchEvent(new CustomEvent('flightselect', {
+      detail: {
+        id: this.picked
+      }
+    }));
+  }
+  /*LWC compiler v9.7.2*/
+}
+registerDecorators(SilicaFlightPlanner, {
+  publicProps: {
+    label: {
+      config: 0
+    },
+    flights: {
+      config: 0
+    },
+    today: {
+      config: 0
+    },
+    tone: {
+      config: 0
+    }
+  },
+  fields: ["picked"]
+});
+const __lwc_component_class_internal$6 = registerComponent(SilicaFlightPlanner, {
+  tmpl: _tmpl$6,
+  sel: "c-silica-flight-planner",
+  apiVersion: 66
+});
+
+const $fragment1$4 = parseFragment`<img class="shot${0}"${"a0:src"} alt="Lamp on a sunset background"${2}>`;
+const $fragment2$4 = parseFragment`<button class="si-btn play${0}" type="button"${2}>Play</button>`;
+const $fragment3$4 = parseFragment`<img class="shot${0}"${"a0:src"} alt="Lamp on a sunset background"${2}>`;
+const $fragment4$4 = parseFragment`<div class="hero${0}"${2}><strong${3}>Clear by design</strong><span${3}>Your content sits on top.</span></div>`;
+const $fragment5$4 = parseFragment`<div class="prize${0}"${2}>SPRING10</div>`;
+const $fragment6$4 = parseFragment`<div${3}>10% off your next order</div>`;
+const stc0$5 = {
+  classMap: {
+    "gap": true
+  },
+  key: 2
+};
+const stc1$5 = {
+  classMap: {
+    "pick": true
+  },
+  key: 3
+};
+const stc2$5 = {
+  classMap: {
+    "gap": true
+  },
+  key: 7
+};
+const stc3$5 = {
+  classMap: {
+    "pick": true
+  },
+  key: 8
+};
+const stc4$5 = {
+  classMap: {
+    "gap": true
+  },
+  key: 15
+};
+const stc5$5 = {
+  classMap: {
+    "pick": true
+  },
+  key: 16
+};
+const stc6$4 = {
+  classMap: {
+    "gap": true
+  },
+  key: 21
+};
+const stc7$4 = {
+  classMap: {
+    "pick": true
+  },
+  key: 22
+};
+const stc8$4 = {
+  classMap: {
+    "row": true
+  },
+  key: 30
+};
+const stc9$4 = {
+  classMap: {
+    "row": true
+  },
+  key: 35
+};
+const stc10$3 = {
+  classMap: {
+    "gap": true
+  },
+  key: 41
+};
+const stc11$3 = {
+  classMap: {
+    "loaders": true
+  },
+  key: 42
+};
+const stc12$2 = {
+  classMap: {
+    "gap": true
+  },
+  key: 48
+};
+const stc13$2 = {
+  classMap: {
+    "pick": true
+  },
+  key: 49
+};
+const stc14$2 = {
+  classMap: {
+    "gap": true
+  },
+  key: 63
+};
+function tmpl$5($api, $cmp, $slotset, $ctx) {
+  const {ncls: api_normalize_class_name, b: api_bind, c: api_custom_element, h: api_element, fr: api_fragment, sp: api_static_part, st: api_static_fragment} = $api;
+  const {_m0, _m1, _m2, _m3, _m4, _m5, _m6, _m7, _m8, _m9, _m10, _m11} = $ctx;
+  return [api_element("div", {
+    className: api_normalize_class_name($cmp.rootClass),
+    key: 0
+  }, [$cmp.is.lettering ? api_fragment(1, [api_element("div", stc0$5, [api_element("div", stc1$5, [api_custom_element("c-silica-segmented-control", __lwc_component_class_internal$17, {
+    props: {
+      "label": "Style",
+      "options": $cmp.letterings,
+      "value": $cmp.lettering,
+      "tone": $cmp.tone
+    },
+    key: 4,
+    on: _m0 || ($ctx._m0 = {
+      "change": api_bind($cmp.setLettering)
+    })
+  })]), api_custom_element("c-silica-lettering", __lwc_component_class_internal$A, {
+    props: {
+      "text": "Silica UI",
+      "effect": $cmp.lettering,
+      "size": "96",
+      "tone": $cmp.tone
+    },
+    key: 5
+  })])], 0) : $cmp.is.marquee ? api_fragment(1, [api_custom_element("c-silica-marquee", __lwc_component_class_internal$z, {
+    props: {
+      "items": $cmp.words,
+      "tone": $cmp.tone
+    },
+    key: 6
+  })], 0) : $cmp.is.reveal ? api_fragment(1, [api_element("div", stc2$5, [api_element("div", stc3$5, [api_custom_element("c-silica-segmented-control", __lwc_component_class_internal$17, {
+    props: {
+      "label": "Style",
+      "options": $cmp.reveals,
+      "value": $cmp.reveal,
+      "tone": $cmp.tone
+    },
+    key: 9,
+    on: _m1 || ($ctx._m1 = {
+      "change": api_bind($cmp.setReveal)
+    })
+  })]), api_custom_element("c-silica-reveal", __lwc_component_class_internal$y, {
+    props: {
+      "effect": $cmp.reveal
+    },
+    key: 10
+  }, [api_static_fragment($fragment1$4, 12, [api_static_part(0, {
+    attrs: {
+      "src": $cmp.photo
+    }
+  }, null)])]), api_static_fragment($fragment2$4, 14, [api_static_part(0, {
+    on: _m3 || ($ctx._m3 = {
+      "click": api_bind($cmp.playReveal)
+    })
+  }, null)])])], 0) : $cmp.is.hover ? api_fragment(1, [api_element("div", stc4$5, [api_element("div", stc5$5, [api_custom_element("c-silica-segmented-control", __lwc_component_class_internal$17, {
+    props: {
+      "label": "Style",
+      "options": $cmp.hovers,
+      "value": $cmp.hover,
+      "tone": $cmp.tone
+    },
+    key: 17,
+    on: _m4 || ($ctx._m4 = {
+      "change": api_bind($cmp.setHover)
+    })
+  })]), api_custom_element("c-silica-hover", __lwc_component_class_internal$x, {
+    props: {
+      "effect": $cmp.hover
+    },
+    key: 18
+  }, [api_static_fragment($fragment3$4, 20, [api_static_part(0, {
+    attrs: {
+      "src": $cmp.photo
+    }
+  }, null)])])])], 0) : $cmp.is.scene ? api_fragment(1, [api_element("div", stc6$4, [api_element("div", stc7$4, [api_custom_element("c-silica-segmented-control", __lwc_component_class_internal$17, {
+    props: {
+      "label": "Style",
+      "options": $cmp.scenes,
+      "value": $cmp.scene,
+      "tone": $cmp.tone
+    },
+    key: 23,
+    on: _m5 || ($ctx._m5 = {
+      "change": api_bind($cmp.setScene)
+    })
+  })]), api_custom_element("c-silica-scene", __lwc_component_class_internal$W, {
+    props: {
+      "preset": $cmp.scene,
+      "minHeight": "340px"
+    },
+    key: 24
+  }, [api_static_fragment($fragment4$4, 26)])])], 0) : $cmp.is.paneGallery ? api_fragment(1, [api_custom_element("c-silica-pane-gallery", __lwc_component_class_internal$w, {
+    props: {
+      "items": $cmp.pictures,
+      "tone": $cmp.tone
+    },
+    key: 27
+  })], 0) : $cmp.is.strataGallery ? api_fragment(1, [api_custom_element("c-silica-strata-gallery", __lwc_component_class_internal$v, {
+    props: {
+      "items": $cmp.pictures,
+      "height": "320px",
+      "tone": $cmp.tone
+    },
+    key: 28
+  })], 0) : $cmp.is.reedGallery ? api_fragment(1, [api_custom_element("c-silica-reed-gallery", __lwc_component_class_internal$u, {
+    props: {
+      "items": $cmp.pictures,
+      "height": "272px",
+      "tone": $cmp.tone
+    },
+    key: 29
+  })], 0) : $cmp.is.actionButton ? api_fragment(1, [api_element("div", stc8$4, [api_custom_element("c-silica-action-button", __lwc_component_class_internal$t, {
+    props: {
+      "label": "Ripple",
+      "effect": "ripple",
+      "tone": $cmp.tone
+    },
+    key: 31
+  }), api_custom_element("c-silica-action-button", __lwc_component_class_internal$t, {
+    props: {
+      "label": "Shatter",
+      "effect": "shatter",
+      "tone": $cmp.tone
+    },
+    key: 32
+  }), api_custom_element("c-silica-action-button", __lwc_component_class_internal$t, {
+    props: {
+      "label": "Pour",
+      "effect": "pour",
+      "primary": true,
+      "tone": $cmp.tone
+    },
+    key: 33
+  }), api_custom_element("c-silica-action-button", __lwc_component_class_internal$t, {
+    props: {
+      "label": "Save with states",
+      "effect": "spark",
+      "primary": true,
+      "state": $cmp.saveState,
+      "tone": $cmp.tone
+    },
+    key: 34,
+    on: _m6 || ($ctx._m6 = {
+      "press": api_bind($cmp.save)
+    })
+  })])], 0) : $cmp.is.holdButton ? api_fragment(1, [api_element("div", stc9$4, [api_custom_element("c-silica-hold-button", __lwc_component_class_internal$s, {
+    props: {
+      "label": "Hold to delete",
+      "tone": $cmp.tone
+    },
+    key: 36,
+    on: _m7 || ($ctx._m7 = {
+      "confirm": api_bind($cmp.resetHold)
+    })
+  }), api_custom_element("c-silica-hold-button", __lwc_component_class_internal$s, {
+    props: {
+      "label": "Hold to submit",
+      "doneLabel": "Submitted",
+      "variant": "accent",
+      "tone": $cmp.tone
+    },
+    key: 37,
+    on: _m8 || ($ctx._m8 = {
+      "confirm": api_bind($cmp.resetHold)
+    })
+  })])], 0) : $cmp.is.liquidList ? api_fragment(1, [api_custom_element("c-silica-liquid-list", __lwc_component_class_internal$r, {
+    props: {
+      "label": "Priorities",
+      "items": $cmp.priorities,
+      "numbered": true,
+      "tone": $cmp.tone
+    },
+    key: 38
+  })], 0) : $cmp.is.ghostInput ? api_fragment(1, [api_custom_element("c-silica-ghost-input", __lwc_component_class_internal$q, {
+    props: {
+      "label": "Reply to customer",
+      "placeholder": "Try typing: Thank",
+      "phrases": $cmp.phrases,
+      "tone": $cmp.tone
+    },
+    key: 39
+  })], 0) : $cmp.is.banner ? api_fragment(1, [api_custom_element("c-silica-banner", __lwc_component_class_internal$p, {
+    props: {
+      "messages": $cmp.notices,
+      "tone": $cmp.tone
+    },
+    key: 40
+  })], 0) : $cmp.is.loader ? api_fragment(1, [api_element("div", stc10$3, [api_element("div", stc11$3, [api_custom_element("c-silica-loader", __lwc_component_class_internal$o, {
+    props: {
+      "kind": "hourglass",
+      "label": "Hourglass",
+      "tone": $cmp.tone
+    },
+    key: 43
+  }), api_custom_element("c-silica-loader", __lwc_component_class_internal$o, {
+    props: {
+      "kind": "crystal",
+      "label": "Crystal",
+      "tone": $cmp.tone
+    },
+    key: 44
+  }), api_custom_element("c-silica-loader", __lwc_component_class_internal$o, {
+    props: {
+      "kind": "sift",
+      "label": "Sift",
+      "tone": $cmp.tone
+    },
+    key: 45
+  }), api_custom_element("c-silica-loader", __lwc_component_class_internal$o, {
+    props: {
+      "kind": "ripple",
+      "label": "Ripple",
+      "tone": $cmp.tone
+    },
+    key: 46
+  })]), api_custom_element("c-silica-loader", __lwc_component_class_internal$o, {
+    props: {
+      "kind": "anneal",
+      "label": "Importing",
+      "value": "64",
+      "tone": $cmp.tone
+    },
+    key: 47
+  })])], 0) : $cmp.is.paymentCard ? api_fragment(1, [api_element("div", stc12$2, [api_element("div", stc13$2, [api_custom_element("c-silica-segmented-control", __lwc_component_class_internal$17, {
+    props: {
+      "label": "Style",
+      "options": $cmp.finishes,
+      "value": $cmp.finish,
+      "tone": $cmp.tone
+    },
+    key: 50,
+    on: _m9 || ($ctx._m9 = {
+      "change": api_bind($cmp.setFinish)
+    })
+  })]), api_custom_element("c-silica-payment-card", __lwc_component_class_internal$n, {
+    props: {
+      "issuer": "Fieldline",
+      "holder": "Asha Rao",
+      "last4": "4417",
+      "expiry": "08/29",
+      "network": "Meridian",
+      "backText": "Lost it? Freeze this card in your account.",
+      "finish": $cmp.finish
+    },
+    key: 51
+  })])], 0) : $cmp.is.scratchCard ? api_fragment(1, [api_custom_element("c-silica-scratch-card", __lwc_component_class_internal$m, {
+    props: {
+      "prompt": "Scratch for your code",
+      "tone": $cmp.tone
+    },
+    key: 52
+  }, [api_static_fragment($fragment5$4, 54), api_static_fragment($fragment6$4, 56)])], 0) : $cmp.is.keyReveal ? api_fragment(1, [api_custom_element("c-silica-key-reveal", __lwc_component_class_internal$l, {
+    props: {
+      "label": "Member ID",
+      "value": "HX-2291-7740-5183",
+      "copyable": true,
+      "tone": $cmp.tone
+    },
+    key: 57
+  })], 0) : $cmp.is.contextMeter ? api_fragment(1, [api_custom_element("c-silica-context-meter", __lwc_component_class_internal$k, {
+    props: {
+      "label": "Agent context",
+      "segments": $cmp.segments,
+      "limit": "128000",
+      "unit": "tokens",
+      "tone": $cmp.tone
+    },
+    key: 58
+  })], 0) : $cmp.is.flowChoice ? api_fragment(1, [api_custom_element("c-silica-flow-choice", __lwc_component_class_internal$j, {
+    props: {
+      "label": "What do you need help with?",
+      "options": $cmp.flowOptions,
+      "value": "billing",
+      "required": true,
+      "tone": $cmp.tone
+    },
+    key: 59
+  })], 0) : $cmp.is.flowScale ? api_fragment(1, [api_custom_element("c-silica-flow-scale", __lwc_component_class_internal$i, {
+    props: {
+      "label": "How likely are you to recommend us?",
+      "lowLabel": "Not likely",
+      "highLabel": "Very likely",
+      "value": "8",
+      "tone": $cmp.tone
+    },
+    key: 60
+  })], 0) : $cmp.is.flowSignature ? api_fragment(1, [api_custom_element("c-silica-flow-signature", __lwc_component_class_internal$h, {
+    props: {
+      "label": "Signature",
+      "required": true,
+      "tone": $cmp.tone
+    },
+    key: 61
+  })], 0) : $cmp.is.flowNav ? api_fragment(1, [api_custom_element("c-silica-flow-nav", __lwc_component_class_internal$g, {
+    props: {
+      "steps": $cmp.flowSteps,
+      "current": $cmp.flowStep,
+      "availableActions": $cmp.flowActions,
+      "tone": $cmp.tone
+    },
+    key: 62
+  })], 0) : $cmp.is.slaTimer ? api_fragment(1, [api_element("div", stc14$2, [api_custom_element("c-silica-sla-timer", __lwc_component_class_internal$f, {
+    props: {
+      "label": "First response",
+      "startedAt": $cmp.slaStart,
+      "targetAt": $cmp.slaTarget,
+      "tone": $cmp.tone
+    },
+    key: 64
+  }), api_custom_element("c-silica-sla-timer", __lwc_component_class_internal$f, {
+    props: {
+      "label": "Resolution",
+      "startedAt": $cmp.slaStart,
+      "targetAt": $cmp.slaPast,
+      "tone": $cmp.tone
+    },
+    key: 65
+  })])], 0) : $cmp.is.caseThread ? api_fragment(1, [api_custom_element("c-silica-case-thread", __lwc_component_class_internal$e, {
+    props: {
+      "messages": $cmp.thread,
+      "tone": $cmp.tone
+    },
+    key: 66
+  })], 0) : $cmp.is.dealPath ? api_fragment(1, [api_custom_element("c-silica-deal-path", __lwc_component_class_internal$d, {
+    props: {
+      "stages": $cmp.stages,
+      "value": $cmp.stageNow,
+      "daysInStage": "19",
+      "tone": $cmp.tone
+    },
+    key: 67,
+    on: _m10 || ($ctx._m10 = {
+      "criterionchange": api_bind($cmp.tickCriterion),
+      "advance": api_bind($cmp.advance)
+    })
+  })], 0) : $cmp.is.forecastPrism ? api_fragment(1, [api_custom_element("c-silica-forecast-prism", __lwc_component_class_internal$c, {
+    props: {
+      "quota": "500000",
+      "closed": "180000",
+      "commit": "140000",
+      "best": "90000",
+      "pipeline": "160000",
+      "tone": $cmp.tone
+    },
+    key: 68
+  })], 0) : $cmp.is.discountGuard ? api_fragment(1, [api_custom_element("c-silica-discount-guard", __lwc_component_class_internal$b, {
+    props: {
+      "listPrice": "48000",
+      "cost": "29000",
+      "value": "18",
+      "levels": $cmp.levels,
+      "tone": $cmp.tone
+    },
+    key: 69
+  })], 0) : $cmp.is.bundleBuilder ? api_fragment(1, [api_custom_element("c-silica-bundle-builder", __lwc_component_class_internal$a, {
+    props: {
+      "groups": $cmp.groups,
+      "basePrice": "1200",
+      "selection": $cmp.bundle,
+      "tone": $cmp.tone
+    },
+    key: 70
+  })], 0) : $cmp.is.vitals ? api_fragment(1, [api_custom_element("c-silica-vitals", __lwc_component_class_internal$9, {
+    props: {
+      "readings": $cmp.readings,
+      "tone": $cmp.tone
+    },
+    key: 71
+  })], 0) : $cmp.is.doseDay ? api_fragment(1, [api_custom_element("c-silica-dose-day", __lwc_component_class_internal$8, {
+    props: {
+      "doses": $cmp.doses,
+      "now": "13:10",
+      "tone": $cmp.tone
+    },
+    key: 72,
+    on: _m11 || ($ctx._m11 = {
+      "dosechange": api_bind($cmp.takeDose)
+    })
+  })], 0) : $cmp.is.degreeMap ? api_fragment(1, [api_custom_element("c-silica-degree-map", __lwc_component_class_internal$7, {
+    props: {
+      "terms": $cmp.terms,
+      "creditsRequired": "24",
+      "tone": $cmp.tone
+    },
+    key: 73
+  })], 0) : $cmp.is.flightPlanner ? api_fragment(1, [api_custom_element("c-silica-flight-planner", __lwc_component_class_internal$6, {
+    props: {
+      "flights": $cmp.flights,
+      "today": "2027-03-22",
+      "tone": $cmp.tone
+    },
+    key: 74
+  })], 0) : null])];
+  /*LWC compiler v9.7.2*/
+}
+var _tmpl$5 = registerTemplate(tmpl$5);
+tmpl$5.stylesheets = [];
+tmpl$5.stylesheetToken = "lwc-74eu0ks5jhg";
+if (_implicitStylesheets$x) {
+  tmpl$5.stylesheets.push.apply(tmpl$5.stylesheets, _implicitStylesheets$x);
+}
+freezeTemplate(tmpl$5);
+
+/** Made-up products and drawings for the demo. */
+const art = (bg, shape) => `data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400"><rect width="400" height="400" fill="${bg}"/><ellipse cx="200" cy="322" rx="112" ry="13" fill="#000" opacity=".1"/>${shape}</svg>`)}`;
+const SHAPES = {
+  lamp: c => `<path d="M140 316h120M200 312V214l-52-62" stroke="#33343f" stroke-width="12" stroke-linecap="round" fill="none"/><path d="M92 158l84-78 34 58z" fill="${c}"/><circle cx="148" cy="152" r="13" fill="#fff3c4"/>`,
+  bottle: c => `<rect x="152" y="132" width="96" height="190" rx="26" fill="${c}"/><rect x="170" y="86" width="60" height="50" rx="10" fill="#33343f"/><rect x="166" y="156" width="13" height="136" rx="6" fill="#fff" opacity=".35"/>`,
+  mug: c => `<path d="M262 192h20a34 34 0 0 1 0 76h-22" stroke="${c}" stroke-width="17" fill="none"/><path d="M126 160h140v122a38 38 0 0 1-38 38h-64a38 38 0 0 1-38-38z" fill="${c}"/><ellipse cx="196" cy="160" rx="70" ry="13" fill="#4a3026"/>`,
+  notebook: c => `<rect x="118" y="88" width="170" height="232" rx="14" fill="${c}"/><rect x="118" y="88" width="30" height="232" rx="12" fill="#000" opacity=".18"/><rect x="252" y="88" width="9" height="232" fill="#fff" opacity=".6"/>`,
+  headset: c => `<path d="M112 236v-28a88 88 0 0 1 176 0v28" stroke="#33343f" stroke-width="16" fill="none"/><rect x="92" y="216" width="50" height="88" rx="24" fill="${c}"/><rect x="258" y="216" width="50" height="88" rx="24" fill="${c}"/>`,
+  chair: c => `<rect x="136" y="82" width="128" height="124" rx="28" fill="${c}"/><rect x="122" y="216" width="156" height="34" rx="17" fill="${c}"/><path d="M200 250v42M146 318l54-26 54 26" stroke="#33343f" stroke-width="13" stroke-linecap="round" fill="none"/>`
+};
+const p = (id, name, sku, kind, brand, color, bg, rest) => ({
+  id,
+  name,
+  sku,
+  kind,
+  brand,
+  imageUrl: art(bg, SHAPES[kind](color)),
+  imageAlt: name,
+  currencyCode: 'USD',
+  ...rest
+});
+const PRODUCTS$1 = [p('p1', 'Arc task lamp', 'LMP-204', 'lamp', 'Northlight', '#e4572e', '#f3e6da', {
+  category: 'Lighting',
+  price: 84,
+  listPrice: 105,
+  rating: 4.6,
+  reviewCount: 212,
+  stock: 140,
+  badge: 'Contract price'
+}), p('p2', 'Steel bottle 750 ml', 'BTL-750', 'bottle', 'Fieldline', '#2f7f79', '#dcebe7', {
+  category: 'Kitchen',
+  price: 18.5,
+  rating: 4.8,
+  reviewCount: 1043,
+  stock: 960,
+  unit: 'each',
+  min: 6,
+  step: 6
+}), p('p3', 'Studio headset', 'HDS-11', 'headset', 'Northlight', '#4457c4', '#e0e4f5', {
+  category: 'Audio',
+  price: 129,
+  listPrice: 149,
+  rating: 4.3,
+  reviewCount: 88,
+  stock: 7
+}), p('p4', 'Stoneware mug', 'MUG-032', 'mug', 'Fieldline', '#d49b2a', '#f5ecd7', {
+  category: 'Kitchen',
+  price: 12,
+  rating: 4.7,
+  reviewCount: 530,
+  stock: 412
+}), p('p5', 'Grid notebook A5', 'NTB-A5G', 'notebook', 'Paperworks', '#8a3b52', '#f1dfe4', {
+  category: 'Stationery',
+  price: 9.75,
+  rating: 4.5,
+  reviewCount: 356,
+  stock: 0
+}), p('p6', 'Mesh office chair', 'CHR-880', 'chair', 'Paperworks', '#4b6a45', '#e2eadf', {
+  category: 'Furniture',
+  price: 312,
+  rating: 4.1,
+  reviewCount: 64,
+  stock: 23
+})];
+const COLORS = {
+  teal: ['#2f7f79', '#dcebe7'],
+  rust: ['#c2512f', '#f5e3da'],
+  ink: ['#2c3350', '#e0e3ee']
+};
+const TIERS = [{
+  min: 6,
+  price: 18.5
+}, {
+  min: 48,
+  price: 16.9
+}, {
+  min: 144,
+  price: 15.2
+}];
+
+/** A wide banner image for the carousel. */
+function scene(a, b, kind) {
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 420" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient></defs><rect width="1200" height="420" fill="url(#g)"/><circle cx="900" cy="200" r="210" fill="#fff" opacity=".12"/><g transform="translate(690 -10)">${SHAPES[kind]('#fff')}</g></svg>`;
+  return `data:image/svg+xml,${encodeURIComponent(svg)}`;
+}
+
+const options = (...names) => names.map(n => ({
+  label: n[0].toUpperCase() + n.slice(1),
+  value: n
+}));
+const HOUR$1 = 3600000;
+
+/** A made-up product shot: the subject stays centred, so it survives any crop. */
+const shot = (a, b, kind) => `data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient></defs><rect width="800" height="500" fill="url(#g)"/><circle cx="400" cy="235" r="185" fill="#fff" opacity=".13"/><path d="M0 410q200-46 400-12t400-20v122H0z" fill="#000" opacity=".16"/><g transform="translate(200 25)">${SHAPES[kind]('#fff')}</g></svg>`)}`;
+
+// shared by every example, so one copy is enough
+const PICTURES = [{
+  id: 'a',
+  heading: 'Arc lamp',
+  text: 'Light you can aim.',
+  alt: 'Desk lamp',
+  imageUrl: shot('#3b3f8f', '#e4572e', 'lamp')
+}, {
+  id: 'b',
+  heading: 'Field notebook',
+  text: 'Lies flat, stays flat.',
+  alt: 'Notebook',
+  imageUrl: shot('#5c2b45', '#d98ba4', 'notebook')
+}, {
+  id: 'c',
+  heading: 'Studio headset',
+  text: 'Quiet on long calls.',
+  alt: 'Headset',
+  imageUrl: shot('#14505c', '#5fc0b0', 'headset')
+}, {
+  id: 'd',
+  heading: 'Stoneware mug',
+  text: 'Fired twice.',
+  alt: 'Mug',
+  imageUrl: shot('#6b3f1d', '#e9b872', 'mug')
+}, {
+  id: 'e',
+  heading: 'Task chair',
+  text: 'Holds you up.',
+  alt: 'Chair',
+  imageUrl: shot('#2c3350', '#8b9bd6', 'chair')
+}];
+const DATA$1 = {
+  pictures: PICTURES,
+  photo: PICTURES[0].imageUrl,
+  letterings: options('vapor', 'mesh', 'ribbon', 'sand'),
+  reveals: options('anneal', 'pour', 'facet', 'rise'),
+  hovers: options('thaw', 'tilt', 'sheen', 'magnet'),
+  scenes: options('lattice', 'dunes', 'caustics'),
+  finishes: options('aurora', 'obsidian', 'frost', 'sandstone'),
+  words: ['Frosted', 'Refracted', 'Annealed', 'Polished', 'Cut', 'Poured'],
+  priorities: [{
+    id: 1,
+    label: 'Renew Northlight',
+    sublabel: 'Closes Friday',
+    meta: '$48K'
+  }, {
+    id: 2,
+    label: 'Call Fieldline',
+    sublabel: 'Waiting on pricing',
+    meta: '$31K'
+  }, {
+    id: 3,
+    label: 'Send Paperworks quote',
+    sublabel: 'Draft ready',
+    meta: '$12K'
+  }],
+  phrases: ['Thank you for getting in touch. I have looked at your order and a replacement is on its way.', 'Thanks for your patience while we look into this.', 'Please let me know if there is anything else I can help with.', 'Your refund has been approved and should arrive within five working days.'],
+  notices: [{
+    id: 'm',
+    variant: 'warning',
+    title: 'Maintenance on Saturday.',
+    message: 'Orders pause from 22:00 to 23:00.',
+    actionLabel: 'See details'
+  }, {
+    id: 'r',
+    variant: 'info',
+    title: 'New price list.',
+    message: 'Contract prices change on 1 April.',
+    actionLabel: 'Review'
+  }, {
+    id: 's',
+    variant: 'success',
+    title: 'Import finished.',
+    message: '1,204 contacts were added.'
+  }],
+  segments: [{
+    id: 'sys',
+    label: 'Instructions',
+    value: 14000
+  }, {
+    id: 'rec',
+    label: 'Case records',
+    value: 38000
+  }, {
+    id: 'kb',
+    label: 'Knowledge',
+    value: 31000
+  }, {
+    id: 'chat',
+    label: 'Conversation',
+    value: 22000
+  }],
+  flowOptions: ['Billing | Invoices, refunds and payments | billing', 'Delivery | Track or change a shipment | delivery', 'Something else | Tell us more | other'],
+  flowSteps: ['About you', 'Your request', 'Review'],
+  slaStart: new Date(Date.now() - 3 * HOUR$1).toISOString(),
+  slaTarget: new Date(Date.now() + 2.4 * HOUR$1).toISOString(),
+  slaPast: new Date(Date.now() - 0.4 * HOUR$1).toISOString(),
+  thread: [{
+    id: '1',
+    author: 'Asha Rao',
+    from: 'customer',
+    channel: 'email',
+    timestamp: '2027-03-04T09:12:00',
+    text: 'The lamp arrived with a cracked base. Can you replace it?'
+  }, {
+    id: '2',
+    author: 'Priya, Support',
+    internal: true,
+    timestamp: '2027-03-04T09:30:00',
+    text: 'Second report from this batch. Flagged to quality.'
+  }, {
+    id: '3',
+    author: 'Priya, Support',
+    from: 'agent',
+    channel: 'email',
+    timestamp: '2027-03-04T09:41:00',
+    text: 'Sorry about that. A new one ships today.'
+  }],
+  levels: [{
+    upTo: 10,
+    label: 'No approval needed'
+  }, {
+    upTo: 25,
+    label: 'Needs your manager'
+  }, {
+    upTo: 40,
+    label: 'Needs the deal desk'
+  }, {
+    upTo: 50,
+    label: 'Needs the finance director'
+  }],
+  bundle: ['std', 'mail'],
+  groups: [{
+    id: 'plan',
+    label: 'Support plan',
+    min: 1,
+    max: 1,
+    options: [{
+      id: 'std',
+      label: 'Standard',
+      description: 'Weekdays, 9 to 5',
+      price: 0
+    }, {
+      id: 'prem',
+      label: 'Premium',
+      description: 'Every day, all hours',
+      price: 900
+    }]
+  }, {
+    id: 'chan',
+    label: 'Channels',
+    min: 1,
+    max: 3,
+    options: [{
+      id: 'mail',
+      label: 'Email',
+      price: 0
+    }, {
+      id: 'chat',
+      label: 'Chat',
+      price: 240
+    }, {
+      id: 'voice',
+      label: 'Voice',
+      description: 'Includes 2,000 minutes',
+      price: 480,
+      requires: ['prem'],
+      excludes: ['std']
+    }]
+  }, {
+    id: 'extra',
+    label: 'Extras',
+    options: [{
+      id: 'bot',
+      label: 'Chat assistant',
+      price: 300,
+      requires: ['chat']
+    }, {
+      id: 'data',
+      label: 'Reporting pack',
+      price: 180
+    }]
+  }],
+  readings: [{
+    id: 'hr',
+    label: 'Heart rate',
+    value: 72,
+    unit: 'bpm',
+    low: 60,
+    high: 100,
+    history: [78, 75, 74, 76, 71, 72]
+  }, {
+    id: 'sys',
+    label: 'Systolic pressure',
+    value: 138,
+    unit: 'mmHg',
+    low: 90,
+    high: 120,
+    history: [122, 126, 129, 131, 135, 138]
+  }, {
+    id: 'o2',
+    label: 'Oxygen saturation',
+    value: 97,
+    unit: '%',
+    low: 95,
+    high: 100,
+    history: [96, 97, 97, 98, 97, 97]
+  }],
+  terms: [{
+    id: 't1',
+    label: 'Autumn',
+    courses: [{
+      id: 'm1',
+      code: 'MATH 101',
+      name: 'Calculus I',
+      credits: 4,
+      status: 'done'
+    }, {
+      id: 'c1',
+      code: 'COMP 110',
+      name: 'Programming',
+      credits: 3,
+      status: 'done'
+    }]
+  }, {
+    id: 't2',
+    label: 'Spring',
+    courses: [{
+      id: 'm2',
+      code: 'MATH 102',
+      name: 'Calculus II',
+      credits: 4,
+      status: 'active',
+      requires: ['m1']
+    }, {
+      id: 'c2',
+      code: 'COMP 210',
+      name: 'Data structures',
+      credits: 3,
+      status: 'risk',
+      requires: ['c1']
+    }]
+  }, {
+    id: 't3',
+    label: 'Next autumn',
+    courses: [{
+      id: 's1',
+      code: 'STAT 220',
+      name: 'Probability',
+      credits: 4,
+      requires: ['m2']
+    }, {
+      id: 'c3',
+      code: 'COMP 330',
+      name: 'Algorithms',
+      credits: 3,
+      requires: ['c2', 'm2']
+    }]
+  }, {
+    id: 't4',
+    label: 'Next spring',
+    courses: [{
+      id: 'c4',
+      code: 'COMP 440',
+      name: 'Machine learning',
+      credits: 3,
+      requires: ['c3', 's1']
+    }]
+  }],
+  flights: [{
+    id: 'f1',
+    label: 'Homepage takeover',
+    channel: 'Web',
+    start: '2027-03-01',
+    end: '2027-03-14',
+    booked: 2000000,
+    delivered: 2010000
+  }, {
+    id: 'f2',
+    label: 'Evening spots',
+    channel: 'Streaming',
+    start: '2027-03-08',
+    end: '2027-04-04',
+    booked: 1200000,
+    delivered: 410000
+  }, {
+    id: 'f3',
+    label: 'Podcast reads',
+    channel: 'Audio',
+    start: '2027-03-15',
+    end: '2027-04-11',
+    booked: 300000,
+    delivered: 88000
+  }, {
+    id: 'f4',
+    label: 'Finale sponsorship',
+    channel: 'Broadcast',
+    start: '2027-04-05',
+    end: '2027-04-18',
+    booked: 900000,
+    delivered: 0
+  }]
+};
+
+/** Demo only: live examples for the effects, Screen Flow and industry components. */
+class SilicaExampleMore extends LightningElement {
+  constructor(...args) {
+    super(...args);
+    this.name = void 0;
+    this.tone = 'light';
+    this.lettering = 'vapor';
+    this.reveal = 'anneal';
+    this.hover = 'thaw';
+    this.scene = 'dunes';
+    this.finish = 'aurora';
+    this.saveState = '';
+    this.flowStep = 2;
+    this.stageNow = 'proposal';
+    this.stages = [{
+      value: 'qualify',
+      label: 'Qualify',
+      criteria: [{
+        id: 'q1',
+        label: 'Budget confirmed',
+        done: true
+      }]
+    }, {
+      value: 'proposal',
+      label: 'Proposal',
+      typicalDays: 12,
+      criteria: [{
+        id: 'p1',
+        label: 'Decision maker met',
+        done: true
+      }, {
+        id: 'p2',
+        label: 'Quote sent',
+        done: true
+      }, {
+        id: 'p3',
+        label: 'Security review passed',
+        done: false
+      }]
+    }, {
+      value: 'negotiate',
+      label: 'Negotiate',
+      criteria: [{
+        id: 'n1',
+        label: 'Terms agreed',
+        done: false
+      }]
+    }, {
+      value: 'close',
+      label: 'Close',
+      criteria: []
+    }];
+    this.doses = [{
+      id: 'd1',
+      time: '08:00',
+      name: 'Medicine A',
+      amount: '1 tablet',
+      note: 'With food',
+      taken: true
+    }, {
+      id: 'd2',
+      time: '08:00',
+      name: 'Medicine B',
+      amount: '5 ml',
+      taken: false
+    }, {
+      id: 'd3',
+      time: '13:00',
+      name: 'Medicine A',
+      amount: '1 tablet',
+      taken: false
+    }, {
+      id: 'd4',
+      time: '21:00',
+      name: 'Medicine C',
+      amount: '1 capsule',
+      taken: false
+    }];
+    this._timers = [];
+    this._moveFlow = event => {
+      event.stopPropagation();
+      this.flowStep = {
+        NEXT: this.flowStep + 1,
+        BACK: this.flowStep - 1
+      }[event.detail.navigationTarget] || 1;
+    };
+  }
+  get pictures() {
+    return DATA$1.pictures;
+  }
+  get photo() {
+    return DATA$1.photo;
+  }
+  get letterings() {
+    return DATA$1.letterings;
+  }
+  get reveals() {
+    return DATA$1.reveals;
+  }
+  get hovers() {
+    return DATA$1.hovers;
+  }
+  get scenes() {
+    return DATA$1.scenes;
+  }
+  get finishes() {
+    return DATA$1.finishes;
+  }
+  get words() {
+    return DATA$1.words;
+  }
+  get priorities() {
+    return DATA$1.priorities;
+  }
+  get phrases() {
+    return DATA$1.phrases;
+  }
+  get notices() {
+    return DATA$1.notices;
+  }
+  get segments() {
+    return DATA$1.segments;
+  }
+  get flowOptions() {
+    return DATA$1.flowOptions;
+  }
+  get flowSteps() {
+    return DATA$1.flowSteps;
+  }
+  get slaStart() {
+    return DATA$1.slaStart;
+  }
+  get slaTarget() {
+    return DATA$1.slaTarget;
+  }
+  get slaPast() {
+    return DATA$1.slaPast;
+  }
+  get thread() {
+    return DATA$1.thread;
+  }
+  get levels() {
+    return DATA$1.levels;
+  }
+  get bundle() {
+    return DATA$1.bundle;
+  }
+  get groups() {
+    return DATA$1.groups;
+  }
+  get readings() {
+    return DATA$1.readings;
+  }
+  get terms() {
+    return DATA$1.terms;
+  }
+  get flights() {
+    return DATA$1.flights;
+  }
+  get rootClass() {
+    return `si${this.tone === 'dark' ? ' si--dark' : ''}`;
+  }
+  // { keyReveal: true } for name "key-reveal"
+  get is() {
+    return {
+      [String(this.name).replace(/-(.)/g, (m, c) => c.toUpperCase())]: true
+    };
+  }
+  get flowActions() {
+    return [this.flowStep > 1 && 'BACK', this.flowStep < 3 ? 'NEXT' : 'FINISH'].filter(Boolean);
+  }
+  connectedCallback() {
+    this.template.addEventListener('lightning__flownavigation', this._moveFlow);
+  }
+  disconnectedCallback() {
+    this.template.removeEventListener('lightning__flownavigation', this._moveFlow);
+    this._timers.forEach(t => clearTimeout(t));
+  }
+  _later(fn, ms) {
+    // eslint-disable-next-line @lwc/lwc/no-async-operation
+    this._timers.push(setTimeout(fn, ms));
+  }
+  setLettering(event) {
+    this.lettering = event.detail.value;
+  }
+  setReveal(event) {
+    this.reveal = event.detail.value;
+    this.playReveal();
+  }
+  playReveal() {
+    this.template.querySelector('c-silica-reveal').play();
+  }
+  setHover(event) {
+    this.hover = event.detail.value;
+  }
+  setScene(event) {
+    this.scene = event.detail.value;
+  }
+  setFinish(event) {
+    this.finish = event.detail.value;
+  }
+  save() {
+    if (this.saveState) return;
+    this.saveState = 'busy';
+    this._later(() => {
+      this.saveState = 'done';
+    }, 1400);
+    this._later(() => {
+      this.saveState = '';
+    }, 3200);
+  }
+  resetHold(event) {
+    const button = event.target;
+    this._later(() => button.reset(), 1800);
+  }
+  tickCriterion(event) {
+    const {
+      stage,
+      id,
+      done
+    } = event.detail;
+    this.stages = this.stages.map(s => s.value === stage ? {
+      ...s,
+      criteria: s.criteria.map(c => c.id === id ? {
+        ...c,
+        done
+      } : c)
+    } : s);
+  }
+  advance(event) {
+    this.stageNow = event.detail.to;
+  }
+  takeDose(event) {
+    const {
+      id,
+      taken
+    } = event.detail;
+    this.doses = this.doses.map(d => d.id === id ? {
+      ...d,
+      taken
+    } : d);
+  }
+  /*LWC compiler v9.7.2*/
+}
+registerDecorators(SilicaExampleMore, {
+  publicProps: {
+    name: {
+      config: 0
+    },
+    tone: {
+      config: 0
+    }
+  },
+  fields: ["lettering", "reveal", "hover", "scene", "finish", "saveState", "flowStep", "stageNow", "stages", "doses", "_timers", "_moveFlow"]
+});
+const __lwc_component_class_internal$5 = registerComponent(SilicaExampleMore, {
+  tmpl: _tmpl$5,
+  sel: "c-silica-example-more",
+  apiVersion: 66
+});
+
+const stc0$4 = {
+  props: {
+    "name": "frost",
+    "tone": "light"
+  },
+  key: 1
+};
+const stc1$4 = {
+  props: {
+    "scene": "dunes",
+    "minHeight": "0"
+  },
+  key: 2
+};
+const stc2$4 = {
+  key: 3
+};
+const stc3$4 = {
+  props: {
+    "scene": "caustics",
+    "minHeight": "120px"
+  },
+  key: 4
+};
+const stc4$4 = {
+  classMap: {
+    "row": true
+  },
+  key: 6
+};
+const stc5$4 = {
+  classMap: {
+    "row": true
+  },
+  key: 27
+};
+const stc6$3 = {
+  "data-effect": "rise"
+};
+const stc7$3 = {
+  "data-effect": "condense"
+};
+const stc8$3 = {
+  "data-effect": "drop"
+};
+const stc9$3 = {
+  "data-effect": "unfold"
+};
+function tmpl$4($api, $cmp, $slotset, $ctx) {
+  const {t: api_text, c: api_custom_element, fr: api_fragment, h: api_element, b: api_bind} = $api;
+  const {_m0, _m1, _m2, _m3, _m4, _m5, _m6, _m7, _m8, _m9} = $ctx;
+  return [$cmp.is.theme ? api_fragment(0, [api_custom_element("c-silica-theme", __lwc_component_class_internal$U, stc0$4, [api_custom_element("c-silica-backdrop", __lwc_component_class_internal$V, stc1$4, [api_custom_element("c-silica-panel", __lwc_component_class_internal$14, stc2$4, [api_text("Frost panel")])])])], 0) : $cmp.is.backdrop ? api_fragment(0, [api_custom_element("c-silica-backdrop", __lwc_component_class_internal$V, stc3$4)], 0) : $cmp.is.panel ? api_fragment(0, [api_custom_element("c-silica-panel", __lwc_component_class_internal$14, {
+    props: {
+      "tone": $cmp.tone
+    },
+    key: 5
+  }, [api_text("Any content goes here.")])], 0) : $cmp.is.button ? api_fragment(0, [api_element("div", stc4$4, [api_custom_element("c-silica-button", __lwc_component_class_internal$16, {
+    props: {
+      "label": "Save",
+      "variant": "prominent",
+      "tone": $cmp.tone
+    },
+    key: 7
+  }), api_custom_element("c-silica-button", __lwc_component_class_internal$16, {
+    props: {
+      "label": "Cancel",
+      "tone": $cmp.tone
+    },
+    key: 8
+  })])], 0) : $cmp.is.input ? api_fragment(0, [api_custom_element("c-silica-input", __lwc_component_class_internal$12, {
+    props: {
+      "label": "Email",
+      "type": "email",
+      "placeholder": "name@example.com",
+      "tone": $cmp.tone
+    },
+    key: 9
+  })], 0) : $cmp.is.toggle ? api_fragment(0, [api_custom_element("c-silica-toggle", __lwc_component_class_internal$13, {
+    props: {
+      "label": "Notifications",
+      "checked": true,
+      "tone": $cmp.tone
+    },
+    key: 10
+  })], 0) : $cmp.is.checkbox ? api_fragment(0, [api_custom_element("c-silica-checkbox", __lwc_component_class_internal$$, {
+    props: {
+      "label": "Email me updates",
+      "checked": true,
+      "tone": $cmp.tone
+    },
+    key: 11
+  })], 0) : $cmp.is.radioGroup ? api_fragment(0, [api_custom_element("c-silica-radio-group", __lwc_component_class_internal$10, {
+    props: {
+      "label": "Priority",
+      "options": $cmp.priorities,
+      "value": "normal",
+      "tone": $cmp.tone
+    },
+    key: 12
+  })], 0) : $cmp.is.slider ? api_fragment(0, [api_custom_element("c-silica-slider", __lwc_component_class_internal$11, {
+    props: {
+      "label": "Discount",
+      "min": "0",
+      "max": "50",
+      "value": "15",
+      "unit": "%",
+      "showValue": true,
+      "tone": $cmp.tone
+    },
+    key: 13
+  })], 0) : $cmp.is.optionCards ? api_fragment(0, [api_custom_element("c-silica-option-cards", __lwc_component_class_internal$T, {
+    props: {
+      "label": "Delivery",
+      "options": $cmp.delivery,
+      "value": "standard",
+      "tone": $cmp.tone
+    },
+    key: 14
+  })], 0) : $cmp.is.quantityStepper ? api_fragment(0, [api_custom_element("c-silica-quantity-stepper", __lwc_component_class_internal$S, {
+    props: {
+      "value": "12",
+      "min": "6",
+      "step": "6",
+      "tone": $cmp.tone
+    },
+    key: 15
+  })], 0) : $cmp.is.rating ? api_fragment(0, [api_custom_element("c-silica-rating", __lwc_component_class_internal$R, {
+    props: {
+      "editable": true,
+      "label": "Your rating",
+      "value": "4",
+      "tone": $cmp.tone
+    },
+    key: 16
+  })], 0) : $cmp.is.tabBar ? api_fragment(0, [api_custom_element("c-silica-tab-bar", __lwc_component_class_internal$15, {
+    props: {
+      "label": "Example tabs",
+      "items": $cmp.tabs,
+      "value": "home",
+      "tone": $cmp.tone
+    },
+    key: 17
+  })], 0) : $cmp.is.segmentedControl ? api_fragment(0, [api_custom_element("c-silica-segmented-control", __lwc_component_class_internal$17, {
+    props: {
+      "label": "Range",
+      "options": $cmp.ranges,
+      "value": "week",
+      "tone": $cmp.tone
+    },
+    key: 18
+  })], 0) : $cmp.is.paginator ? api_fragment(0, [api_custom_element("c-silica-paginator", __lwc_component_class_internal$_, {
+    props: {
+      "totalItems": "50",
+      "pageSize": "10",
+      "page": "2",
+      "tone": $cmp.tone
+    },
+    key: 19
+  })], 0) : $cmp.is.checkoutSteps ? api_fragment(0, [api_custom_element("c-silica-checkout-steps", __lwc_component_class_internal$Q, {
+    props: {
+      "label": "Example steps",
+      "steps": $cmp.steps,
+      "value": $cmp.step,
+      "tone": $cmp.tone
+    },
+    key: 20,
+    on: _m0 || ($ctx._m0 = {
+      "stepselect": api_bind($cmp.handleStep)
+    })
+  })], 0) : $cmp.is.searchBar ? api_fragment(0, [api_custom_element("c-silica-search-bar", __lwc_component_class_internal$Y, {
+    props: {
+      "label": "Example search",
+      "placeholder": "Try lamp or mug",
+      "suggestions": $cmp.suggestions,
+      "tone": $cmp.tone
+    },
+    key: 21,
+    on: _m1 || ($ctx._m1 = {
+      "termchange": api_bind($cmp.handleTerm)
+    })
+  })], 0) : $cmp.is.facetFilter ? api_fragment(0, [api_custom_element("c-silica-facet-filter", __lwc_component_class_internal$X, {
+    props: {
+      "facets": $cmp.facets,
+      "value": $cmp.facetValue,
+      "tone": $cmp.tone
+    },
+    key: 22
+  })], 0) : $cmp.is.datatable ? api_fragment(0, [api_custom_element("c-silica-datatable", __lwc_component_class_internal$Z, {
+    props: {
+      "keyField": "id",
+      "columns": $cmp.columns,
+      "data": $cmp.rows,
+      "selectable": true,
+      "tone": $cmp.tone
+    },
+    key: 23
+  })], 0) : $cmp.is.stat ? api_fragment(0, [api_custom_element("c-silica-stat", __lwc_component_class_internal$P, {
+    props: {
+      "label": "Pipeline",
+      "value": "128400",
+      "format": "currency",
+      "change": "0.08",
+      "changeLabel": "vs last quarter",
+      "trend": $cmp.trend,
+      "tone": $cmp.tone
+    },
+    key: 24
+  })], 0) : $cmp.is.modal ? api_fragment(0, [api_custom_element("c-silica-button", __lwc_component_class_internal$16, {
+    props: {
+      "label": "Open modal",
+      "tone": $cmp.tone
+    },
+    key: 25,
+    on: _m2 || ($ctx._m2 = {
+      "click": api_bind($cmp.openModal)
+    })
+  }), api_custom_element("c-silica-modal", __lwc_component_class_internal$O, {
+    props: {
+      "heading": "Confirm",
+      "open": $cmp.modalOpen,
+      "tone": $cmp.tone
+    },
+    key: 26,
+    on: _m3 || ($ctx._m3 = {
+      "close": api_bind($cmp.closeModal)
+    })
+  }, [api_text("Press Esc or click outside to close.")])], 0) : $cmp.is.toast ? api_fragment(0, [api_element("div", stc5$4, [api_custom_element("c-silica-button", __lwc_component_class_internal$16, {
+    attrs: stc6$3,
+    props: {
+      "label": "Rise",
+      "tone": $cmp.tone
+    },
+    key: 28,
+    on: _m4 || ($ctx._m4 = {
+      "click": api_bind($cmp.showToast)
+    })
+  }), api_custom_element("c-silica-button", __lwc_component_class_internal$16, {
+    attrs: stc7$3,
+    props: {
+      "label": "Condense",
+      "tone": $cmp.tone
+    },
+    key: 29,
+    on: _m5 || ($ctx._m5 = {
+      "click": api_bind($cmp.showToast)
+    })
+  }), api_custom_element("c-silica-button", __lwc_component_class_internal$16, {
+    attrs: stc8$3,
+    props: {
+      "label": "Drop",
+      "tone": $cmp.tone
+    },
+    key: 30,
+    on: _m6 || ($ctx._m6 = {
+      "click": api_bind($cmp.showToast)
+    })
+  }), api_custom_element("c-silica-button", __lwc_component_class_internal$16, {
+    attrs: stc9$3,
+    props: {
+      "label": "Unfold",
+      "tone": $cmp.tone
+    },
+    key: 31,
+    on: _m7 || ($ctx._m7 = {
+      "click": api_bind($cmp.showToast)
+    })
+  }), api_custom_element("c-silica-button", __lwc_component_class_internal$16, {
+    props: {
+      "label": "Saving to saved",
+      "variant": "prominent",
+      "tone": $cmp.tone
+    },
+    key: 32,
+    on: _m8 || ($ctx._m8 = {
+      "click": api_bind($cmp.saveToast)
+    })
+  })]), api_custom_element("c-silica-toast", __lwc_component_class_internal$N, {
+    props: {
+      "effect": $cmp.toastEffect,
+      "tone": $cmp.tone
+    },
+    key: 33
+  })], 0) : $cmp.is.carousel ? api_fragment(0, [api_custom_element("c-silica-carousel", __lwc_component_class_internal$M, {
+    props: {
+      "label": "Example slides",
+      "slides": $cmp.slides,
+      "height": "300px"
+    },
+    key: 34
+  })], 0) : $cmp.is.accordion ? api_fragment(0, [api_custom_element("c-silica-accordion", __lwc_component_class_internal$L, {
+    props: {
+      "sections": $cmp.faqs,
+      "tone": $cmp.tone
+    },
+    key: 35
+  })], 0) : $cmp.is.productCard ? api_fragment(0, [api_custom_element("c-silica-product-card", __lwc_component_class_internal$I, {
+    props: {
+      "product": $cmp.product,
+      "showSave": true,
+      "tone": $cmp.tone
+    },
+    key: 36
+  })], 0) : $cmp.is.productGallery ? api_fragment(0, [api_custom_element("c-silica-product-gallery", __lwc_component_class_internal$H, {
+    props: {
+      "images": $cmp.images,
+      "tone": $cmp.tone
+    },
+    key: 37
+  })], 0) : $cmp.is.price ? api_fragment(0, [api_custom_element("c-silica-price", __lwc_component_class_internal$K, {
+    props: {
+      "price": "16.9",
+      "listPrice": "21",
+      "unit": "bottle",
+      "showSavings": true,
+      "size": "large",
+      "tone": $cmp.tone
+    },
+    key: 38
+  })], 0) : $cmp.is.tierPricing ? api_fragment(0, [api_custom_element("c-silica-tier-pricing", __lwc_component_class_internal$G, {
+    props: {
+      "tiers": $cmp.tiers,
+      "quantity": $cmp.quantity,
+      "unit": "bottle",
+      "tone": $cmp.tone
+    },
+    key: 39,
+    on: _m9 || ($ctx._m9 = {
+      "tierselect": api_bind($cmp.handleTier)
+    })
+  })], 0) : $cmp.is.variantPicker ? api_fragment(0, [api_custom_element("c-silica-variant-picker", __lwc_component_class_internal$F, {
+    props: {
+      "attributes": $cmp.variants,
+      "value": $cmp.variant,
+      "tone": $cmp.tone
+    },
+    key: 40
+  })], 0) : $cmp.is.stockStatus ? api_fragment(0, [api_custom_element("c-silica-stock-status", __lwc_component_class_internal$J, {
+    props: {
+      "quantity": "7",
+      "capacity": "40",
+      "tone": $cmp.tone
+    },
+    key: 41
+  })], 0) : $cmp.is.cartItem ? api_fragment(0, [api_custom_element("c-silica-cart-item", __lwc_component_class_internal$E, {
+    props: {
+      "item": $cmp.cartItem,
+      "tone": $cmp.tone
+    },
+    key: 42
+  })], 0) : $cmp.is.orderSummary ? api_fragment(0, [api_custom_element("c-silica-order-summary", __lwc_component_class_internal$D, {
+    props: {
+      "lines": $cmp.lines,
+      "total": "219.5",
+      "buttonLabel": "Continue",
+      "tone": $cmp.tone
+    },
+    key: 43
+  })], 0) : $cmp.is.orderTimeline ? api_fragment(0, [api_custom_element("c-silica-order-timeline", __lwc_component_class_internal$C, {
+    props: {
+      "events": $cmp.events,
+      "tone": $cmp.tone
+    },
+    key: 44
+  })], 0) : $cmp.is.quickOrder ? api_fragment(0, [api_custom_element("c-silica-quick-order", __lwc_component_class_internal$B, {
+    props: {
+      "tone": $cmp.tone
+    },
+    key: 45
+  })], 0) : api_fragment(0, [api_custom_element("c-silica-example-more", __lwc_component_class_internal$5, {
+    props: {
+      "name": $cmp.name,
+      "tone": $cmp.tone
+    },
+    key: 46
+  })], 0)];
+  /*LWC compiler v9.7.2*/
+}
+var _tmpl$4 = registerTemplate(tmpl$4);
+tmpl$4.stylesheets = [];
+tmpl$4.stylesheetToken = "lwc-6h1jkjlivar";
+if (_implicitStylesheets$U) {
+  tmpl$4.stylesheets.push.apply(tmpl$4.stylesheets, _implicitStylesheets$U);
+}
+freezeTemplate(tmpl$4);
+
+/** Demo only: one live example, picked by its id in silicaCatalog. */
+class SilicaExample extends LightningElement {
+  constructor(...args) {
+    super(...args);
+    this.name = void 0;
+    this.tone = 'light';
+    this.toastEffect = 'rise';
+    this.modalOpen = false;
+    this.term = '';
+    this.step = 'details';
+    this.quantity = 48;
+    this.priorities = [{
+      label: 'Normal',
+      value: 'normal'
+    }, {
+      label: 'High',
+      value: 'high'
+    }];
+    this.delivery = [{
+      value: 'standard',
+      label: 'Standard',
+      description: '3 to 5 working days',
+      meta: 'Free'
+    }, {
+      value: 'express',
+      label: 'Express',
+      description: 'Next working day',
+      meta: '$24.00'
+    }];
+    this.tabs = [{
+      label: 'Home',
+      value: 'home',
+      icon: '⌂'
+    }, {
+      label: 'Cases',
+      value: 'cases',
+      icon: '✉'
+    }, {
+      label: 'Team',
+      value: 'team',
+      icon: '☺'
+    }];
+    this.ranges = [{
+      label: 'Day',
+      value: 'day'
+    }, {
+      label: 'Week',
+      value: 'week'
+    }, {
+      label: 'Month',
+      value: 'month'
+    }];
+    this.steps = [{
+      label: 'Account',
+      value: 'account'
+    }, {
+      label: 'Details',
+      value: 'details'
+    }, {
+      label: 'Review',
+      value: 'review'
+    }];
+    this.facets = [{
+      name: 'status',
+      label: 'Status',
+      options: [{
+        label: 'Open',
+        value: 'open',
+        count: 12
+      }, {
+        label: 'Waiting',
+        value: 'waiting',
+        count: 5
+      }, {
+        label: 'Closed',
+        value: 'closed',
+        count: 41
+      }]
+    }];
+    this.facetValue = {
+      status: ['open']
+    };
+    this.columns = [{
+      label: 'Account',
+      fieldName: 'account',
+      sortable: true
+    }, {
+      label: 'Stage',
+      fieldName: 'stage',
+      type: 'badge',
+      variants: {
+        Won: 'success',
+        Proposal: 'info'
+      }
+    }, {
+      label: 'Amount',
+      fieldName: 'amount',
+      type: 'currency',
+      currencyCode: 'USD',
+      sortable: true
+    }];
+    this.rows = [{
+      id: 1,
+      account: 'Northlight',
+      stage: 'Won',
+      amount: 48200
+    }, {
+      id: 2,
+      account: 'Fieldline',
+      stage: 'Proposal',
+      amount: 31750
+    }, {
+      id: 3,
+      account: 'Paperworks',
+      stage: 'Proposal',
+      amount: 12400
+    }];
+    this.trend = [40, 38, 52, 49, 61, 58, 72];
+    this.slides = [{
+      id: 'a',
+      eyebrow: 'Partner portal',
+      heading: 'Everything your team needs',
+      text: 'Guides, cases and orders in one place.',
+      imageUrl: scene('#3b3f8f', '#e4572e', 'lamp')
+    }, {
+      id: 'b',
+      eyebrow: 'New',
+      heading: 'Notebooks are back',
+      imageUrl: scene('#5c2b45', '#d98ba4', 'notebook')
+    }];
+    this.faqs = [{
+      id: 'a',
+      label: 'Who can open a case?',
+      content: 'Anyone with a login to this site.'
+    }, {
+      id: 'b',
+      label: 'How fast do you reply?',
+      content: 'Within one working day.'
+    }];
+    this.product = PRODUCTS$1[0];
+    this.images = [{
+      url: art('#e0e4f5', SHAPES.headset('#4457c4')),
+      alt: 'Headset in blue'
+    }, {
+      url: art('#f3e6da', SHAPES.headset('#e4572e')),
+      alt: 'Headset in orange'
+    }];
+    this.tiers = TIERS;
+    this.variants = [{
+      name: 'color',
+      label: 'Colour',
+      options: [{
+        label: 'Teal',
+        value: 'teal',
+        color: '#2f7f79'
+      }, {
+        label: 'Rust',
+        value: 'rust',
+        color: '#c2512f'
+      }, {
+        label: 'Ink',
+        value: 'ink',
+        color: '#2c3350'
+      }]
+    }, {
+      name: 'size',
+      label: 'Size',
+      options: [{
+        label: 'S',
+        value: 's'
+      }, {
+        label: 'M',
+        value: 'm'
+      }, {
+        label: 'L',
+        value: 'l',
+        disabled: true
+      }]
+    }];
+    this.variant = {
+      color: 'teal',
+      size: 'm'
+    };
+    this.cartItem = {
+      ...PRODUCTS$1[3],
+      details: PRODUCTS$1[3].brand,
+      quantity: 4
+    };
+    this.lines = [{
+      label: 'Subtotal',
+      value: 210
+    }, {
+      label: 'Delivery',
+      value: 9.5
+    }];
+    this.events = [{
+      id: 1,
+      label: 'Received',
+      timestamp: '2027-03-01',
+      status: 'done'
+    }, {
+      id: 2,
+      label: 'In progress',
+      description: 'With the support team',
+      status: 'current'
+    }, {
+      id: 3,
+      label: 'Resolved',
+      status: 'upcoming'
+    }];
+  }
+  // { productCard: true } for name "product-card"
+  get is() {
+    return {
+      [String(this.name).replace(/-(.)/g, (m, c) => c.toUpperCase())]: true
+    };
+  }
+  get suggestions() {
+    const t = this.term.toLowerCase();
+    return PRODUCTS$1.filter(p => t && p.name.toLowerCase().includes(t)).map(p => ({
+      id: p.id,
+      label: p.name,
+      sublabel: p.sku,
+      imageUrl: p.imageUrl
+    }));
+  }
+  handleTerm(event) {
+    this.term = event.detail.term;
+  }
+  handleStep(event) {
+    this.step = event.detail.value;
+  }
+  handleTier(event) {
+    this.quantity = event.detail.quantity;
+  }
+  openModal() {
+    this.modalOpen = true;
+  }
+  closeModal() {
+    this.modalOpen = false;
+  }
+  showToast(event) {
+    this.toastEffect = event.currentTarget.dataset.effect;
+    this.template.querySelector('c-silica-toast').show({
+      variant: 'success',
+      title: 'Saved',
+      message: 'Your changes are live.'
+    });
+  }
+  // one toast that changes, rather than two in a row
+  saveToast() {
+    const toast = this.template.querySelector('c-silica-toast');
+    const id = toast.show({
+      variant: 'busy',
+      title: 'Saving'
+    });
+    // eslint-disable-next-line @lwc/lwc/no-async-operation
+    setTimeout(() => toast.update(id, {
+      variant: 'success',
+      title: 'Saved',
+      message: 'Your changes are live.'
+    }), 1500);
+  }
+  /*LWC compiler v9.7.2*/
+}
+registerDecorators(SilicaExample, {
+  publicProps: {
+    name: {
+      config: 0
+    },
+    tone: {
+      config: 0
+    }
+  },
+  fields: ["toastEffect", "modalOpen", "term", "step", "quantity", "priorities", "delivery", "tabs", "ranges", "steps", "facets", "facetValue", "columns", "rows", "trend", "slides", "faqs", "product", "images", "tiers", "variants", "variant", "cartItem", "lines", "events"]
+});
+const __lwc_component_class_internal$4 = registerComponent(SilicaExample, {
+  tmpl: _tmpl$4,
+  sel: "c-silica-example",
+  apiVersion: 66
+});
+
+function stylesheet$1(token, useActualHostSelector, useNativeDirPseudoclass) {
+  var shadowSelector = token ? ("[" + token + "]") : "";
+  return ".root" + shadowSelector + " {display: grid;grid-template-columns: minmax(0, 1fr);gap: 18px;}.picks" + shadowSelector + " {display: flex;flex-wrap: wrap;justify-content: center;gap: 14px 28px;}.pick" + shadowSelector + " {display: grid;grid-template-columns: minmax(0, 1fr);gap: 6px;max-width: 100%;text-align: center;}.page" + shadowSelector + " {display: grid;grid-template-columns: minmax(0, 1fr);gap: 16px;max-width: 1000px;margin: 0 auto;padding: 12px;}.page--narrow" + shadowSelector + " {max-width: 760px;}.duo" + shadowSelector + " {grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);align-items: start;}.duo--middle" + shadowSelector + " {grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);align-items: center;gap: 28px;max-width: 820px;}.col" + shadowSelector + " {display: grid;grid-template-columns: minmax(0, 1fr);gap: 16px;}.trio" + shadowSelector + " {display: grid;grid-template-columns: repeat(3, minmax(0, 1fr));gap: 16px;}.card" + shadowSelector + " {display: grid;grid-template-columns: minmax(0, 1fr);justify-items: start;gap: 12px;}.card" + shadowSelector + " > *" + shadowSelector + " {max-width: 100%;}.card" + shadowSelector + " > c-silica-ghost-input" + shadowSelector + ",.card" + shadowSelector + " > c-silica-key-reveal" + shadowSelector + " {width: 100%;}.lead" + shadowSelector + " {text-align: center;}.big" + shadowSelector + " {margin: 0;font-size: clamp(30px, 5vw, 46px);font-weight: 750;letter-spacing: -0.035em;line-height: 1.1;}.title" + shadowSelector + " {margin: 0;font-size: 17px;font-weight: 700;letter-spacing: -0.02em;}.sub" + shadowSelector + " {margin: 0;line-height: 1.45;}.lead" + shadowSelector + " .sub" + shadowSelector + " {margin-top: 8px;font-size: 16px;}.note" + shadowSelector + " {min-height: 1.45em;text-align: center;}.foot" + shadowSelector + " {display: flex;align-items: center;justify-content: space-between;gap: 12px;font-size: 13px;}.foot" + shadowSelector + " .si-link" + shadowSelector + " {flex: none;font-weight: 600;}pre" + shadowSelector + " {margin: 0;padding: 12px 14px;border-radius: 14px;background: rgba(16, 14, 30, 0.86);color: #f1effa;font: 12.5px/1.6 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;text-shadow: none;white-space: pre-wrap;overflow-wrap: anywhere;}@media (max-width: 760px) {.duo" + shadowSelector + ", .trio" + shadowSelector + " {grid-template-columns: minmax(0, 1fr);}.page" + shadowSelector + " {padding: 0;}}@media (pointer: coarse) {.foot" + shadowSelector + " .si-link" + shadowSelector + " {min-height: 44px;}}";
+  /*LWC compiler v9.7.2*/
+}
+var _implicitStylesheets$1 = [stylesheet0, stylesheet$1];
+
+const $fragment1$3 = parseFragment`<div class="lead${0}"${2}><h2 class="big${0}"${2}>How can we help?</h2><p class="sub${0}"${2}>Search guides, track an order or talk to us.</p></div>`;
+const $fragment2$3 = parseFragment`<p class="sub note${0}" aria-live="polite"${2}>${"t1"}</p>`;
+const $fragment3$3 = parseFragment`<h3 class="title${0}"${2}>${"t1"}</h3>`;
+const $fragment4$3 = parseFragment`<p class="sub${0}"${2}>${"t1"}</p>`;
+const $fragment5$3 = parseFragment`<h3 class="title${0}"${2}>Your membership</h3>`;
+const $fragment6$3 = parseFragment`<div class="foot${0}"${2}><span${3}>One background for the whole page. Everything else sits on it.</span><button class="si-link${0}" type="button"${"a3:aria-expanded"}${2}>${"t4"}</button></div>`;
+const $fragment7$2 = parseFragment`<pre${3}>${"t1"}</pre>`;
+const stc0$3 = {
+  classMap: {
+    "picks": true
+  },
+  key: 1
+};
+const stc1$3 = {
+  classMap: {
+    "pick": true
+  },
+  key: 2
+};
+const stc2$3 = {
+  classMap: {
+    "page": true,
+    "page--narrow": true
+  },
+  key: 5
+};
+const stc3$3 = {
+  classMap: {
+    "trio": true
+  },
+  key: 11
+};
+const stc4$3 = {
+  classMap: {
+    "card": true
+  },
+  key: 13
+};
+const stc5$3 = {
+  classMap: {
+    "page": true,
+    "duo": true
+  },
+  key: 19
+};
+const stc6$2 = {
+  classMap: {
+    "col": true
+  },
+  key: 22
+};
+const stc7$2 = {
+  classMap: {
+    "card": true
+  },
+  key: 26
+};
+const stc8$2 = {
+  classMap: {
+    "page": true
+  },
+  key: 29
+};
+const stc9$2 = {
+  classMap: {
+    "trio": true
+  },
+  key: 30
+};
+const stc10$2 = {
+  classMap: {
+    "page": true,
+    "duo": true,
+    "duo--middle": true
+  },
+  key: 35
+};
+const stc11$2 = {
+  classMap: {
+    "card": true
+  },
+  key: 38
+};
+function tmpl$3($api, $cmp, $slotset, $ctx) {
+  const {ncls: api_normalize_class_name, b: api_bind, c: api_custom_element, h: api_element, st: api_static_fragment, d: api_dynamic_text, sp: api_static_part, k: api_key, i: api_iterator, fr: api_fragment} = $api;
+  const {_m0, _m1, _m2, _m3, _m4, _m5, _m6} = $ctx;
+  return [api_element("div", {
+    className: api_normalize_class_name($cmp.rootClass),
+    key: 0
+  }, [api_element("div", stc0$3, [api_element("div", stc1$3, [api_custom_element("c-silica-segmented-control", __lwc_component_class_internal$17, {
+    props: {
+      "label": "Components",
+      "options": $cmp.layouts,
+      "value": $cmp.layout,
+      "tone": $cmp.tone
+    },
+    key: 3,
+    on: _m0 || ($ctx._m0 = {
+      "change": api_bind($cmp.setLayout)
+    })
+  })])]), $cmp.is.welcome ? api_fragment(4, [api_element("div", stc2$3, [api_static_fragment($fragment1$3, 7), api_custom_element("c-silica-search-bar", __lwc_component_class_internal$Y, {
+    props: {
+      "label": "Search help",
+      "placeholder": "Search help",
+      "suggestions": $cmp.topics,
+      "tone": $cmp.tone
+    },
+    key: 8,
+    on: _m1 || ($ctx._m1 = {
+      "suggestionselect": api_bind($cmp.pickTopic),
+      "search": api_bind($cmp.pickTopic)
+    })
+  }), api_static_fragment($fragment2$3, 10, [api_static_part(1, null, api_dynamic_text($cmp.topicNote))]), api_element("div", stc3$3, api_iterator($cmp.cards, function (c) {
+    return api_custom_element("c-silica-panel", __lwc_component_class_internal$14, {
+      props: {
+        "tone": $cmp.tone,
+        "padding": "small"
+      },
+      key: api_key(12, c.id)
+    }, [api_element("div", stc4$3, [api_static_fragment($fragment3$3, 15, [api_static_part(1, null, api_dynamic_text(c.title))]), api_static_fragment($fragment4$3, 17, [api_static_part(1, null, api_dynamic_text(c.text))]), api_custom_element("c-silica-button", __lwc_component_class_internal$16, {
+      attrs: {
+        "data-topic": c.title
+      },
+      props: {
+        "label": c.action,
+        "size": "small",
+        "tone": $cmp.tone
+      },
+      key: 18,
+      on: _m2 || ($ctx._m2 = {
+        "click": api_bind($cmp.openCard)
+      })
+    })])]);
+  }))])], 0) : $cmp.is.service ? api_fragment(4, [api_element("div", stc5$3, [api_custom_element("c-silica-panel", __lwc_component_class_internal$14, {
+    props: {
+      "tone": $cmp.tone,
+      "padding": "small"
+    },
+    key: 20
+  }, [api_custom_element("c-silica-case-thread", __lwc_component_class_internal$e, {
+    props: {
+      "messages": $cmp.thread,
+      "readOnly": true,
+      "tone": $cmp.tone
+    },
+    key: 21
+  })]), api_element("div", stc6$2, [api_custom_element("c-silica-panel", __lwc_component_class_internal$14, {
+    props: {
+      "tone": $cmp.tone,
+      "padding": "small"
+    },
+    key: 23
+  }, [api_custom_element("c-silica-sla-timer", __lwc_component_class_internal$f, {
+    props: {
+      "label": "First response",
+      "startedAt": $cmp.slaStart,
+      "targetAt": $cmp.slaTarget,
+      "tone": $cmp.tone
+    },
+    key: 24
+  })]), api_custom_element("c-silica-panel", __lwc_component_class_internal$14, {
+    props: {
+      "tone": $cmp.tone,
+      "padding": "small"
+    },
+    key: 25
+  }, [api_element("div", stc7$2, [api_custom_element("c-silica-ghost-input", __lwc_component_class_internal$q, {
+    props: {
+      "label": "Reply to customer",
+      "placeholder": "Try typing: Thank",
+      "phrases": $cmp.phrases,
+      "value": $cmp.reply,
+      "tone": $cmp.tone
+    },
+    key: 27,
+    on: _m3 || ($ctx._m3 = {
+      "draftchange": api_bind($cmp.setReply)
+    })
+  }), api_custom_element("c-silica-action-button", __lwc_component_class_internal$t, {
+    props: {
+      "label": "Send reply",
+      "busyLabel": "Sending",
+      "doneLabel": "Sent",
+      "effect": "pour",
+      "primary": true,
+      "state": $cmp.sendState,
+      "disabled": $cmp.noReply,
+      "tone": $cmp.tone
+    },
+    key: 28,
+    on: _m4 || ($ctx._m4 = {
+      "press": api_bind($cmp.send)
+    })
+  })])])])])], 0) : $cmp.is.sales ? api_fragment(4, [api_element("div", stc8$2, [api_element("div", stc9$2, api_iterator($cmp.stats, function (s) {
+    return api_custom_element("c-silica-panel", __lwc_component_class_internal$14, {
+      props: {
+        "tone": $cmp.tone,
+        "padding": "small"
+      },
+      key: api_key(31, s.label)
+    }, [api_custom_element("c-silica-stat", __lwc_component_class_internal$P, {
+      props: {
+        "label": s.label,
+        "value": s.value,
+        "format": s.format,
+        "compact": true,
+        "change": s.change,
+        "changeLabel": "vs last quarter",
+        "trend": s.trend,
+        "tone": $cmp.tone
+      },
+      key: 32
+    })]);
+  })), api_custom_element("c-silica-panel", __lwc_component_class_internal$14, {
+    props: {
+      "tone": $cmp.tone,
+      "padding": "small"
+    },
+    key: 33
+  }, [api_custom_element("c-silica-forecast-prism", __lwc_component_class_internal$c, {
+    props: {
+      "quota": "500000",
+      "closed": "180000",
+      "commit": "140000",
+      "best": "90000",
+      "pipeline": "160000",
+      "tone": $cmp.tone
+    },
+    key: 34
+  })])])], 0) : api_fragment(4, [api_element("div", stc10$2, [api_custom_element("c-silica-payment-card", __lwc_component_class_internal$n, {
+    props: {
+      "issuer": "Fieldline",
+      "holder": "Asha Rao",
+      "last4": "4417",
+      "expiry": "08/29",
+      "network": "Meridian",
+      "backText": "Lost it? Freeze this card in your account.",
+      "finish": "obsidian",
+      "frozen": $cmp.frozen
+    },
+    key: 36
+  }), api_custom_element("c-silica-panel", __lwc_component_class_internal$14, {
+    props: {
+      "tone": $cmp.tone,
+      "padding": "small"
+    },
+    key: 37
+  }, [api_element("div", stc11$2, [api_static_fragment($fragment5$3, 40), api_custom_element("c-silica-key-reveal", __lwc_component_class_internal$l, {
+    props: {
+      "label": "Member ID",
+      "value": "HX-2291-7740-5183",
+      "copyable": true,
+      "tone": $cmp.tone
+    },
+    key: 41
+  }), api_custom_element("c-silica-toggle", __lwc_component_class_internal$13, {
+    props: {
+      "label": "Freeze this card",
+      "checked": $cmp.frozen,
+      "tone": $cmp.tone
+    },
+    key: 42,
+    on: _m5 || ($ctx._m5 = {
+      "change": api_bind($cmp.setFrozen)
+    })
+  }), api_custom_element("c-silica-hold-button", __lwc_component_class_internal$s, {
+    props: {
+      "label": "Hold to renew",
+      "doneLabel": "Renewed",
+      "variant": "accent",
+      "tone": $cmp.tone
+    },
+    key: 43
+  })])])])], 0), api_static_fragment($fragment6$3, 45, [api_static_part(3, {
+    on: _m6 || ($ctx._m6 = {
+      "click": api_bind($cmp.toggleCode)
+    }),
+    attrs: {
+      "aria-expanded": $cmp.codeExpanded
+    }
+  }, null), api_static_part(4, null, api_dynamic_text($cmp.codeLabel))]), $cmp.codeOpen ? api_fragment(46, [api_static_fragment($fragment7$2, 48, [api_static_part(1, null, api_dynamic_text($cmp.code))])], 0) : null])];
+  /*LWC compiler v9.7.2*/
+}
+var _tmpl$3 = registerTemplate(tmpl$3);
+tmpl$3.stylesheets = [];
+tmpl$3.stylesheetToken = "lwc-67rbr92s301";
+if (_implicitStylesheets$1) {
+  tmpl$3.stylesheets.push.apply(tmpl$3.stylesheets, _implicitStylesheets$1);
+}
+freezeTemplate(tmpl$3);
+
+const HOUR = 3600000;
+const DATA = {
+  layouts: [{
+    label: 'Help site',
+    value: 'welcome'
+  }, {
+    label: 'Service desk',
+    value: 'service'
+  }, {
+    label: 'Sales',
+    value: 'sales'
+  }, {
+    label: 'Membership',
+    value: 'member'
+  }],
+  topics: [{
+    id: 'track',
+    label: 'Track an order'
+  }, {
+    id: 'return',
+    label: 'Return an item'
+  }, {
+    id: 'invoice',
+    label: 'Download an invoice'
+  }],
+  cards: [{
+    id: 'o',
+    title: 'Orders',
+    text: 'Track, change or return an order.',
+    action: 'View orders'
+  }, {
+    id: 'g',
+    title: 'Guides',
+    text: 'Set up and look after your products.',
+    action: 'Read guides'
+  }, {
+    id: 'c',
+    title: 'Contact',
+    text: 'Message us. We reply within a day.',
+    action: 'Get in touch'
+  }],
+  thread: [{
+    id: '1',
+    author: 'Asha Rao',
+    from: 'customer',
+    channel: 'email',
+    timestamp: '2027-03-04T09:12:00',
+    text: 'The lamp arrived with a cracked base. Can you replace it?'
+  }, {
+    id: '2',
+    author: 'Priya, Support',
+    internal: true,
+    timestamp: '2027-03-04T09:30:00',
+    text: 'Second report from this batch. Flagged to quality.'
+  }],
+  phrases: ['Thank you for getting in touch. A replacement is on its way.', 'Please let me know if there is anything else I can help with.'],
+  stats: [{
+    label: 'Pipeline',
+    value: 570000,
+    format: 'currency',
+    change: 0.08,
+    trend: [410, 440, 430, 490, 520, 570]
+  }, {
+    label: 'Open deals',
+    value: 42,
+    format: 'number',
+    change: 0.05,
+    trend: [33, 36, 35, 39, 40, 42]
+  }, {
+    label: 'Win rate',
+    value: 0.31,
+    format: 'percent',
+    change: 0.03,
+    trend: [26, 27, 29, 28, 30, 31]
+  }],
+  slaStart: new Date(Date.now() - 3 * HOUR).toISOString(),
+  slaTarget: new Date(Date.now() + 2.4 * HOUR).toISOString()
+};
+
+/** Demo only: working Silica components in whole layouts, on the page's scene. */
+class SilicaSceneDemo extends LightningElement {
+  constructor(...args) {
+    super(...args);
+    this.tone = 'light';
+    this.layout = 'welcome';
+    this.topicNote = '';
+    this.reply = '';
+    this.sendState = '';
+    this.frozen = false;
+    this.codeOpen = false;
+    this._timers = [];
+    this.layouts = DATA.layouts;
+    this.topics = DATA.topics;
+    this.cards = DATA.cards;
+    this.thread = DATA.thread;
+    this.phrases = DATA.phrases;
+    this.stats = DATA.stats;
+    this.slaStart = DATA.slaStart;
+    this.slaTarget = DATA.slaTarget;
+  }
+  disconnectedCallback() {
+    this._timers.forEach(t => clearTimeout(t));
+  }
+  get rootClass() {
+    return `si root${this.tone === 'dark' ? ' si--dark' : ''}`;
+  }
+  get is() {
+    return {
+      [this.layout]: true
+    };
+  }
+  get noReply() {
+    return !this.reply.trim();
+  }
+  get codeLabel() {
+    return this.codeOpen ? 'Hide code' : 'Show code';
+  }
+  get codeExpanded() {
+    return this.codeOpen ? 'true' : 'false';
+  }
+  get code() {
+    return ['<c-silica-backdrop scene="lattice">', '    <c-silica-panel>', '        <c-silica-button label="Get in touch"></c-silica-button>', '    </c-silica-panel>', '</c-silica-backdrop>'].join('\n');
+  }
+  setLayout(event) {
+    this.layout = event.detail.value;
+  }
+  pickTopic(event) {
+    const {
+      label,
+      term
+    } = event.detail;
+    const text = label || term;
+    this.topicNote = text ? `You searched for “${text}”.` : '';
+  }
+  openCard(event) {
+    this.topicNote = `You opened ${event.currentTarget.dataset.topic}.`;
+  }
+  setReply(event) {
+    this.reply = event.detail.value;
+  }
+  send() {
+    if (this.sendState) return;
+    this.sendState = 'busy';
+    this._later(() => {
+      this.sendState = 'done';
+    }, 1300);
+    this._later(() => {
+      this.sendState = '';
+      this.reply = '';
+    }, 2800);
+  }
+  setFrozen(event) {
+    this.frozen = event.detail.checked;
+  }
+  toggleCode() {
+    this.codeOpen = !this.codeOpen;
+  }
+  _later(fn, ms) {
+    // eslint-disable-next-line @lwc/lwc/no-async-operation
+    this._timers.push(setTimeout(fn, ms));
+  }
+  /*LWC compiler v9.7.2*/
+}
+registerDecorators(SilicaSceneDemo, {
+  publicProps: {
+    tone: {
+      config: 0
+    }
+  },
+  fields: ["layout", "topicNote", "reply", "sendState", "frozen", "codeOpen", "_timers", "layouts", "topics", "cards", "thread", "phrases", "stats", "slaStart", "slaTarget"]
+});
+const __lwc_component_class_internal$3 = registerComponent(SilicaSceneDemo, {
+  tmpl: _tmpl$3,
+  sel: "c-silica-scene-demo",
+  apiVersion: 66
+});
+
+function stylesheet(token, useActualHostSelector, useNativeDirPseudoclass) {
+  var shadowSelector = token ? ("[" + token + "]") : "";
+  return ".stack" + shadowSelector + " {display: grid;grid-template-columns: minmax(0, 1fr);align-content: start;gap: 20px;}.shop" + shadowSelector + " {display: grid;grid-template-columns: 240px minmax(0, 1fr);align-items: start;gap: 20px;}.grid" + shadowSelector + " {display: grid;grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));gap: 20px;}.detail" + shadowSelector + " {display: grid;grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);gap: 32px;}.buy" + shadowSelector + " {display: flex;flex-wrap: wrap;align-items: flex-start;gap: 12px;}.checkout" + shadowSelector + " {display: grid;grid-template-columns: minmax(0, 1fr) 340px;align-items: start;gap: 20px;}.stats" + shadowSelector + " {display: grid;grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));gap: 20px;}.site" + shadowSelector + " {display: grid;grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);align-items: start;gap: 20px;}.heading" + shadowSelector + ",.card-title" + shadowSelector + " {margin: 0 0 12px;font-size: 26px;font-weight: 700;letter-spacing: -0.03em;}.card-title" + shadowSelector + " {font-size: 17px;letter-spacing: -0.02em;}.hint" + shadowSelector + " {margin: 8px 0 0;font-size: 13px;opacity: 0.75;}@media (max-width: 860px) {.shop" + shadowSelector + ", .detail" + shadowSelector + ", .checkout" + shadowSelector + ", .site" + shadowSelector + " {grid-template-columns: minmax(0, 1fr);}}";
+  /*LWC compiler v9.7.2*/
+}
+var _implicitStylesheets = [stylesheet0, stylesheet];
+
+const $fragment1$2 = parseFragment`<h2 class="heading${0}"${2}>Steel bottle</h2>`;
+const $fragment2$2 = parseFragment`<h2 class="card-title${0}"${2}>Your cart</h2>`;
+const $fragment3$2 = parseFragment`<p${3}>Your cart is empty. Add something with quick order below.</p>`;
+const $fragment4$2 = parseFragment`<h2 class="card-title${0}"${2}>Order 10428</h2>`;
+const $fragment5$2 = parseFragment`<h2 class="card-title${0}"${2}>Rate your last delivery</h2>`;
+const $fragment6$2 = parseFragment`<p class="hint${0}"${2}>${"t1"}</p>`;
+const stc0$2 = {
+  classMap: {
+    "stack": true
+  },
+  key: 1
+};
+const stc1$2 = {
+  classMap: {
+    "shop": true
+  },
+  key: 3
+};
+const stc2$2 = {
+  classMap: {
+    "grid": true
+  },
+  key: 5
+};
+const stc3$2 = {
+  classMap: {
+    "detail": true
+  },
+  key: 10
+};
+const stc4$2 = {
+  classMap: {
+    "stack": true
+  },
+  key: 12
+};
+const stc5$2 = {
+  key: 13
+};
+const stc6$1 = {
+  classMap: {
+    "buy": true
+  },
+  key: 21
+};
+const stc7$1 = {
+  classMap: {
+    "stack": true
+  },
+  key: 25
+};
+const stc8$1 = {
+  classMap: {
+    "checkout": true
+  },
+  key: 27
+};
+const stc9$1 = {
+  classMap: {
+    "stack": true
+  },
+  key: 28
+};
+const stc10$1 = {
+  classMap: {
+    "stack": true
+  },
+  key: 37
+};
+const stc11$1 = {
+  classMap: {
+    "stack": true
+  },
+  key: 41
+};
+const stc12$1 = {
+  classMap: {
+    "stack": true
+  },
+  key: 48
+};
+const stc13$1 = {
+  classMap: {
+    "stats": true
+  },
+  key: 50
+};
+const stc14$1 = {
+  classMap: {
+    "site": true
+  },
+  key: 57
+};
+function tmpl$2($api, $cmp, $slotset, $ctx) {
+  const {b: api_bind, c: api_custom_element, k: api_key, i: api_iterator, t: api_text, fr: api_fragment, f: api_flatten, h: api_element, st: api_static_fragment, d: api_dynamic_text, sp: api_static_part} = $api;
+  const {_m0, _m1, _m2, _m3, _m4, _m5, _m6, _m7, _m8, _m9, _m10, _m11, _m12, _m13, _m14, _m15} = $ctx;
+  return [$cmp.isCatalog ? api_fragment(0, [api_element("div", stc0$2, [api_custom_element("c-silica-search-bar", __lwc_component_class_internal$Y, {
+    props: {
+      "tone": $cmp.tone,
+      "value": $cmp.term,
+      "suggestions": $cmp.suggestions,
+      "placeholder": "Search by product or SKU"
+    },
+    key: 2,
+    on: _m0 || ($ctx._m0 = {
+      "termchange": api_bind($cmp.handleTerm),
+      "suggestionselect": api_bind($cmp.handleSuggestion)
+    })
+  }), api_element("div", stc1$2, [api_custom_element("c-silica-facet-filter", __lwc_component_class_internal$X, {
+    props: {
+      "tone": $cmp.tone,
+      "facets": $cmp.facets,
+      "value": $cmp.filters
+    },
+    key: 4,
+    on: _m1 || ($ctx._m1 = {
+      "change": api_bind($cmp.handleFilter)
+    })
+  }), api_element("div", stc2$2, api_flatten([api_iterator($cmp.products, function (x) {
+    return api_custom_element("c-silica-product-card", __lwc_component_class_internal$I, {
+      props: {
+        "product": x,
+        "tone": $cmp.tone,
+        "showSave": true
+      },
+      key: api_key(6, x.id),
+      on: _m2 || ($ctx._m2 = {
+        "addtocart": api_bind($cmp.handleAdd)
+      })
+    });
+  }), $cmp.noProducts ? api_fragment(7, [api_custom_element("c-silica-panel", __lwc_component_class_internal$14, {
+    props: {
+      "tone": $cmp.tone
+    },
+    key: 8
+  }, [api_text("Nothing matches. Remove a filter or change the search.")])], 0) : null]))]), api_custom_element("c-silica-panel", __lwc_component_class_internal$14, {
+    props: {
+      "tone": $cmp.tone
+    },
+    key: 9
+  }, [api_element("div", stc3$2, [api_custom_element("c-silica-product-gallery", __lwc_component_class_internal$H, {
+    props: {
+      "tone": $cmp.tone,
+      "images": $cmp.bottleImages
+    },
+    key: 11
+  }), api_element("div", stc4$2, [api_element("div", stc5$2, [api_static_fragment($fragment1$2, 15), api_custom_element("c-silica-rating", __lwc_component_class_internal$R, {
+    props: {
+      "value": "4.8",
+      "count": "1043",
+      "tone": $cmp.tone
+    },
+    key: 16
+  })]), api_custom_element("c-silica-price", __lwc_component_class_internal$K, {
+    props: {
+      "label": "Your contract price",
+      "price": $cmp.bottlePrice,
+      "listPrice": "21",
+      "unit": "bottle",
+      "size": "large",
+      "showSavings": true,
+      "tone": $cmp.tone
+    },
+    key: 17
+  }), api_custom_element("c-silica-stock-status", __lwc_component_class_internal$J, {
+    props: {
+      "quantity": "960",
+      "capacity": "1200",
+      "tone": $cmp.tone
+    },
+    key: 18
+  }), api_custom_element("c-silica-variant-picker", __lwc_component_class_internal$F, {
+    props: {
+      "tone": $cmp.tone,
+      "attributes": $cmp.variants,
+      "value": $cmp.selection
+    },
+    key: 19,
+    on: _m3 || ($ctx._m3 = {
+      "change": api_bind($cmp.handleVariant)
+    })
+  }), api_custom_element("c-silica-tier-pricing", __lwc_component_class_internal$G, {
+    props: {
+      "tone": $cmp.tone,
+      "tiers": $cmp.tiers,
+      "quantity": $cmp.quantity,
+      "unit": "bottle"
+    },
+    key: 20,
+    on: _m4 || ($ctx._m4 = {
+      "tierselect": api_bind($cmp.handleTier)
+    })
+  }), api_element("div", stc6$1, [api_custom_element("c-silica-quantity-stepper", __lwc_component_class_internal$S, {
+    props: {
+      "tone": $cmp.tone,
+      "value": $cmp.quantity,
+      "min": "6",
+      "max": "960",
+      "step": "6"
+    },
+    key: 22,
+    on: _m5 || ($ctx._m5 = {
+      "change": api_bind($cmp.handleQuantity)
+    })
+  }), api_custom_element("c-silica-button", __lwc_component_class_internal$16, {
+    props: {
+      "label": $cmp.addLabel,
+      "variant": "prominent",
+      "size": "large"
+    },
+    key: 23,
+    on: _m6 || ($ctx._m6 = {
+      "click": api_bind($cmp.handleAddBottle)
+    })
+  })])])])])])], 0) : null, $cmp.isOrders ? api_fragment(24, [api_element("div", stc7$1, [api_custom_element("c-silica-checkout-steps", __lwc_component_class_internal$Q, {
+    props: {
+      "tone": $cmp.tone,
+      "steps": $cmp.steps,
+      "value": $cmp.step
+    },
+    key: 26,
+    on: _m7 || ($ctx._m7 = {
+      "stepselect": api_bind($cmp.handleStep)
+    })
+  }), api_element("div", stc8$1, [api_element("div", stc9$1, [api_custom_element("c-silica-panel", __lwc_component_class_internal$14, {
+    props: {
+      "tone": $cmp.tone
+    },
+    key: 29
+  }, api_flatten([api_static_fragment($fragment2$2, 31), $cmp.cartEmpty ? api_fragment(32, [api_static_fragment($fragment3$2, 34)], 0) : null, api_iterator($cmp.cartItems, function (l) {
+    return api_custom_element("c-silica-cart-item", __lwc_component_class_internal$E, {
+      props: {
+        "item": l,
+        "tone": $cmp.tone
+      },
+      key: api_key(35, l.id),
+      on: _m8 || ($ctx._m8 = {
+        "quantitychange": api_bind($cmp.handleLine),
+        "itemremove": api_bind($cmp.handleRemove)
+      })
+    });
+  })])), api_custom_element("c-silica-panel", __lwc_component_class_internal$14, {
+    props: {
+      "tone": $cmp.tone
+    },
+    key: 36
+  }, [api_element("div", stc10$1, [api_custom_element("c-silica-option-cards", __lwc_component_class_internal$T, {
+    props: {
+      "tone": $cmp.tone,
+      "label": "Delivery",
+      "options": $cmp.shippingOptions,
+      "value": $cmp.shipping
+    },
+    key: 38,
+    on: _m9 || ($ctx._m9 = {
+      "change": api_bind($cmp.handleShipping)
+    })
+  }), api_custom_element("c-silica-option-cards", __lwc_component_class_internal$T, {
+    props: {
+      "tone": $cmp.tone,
+      "label": "Payment",
+      "options": $cmp.paymentOptions,
+      "value": $cmp.payment
+    },
+    key: 39,
+    on: _m10 || ($ctx._m10 = {
+      "change": api_bind($cmp.handlePayment)
+    })
+  })])]), api_custom_element("c-silica-quick-order", __lwc_component_class_internal$B, {
+    props: {
+      "tone": $cmp.tone,
+      "errors": $cmp.orderErrors
+    },
+    key: 40,
+    on: _m11 || ($ctx._m11 = {
+      "quickorder": api_bind($cmp.handleQuickOrder)
+    })
+  })]), api_element("div", stc11$1, [api_custom_element("c-silica-order-summary", __lwc_component_class_internal$D, {
+    props: {
+      "tone": $cmp.tone,
+      "lines": $cmp.lines,
+      "total": $cmp.total,
+      "subtotal": $cmp.subtotal,
+      "freeDeliveryAt": $cmp.freeAt,
+      "showPromo": true,
+      "promoCodes": $cmp.codes,
+      "promoError": $cmp.promoError,
+      "buttonLabel": "Continue",
+      "buttonDisabled": $cmp.cartEmpty,
+      "note": "Tax is worked out at the next step."
+    },
+    key: 42,
+    on: _m12 || ($ctx._m12 = {
+      "applypromo": api_bind($cmp.handlePromo),
+      "removepromo": api_bind($cmp.handlePromoRemove),
+      "checkout": api_bind($cmp.handleCheckout)
+    })
+  }), api_custom_element("c-silica-panel", __lwc_component_class_internal$14, {
+    props: {
+      "tone": $cmp.tone
+    },
+    key: 43
+  }, [api_static_fragment($fragment4$2, 45), api_custom_element("c-silica-order-timeline", __lwc_component_class_internal$C, {
+    props: {
+      "tone": $cmp.tone,
+      "events": $cmp.timeline
+    },
+    key: 46
+  })])])])])], 0) : null, $cmp.isSite ? api_fragment(47, [api_element("div", stc12$1, [api_custom_element("c-silica-carousel", __lwc_component_class_internal$M, {
+    props: {
+      "slides": $cmp.slides,
+      "autoplay": "6"
+    },
+    key: 49,
+    on: _m13 || ($ctx._m13 = {
+      "slideclick": api_bind($cmp.handleSlide)
+    })
+  }), api_element("div", stc13$1, [api_custom_element("c-silica-panel", __lwc_component_class_internal$14, {
+    props: {
+      "tone": $cmp.tone
+    },
+    key: 51
+  }, [api_custom_element("c-silica-stat", __lwc_component_class_internal$P, {
+    props: {
+      "label": "Orders this quarter",
+      "value": "1284",
+      "change": "0.12",
+      "changeLabel": "vs last quarter",
+      "trend": $cmp.spark.orders,
+      "tone": $cmp.tone
+    },
+    key: 52
+  })]), api_custom_element("c-silica-panel", __lwc_component_class_internal$14, {
+    props: {
+      "tone": $cmp.tone
+    },
+    key: 53
+  }, [api_custom_element("c-silica-stat", __lwc_component_class_internal$P, {
+    props: {
+      "label": "Spend",
+      "value": "128400",
+      "format": "currency",
+      "change": "0.08",
+      "changeLabel": "vs last quarter",
+      "trend": $cmp.spark.spend,
+      "tone": $cmp.tone
+    },
+    key: 54
+  })]), api_custom_element("c-silica-panel", __lwc_component_class_internal$14, {
+    props: {
+      "tone": $cmp.tone
+    },
+    key: 55
+  }, [api_custom_element("c-silica-stat", __lwc_component_class_internal$P, {
+    props: {
+      "label": "Return rate",
+      "value": "0.021",
+      "format": "percent",
+      "change": "-0.3",
+      "changeLabel": "vs last quarter",
+      "lowerIsBetter": true,
+      "trend": $cmp.spark.returns,
+      "tone": $cmp.tone
+    },
+    key: 56
+  })])]), api_element("div", stc14$1, [api_custom_element("c-silica-accordion", __lwc_component_class_internal$L, {
+    props: {
+      "tone": $cmp.tone,
+      "sections": $cmp.faqs,
+      "openSections": $cmp.openFaq
+    },
+    key: 58
+  }), api_custom_element("c-silica-panel", __lwc_component_class_internal$14, {
+    props: {
+      "tone": $cmp.tone
+    },
+    key: 59
+  }, [api_static_fragment($fragment5$2, 61), api_custom_element("c-silica-rating", __lwc_component_class_internal$R, {
+    props: {
+      "editable": true,
+      "label": "Delivery rating",
+      "value": $cmp.review,
+      "tone": $cmp.tone
+    },
+    key: 62,
+    on: _m14 || ($ctx._m14 = {
+      "change": api_bind($cmp.handleReview)
+    })
+  }), api_static_fragment($fragment6$2, 64, [api_static_part(1, null, "You chose " + api_dynamic_text($cmp.review) + " out of 5")])])])])], 0) : null, api_custom_element("c-silica-toast", __lwc_component_class_internal$N, {
+    props: {
+      "tone": $cmp.tone
+    },
+    key: 65,
+    on: _m15 || ($ctx._m15 = {
+      "toastaction": api_bind($cmp.handleUndo)
+    })
+  })];
+  /*LWC compiler v9.7.2*/
+}
+var _tmpl$2 = registerTemplate(tmpl$2);
+tmpl$2.stylesheets = [];
+tmpl$2.stylesheetToken = "lwc-66p4av91qu8";
+if (_implicitStylesheets) {
+  tmpl$2.stylesheets.push.apply(tmpl$2.stylesheets, _implicitStylesheets);
+}
+freezeTemplate(tmpl$2);
+
+const SHIPPING = {
+  standard: 9.5,
+  express: 24,
+  pickup: 0
+};
+const FREE_DELIVERY_AT = 250;
+const round = n => Math.round(n * 100) / 100;
+
+/**
+ * Demo only: full-page examples that wire the commerce and site components together.
+ * The products, prices and orders are made up, and nothing is saved.
+ */
+class SilicaStoreDemo extends LightningElement {
+  constructor(...args) {
+    super(...args);
+    /** catalog | orders | site */
+    this.page = 'catalog';
+    this.tone = 'light';
+    this.term = '';
+    this.filters = {};
+    this.selection = {
+      color: 'teal',
+      size: '750'
+    };
+    this.quantity = 24;
+    this.cart = [{
+      productId: 'p2',
+      quantity: 48
+    }, {
+      productId: 'p1',
+      quantity: 2
+    }];
+    this.codes = [];
+    this.promoError = '';
+    this.step = 'delivery';
+    this.shipping = 'standard';
+    this.payment = 'po';
+    this.orderErrors = {};
+    this.review = 4;
+    this.steps = [{
+      label: 'Cart',
+      value: 'cart'
+    }, {
+      label: 'Delivery',
+      value: 'delivery'
+    }, {
+      label: 'Payment',
+      value: 'payment'
+    }, {
+      label: 'Review',
+      value: 'review'
+    }];
+    this.tiers = TIERS;
+    this.variants = [{
+      name: 'color',
+      label: 'Colour',
+      options: [{
+        label: 'Teal',
+        value: 'teal',
+        color: '#2f7f79'
+      }, {
+        label: 'Rust',
+        value: 'rust',
+        color: '#c2512f'
+      }, {
+        label: 'Ink',
+        value: 'ink',
+        color: '#2c3350'
+      }]
+    }, {
+      name: 'size',
+      label: 'Size',
+      options: [{
+        label: '500 ml',
+        value: '500'
+      }, {
+        label: '750 ml',
+        value: '750'
+      }, {
+        label: '1 litre',
+        value: '1000',
+        disabled: true
+      }]
+    }];
+    this.paymentOptions = [{
+      value: 'po',
+      label: 'Purchase order',
+      description: 'Net 30 on your account',
+      badge: 'Default'
+    }, {
+      value: 'card',
+      label: 'Card ending 4242',
+      description: 'Expires 08/29'
+    }];
+    this.timeline = [{
+      id: 1,
+      label: 'Order placed',
+      description: 'PO 88-1042',
+      timestamp: '2027-03-01T09:12:00',
+      status: 'done'
+    }, {
+      id: 2,
+      label: 'Approved',
+      description: 'By your purchasing team',
+      timestamp: '2027-03-01T11:40:00',
+      status: 'done'
+    }, {
+      id: 3,
+      label: 'Packing',
+      description: '2 of 3 boxes ready',
+      timestamp: '2027-03-02',
+      status: 'current'
+    }, {
+      id: 4,
+      label: 'Delivery',
+      timestamp: '2027-03-05',
+      status: 'upcoming'
+    }];
+    this.slides = [{
+      id: 's1',
+      eyebrow: 'New season',
+      heading: 'Kit out the whole office in one order',
+      text: 'Lighting, seating and audio at your contract prices.',
+      buttonLabel: 'Shop the range',
+      imageUrl: scene('#3b3f8f', '#e4572e', 'lamp')
+    }, {
+      id: 's2',
+      eyebrow: 'Volume pricing',
+      heading: 'Buy 144 bottles, save 18%',
+      text: 'Price breaks apply in the cart. No code needed.',
+      buttonLabel: 'See bottles',
+      imageUrl: scene('#0e4f52', '#54b8a6', 'bottle')
+    }, {
+      id: 's3',
+      eyebrow: 'For partners',
+      heading: 'Reorder last month in two clicks',
+      text: 'Your saved lists are ready.',
+      buttonLabel: 'Open lists',
+      imageUrl: scene('#5c2b45', '#d98ba4', 'notebook')
+    }];
+    this.faqs = [{
+      id: 'a',
+      label: 'Can I order against a purchase order?',
+      content: 'Yes. Choose Purchase order at checkout and enter the number. Terms are net 30 for approved accounts.'
+    }, {
+      id: 'b',
+      label: 'How do volume prices work?',
+      content: 'The unit price drops once a line reaches the next tier.\nMixed colours of one product count together.'
+    }, {
+      id: 'c',
+      label: 'What is the returns window?',
+      content: 'You can return unused items within 30 days of delivery.'
+    }];
+    this.openFaq = ['a'];
+    this.spark = {
+      orders: [12, 15, 14, 19, 18, 24, 27],
+      spend: [40, 38, 52, 49, 61, 58, 72],
+      returns: [9, 8, 8, 6, 7, 5, 4]
+    };
+  }
+  get isCatalog() {
+    return this.page === 'catalog';
+  }
+  get isOrders() {
+    return this.page === 'orders';
+  }
+  get isSite() {
+    return this.page === 'site';
+  }
+
+  /* ---- catalog ---- */
+  get matches() {
+    const t = this.term.toLowerCase();
+    return PRODUCTS$1.filter(x => !t || `${x.name} ${x.sku} ${x.category}`.toLowerCase().includes(t));
+  }
+  get suggestions() {
+    return this.matches.slice(0, 5).map(x => ({
+      id: x.id,
+      label: x.name,
+      sublabel: x.sku,
+      imageUrl: x.imageUrl
+    }));
+  }
+  get products() {
+    const f = this.filters;
+    return this.matches.filter(x => (!f.category || f.category.includes(x.category)) && (!f.brand || f.brand.includes(x.brand)) && (!f.stock || x.stock > 0));
+  }
+  get noProducts() {
+    return !this.products.length;
+  }
+  get facets() {
+    const count = key => {
+      const n = {};
+      this.matches.forEach(x => {
+        n[x[key]] = (n[x[key]] || 0) + 1;
+      });
+      return Object.keys(n).sort().map(v => ({
+        label: v,
+        value: v,
+        count: n[v]
+      }));
+    };
+    return [{
+      name: 'category',
+      label: 'Category',
+      options: count('category')
+    }, {
+      name: 'brand',
+      label: 'Brand',
+      options: count('brand')
+    }, {
+      name: 'stock',
+      label: 'Availability',
+      options: [{
+        label: 'In stock',
+        value: 'yes',
+        count: this.matches.filter(x => x.stock > 0).length
+      }]
+    }];
+  }
+  get bottleImages() {
+    const [c, bg] = COLORS[this.selection.color] || COLORS.teal;
+    const name = `Steel bottle, ${this.selection.color}`;
+    return [{
+      url: art(bg, SHAPES.bottle(c)),
+      alt: `${name}, front`
+    }, {
+      url: art(c, SHAPES.bottle(bg)),
+      alt: `${name}, reversed`
+    }, {
+      url: art(bg, `<g transform="translate(-200 -200) scale(2)">${SHAPES.bottle(c)}</g>`),
+      alt: `${name}, close up`
+    }];
+  }
+  priceFor(productId, quantity) {
+    const product = PRODUCTS$1.find(x => x.id === productId);
+    return productId === 'p2' ? TIERS.reduce((price, t) => quantity >= t.min ? t.price : price, product.price) : product.price;
+  }
+  get bottlePrice() {
+    return this.priceFor('p2', this.quantity);
+  }
+  get addLabel() {
+    return `Add ${this.quantity} to cart, ${formatMoney(this.bottlePrice * this.quantity, 'USD')}`;
+  }
+  handleTerm(event) {
+    this.term = event.detail.term;
+  }
+  handleSuggestion(event) {
+    this.term = event.detail.label;
+  }
+  handleFilter(event) {
+    this.filters = event.detail.selection;
+  }
+  handleVariant(event) {
+    this.selection = event.detail.selection;
+  }
+  handleQuantity(event) {
+    this.quantity = event.detail.value;
+  }
+  handleTier(event) {
+    this.quantity = event.detail.quantity;
+  }
+  handleAdd(event) {
+    this.add(event.detail.productId, event.detail.quantity);
+  }
+  handleAddBottle() {
+    this.add('p2', this.quantity);
+  }
+  add(productId, quantity) {
+    const line = this.cart.find(l => l.productId === productId);
+    this.cart = line ? this.cart.map(l => l === line ? {
+      ...l,
+      quantity: l.quantity + quantity
+    } : l) : [...this.cart, {
+      productId,
+      quantity
+    }];
+    const {
+      name
+    } = PRODUCTS$1.find(x => x.id === productId);
+    this.toast({
+      variant: 'success',
+      title: 'Added to cart',
+      message: `${quantity} × ${name}`
+    });
+  }
+  toast(options) {
+    this.template.querySelector('c-silica-toast').show(options);
+  }
+
+  /* ---- orders ---- */
+  get cartItems() {
+    return this.cart.map(l => {
+      const x = PRODUCTS$1.find(q => q.id === l.productId);
+      const price = this.priceFor(l.productId, l.quantity);
+      return {
+        ...x,
+        quantity: l.quantity,
+        price,
+        listPrice: x.listPrice || x.price,
+        details: x.brand,
+        message: x.stock < l.quantity ? `Only ${x.stock} available now` : ''
+      };
+    });
+  }
+  get cartEmpty() {
+    return !this.cart.length;
+  }
+  get subtotal() {
+    return round(this.cartItems.reduce((n, l) => n + l.price * l.quantity, 0));
+  }
+  get discount() {
+    return this.codes.length ? round(this.subtotal * 0.1) : 0;
+  }
+  deliveryCost(method) {
+    return method === 'standard' && this.subtotal >= FREE_DELIVERY_AT ? 0 : SHIPPING[method];
+  }
+  get delivery() {
+    return this.deliveryCost(this.shipping);
+  }
+  get shippingOptions() {
+    return [{
+      value: 'standard',
+      label: 'Standard',
+      description: '3 to 5 working days'
+    }, {
+      value: 'express',
+      label: 'Express',
+      description: 'Next working day'
+    }, {
+      value: 'pickup',
+      label: 'Collect',
+      description: 'Leeds depot, from 2 pm'
+    }].map(o => ({
+      ...o,
+      meta: this.deliveryCost(o.value) ? formatMoney(this.deliveryCost(o.value), 'USD') : 'Free'
+    }));
+  }
+  get lines() {
+    const list = [{
+      label: 'Subtotal',
+      value: this.subtotal
+    }];
+    if (this.discount) list.push({
+      label: 'Promo SPRING10',
+      value: -this.discount,
+      type: 'discount'
+    });
+    list.push({
+      label: 'Delivery',
+      value: this.delivery || 'Free'
+    });
+    return list;
+  }
+  get total() {
+    return round(this.subtotal - this.discount + this.delivery);
+  }
+  get freeAt() {
+    return FREE_DELIVERY_AT;
+  }
+  handleStep(event) {
+    this.step = event.detail.value;
+  }
+  handleLine(event) {
+    const {
+      itemId,
+      quantity
+    } = event.detail;
+    this.cart = this.cart.map(l => l.productId === itemId ? {
+      ...l,
+      quantity
+    } : l);
+  }
+  handleRemove(event) {
+    this.removed = this.cart.find(l => l.productId === event.detail.itemId);
+    this.cart = this.cart.filter(l => l !== this.removed);
+    this.toast({
+      title: 'Item removed',
+      actionLabel: 'Undo',
+      duration: 8000
+    });
+  }
+  handleUndo() {
+    if (this.removed) this.cart = [...this.cart, this.removed];
+    this.removed = undefined;
+  }
+  handleShipping(event) {
+    this.shipping = event.detail.value;
+  }
+  handlePayment(event) {
+    this.payment = event.detail.value;
+  }
+  handlePromo(event) {
+    const ok = event.detail.code.toUpperCase() === 'SPRING10';
+    this.promoError = ok ? '' : `"${event.detail.code}" isn't a valid code. Try SPRING10.`;
+    if (ok) this.codes = ['SPRING10'];
+  }
+  handlePromoRemove() {
+    this.codes = [];
+  }
+  handleCheckout() {
+    const i = this.steps.findIndex(s => s.value === this.step);
+    if (i < this.steps.length - 1) this.step = this.steps[i + 1].value;else this.toast({
+      variant: 'success',
+      title: 'Order placed',
+      message: 'Demo only, nothing was sent.'
+    });
+  }
+  handleQuickOrder(event) {
+    const errors = {};
+    event.detail.items.forEach(({
+      sku,
+      quantity
+    }) => {
+      const x = PRODUCTS$1.find(q => q.sku.toLowerCase() === sku.toLowerCase());
+      if (!x) errors[sku] = 'We couldn\'t find this SKU';else if (!x.stock) errors[sku] = `${x.name} is out of stock`;else this.add(x.id, quantity);
+    });
+    this.orderErrors = errors;
+    if (!Object.keys(errors).length) event.target.clear();
+  }
+  handleReview(event) {
+    this.review = event.detail.value;
+  }
+  handleSlide(event) {
+    const slide = this.slides.find(s => s.id === event.detail.id);
+    this.toast({
+      title: slide.buttonLabel,
+      message: 'This would open the page.'
+    });
+  }
+  /*LWC compiler v9.7.2*/
+}
+registerDecorators(SilicaStoreDemo, {
+  publicProps: {
+    page: {
+      config: 0
+    },
+    tone: {
+      config: 0
+    }
+  },
+  fields: ["term", "filters", "selection", "quantity", "cart", "codes", "promoError", "step", "shipping", "payment", "orderErrors", "review", "steps", "tiers", "variants", "paymentOptions", "timeline", "slides", "faqs", "openFaq", "spark"]
+});
+const __lwc_component_class_internal$2 = registerComponent(SilicaStoreDemo, {
+  tmpl: _tmpl$2,
+  sel: "c-silica-store-demo",
+  apiVersion: 66
+});
+
+const $fragment1$1 = parseFragment`<div class="count${0}" aria-live="polite"${2}>${"t1"}</div>`;
+const $fragment2$1 = parseFragment`<div class="card${0}"${2}><p class="summary${0}"${2}>Nothing matches. Try a different word, or clear the search and filters.</p><div${3}><button class="si-btn${0}" type="button"${2}>Clear all</button></div></div>`;
+const $fragment3$1 = parseFragment`<h2 class="group${0}"${2}>${"t1"}</h2>`;
+const $fragment4$1 = parseFragment`<div${3}><h3 class="si-title${0}"${2}>${"t2"}</h3><p class="summary${0}"${2}>${"t4"}</p></div>`;
+const $fragment5$1 = parseFragment`<button class="si-btn try${0}" type="button"${"a0:data-page"}${2}>${"t1"}</button>`;
+const $fragment6$1 = parseFragment`<div class="foot${0}"${2}><span class="si-muted${0}"${2}>${"t2"}</span><button class="si-link${0}" type="button"${"a3:aria-expanded"}${"a3:data-id"}${2}>${"t4"}<span class="si-sr${0}"${2}>${"t6"}</span></button></div>`;
+const $fragment7$1 = parseFragment`<div class="code${0}"${2}><pre${3}>${"t2"}</pre><div class="foot${0}"${2}><span aria-live="polite"${3}>${"t5"}</span><button class="si-btn${0}" type="button"${"a6:data-id"}${2}>Copy</button></div></div>`;
+const stc0$1 = {
+  classMap: {
+    "views": true
+  },
+  attrs: {
+    "tabindex": "-1"
+  },
+  key: 1
+};
+const stc1$1 = {
+  "search": true
+};
+const stc2$1 = {
+  classMap: {
+    "layout": true
+  },
+  key: 5
+};
+const stc3$1 = {
+  classMap: {
+    "stack": true
+  },
+  key: 7
+};
+const stc4$1 = {
+  classMap: {
+    "grid": true
+  },
+  key: 16
+};
+const stc5$1 = {
+  classMap: {
+    "live": true
+  },
+  key: 20
+};
+function tmpl$1($api, $cmp, $slotset, $ctx) {
+  const {ncls: api_normalize_class_name, b: api_bind, c: api_custom_element, h: api_element, d: api_dynamic_text, sp: api_static_part, st: api_static_fragment, fr: api_fragment, k: api_key, i: api_iterator, f: api_flatten} = $api;
+  const {_m0, _m1, _m2, _m3, _m4, _m5, _m6, _m7} = $ctx;
+  return [api_element("div", {
+    className: api_normalize_class_name($cmp.rootClass),
+    key: 0
+  }, [api_element("div", stc0$1, [api_custom_element("c-silica-segmented-control", __lwc_component_class_internal$17, {
+    props: {
+      "label": "Explore",
+      "options": $cmp.views,
+      "value": $cmp.view,
+      "tone": $cmp.tone
+    },
+    key: 2,
+    on: _m0 || ($ctx._m0 = {
+      "change": api_bind($cmp.handleView)
+    })
+  })]), $cmp.isGallery ? api_fragment(3, [api_custom_element("c-silica-search-bar", __lwc_component_class_internal$Y, {
+    classMap: stc1$1,
+    props: {
+      "label": "Search components",
+      "placeholder": "Search by name, task or cloud",
+      "value": $cmp.term,
+      "tone": $cmp.tone
+    },
+    key: 4,
+    on: _m1 || ($ctx._m1 = {
+      "termchange": api_bind($cmp.handleTerm),
+      "search": api_bind($cmp.handleTerm)
+    })
+  }), api_element("div", stc2$1, [api_custom_element("c-silica-facet-filter", __lwc_component_class_internal$X, {
+    props: {
+      "facets": $cmp.facets,
+      "value": $cmp.filters,
+      "visibleCount": "20",
+      "tone": $cmp.tone
+    },
+    key: 6,
+    on: _m2 || ($ctx._m2 = {
+      "change": api_bind($cmp.handleFilter)
+    })
+  }), api_element("div", stc3$1, api_flatten([api_static_fragment($fragment1$1, 9, [api_static_part(1, null, api_dynamic_text($cmp.resultText))]), $cmp.isEmpty ? api_fragment(10, [api_static_fragment($fragment2$1, 12, [api_static_part(4, {
+    on: _m3 || ($ctx._m3 = {
+      "click": api_bind($cmp.handleReset)
+    })
+  }, null)])], 0) : null, api_iterator($cmp.sections, function (s) {
+    return api_element("section", {
+      key: api_key(13, s.name)
+    }, [api_static_fragment($fragment3$1, 15, [api_static_part(1, null, api_dynamic_text(s.name))]), api_element("div", stc4$1, api_iterator(s.items, function (c) {
+      return api_element("article", {
+        className: api_normalize_class_name(c.cls),
+        key: api_key(17, c.id)
+      }, [api_static_fragment($fragment4$1, 19, [api_static_part(2, null, api_dynamic_text(c.title)), api_static_part(4, null, api_dynamic_text(c.summary))]), api_element("div", stc5$1, [api_custom_element("c-silica-example", __lwc_component_class_internal$4, {
+        props: {
+          "name": c.id,
+          "tone": $cmp.tone
+        },
+        key: 21
+      })]), c.page ? api_fragment(22, [api_static_fragment($fragment5$1, 24, [api_static_part(0, {
+        on: _m5 || ($ctx._m5 = {
+          "click": api_bind($cmp.handleOpenPage)
+        }),
+        attrs: {
+          "data-page": c.page
+        }
+      }, null), api_static_part(1, null, api_dynamic_text(c.pageLabel))])], 0) : null, api_static_fragment($fragment6$1, 26, [api_static_part(2, null, api_dynamic_text(c.cloudText)), api_static_part(3, {
+        on: _m6 || ($ctx._m6 = {
+          "click": api_bind($cmp.handleCode)
+        }),
+        attrs: {
+          "aria-expanded": c.expanded,
+          "data-id": c.id
+        }
+      }, null), api_static_part(4, null, api_dynamic_text(c.codeLabel)), api_static_part(6, null, " for " + api_dynamic_text(c.title))]), c.open ? api_fragment(27, [api_static_fragment($fragment7$1, 29, [api_static_part(2, null, api_dynamic_text(c.code)), api_static_part(5, null, api_dynamic_text($cmp.copyNote)), api_static_part(6, {
+        on: _m7 || ($ctx._m7 = {
+          "click": api_bind($cmp.handleCopy)
+        }),
+        attrs: {
+          "data-id": c.id
+        }
+      }, null)])], 0) : null]);
+    }))]);
+  })]))])], 0) : $cmp.isScenes ? api_fragment(3, [api_custom_element("c-silica-scene-demo", __lwc_component_class_internal$3, {
+    props: {
+      "tone": $cmp.tone
+    },
+    key: 30
+  })], 0) : api_fragment(3, [api_custom_element("c-silica-store-demo", __lwc_component_class_internal$2, {
+    props: {
+      "page": $cmp.view,
+      "tone": $cmp.tone
+    },
+    key: 31
+  })], 0)])];
+  /*LWC compiler v9.7.2*/
+}
+var _tmpl$1 = registerTemplate(tmpl$1);
+tmpl$1.stylesheets = [];
+tmpl$1.stylesheetToken = "lwc-6gdkafcsj16";
+if (_implicitStylesheets$X) {
+  tmpl$1.stylesheets.push.apply(tmpl$1.stylesheets, _implicitStylesheets$X);
+}
+freezeTemplate(tmpl$1);
+
+/**
+ * What the Explore gallery lists. To add a component: add an entry here and a live
+ * example with the same id in silicaExample or silicaExampleMore. `clouds` says where it is typically useful;
+ * every component works anywhere Lightning Web Components do.
+ */
+const CLOUDS = [{
+  value: 'b2b',
+  label: 'B2B Commerce'
+}, {
+  value: 'd2c',
+  label: 'D2C Commerce'
+}, {
+  value: 'experience',
+  label: 'Experience Cloud'
+}, {
+  value: 'sales',
+  label: 'Sales Cloud'
+}, {
+  value: 'service',
+  label: 'Service Cloud'
+}, {
+  value: 'revenue',
+  label: 'Revenue Cloud and CPQ'
+}, {
+  value: 'health',
+  label: 'Health Cloud'
+}, {
+  value: 'education',
+  label: 'Education Cloud'
+}, {
+  value: 'media',
+  label: 'Media Cloud'
+}];
+const ALL = CLOUDS.map(c => c.value);
+const CATALOG = [{
+  id: 'theme',
+  title: 'Theme',
+  useCase: 'Layout and theme',
+  clouds: ALL,
+  summary: 'Switches everything inside it to another look.',
+  keywords: 'look frost liquid style',
+  code: '<c-silica-theme name="frost">\n    <!-- Silica components -->\n</c-silica-theme>'
+}, {
+  id: 'backdrop',
+  title: 'Backdrop',
+  useCase: 'Layout and theme',
+  clouds: ALL,
+  summary: 'One quiet background for the page: a scene, or your own wallpaper.',
+  keywords: 'background scene image photo wallpaper',
+  code: '<c-silica-backdrop scene="lattice">\n    <!-- content -->\n</c-silica-backdrop>'
+}, {
+  id: 'panel',
+  title: 'Panel',
+  useCase: 'Layout and theme',
+  clouds: ALL,
+  summary: 'Glass card for any content.',
+  keywords: 'card container surface',
+  code: '<c-silica-panel>Any content</c-silica-panel>'
+}, {
+  id: 'button',
+  title: 'Button',
+  useCase: 'Forms and input',
+  clouds: ALL,
+  summary: 'Pill button in glass or solid accent.',
+  keywords: 'action cta submit',
+  code: '<c-silica-button label="Save" variant="prominent" onclick={handleSave}></c-silica-button>'
+}, {
+  id: 'input',
+  title: 'Text input',
+  useCase: 'Forms and input',
+  clouds: ALL,
+  summary: 'Text field or textarea with browser validation.',
+  keywords: 'field email textarea form',
+  code: '<c-silica-input label="Email" type="email" required onchange={handleEmail}></c-silica-input>'
+}, {
+  id: 'toggle',
+  title: 'Toggle',
+  useCase: 'Forms and input',
+  clouds: ALL,
+  summary: 'On and off switch.',
+  keywords: 'switch setting',
+  code: '<c-silica-toggle label="Notifications" checked={notify} onchange={handleToggle}></c-silica-toggle>'
+}, {
+  id: 'checkbox',
+  title: 'Checkbox',
+  useCase: 'Forms and input',
+  clouds: ALL,
+  summary: 'Checkbox, with an indeterminate state.',
+  keywords: 'tick select',
+  code: '<c-silica-checkbox label="Email me updates" onchange={handleCheck}></c-silica-checkbox>'
+}, {
+  id: 'radio-group',
+  title: 'Radio group',
+  useCase: 'Forms and input',
+  clouds: ALL,
+  summary: 'One choice from a short list.',
+  keywords: 'option choice',
+  code: '<c-silica-radio-group label="Priority" options={options} value={value} onchange={handleChange}></c-silica-radio-group>'
+}, {
+  id: 'slider',
+  title: 'Slider',
+  useCase: 'Forms and input',
+  clouds: ALL,
+  summary: 'Range slider with a glass thumb.',
+  keywords: 'range number',
+  code: '<c-silica-slider label="Discount" min="0" max="50" value="15" unit="%" show-value onchange={handleChange}></c-silica-slider>'
+}, {
+  id: 'option-cards',
+  title: 'Option cards',
+  useCase: 'Forms and input',
+  clouds: ['b2b', 'd2c', 'experience', 'service'],
+  summary: 'Radio buttons as cards, for delivery, plans or addresses.',
+  keywords: 'delivery payment address plan radio',
+  code: '<c-silica-option-cards label="Delivery" options={options} value={value} onchange={handleChange}></c-silica-option-cards>'
+}, {
+  id: 'quantity-stepper',
+  title: 'Quantity stepper',
+  useCase: 'Forms and input',
+  clouds: ['b2b', 'd2c', 'sales'],
+  summary: 'Quantity that follows minimum, maximum and increment rules.',
+  keywords: 'number amount plus minus',
+  code: '<c-silica-quantity-stepper value="12" min="6" step="6" onchange={handleQuantity}></c-silica-quantity-stepper>'
+}, {
+  id: 'rating',
+  title: 'Rating',
+  useCase: 'Forms and input',
+  clouds: ['d2c', 'experience', 'service'],
+  summary: 'Stars, read-only or editable.',
+  keywords: 'stars review csat survey feedback',
+  code: '<c-silica-rating editable label="Your rating" value={rating} onchange={handleRating}></c-silica-rating>'
+}, {
+  id: 'tab-bar',
+  title: 'Tab bar',
+  useCase: 'Navigation',
+  clouds: ALL,
+  summary: 'Floating tabs with a sliding lens.',
+  keywords: 'menu tabs',
+  code: '<c-silica-tab-bar items={tabs} value={tab} onselect={handleTab}></c-silica-tab-bar>'
+}, {
+  id: 'segmented-control',
+  title: 'Segmented control',
+  useCase: 'Navigation',
+  clouds: ALL,
+  summary: 'Switch between a few views.',
+  keywords: 'switch view toggle',
+  code: '<c-silica-segmented-control label="Range" options={ranges} value={range} onchange={handleRange}></c-silica-segmented-control>'
+}, {
+  id: 'paginator',
+  title: 'Paginator',
+  useCase: 'Navigation',
+  clouds: ALL,
+  summary: 'Page numbers for long lists.',
+  keywords: 'pages next previous',
+  code: '<c-silica-paginator total-items="240" page-size="10" page={page} onpagechange={handlePage}></c-silica-paginator>'
+}, {
+  id: 'checkout-steps',
+  title: 'Step progress',
+  useCase: 'Navigation',
+  clouds: ['b2b', 'd2c', 'experience', 'service'],
+  summary: 'Progress through a multi-step flow, such as onboarding or intake.',
+  keywords: 'wizard stepper checkout onboarding path',
+  code: '<c-silica-checkout-steps steps={steps} value={step} onstepselect={handleStep}></c-silica-checkout-steps>',
+  wide: true
+}, {
+  id: 'search-bar',
+  title: 'Search bar',
+  useCase: 'Search and filter',
+  clouds: ALL,
+  summary: 'Search field with keyboard-friendly suggestions.',
+  keywords: 'find typeahead lookup autocomplete',
+  code: '<c-silica-search-bar suggestions={suggestions} ontermchange={handleTerm} onsearch={handleSearch}></c-silica-search-bar>'
+}, {
+  id: 'facet-filter',
+  title: 'Facet filter',
+  useCase: 'Search and filter',
+  clouds: ['b2b', 'd2c', 'experience', 'service'],
+  summary: 'Filter groups with counts and removable chips.',
+  keywords: 'refine facets checkbox',
+  code: '<c-silica-facet-filter facets={facets} value={filters} onchange={handleFilter}></c-silica-facet-filter>'
+}, {
+  id: 'datatable',
+  title: 'Data table',
+  useCase: 'Data and metrics',
+  clouds: ALL,
+  summary: 'Sortable, selectable, paginated table.',
+  keywords: 'grid list records rows',
+  code: '<c-silica-datatable key-field="id" columns={columns} data={rows} selectable></c-silica-datatable>',
+  wide: true
+}, {
+  id: 'stat',
+  title: 'Stat',
+  useCase: 'Data and metrics',
+  clouds: ['sales', 'service', 'experience', 'b2b'],
+  summary: 'Headline number with count-up, change and trend line.',
+  keywords: 'kpi metric dashboard number sparkline',
+  code: '<c-silica-stat label="Pipeline" value="128400" format="currency" change="0.08" trend={trend}></c-silica-stat>'
+}, {
+  id: 'modal',
+  title: 'Modal',
+  useCase: 'Messages and dialogs',
+  clouds: ALL,
+  summary: 'Dialog that becomes a bottom sheet on phones.',
+  keywords: 'dialog popup sheet',
+  code: '<c-silica-modal heading="Confirm" open={isOpen} onclose={handleClose}></c-silica-modal>'
+}, {
+  id: 'toast',
+  title: 'Toast',
+  useCase: 'Messages and dialogs',
+  clouds: ALL,
+  summary: 'Stacked notifications with entrance effects and a busy state.',
+  keywords: 'notification alert snackbar undo',
+  code: '<c-silica-toast></c-silica-toast>\n\n// in your component\nthis.template.querySelector(\'c-silica-toast\')\n    .show({ title: \'Saved\', variant: \'success\' });\n\n// busy first, then the result\nconst id = toast.show({ variant: \'busy\', title: \'Saving\' });\ntoast.update(id, { variant: \'success\', title: \'Saved\' });'
+}, {
+  id: 'carousel',
+  title: 'Carousel',
+  useCase: 'Content',
+  clouds: ['experience', 'd2c'],
+  summary: 'Banner slides with a glass caption.',
+  keywords: 'hero banner slides slideshow',
+  code: '<c-silica-carousel slides={slides} autoplay="6" onslideclick={handleSlide}></c-silica-carousel>',
+  wide: true
+}, {
+  id: 'accordion',
+  title: 'Accordion',
+  useCase: 'Content',
+  clouds: ['experience', 'service', 'd2c'],
+  summary: 'Expandable sections for FAQs and details.',
+  keywords: 'faq expand collapse knowledge',
+  code: '<c-silica-accordion sections={sections}></c-silica-accordion>'
+}, {
+  id: 'product-card',
+  title: 'Product card',
+  useCase: 'Products and pricing',
+  clouds: ['b2b', 'd2c'],
+  summary: 'Product tile with price, rating and stock.',
+  keywords: 'tile item catalog',
+  code: '<c-silica-product-card product={product} onaddtocart={handleAdd}></c-silica-product-card>'
+}, {
+  id: 'product-gallery',
+  title: 'Product gallery',
+  useCase: 'Products and pricing',
+  clouds: ['b2b', 'd2c'],
+  summary: 'Images with thumbnails, swipe and zoom.',
+  keywords: 'images photos media zoom',
+  code: '<c-silica-product-gallery images={images}></c-silica-product-gallery>'
+}, {
+  id: 'price',
+  title: 'Price',
+  useCase: 'Products and pricing',
+  clouds: ['b2b', 'd2c', 'sales'],
+  summary: 'Price with list price, savings and unit.',
+  keywords: 'money amount discount contract',
+  code: '<c-silica-price price="16.9" list-price="21" unit="bottle" show-savings></c-silica-price>'
+}, {
+  id: 'tier-pricing',
+  title: 'Tier pricing',
+  useCase: 'Products and pricing',
+  clouds: ['b2b', 'sales'],
+  summary: 'Volume price breaks with a nudge to the next tier.',
+  keywords: 'volume discount quantity breaks',
+  code: '<c-silica-tier-pricing tiers={tiers} quantity={quantity} ontierselect={handleTier}></c-silica-tier-pricing>'
+}, {
+  id: 'variant-picker',
+  title: 'Variant picker',
+  useCase: 'Products and pricing',
+  clouds: ['b2b', 'd2c'],
+  summary: 'Colour swatches and size buttons.',
+  keywords: 'color colour size swatch attributes',
+  code: '<c-silica-variant-picker attributes={attributes} value={selection} onchange={handleVariant}></c-silica-variant-picker>'
+}, {
+  id: 'stock-status',
+  title: 'Stock status',
+  useCase: 'Products and pricing',
+  clouds: ['b2b', 'd2c', 'sales', 'service'],
+  summary: 'Availability with an optional level meter.',
+  keywords: 'inventory availability',
+  code: '<c-silica-stock-status quantity="7" capacity="40"></c-silica-stock-status>'
+}, {
+  id: 'cart-item',
+  title: 'Cart item',
+  useCase: 'Orders',
+  clouds: ['b2b', 'd2c'],
+  summary: 'Order line with quantity, total and remove.',
+  keywords: 'line cart basket',
+  code: '<c-silica-cart-item item={item} onquantitychange={handleQuantity} onitemremove={handleRemove}></c-silica-cart-item>',
+  wide: true
+}, {
+  id: 'order-summary',
+  title: 'Order summary',
+  useCase: 'Orders',
+  clouds: ['b2b', 'd2c'],
+  summary: 'Totals, promo codes and an action button.',
+  keywords: 'total cart checkout tax promo',
+  code: '<c-silica-order-summary lines={lines} total={total} button-label="Continue" oncheckout={handleContinue}></c-silica-order-summary>'
+}, {
+  id: 'order-timeline',
+  title: 'Order timeline',
+  useCase: 'Orders',
+  clouds: ['b2b', 'd2c', 'service', 'experience'],
+  summary: 'Order, shipment or case progress.',
+  keywords: 'tracking case history status shipment',
+  code: '<c-silica-order-timeline events={events}></c-silica-order-timeline>'
+}, {
+  id: 'quick-order',
+  title: 'Quick order',
+  useCase: 'Orders',
+  clouds: ['b2b'],
+  summary: 'Order by SKU, with paste from a spreadsheet.',
+  keywords: 'bulk sku reorder paste',
+  code: '<c-silica-quick-order errors={errors} onquickorder={handleItems}></c-silica-quick-order>'
+}, {
+  id: 'lettering',
+  title: 'Lettering',
+  useCase: 'Text and motion',
+  clouds: ALL,
+  summary: 'Headlines as vapor, cut mesh, folded ribbon or loose sand. Point at them.',
+  keywords: 'text type title vapor vapour mesh ribbon particle headline effect',
+  code: '<c-silica-lettering text="Silica" effect="vapor" size="72"></c-silica-lettering>',
+  wide: true
+}, {
+  id: 'marquee',
+  title: 'Marquee',
+  useCase: 'Text and motion',
+  clouds: ['experience', 'd2c', 'media'],
+  summary: 'Drifting words or logos that change colour under a glass lens.',
+  keywords: 'blend ticker logos scroll',
+  code: '<c-silica-marquee items={items} duration="24"></c-silica-marquee>',
+  wide: true
+}, {
+  id: 'reveal',
+  title: 'Reveal',
+  useCase: 'Text and motion',
+  clouds: ['experience', 'd2c', 'media', 'education'],
+  summary: 'Content clears, pours, unfolds or rises as you scroll to it.',
+  keywords: 'scroll effect animation entrance',
+  code: '<c-silica-reveal effect="pour">\n    <!-- content -->\n</c-silica-reveal>'
+}, {
+  id: 'hover',
+  title: 'Hover',
+  useCase: 'Text and motion',
+  clouds: ALL,
+  summary: 'Thaw, tilt, sheen or magnet: a pointer effect for any content.',
+  keywords: 'mouse hover effect tilt frost magnet',
+  code: '<c-silica-hover effect="thaw">\n    <!-- content -->\n</c-silica-hover>'
+}, {
+  id: 'scene',
+  title: 'Scene',
+  useCase: 'Layout and theme',
+  clouds: ALL,
+  summary: 'A living background for a banner or section.',
+  keywords: 'background neural tunnel animated particles hero',
+  code: '<c-silica-scene preset="dunes" min-height="320px">\n    <!-- content -->\n</c-silica-scene>',
+  page: 'scenes',
+  pageLabel: 'See components on scenes',
+  wide: true
+}, {
+  id: 'pane-gallery',
+  title: 'Pane gallery',
+  useCase: 'Galleries',
+  clouds: ['experience', 'd2c', 'media', 'education'],
+  summary: 'Accordion gallery whose panes swell towards the pointer.',
+  keywords: 'accordion gallery images hover',
+  code: '<c-silica-pane-gallery items={items} onpaneselect={handleSelect}></c-silica-pane-gallery>',
+  wide: true
+}, {
+  id: 'strata-gallery',
+  title: 'Strata gallery',
+  useCase: 'Galleries',
+  clouds: ['experience', 'd2c', 'media', 'education'],
+  summary: 'Scroll inside: passed slides press into layers of glass.',
+  keywords: 'scroll stack cards images layers',
+  code: '<c-silica-strata-gallery items={items} onlayerchange={handleLayer}></c-silica-strata-gallery>'
+}, {
+  id: 'reed-gallery',
+  title: 'Reed gallery',
+  useCase: 'Galleries',
+  clouds: ['experience', 'd2c', 'media', 'education'],
+  summary: 'Images change as reeds of fluted glass turn.',
+  keywords: 'carousel slider images fluted transition',
+  code: '<c-silica-reed-gallery items={items} reeds="12"></c-silica-reed-gallery>'
+}, {
+  id: 'action-button',
+  title: 'Action button',
+  useCase: 'Forms and input',
+  clouds: ALL,
+  summary: 'Click effects, plus busy, done and error states.',
+  keywords: 'button click effect ripple shatter pour spark loading',
+  code: '<c-silica-action-button label="Save" effect="shatter" state={saveState} primary onpress={handleSave}></c-silica-action-button>'
+}, {
+  id: 'hold-button',
+  title: 'Hold button',
+  useCase: 'Forms and input',
+  clouds: ALL,
+  summary: 'Hold to confirm, for actions that are hard to undo.',
+  keywords: 'button delete confirm danger press',
+  code: '<c-silica-hold-button label="Hold to delete" onconfirm={handleDelete}></c-silica-hold-button>'
+}, {
+  id: 'liquid-list',
+  title: 'Liquid list',
+  useCase: 'Forms and input',
+  clouds: ALL,
+  summary: 'Drag to reorder; rows stretch and part like liquid.',
+  keywords: 'drag drop sort reorder priority',
+  code: '<c-silica-liquid-list items={items} numbered onreorder={handleReorder}></c-silica-liquid-list>'
+}, {
+  id: 'ghost-input',
+  title: 'Ghost input',
+  useCase: 'Forms and input',
+  clouds: ['service', 'sales', 'experience', 'health'],
+  summary: 'Offers the rest of the sentence. Tab accepts it.',
+  keywords: 'autocomplete ghost complete ai reply suggestion agentforce',
+  code: '<c-silica-ghost-input label="Reply" phrases={phrases} ondraftchange={handleDraft}></c-silica-ghost-input>'
+}, {
+  id: 'banner',
+  title: 'Banner',
+  useCase: 'Messages and dialogs',
+  clouds: ALL,
+  summary: 'Page-wide notices that share one strip.',
+  keywords: 'notification announcement alert outage',
+  code: '<c-silica-banner messages={messages} onbannerdismiss={handleDismiss}></c-silica-banner>',
+  wide: true
+}, {
+  id: 'loader',
+  title: 'Loader',
+  useCase: 'Messages and dialogs',
+  clouds: ALL,
+  summary: 'Hourglass, crystal, sift, ripple and anneal, with real progress.',
+  keywords: 'loading spinner progress wait',
+  code: '<c-silica-loader kind="hourglass" label="Loading"></c-silica-loader>\n<c-silica-loader kind="anneal" label="Importing" value={percent}></c-silica-loader>',
+  wide: true
+}, {
+  id: 'payment-card',
+  title: 'Payment card',
+  useCase: 'Cards and rewards',
+  clouds: ['b2b', 'd2c', 'experience'],
+  summary: 'Stored card that tilts, catches light and flips. Last four digits only.',
+  keywords: 'credit card wallet bank',
+  code: '<c-silica-payment-card holder="Asha Rao" last4="4417" expiry="08/29" finish="aurora"></c-silica-payment-card>'
+}, {
+  id: 'scratch-card',
+  title: 'Scratch card',
+  useCase: 'Cards and rewards',
+  clouds: ['d2c', 'experience', 'media'],
+  summary: 'Scrape the frost away to reveal an offer.',
+  keywords: 'reward promo coupon game loyalty',
+  code: '<c-silica-scratch-card prompt="Scratch for your code" onreveal={handleReveal}>\n    <!-- hidden content -->\n</c-silica-scratch-card>'
+}, {
+  id: 'key-reveal',
+  title: 'Key reveal',
+  useCase: 'Data and metrics',
+  clouds: ['service', 'experience', 'health', 'revenue'],
+  summary: 'Masked value that clears on request, then frosts over.',
+  keywords: 'api key secret mask password member id privacy',
+  code: '<c-silica-key-reveal label="Member ID" value={memberId} seconds="10" onreveal={logAccess}></c-silica-key-reveal>'
+}, {
+  id: 'context-meter',
+  title: 'Context meter',
+  useCase: 'Data and metrics',
+  clouds: ALL,
+  summary: 'What is filling a limit, such as an AI agent’s context.',
+  keywords: 'agentforce tokens ai usage storage limit',
+  code: '<c-silica-context-meter segments={segments} limit="128000" unit="tokens"></c-silica-context-meter>'
+}, {
+  id: 'flow-choice',
+  title: 'Flow choice',
+  useCase: 'Screen Flows',
+  clouds: ALL,
+  summary: 'Choice cards, single or multiple, with Flow validation.',
+  keywords: 'screen flow radio picklist question',
+  code: '<!-- Flow Builder: add "Silica Flow Choice" to a screen.\n     Choices: a text collection of "Label | description | value" -->'
+}, {
+  id: 'flow-scale',
+  title: 'Flow scale',
+  useCase: 'Screen Flows',
+  clouds: ALL,
+  summary: 'Score from low to high, for satisfaction or likelihood.',
+  keywords: 'screen flow survey nps csat rating',
+  code: '<!-- Flow Builder: add "Silica Flow Scale" to a screen.\n     Output: value -->'
+}, {
+  id: 'flow-signature',
+  title: 'Flow signature',
+  useCase: 'Screen Flows',
+  clouds: ALL,
+  summary: 'Draw or type a signature; hands back an image and time.',
+  keywords: 'screen flow sign consent agreement',
+  code: '<!-- Flow Builder: add "Silica Flow Signature" to a screen.\n     Outputs: signature (PNG data URL), signedAt -->'
+}, {
+  id: 'flow-nav',
+  title: 'Flow navigation',
+  useCase: 'Screen Flows',
+  clouds: ALL,
+  summary: 'Progress with Back, Next and Finish.',
+  keywords: 'screen flow footer steps progress buttons',
+  code: '<!-- Flow Builder: hide the standard footer, then add\n     "Silica Flow Navigation" last on the screen -->'
+}, {
+  id: 'sla-timer',
+  title: 'SLA timer',
+  useCase: 'Case management',
+  clouds: ['service'],
+  summary: 'Milestone countdown that warns, then shows how late it is.',
+  keywords: 'case milestone entitlement countdown deadline',
+  code: '<c-silica-sla-timer label="First response" started-at={start} target-at={target} onbreach={handleBreach}></c-silica-sla-timer>'
+}, {
+  id: 'case-thread',
+  title: 'Case thread',
+  useCase: 'Case management',
+  clouds: ['service', 'experience'],
+  summary: 'One timeline across channels, with internal notes kept apart.',
+  keywords: 'case feed email chat conversation comments',
+  code: '<c-silica-case-thread messages={messages} onreply={handleReply}></c-silica-case-thread>'
+}, {
+  id: 'deal-path',
+  title: 'Deal path',
+  useCase: 'Selling and quoting',
+  clouds: ['sales'],
+  summary: 'Stages with exit criteria and a stall warning.',
+  keywords: 'opportunity sales path stage',
+  code: '<c-silica-deal-path stages={stages} value={stage} days-in-stage="19" onadvance={handleAdvance}></c-silica-deal-path>',
+  wide: true
+}, {
+  id: 'forecast-prism',
+  title: 'Forecast prism',
+  useCase: 'Selling and quoting',
+  clouds: ['sales'],
+  summary: 'Forecast against quota, split by certainty.',
+  keywords: 'quota commit best case pipeline chart',
+  code: '<c-silica-forecast-prism quota="500000" closed="180000" commit="140000" best="90000" pipeline="160000"></c-silica-forecast-prism>'
+}, {
+  id: 'discount-guard',
+  title: 'Discount guard',
+  useCase: 'Selling and quoting',
+  clouds: ['revenue', 'sales'],
+  summary: 'What a discount does to margin, and who must approve it.',
+  keywords: 'cpq approval quote margin slider',
+  code: '<c-silica-discount-guard list-price="48000" cost="29000" levels={levels} ondiscountchange={handleDiscount}></c-silica-discount-guard>'
+}, {
+  id: 'bundle-builder',
+  title: 'Bundle builder',
+  useCase: 'Selling and quoting',
+  clouds: ['revenue', 'b2b'],
+  summary: 'Configurator with requires, excludes and a live total.',
+  keywords: 'cpq configure product bundle options',
+  code: '<c-silica-bundle-builder groups={groups} base-price="1200" onconfigchange={handleConfig}></c-silica-bundle-builder>',
+  wide: true
+}, {
+  id: 'vitals',
+  title: 'Vitals',
+  useCase: 'Industry',
+  clouds: ['health'],
+  summary: 'Readings against the reference range you supply.',
+  keywords: 'patient health observation blood pressure',
+  code: '<c-silica-vitals readings={readings}></c-silica-vitals>'
+}, {
+  id: 'dose-day',
+  title: 'Dose day',
+  useCase: 'Industry',
+  clouds: ['health'],
+  summary: 'A day of medication to mark as taken.',
+  keywords: 'patient medication schedule adherence',
+  code: '<c-silica-dose-day doses={doses} ondosechange={handleDose}></c-silica-dose-day>'
+}, {
+  id: 'degree-map',
+  title: 'Degree map',
+  useCase: 'Industry',
+  clouds: ['education'],
+  summary: 'Courses by term. Pick one to light up its prerequisites.',
+  keywords: 'student course program plan credits advisor',
+  code: '<c-silica-degree-map terms={terms} credits-required="120"></c-silica-degree-map>',
+  wide: true
+}, {
+  id: 'flight-planner',
+  title: 'Flight planner',
+  useCase: 'Industry',
+  clouds: ['media'],
+  summary: 'Campaign flights on a calendar, with delivery against pace.',
+  keywords: 'advertising campaign schedule gantt pacing',
+  code: '<c-silica-flight-planner flights={flights}></c-silica-flight-planner>',
+  wide: true
+}];
+
+/** Use cases in the order they appear in the gallery. */
+const USE_CASES = ['Layout and theme', 'Text and motion', 'Galleries', 'Forms and input', 'Navigation', 'Search and filter', 'Data and metrics', 'Messages and dialogs', 'Content', 'Cards and rewards', 'Screen Flows', 'Case management', 'Selling and quoting', 'Products and pricing', 'Orders', 'Industry'];
+
+const cloudLabel = value => CLOUDS.find(c => c.value === value).label;
+const haystack = c => [c.title, `c-silica-${c.id}`, c.summary, c.useCase, c.keywords, ...c.clouds.map(cloudLabel)].join(' ').toLowerCase();
+const INDEX = new Map(CATALOG.map(c => [c.id, haystack(c)]));
+
+/** Demo only: searchable gallery of every component, by use case and cloud. */
+class SilicaExplore extends LightningElement {
+  constructor(...args) {
+    super(...args);
+    this.tone = 'light';
+    this.view = 'components';
+    this.term = '';
+    this.filters = {};
+    this.openCode = void 0;
+    this.copyNote = '';
+    this.views = [{
+      label: 'Components',
+      value: 'components'
+    }, {
+      label: 'Catalog example',
+      value: 'catalog'
+    }, {
+      label: 'Orders example',
+      value: 'orders'
+    }, {
+      label: 'Site example',
+      value: 'site'
+    }, {
+      label: 'Scene example',
+      value: 'scenes'
+    }];
+  }
+  get rootClass() {
+    return `si stack${this.tone === 'dark' ? ' si--dark' : ''}`;
+  }
+  get isGallery() {
+    return this.view === 'components';
+  }
+  get isScenes() {
+    return this.view === 'scenes';
+  }
+  get found() {
+    const words = this.term.toLowerCase().split(/\s+/).filter(Boolean);
+    return CATALOG.filter(c => words.every(w => INDEX.get(c.id).includes(w)));
+  }
+  _inUseCase(c) {
+    const f = this.filters.useCase;
+    return !f || f.includes(c.useCase);
+  }
+  _inCloud(c) {
+    const f = this.filters.cloud;
+    return !f || c.clouds.some(x => f.includes(x));
+  }
+  // each group's counts respect the search and the other group's filter
+  get facets() {
+    const byCloud = this.found.filter(c => this._inCloud(c));
+    const byUse = this.found.filter(c => this._inUseCase(c));
+    const count = (list, test, value, label, picked) => ({
+      value,
+      label,
+      count: list.filter(test).length,
+      picked
+    });
+    const keep = o => o.count > 0 || o.picked;
+    return [{
+      name: 'useCase',
+      label: 'Use case',
+      options: USE_CASES.map(u => count(byCloud, c => c.useCase === u, u, u, (this.filters.useCase || []).includes(u))).filter(keep)
+    }, {
+      name: 'cloud',
+      label: 'Cloud',
+      options: CLOUDS.map(k => count(byUse, c => c.clouds.includes(k.value), k.value, k.label, (this.filters.cloud || []).includes(k.value))).filter(keep)
+    }];
+  }
+  get matches() {
+    return this.found.filter(c => this._inUseCase(c) && this._inCloud(c));
+  }
+  get sections() {
+    const list = this.matches;
+    return USE_CASES.map(u => ({
+      name: u,
+      items: list.filter(c => c.useCase === u).map(c => {
+        const open = this.openCode === c.id;
+        return {
+          ...c,
+          tag: `c-silica-${c.id}`,
+          cloudText: c.clouds.length === CLOUDS.length ? 'All clouds' : c.clouds.map(cloudLabel).join(', '),
+          cls: `card${c.wide ? ' card--wide' : ''}`,
+          open,
+          expanded: open ? 'true' : 'false',
+          codeLabel: open ? 'Hide code' : 'Show code'
+        };
+      })
+    })).filter(s => s.items.length);
+  }
+  get resultText() {
+    const n = this.matches.length;
+    return `${n} ${n === 1 ? 'component' : 'components'}`;
+  }
+  get isEmpty() {
+    return !this.matches.length;
+  }
+  handleView(event) {
+    this.view = event.detail.value;
+  }
+  handleOpenPage(event) {
+    this.view = event.currentTarget.dataset.page;
+    // the link sits far down the gallery; bring the new page's top into view
+    const top = this.template.querySelector('.views');
+    top.focus();
+    top.scrollIntoView();
+  }
+  handleTerm(event) {
+    this.term = event.detail.term;
+  }
+  handleFilter(event) {
+    this.filters = event.detail.selection;
+  }
+  handleReset() {
+    this.term = '';
+    this.filters = {};
+    // the search field owns what was typed, so clear it there too
+    this.template.querySelector('.search').value = '';
+  }
+  handleCode(event) {
+    const {
+      id
+    } = event.currentTarget.dataset;
+    this.openCode = this.openCode === id ? undefined : id;
+    this.copyNote = '';
+  }
+  async handleCopy(event) {
+    const {
+      code
+    } = CATALOG.find(c => c.id === event.currentTarget.dataset.id);
+    try {
+      await navigator.clipboard.writeText(code);
+      this.copyNote = 'Copied';
+    } catch (e) {
+      this.copyNote = 'Copying is blocked here. Select the code instead.';
+    }
+  }
+  /*LWC compiler v9.7.2*/
+}
+registerDecorators(SilicaExplore, {
+  publicProps: {
+    tone: {
+      config: 0
+    }
+  },
+  fields: ["view", "term", "filters", "openCode", "copyNote", "views"]
+});
+const __lwc_component_class_internal$1 = registerComponent(SilicaExplore, {
   tmpl: _tmpl$1,
-  sel: "c-silica-theme",
+  sel: "c-silica-explore",
   apiVersion: 66
 });
 
 const $fragment1 = parseFragment`<span class="control-label${0}"${2}>Look <span class="control-hint${0}"${2}>how the glass is drawn</span></span>`;
-const $fragment2 = parseFragment`<span class="control-label${0}"${2}>Wallpaper <span class="control-hint${0}"${2}>what&#x27;s behind the glass</span></span>`;
-const $fragment3 = parseFragment`<span class="photo-status${0}"${2}>${"t1"}</span>`;
-const $fragment4 = parseFragment`<input class="photo-input${0}" type="file" accept="image/*" tabindex="-1" aria-hidden="true"${2}>`;
-const $fragment5 = parseFragment`<p class="eyebrow${0}"${2}>Silica UI for Lightning</p>`;
-const $fragment6 = parseFragment`<h1 class="title${0}"${2}>Frosted, refracting surfaces in plain LWC.</h1>`;
-const $fragment7 = parseFragment`<p class="body${0}"${2}>Blur works in every modern browser. Chromium also bends the backdrop at the edges.</p>`;
-const $fragment8 = parseFragment`<h2 class="card-title${0}"${2}>Settings</h2>`;
-const $fragment9 = parseFragment`<p class="hint${0}"${2}>${"t1"}</p>`;
-const $fragment10 = parseFragment`<h2 class="card-title${0}"${2}>Clear variant</h2>`;
-const $fragment11 = parseFragment`<p class="body${0}"${2}>Barely-there glass for content over busy backgrounds.</p>`;
-const $fragment12 = parseFragment`<p class="hint${0}"${2}>${"t1"}</p>`;
-const $fragment13 = parseFragment`<h2 class="card-title${0}"${2}>Tinted variant</h2>`;
-const $fragment14 = parseFragment`<p class="body${0}"${2}>Uses --silica-accent. Set it on any ancestor.</p>`;
-const $fragment15 = parseFragment`<div class="stat${0}"${2}>$128,400</div>`;
-const $fragment16 = parseFragment`<p class="hint${0}"${2}>Pipeline this quarter</p>`;
-const $fragment17 = parseFragment`<h2 class="card-title${0}"${2}>New opportunity</h2>`;
-const $fragment18 = parseFragment`<h2 class="card-title${0}"${2}>Deal settings</h2>`;
-const $fragment19 = parseFragment`<h2 class="card-title${0}"${2}>Priority and options</h2>`;
-const $fragment20 = parseFragment`<p class="summary${0}"${2}>${"t1"}</p>`;
-const $fragment21 = parseFragment`<p class="hint${0}"${2}>${"t1"}</p>`;
-const $fragment22 = parseFragment`<p class="hint on-backdrop${0}"${2}>${"t1"}</p>`;
-const $fragment23 = parseFragment`<h2 class="card-title${0}"${2}>Standalone paginator</h2>`;
-const $fragment24 = parseFragment`<p class="hint${0}"${2}>${"t1"}</p>`;
-const $fragment25 = parseFragment`<p${3}>The sheet refracts whatever is behind it. Press Esc, click the scrim, or use the buttons to close.</p>`;
+const $fragment2 = parseFragment`<span class="control-label${0}"${2}>Scene <span class="control-hint${0}"${2}>what&#x27;s behind the glass</span></span>`;
+const $fragment3 = parseFragment`<span class="control-label${0}"${2}>Wallpaper <span class="control-hint${0}"${2}>replaces the scene</span></span>`;
+const $fragment4 = parseFragment`<span class="photo-status${0}"${2}>${"t1"}</span>`;
+const $fragment5 = parseFragment`<input class="photo-input${0}" type="file" accept="image/*" tabindex="-1" aria-hidden="true"${2}>`;
+const $fragment6 = parseFragment`<p class="eyebrow${0}"${2}>Silica UI for Lightning</p>`;
+const $fragment7 = parseFragment`<h1 class="title${0}"${2}>Frosted, refracting surfaces in plain LWC.</h1>`;
+const $fragment8 = parseFragment`<p class="body${0}"${2}>Blur works in every modern browser. Chromium also bends the backdrop at the edges.</p>`;
+const $fragment9 = parseFragment`<h2 class="card-title${0}"${2}>Settings</h2>`;
+const $fragment10 = parseFragment`<p class="hint${0}"${2}>${"t1"}</p>`;
+const $fragment11 = parseFragment`<h2 class="card-title${0}"${2}>Clear variant</h2>`;
+const $fragment12 = parseFragment`<p class="body${0}"${2}>Barely-there glass for content over busy backgrounds.</p>`;
+const $fragment13 = parseFragment`<p class="hint${0}"${2}>${"t1"}</p>`;
+const $fragment14 = parseFragment`<h2 class="card-title${0}"${2}>Tinted variant</h2>`;
+const $fragment15 = parseFragment`<p class="body${0}"${2}>Uses --silica-accent. Set it on any ancestor.</p>`;
+const $fragment16 = parseFragment`<div class="stat${0}"${2}>$128,400</div>`;
+const $fragment17 = parseFragment`<p class="hint${0}"${2}>Pipeline this quarter</p>`;
+const $fragment18 = parseFragment`<h2 class="card-title${0}"${2}>New opportunity</h2>`;
+const $fragment19 = parseFragment`<h2 class="card-title${0}"${2}>Deal settings</h2>`;
+const $fragment20 = parseFragment`<h2 class="card-title${0}"${2}>Priority and options</h2>`;
+const $fragment21 = parseFragment`<p class="summary${0}"${2}>${"t1"}</p>`;
+const $fragment22 = parseFragment`<p class="hint${0}"${2}>${"t1"}</p>`;
+const $fragment23 = parseFragment`<p class="hint on-backdrop${0}"${2}>${"t1"}</p>`;
+const $fragment24 = parseFragment`<h2 class="card-title${0}"${2}>Standalone paginator</h2>`;
+const $fragment25 = parseFragment`<p class="hint${0}"${2}>${"t1"}</p>`;
+const $fragment26 = parseFragment`<p${3}>The sheet refracts whatever is behind it. Press Esc, click the scrim, or use the buttons to close.</p>`;
 const stc0 = {
   classMap: {
     "demo": true
@@ -10694,173 +25384,165 @@ const stc3 = {
   classMap: {
     "control": true
   },
-  key: 6
+  key: 7
 };
 const stc4 = {
   classMap: {
-    "photo-row": true
+    "control": true
   },
-  key: 11
+  key: 12
 };
 const stc5 = {
+  classMap: {
+    "photo-row": true
+  },
+  key: 17
+};
+const stc6 = {
   "label": "Choose your own photo…",
   "size": "small"
 };
-const stc6 = {
+const stc7 = {
   "label": "Use default",
   "size": "small"
 };
-const stc7 = {
+const stc8 = {
   classMap: {
     "dock": true
   },
-  key: 21
+  key: 27
 };
-const stc8 = {
+const stc9 = {
   classMap: {
     "grid": true
   },
-  key: 24
-};
-const stc9 = {
-  "hero": true
+  key: 30
 };
 const stc10 = {
+  "hero": true
+};
+const stc11 = {
   classMap: {
     "row": true
   },
-  key: 32
-};
-const stc11 = {
-  "label": "Open modal",
-  "variant": "prominent"
+  key: 38
 };
 const stc12 = {
-  props: {
-    "label": "Tinted",
-    "variant": "tinted"
-  },
-  key: 35
+  "label": "Open modal",
+  "variant": "prominent"
 };
 const stc13 = {
   classMap: {
     "stack": true
   },
-  key: 40
+  key: 46
 };
 const stc14 = {
-  props: {
-    "variant": "tinted",
-    "interactive": true
-  },
-  key: 54
-};
-const stc15 = {
   classMap: {
     "grid": true,
     "grid-2": true
   },
-  key: 64
+  key: 70
 };
-const stc16 = {
+const stc15 = {
   "wide": true
 };
-const stc17 = {
+const stc16 = {
   classMap: {
     "form-grid": true
   },
-  key: 68
+  key: 74
 };
-const stc18 = {
+const stc17 = {
   "field": true
 };
-const stc19 = {
+const stc18 = {
   "data-field": "name"
 };
-const stc20 = {
+const stc19 = {
   "data-field": "email"
 };
-const stc21 = {
+const stc20 = {
   "data-field": "amount"
 };
-const stc22 = {
+const stc21 = {
   "field": true,
   "span-2": true
 };
-const stc23 = {
+const stc22 = {
   "data-field": "notes"
 };
-const stc24 = {
+const stc23 = {
   classMap: {
     "stack-wide": true
   },
-  key: 77
+  key: 83
 };
-const stc25 = {
+const stc24 = {
   "data-field": "discount"
 };
-const stc26 = {
+const stc25 = {
   "data-field": "probability"
 };
-const stc27 = {
+const stc26 = {
   "data-field": "priority"
 };
-const stc28 = {
+const stc27 = {
   classMap: {
     "stack": true,
     "spaced": true
   },
-  key: 85
+  key: 91
 };
-const stc29 = {
+const stc28 = {
   "data-field": "autoSend"
 };
-const stc30 = {
+const stc29 = {
   "data-field": "terms"
 };
-const stc31 = {
+const stc30 = {
   classMap: {
     "submit-row": true
   },
-  key: 90
+  key: 96
 };
-const stc32 = {
+const stc31 = {
   classMap: {
     "row": true
   },
-  key: 93
+  key: 99
 };
-const stc33 = {
+const stc32 = {
   "label": "Save opportunity",
   "variant": "prominent"
 };
-const stc34 = {
+const stc33 = {
   classMap: {
     "grid": true
   },
-  key: 100
+  key: 106
 };
-const stc35 = {
+const stc34 = {
   classMap: {
     "wide": true
   },
-  key: 101
+  key: 107
 };
-const stc36 = {
+const stc35 = {
   slotAssignment: "footer",
   classMap: {
     "footer": true
   },
-  key: 114
+  key: 122
 };
-const stc37 = {
+const stc36 = {
   "label": "Save",
   "variant": "prominent"
 };
 function tmpl($api, $cmp, $slotset, $ctx) {
-  const {st: api_static_fragment, b: api_bind, c: api_custom_element, h: api_element, d: api_dynamic_text, sp: api_static_part, fr: api_fragment} = $api;
-  const {_m0, _m1, _m2, _m3, _m4, _m5, _m6, _m7, _m8, _m9, _m10, _m11, _m12, _m13, _m14, _m15, _m16, _m17, _m18, _m19, _m20, _m21, _m22, _m23, _m24, _m25} = $ctx;
-  return [api_element("div", stc0, [api_element("div", stc1, [api_element("div", stc2, [api_static_fragment($fragment1, 4), api_custom_element("c-silica-segmented-control", __lwc_component_class_internal$e, {
+  const {st: api_static_fragment, b: api_bind, c: api_custom_element, h: api_element, fr: api_fragment, d: api_dynamic_text, sp: api_static_part} = $api;
+  const {_m0, _m1, _m2, _m3, _m4, _m5, _m6, _m7, _m8, _m9, _m10, _m11, _m12, _m13, _m14, _m15, _m16, _m17, _m18, _m19, _m20, _m21, _m22, _m23, _m24, _m25, _m26} = $ctx;
+  return [api_element("div", stc0, [api_element("div", stc1, [api_element("div", stc2, [api_static_fragment($fragment1, 4), api_custom_element("c-silica-segmented-control", __lwc_component_class_internal$17, {
     props: {
       "label": "Look",
       "options": $cmp.lookOptions,
@@ -10870,137 +25552,162 @@ function tmpl($api, $cmp, $slotset, $ctx) {
     on: _m0 || ($ctx._m0 = {
       "change": api_bind($cmp.handleLook)
     })
-  })]), api_element("div", stc3, [api_static_fragment($fragment2, 8), api_custom_element("c-silica-segmented-control", __lwc_component_class_internal$e, {
+  })]), $cmp.hasScene ? api_fragment(6, [api_element("div", stc3, [api_static_fragment($fragment2, 9), api_custom_element("c-silica-segmented-control", __lwc_component_class_internal$17, {
+    props: {
+      "label": "Scene",
+      "options": $cmp.sceneOptions,
+      "value": $cmp.scene
+    },
+    key: 10,
+    on: _m1 || ($ctx._m1 = {
+      "change": api_bind($cmp.handleScene)
+    })
+  })])], 0) : null, $cmp.showWallpaper ? api_fragment(11, [api_element("div", stc4, [api_static_fragment($fragment3, 14), api_custom_element("c-silica-segmented-control", __lwc_component_class_internal$17, {
     props: {
       "label": "Wallpaper",
       "options": $cmp.presetOptions,
       "value": $cmp.preset
     },
-    key: 9,
-    on: _m1 || ($ctx._m1 = {
+    key: 15,
+    on: _m2 || ($ctx._m2 = {
       "change": api_bind($cmp.handlePreset)
     })
-  })])]), $cmp.isPhoto ? api_fragment(10, [api_element("div", stc4, [api_static_fragment($fragment3, 13, [api_static_part(1, null, api_dynamic_text($cmp.photoStatus))]), api_custom_element("c-silica-button", __lwc_component_class_internal$d, {
-    props: stc5,
-    key: 14,
-    on: _m2 || ($ctx._m2 = {
+  })])], 0) : null]), $cmp.isPhoto ? api_fragment(16, [api_element("div", stc5, [api_static_fragment($fragment4, 19, [api_static_part(1, null, api_dynamic_text($cmp.photoStatus))]), api_custom_element("c-silica-button", __lwc_component_class_internal$16, {
+    props: stc6,
+    key: 20,
+    on: _m3 || ($ctx._m3 = {
       "click": api_bind($cmp.choosePhoto)
     })
-  }), $cmp.customPhoto ? api_fragment(15, [api_custom_element("c-silica-button", __lwc_component_class_internal$d, {
-    props: stc6,
-    key: 16,
-    on: _m3 || ($ctx._m3 = {
+  }), $cmp.customPhoto ? api_fragment(21, [api_custom_element("c-silica-button", __lwc_component_class_internal$16, {
+    props: stc7,
+    key: 22,
+    on: _m4 || ($ctx._m4 = {
       "click": api_bind($cmp.resetPhoto)
     })
-  })], 0) : null, api_static_fragment($fragment4, 18, [api_static_part(0, {
-    on: _m5 || ($ctx._m5 = {
+  })], 0) : null, api_static_fragment($fragment5, 24, [api_static_part(0, {
+    on: _m6 || ($ctx._m6 = {
       "change": api_bind($cmp.handlePhotoFile)
     })
-  }, null)])])], 0) : null, api_custom_element("c-silica-theme", __lwc_component_class_internal$1, {
+  }, null)])])], 0) : null, api_custom_element("c-silica-theme", __lwc_component_class_internal$U, {
     props: {
       "name": $cmp.look,
-      "tone": $cmp.wallpaperTone
+      "tone": $cmp.tone
     },
-    key: 19
-  }, [api_custom_element("c-silica-backdrop", __lwc_component_class_internal$3, {
+    key: 25
+  }, [api_custom_element("c-silica-backdrop", __lwc_component_class_internal$V, {
     props: {
-      "preset": $cmp.preset,
-      "imageUrl": $cmp.customPhoto,
+      "scene": $cmp.scene,
+      "preset": $cmp.wallpaper,
+      "imageUrl": $cmp.wallpaperImage,
       "minHeight": "640px"
     },
-    key: 20
-  }, [api_element("div", stc7, [api_custom_element("c-silica-tab-bar", __lwc_component_class_internal$c, {
+    key: 26
+  }, [api_element("div", stc8, [api_custom_element("c-silica-tab-bar", __lwc_component_class_internal$15, {
     props: {
       "label": "Demo pages",
       "tone": $cmp.tone,
       "items": $cmp.tabs,
       "value": $cmp.tab
     },
-    key: 22,
-    on: _m6 || ($ctx._m6 = {
+    key: 28,
+    on: _m7 || ($ctx._m7 = {
       "select": api_bind($cmp.handleTab)
     })
-  })]), $cmp.isOverview ? api_fragment(23, [api_element("div", stc8, [api_custom_element("c-silica-panel", __lwc_component_class_internal$b, {
-    classMap: stc9,
+  })]), $cmp.isOverview ? api_fragment(29, [api_element("div", stc9, [api_custom_element("c-silica-panel", __lwc_component_class_internal$14, {
+    classMap: stc10,
     props: {
       "tone": $cmp.tone,
       "interactive": true
     },
-    key: 25
-  }, [api_static_fragment($fragment5, 27), api_static_fragment($fragment6, 29), api_static_fragment($fragment7, 31), api_element("div", stc10, [api_custom_element("c-silica-button", __lwc_component_class_internal$d, {
-    props: stc11,
-    key: 33,
-    on: _m7 || ($ctx._m7 = {
+    key: 31
+  }, [api_static_fragment($fragment6, 33), api_static_fragment($fragment7, 35), api_static_fragment($fragment8, 37), api_element("div", stc11, [api_custom_element("c-silica-button", __lwc_component_class_internal$16, {
+    props: stc12,
+    key: 39,
+    on: _m8 || ($ctx._m8 = {
       "click": api_bind($cmp.openModal)
     })
-  }), api_custom_element("c-silica-button", __lwc_component_class_internal$d, {
+  }), api_custom_element("c-silica-button", __lwc_component_class_internal$16, {
     props: {
       "label": "Secondary",
       "tone": $cmp.tone
     },
-    key: 34
-  }), api_custom_element("c-silica-button", __lwc_component_class_internal$d, stc12), api_custom_element("c-silica-button", __lwc_component_class_internal$d, {
+    key: 40
+  }), api_custom_element("c-silica-button", __lwc_component_class_internal$16, {
+    props: {
+      "label": "Tinted",
+      "variant": "tinted",
+      "tone": $cmp.tone
+    },
+    key: 41
+  }), api_custom_element("c-silica-button", __lwc_component_class_internal$16, {
     props: {
       "label": "Disabled",
       "tone": $cmp.tone,
       "disabled": true
     },
-    key: 36
-  })])]), api_custom_element("c-silica-panel", __lwc_component_class_internal$b, {
+    key: 42
+  })])]), api_custom_element("c-silica-panel", __lwc_component_class_internal$14, {
     props: {
       "tone": $cmp.tone
     },
-    key: 37
-  }, [api_static_fragment($fragment8, 39), api_element("div", stc13, [api_custom_element("c-silica-toggle", __lwc_component_class_internal$a, {
+    key: 43
+  }, [api_static_fragment($fragment9, 45), api_element("div", stc13, [api_custom_element("c-silica-toggle", __lwc_component_class_internal$13, {
     props: {
       "label": "Notifications",
       "tone": $cmp.tone,
       "checked": $cmp.notifications
     },
-    key: 41,
-    on: _m8 || ($ctx._m8 = {
+    key: 47,
+    on: _m9 || ($ctx._m9 = {
       "change": api_bind($cmp.handleNotifications)
     })
-  }), api_custom_element("c-silica-toggle", __lwc_component_class_internal$a, {
+  }), api_custom_element("c-silica-toggle", __lwc_component_class_internal$13, {
     props: {
       "label": "Auto-sync",
       "tone": $cmp.tone,
       "checked": true
     },
-    key: 42
-  }), api_custom_element("c-silica-toggle", __lwc_component_class_internal$a, {
+    key: 48
+  }), api_custom_element("c-silica-toggle", __lwc_component_class_internal$13, {
     props: {
       "label": "Disabled",
       "tone": $cmp.tone,
       "disabled": true
     },
-    key: 43
-  })]), api_static_fragment($fragment9, 45, [api_static_part(1, null, "Notifications: " + api_dynamic_text($cmp.notificationsLabel))])]), api_custom_element("c-silica-panel", __lwc_component_class_internal$b, {
+    key: 49
+  })]), api_static_fragment($fragment10, 51, [api_static_part(1, null, "Notifications: " + api_dynamic_text($cmp.notificationsLabel))])]), api_custom_element("c-silica-panel", __lwc_component_class_internal$14, {
     props: {
       "tone": $cmp.tone,
       "variant": "clear"
     },
-    key: 46
-  }, [api_static_fragment($fragment10, 48), api_static_fragment($fragment11, 50), api_custom_element("c-silica-segmented-control", __lwc_component_class_internal$e, {
+    key: 52
+  }, [api_static_fragment($fragment11, 54), api_static_fragment($fragment12, 56), api_custom_element("c-silica-segmented-control", __lwc_component_class_internal$17, {
     props: {
       "label": "Range",
       "tone": $cmp.tone,
       "options": $cmp.rangeOptions,
       "value": $cmp.range
     },
-    key: 51,
-    on: _m9 || ($ctx._m9 = {
+    key: 57,
+    on: _m10 || ($ctx._m10 = {
       "change": api_bind($cmp.handleRange)
     })
-  }), api_static_fragment($fragment12, 53, [api_static_part(1, null, "Range: " + api_dynamic_text($cmp.range))])]), api_custom_element("c-silica-panel", __lwc_component_class_internal$b, stc14, [api_static_fragment($fragment13, 56), api_static_fragment($fragment14, 58), api_static_fragment($fragment15, 60), api_static_fragment($fragment16, 62)])])], 0) : null, $cmp.isForms ? api_fragment(63, [api_element("div", stc15, [api_custom_element("c-silica-panel", __lwc_component_class_internal$b, {
-    classMap: stc16,
+  }), api_static_fragment($fragment13, 59, [api_static_part(1, null, "Range: " + api_dynamic_text($cmp.range))])]), api_custom_element("c-silica-panel", __lwc_component_class_internal$14, {
+    props: {
+      "variant": "tinted",
+      "tone": $cmp.tone,
+      "interactive": true
+    },
+    key: 60
+  }, [api_static_fragment($fragment14, 62), api_static_fragment($fragment15, 64), api_static_fragment($fragment16, 66), api_static_fragment($fragment17, 68)])])], 0) : null, $cmp.isForms ? api_fragment(69, [api_element("div", stc14, [api_custom_element("c-silica-panel", __lwc_component_class_internal$14, {
+    classMap: stc15,
     props: {
       "tone": $cmp.tone
     },
-    key: 65
-  }, [api_static_fragment($fragment17, 67), api_element("div", stc17, [api_custom_element("c-silica-input", __lwc_component_class_internal$9, {
-    classMap: stc18,
-    attrs: stc19,
+    key: 71
+  }, [api_static_fragment($fragment18, 73), api_element("div", stc16, [api_custom_element("c-silica-input", __lwc_component_class_internal$12, {
+    classMap: stc17,
+    attrs: stc18,
     props: {
       "label": "Opportunity name",
       "placeholder": "Acme renewal",
@@ -11008,13 +25715,13 @@ function tmpl($api, $cmp, $slotset, $ctx) {
       "tone": $cmp.tone,
       "value": $cmp.form.name
     },
-    key: 69,
-    on: _m10 || ($ctx._m10 = {
+    key: 75,
+    on: _m11 || ($ctx._m11 = {
       "change": api_bind($cmp.handleField)
     })
-  }), api_custom_element("c-silica-input", __lwc_component_class_internal$9, {
-    classMap: stc18,
-    attrs: stc20,
+  }), api_custom_element("c-silica-input", __lwc_component_class_internal$12, {
+    classMap: stc17,
+    attrs: stc19,
     props: {
       "label": "Contact email",
       "type": "email",
@@ -11024,13 +25731,13 @@ function tmpl($api, $cmp, $slotset, $ctx) {
       "value": $cmp.form.email,
       "fieldLevelHelp": "We'll send the quote here."
     },
-    key: 70,
-    on: _m11 || ($ctx._m11 = {
+    key: 76,
+    on: _m12 || ($ctx._m12 = {
       "change": api_bind($cmp.handleField)
     })
-  }), api_custom_element("c-silica-input", __lwc_component_class_internal$9, {
-    classMap: stc18,
-    attrs: stc21,
+  }), api_custom_element("c-silica-input", __lwc_component_class_internal$12, {
+    classMap: stc17,
+    attrs: stc20,
     props: {
       "label": "Amount",
       "type": "number",
@@ -11040,22 +25747,22 @@ function tmpl($api, $cmp, $slotset, $ctx) {
       "tone": $cmp.tone,
       "value": $cmp.form.amount
     },
-    key: 71,
-    on: _m12 || ($ctx._m12 = {
+    key: 77,
+    on: _m13 || ($ctx._m13 = {
       "change": api_bind($cmp.handleField)
     })
-  }), api_custom_element("c-silica-input", __lwc_component_class_internal$9, {
-    classMap: stc18,
+  }), api_custom_element("c-silica-input", __lwc_component_class_internal$12, {
+    classMap: stc17,
     props: {
       "label": "Search accounts",
       "type": "search",
       "placeholder": "Search…",
       "tone": $cmp.tone
     },
-    key: 72
-  }), api_custom_element("c-silica-input", __lwc_component_class_internal$9, {
-    classMap: stc22,
-    attrs: stc23,
+    key: 78
+  }), api_custom_element("c-silica-input", __lwc_component_class_internal$12, {
+    classMap: stc21,
+    attrs: stc22,
     props: {
       "label": "Notes",
       "type": "textarea",
@@ -11064,17 +25771,17 @@ function tmpl($api, $cmp, $slotset, $ctx) {
       "tone": $cmp.tone,
       "value": $cmp.form.notes
     },
-    key: 73,
-    on: _m13 || ($ctx._m13 = {
+    key: 79,
+    on: _m14 || ($ctx._m14 = {
       "change": api_bind($cmp.handleField)
     })
-  })])]), api_custom_element("c-silica-panel", __lwc_component_class_internal$b, {
+  })])]), api_custom_element("c-silica-panel", __lwc_component_class_internal$14, {
     props: {
       "tone": $cmp.tone
     },
-    key: 74
-  }, [api_static_fragment($fragment18, 76), api_element("div", stc24, [api_custom_element("c-silica-slider", __lwc_component_class_internal$8, {
-    attrs: stc25,
+    key: 80
+  }, [api_static_fragment($fragment19, 82), api_element("div", stc23, [api_custom_element("c-silica-slider", __lwc_component_class_internal$11, {
+    attrs: stc24,
     props: {
       "label": "Discount",
       "unit": "%",
@@ -11085,12 +25792,12 @@ function tmpl($api, $cmp, $slotset, $ctx) {
       "showValue": true,
       "tone": $cmp.tone
     },
-    key: 78,
-    on: _m14 || ($ctx._m14 = {
+    key: 84,
+    on: _m15 || ($ctx._m15 = {
       "change": api_bind($cmp.handleField)
     })
-  }), api_custom_element("c-silica-slider", __lwc_component_class_internal$8, {
-    attrs: stc26,
+  }), api_custom_element("c-silica-slider", __lwc_component_class_internal$11, {
+    attrs: stc25,
     props: {
       "label": "Probability",
       "unit": "%",
@@ -11101,11 +25808,11 @@ function tmpl($api, $cmp, $slotset, $ctx) {
       "showValue": true,
       "tone": $cmp.tone
     },
-    key: 79,
-    on: _m15 || ($ctx._m15 = {
+    key: 85,
+    on: _m16 || ($ctx._m16 = {
       "change": api_bind($cmp.handleField)
     })
-  }), api_custom_element("c-silica-slider", __lwc_component_class_internal$8, {
+  }), api_custom_element("c-silica-slider", __lwc_component_class_internal$11, {
     props: {
       "label": "Disabled",
       "min": "0",
@@ -11114,75 +25821,75 @@ function tmpl($api, $cmp, $slotset, $ctx) {
       "tone": $cmp.tone,
       "disabled": true
     },
-    key: 80
-  })])]), api_custom_element("c-silica-panel", __lwc_component_class_internal$b, {
+    key: 86
+  })])]), api_custom_element("c-silica-panel", __lwc_component_class_internal$14, {
     props: {
       "tone": $cmp.tone
     },
-    key: 81
-  }, [api_static_fragment($fragment19, 83), api_custom_element("c-silica-radio-group", __lwc_component_class_internal$7, {
-    attrs: stc27,
+    key: 87
+  }, [api_static_fragment($fragment20, 89), api_custom_element("c-silica-radio-group", __lwc_component_class_internal$10, {
+    attrs: stc26,
     props: {
       "label": "Priority",
       "options": $cmp.priorityOptions,
       "value": $cmp.form.priority,
       "tone": $cmp.tone
     },
-    key: 84,
-    on: _m16 || ($ctx._m16 = {
+    key: 90,
+    on: _m17 || ($ctx._m17 = {
       "change": api_bind($cmp.handleField)
     })
-  }), api_element("div", stc28, [api_custom_element("c-silica-checkbox", __lwc_component_class_internal$6, {
-    attrs: stc29,
+  }), api_element("div", stc27, [api_custom_element("c-silica-checkbox", __lwc_component_class_internal$$, {
+    attrs: stc28,
     props: {
       "label": "Send quote automatically",
       "tone": $cmp.tone,
       "checked": $cmp.form.autoSend
     },
-    key: 86,
-    on: _m17 || ($ctx._m17 = {
+    key: 92,
+    on: _m18 || ($ctx._m18 = {
       "change": api_bind($cmp.handleCheck)
     })
-  }), api_custom_element("c-silica-checkbox", __lwc_component_class_internal$6, {
-    attrs: stc30,
+  }), api_custom_element("c-silica-checkbox", __lwc_component_class_internal$$, {
+    attrs: stc29,
     props: {
       "label": "I agree to the terms",
       "tone": $cmp.tone,
       "checked": $cmp.form.terms
     },
-    key: 87,
-    on: _m18 || ($ctx._m18 = {
+    key: 93,
+    on: _m19 || ($ctx._m19 = {
       "change": api_bind($cmp.handleCheck)
     })
-  }), api_custom_element("c-silica-checkbox", __lwc_component_class_internal$6, {
+  }), api_custom_element("c-silica-checkbox", __lwc_component_class_internal$$, {
     props: {
       "label": "Disabled",
       "tone": $cmp.tone,
       "disabled": true
     },
-    key: 88
-  })])]), api_custom_element("c-silica-panel", __lwc_component_class_internal$b, {
-    classMap: stc16,
+    key: 94
+  })])]), api_custom_element("c-silica-panel", __lwc_component_class_internal$14, {
+    classMap: stc15,
     props: {
       "tone": $cmp.tone
     },
-    key: 89
-  }, [api_element("div", stc31, [api_static_fragment($fragment20, 92, [api_static_part(1, null, api_dynamic_text($cmp.formSummary))]), api_element("div", stc32, [api_custom_element("c-silica-button", __lwc_component_class_internal$d, {
+    key: 95
+  }, [api_element("div", stc30, [api_static_fragment($fragment21, 98, [api_static_part(1, null, api_dynamic_text($cmp.formSummary))]), api_element("div", stc31, [api_custom_element("c-silica-button", __lwc_component_class_internal$16, {
     props: {
       "label": "Reset",
       "tone": $cmp.tone
     },
-    key: 94,
-    on: _m19 || ($ctx._m19 = {
+    key: 100,
+    on: _m20 || ($ctx._m20 = {
       "click": api_bind($cmp.resetForm)
     })
-  }), api_custom_element("c-silica-button", __lwc_component_class_internal$d, {
-    props: stc33,
-    key: 95,
-    on: _m20 || ($ctx._m20 = {
+  }), api_custom_element("c-silica-button", __lwc_component_class_internal$16, {
+    props: stc32,
+    key: 101,
+    on: _m21 || ($ctx._m21 = {
       "click": api_bind($cmp.submitForm)
     })
-  })])]), $cmp.formResult ? api_fragment(96, [api_static_fragment($fragment21, 98, [api_static_part(1, null, api_dynamic_text($cmp.formResult))])], 0) : null])])], 0) : null, $cmp.isData ? api_fragment(99, [api_element("div", stc34, [api_element("div", stc35, [api_custom_element("c-silica-datatable", __lwc_component_class_internal$4, {
+  })])]), $cmp.formResult ? api_fragment(102, [api_static_fragment($fragment22, 104, [api_static_part(1, null, api_dynamic_text($cmp.formResult))])], 0) : null])])], 0) : null, $cmp.isData ? api_fragment(105, [api_element("div", stc33, [api_element("div", stc34, [api_custom_element("c-silica-datatable", __lwc_component_class_internal$Z, {
     props: {
       "label": "Opportunities",
       "columns": $cmp.columns,
@@ -11194,19 +25901,19 @@ function tmpl($api, $cmp, $slotset, $ctx) {
       "sortedDirection": "desc",
       "tone": $cmp.tone
     },
-    key: 102,
-    on: _m21 || ($ctx._m21 = {
+    key: 108,
+    on: _m22 || ($ctx._m22 = {
       "rowselection": api_bind($cmp.handleSelection),
       "rowclick": api_bind($cmp.handleRowClick),
       "sort": api_bind($cmp.handleSort)
     })
-  }), api_static_fragment($fragment22, 104, [api_static_part(1, null, api_dynamic_text($cmp.dataSummary))])]), api_custom_element("c-silica-panel", __lwc_component_class_internal$b, {
-    classMap: stc16,
+  }), api_static_fragment($fragment23, 110, [api_static_part(1, null, api_dynamic_text($cmp.dataSummary))])]), api_custom_element("c-silica-panel", __lwc_component_class_internal$14, {
+    classMap: stc15,
     props: {
       "tone": $cmp.tone
     },
-    key: 105
-  }, [api_static_fragment($fragment23, 107), api_custom_element("c-silica-paginator", __lwc_component_class_internal$5, {
+    key: 111
+  }, [api_static_fragment($fragment24, 113), api_custom_element("c-silica-paginator", __lwc_component_class_internal$_, {
     props: {
       "totalItems": "240",
       "pageSize": "10",
@@ -11214,33 +25921,38 @@ function tmpl($api, $cmp, $slotset, $ctx) {
       "showSummary": true,
       "tone": $cmp.tone
     },
-    key: 108,
-    on: _m22 || ($ctx._m22 = {
+    key: 114,
+    on: _m23 || ($ctx._m23 = {
       "pagechange": api_bind($cmp.handleBigPage)
     })
-  }), api_static_fragment($fragment24, 110, [api_static_part(1, null, "Page " + api_dynamic_text($cmp.bigPage))])])])], 0) : null]), api_custom_element("c-silica-modal", __lwc_component_class_internal$2, {
+  }), api_static_fragment($fragment25, 116, [api_static_part(1, null, "Page " + api_dynamic_text($cmp.bigPage))])])])], 0) : null, $cmp.isExplore ? api_fragment(117, [api_custom_element("c-silica-explore", __lwc_component_class_internal$1, {
+    props: {
+      "tone": $cmp.tone
+    },
+    key: 118
+  })], 0) : null]), api_custom_element("c-silica-modal", __lwc_component_class_internal$O, {
     props: {
       "heading": "Liquid glass modal",
       "open": $cmp.modalOpen,
       "tone": $cmp.tone
     },
-    key: 111,
-    on: _m23 || ($ctx._m23 = {
+    key: 119,
+    on: _m24 || ($ctx._m24 = {
       "close": api_bind($cmp.closeModal)
     })
-  }, [api_static_fragment($fragment25, 113), api_element("div", stc36, [api_custom_element("c-silica-button", __lwc_component_class_internal$d, {
+  }, [api_static_fragment($fragment26, 121), api_element("div", stc35, [api_custom_element("c-silica-button", __lwc_component_class_internal$16, {
     props: {
       "label": "Cancel",
       "tone": $cmp.tone
     },
-    key: 115,
-    on: _m24 || ($ctx._m24 = {
+    key: 123,
+    on: _m25 || ($ctx._m25 = {
       "click": api_bind($cmp.closeModal)
     })
-  }), api_custom_element("c-silica-button", __lwc_component_class_internal$d, {
-    props: stc37,
-    key: 116,
-    on: _m25 || ($ctx._m25 = {
+  }), api_custom_element("c-silica-button", __lwc_component_class_internal$16, {
+    props: stc36,
+    key: 124,
+    on: _m26 || ($ctx._m26 = {
       "click": api_bind($cmp.closeModal)
     })
   })])])])])];
@@ -11249,16 +25961,16 @@ function tmpl($api, $cmp, $slotset, $ctx) {
 var _tmpl = registerTemplate(tmpl);
 tmpl.stylesheets = [];
 tmpl.stylesheetToken = "lwc-59cqcou6ij3";
-if (_implicitStylesheets$e) {
-  tmpl.stylesheets.push.apply(tmpl.stylesheets, _implicitStylesheets$e);
+if (_implicitStylesheets$17) {
+  tmpl.stylesheets.push.apply(tmpl.stylesheets, _implicitStylesheets$17);
 }
 freezeTemplate(tmpl);
 
-const DARK_WALLPAPERS = new Set(['graphite', 'dusk', 'photo']);
 // a picked photo is scaled to fit this before use, so huge camera files stay light
 const PHOTO_MAX_EDGE = 2400;
 const PHOTO_MAX_BYTES = 25 * 1024 * 1024; // larger files could stall the tab while decoding
 
+const NO_WALLPAPER = 'off';
 const EMPTY_FORM = {
   name: '',
   email: '',
@@ -11294,7 +26006,10 @@ function sampleOpportunities() {
 class SilicaDemo extends LightningElement {
   constructor(...args) {
     super(...args);
-    this.preset = 'aurora';
+    /** Bring back the wallpaper picker. A wallpaper and a scene never show together. */
+    this.showWallpaper = false;
+    this.scene = 'lattice';
+    this.preset = NO_WALLPAPER;
     this.customPhoto = void 0;
     this.customPhotoName = void 0;
     this.look = 'liquid';
@@ -11311,21 +26026,26 @@ class SilicaDemo extends LightningElement {
     this.lastClicked = '';
     this.sortInfo = 'Amount, high to low';
     this.bigPage = 1;
+    // the calm three; silicaScene also has tunnel and dust
+    this.sceneOptions = [{
+      label: 'Lattice',
+      value: 'lattice'
+    }, {
+      label: 'Dunes',
+      value: 'dunes'
+    }, {
+      label: 'Caustics',
+      value: 'caustics'
+    }];
     this.presetOptions = [{
+      label: 'Off',
+      value: NO_WALLPAPER
+    }, {
       label: 'Aurora',
       value: 'aurora'
     }, {
-      label: 'Sunset',
-      value: 'sunset'
-    }, {
       label: 'Ocean',
       value: 'ocean'
-    }, {
-      label: 'Graphite',
-      value: 'graphite'
-    }, {
-      label: 'Dusk',
-      value: 'dusk'
     }, {
       label: 'Photo',
       value: 'photo'
@@ -11336,9 +26056,6 @@ class SilicaDemo extends LightningElement {
     }, {
       label: 'Frost',
       value: 'frost'
-    }, {
-      label: 'Frost dark',
-      value: 'frost-dark'
     }];
     this.rangeOptions = [{
       label: 'Day',
@@ -11365,6 +26082,10 @@ class SilicaDemo extends LightningElement {
       label: 'Data',
       value: 'data',
       icon: '▦'
+    }, {
+      label: 'Explore',
+      value: 'explore',
+      icon: '⊞'
     }];
     this.priorityOptions = [{
       label: 'Low',
@@ -11420,11 +26141,8 @@ class SilicaDemo extends LightningElement {
     }];
   }
   /** what the glass sits on; frost and the components' text follow it */
-  get wallpaperTone() {
-    return this.isDarkWallpaper ? 'dark' : 'light';
-  }
   get tone() {
-    return this.look === 'frost-dark' ? 'dark' : this.wallpaperTone;
+    return this.isPhoto ? 'dark' : 'light';
   }
   get isOverview() {
     return this.tab === 'overview';
@@ -11434,6 +26152,9 @@ class SilicaDemo extends LightningElement {
   }
   get isData() {
     return this.tab === 'data';
+  }
+  get isExplore() {
+    return this.tab === 'explore';
   }
   get notificationsLabel() {
     return this.notifications ? 'on' : 'off';
@@ -11447,17 +26168,26 @@ class SilicaDemo extends LightningElement {
     if (this.lastClicked) text += ` · last clicked: ${this.lastClicked}`;
     return text;
   }
-  get isDarkWallpaper() {
-    return DARK_WALLPAPERS.has(this.preset);
+  get hasWallpaper() {
+    return this.showWallpaper && this.preset !== NO_WALLPAPER;
+  }
+  get hasScene() {
+    return !this.hasWallpaper;
+  }
+  get wallpaper() {
+    return this.hasWallpaper ? this.preset : undefined;
+  }
+  get wallpaperImage() {
+    return this.isPhoto ? this.customPhoto : undefined;
   }
 
-  // Every look works on every wallpaper (text follows the wallpaper's tone), so
+  // Every look works on every background (text follows its tone), so
   // changing one row never changes the other.
   handleLook(event) {
     this.look = event.detail.value;
   }
   get isPhoto() {
-    return this.preset === 'photo';
+    return this.wallpaper === 'photo';
   }
   get photoStatus() {
     return this.customPhoto ? `Your photo: ${this.customPhotoName}` : 'Default photo (the silicaPhoto static resource)';
@@ -11494,6 +26224,9 @@ class SilicaDemo extends LightningElement {
       img.src = reader.result;
     };
     reader.readAsDataURL(file);
+  }
+  handleScene(event) {
+    this.scene = event.detail.value;
   }
   handlePreset(event) {
     this.preset = event.detail.value;
@@ -11565,7 +26298,12 @@ class SilicaDemo extends LightningElement {
   /*LWC compiler v9.7.2*/
 }
 registerDecorators(SilicaDemo, {
-  fields: ["preset", "customPhoto", "customPhotoName", "look", "range", "tab", "notifications", "modalOpen", "form", "formResult", "opportunities", "selectedCount", "lastClicked", "sortInfo", "bigPage", "presetOptions", "lookOptions", "rangeOptions", "tabs", "priorityOptions", "columns"]
+  publicProps: {
+    showWallpaper: {
+      config: 0
+    }
+  },
+  fields: ["scene", "preset", "customPhoto", "customPhotoName", "look", "range", "tab", "notifications", "modalOpen", "form", "formResult", "opportunities", "selectedCount", "lastClicked", "sortInfo", "bigPage", "sceneOptions", "presetOptions", "lookOptions", "rangeOptions", "tabs", "priorityOptions", "columns"]
 });
 const __lwc_component_class_internal = registerComponent(SilicaDemo, {
   tmpl: _tmpl,

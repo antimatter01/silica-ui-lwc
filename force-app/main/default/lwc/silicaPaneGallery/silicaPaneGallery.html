@@ -1,0 +1,14 @@
+<template>
+    <div class={rootClass} style={rootStyle} role="group" aria-label={label} onpointermove={handleMove} onpointerleave={handleLeave}>
+        <template for:each={panes} for:item="p">
+            <button key={p.key} class={p.cls} type="button" aria-current={p.current} data-i={p.i} onfocus={handleFocus} onclick={handleClick}>
+                <img class="pn-img" src={p.imageUrl} alt={p.alt} draggable="false" />
+                <span class="pn-edge"></span>
+                <span class="pn-text">
+                    <span class="pn-head">{p.heading}</span>
+                    <span lwc:if={p.text} class="pn-more">{p.text}</span>
+                </span>
+            </button>
+        </template>
+    </div>
+</template>

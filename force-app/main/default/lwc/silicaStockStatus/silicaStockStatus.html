@@ -1,0 +1,8 @@
+<template>
+    <div class={rootClass}>
+        <span class="dot" aria-hidden="true"></span>
+        <span class="text">{text}</span>
+        <span lwc:if={dateText} class="si-muted">{dateText}</span>
+        <span lwc:if={hasMeter} class="meter" aria-hidden="true"><span class="level" style={meterStyle}></span></span>
+    </div>
+</template>

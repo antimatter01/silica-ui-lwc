@@ -1,0 +1,45 @@
+@import 'c/silicaStyles';
+@import 'c/silicaControls';
+
+.body {
+    display: grid;
+    gap: 14px;
+    padding: 20px;
+}
+.help {
+    margin: 4px 0 0;
+}
+.rows {
+    display: grid;
+    gap: 8px;
+}
+.row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 76px auto;
+    align-items: center;
+    gap: 4px 8px;
+}
+.num {
+    text-align: center;
+    font-variant-numeric: tabular-nums;
+}
+.row .si-icon {
+    font-size: 18px;
+    line-height: 1;
+}
+.si-field[aria-invalid='true'] {
+    border-color: var(--_si-bad);
+}
+.error {
+    grid-column: 1 / -1;
+    color: var(--_si-bad);
+    font-size: 13px;
+    font-weight: 600;
+}
+.foot {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+}

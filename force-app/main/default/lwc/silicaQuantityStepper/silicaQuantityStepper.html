@@ -1,0 +1,11 @@
+<template>
+    <div class={rootClass}>
+        <div lwc:if={showLabel} class="label" aria-hidden="true">{label}</div>
+        <div class="box" role="group" aria-label={label}>
+            <button class="si-icon" type="button" aria-label={minusLabel} disabled={atMin} onclick={minus}>−</button>
+            <input class="num" type="text" inputmode="decimal" autocomplete="off" aria-label={label} value={value} disabled={disabled} onchange={handleChange} onkeydown={handleKey} />
+            <button class="si-icon" type="button" aria-label={plusLabel} disabled={atMax} onclick={plus}>+</button>
+        </div>
+        <div class="note si-muted" aria-live="polite">{rules}</div>
+    </div>
+</template>

@@ -1,0 +1,16 @@
+<template>
+    <section class={rootClass} aria-label={label}>
+        <div class="dm-top"><h3 class="si-title">{label}</h3><span>{creditText}</span></div>
+        <div class="dm-bar" aria-hidden="true"><i style={barStyle}></i></div>
+        <div class="dm-terms">
+            <template for:each={columns} for:item="t">
+                <div key={t.key} class="dm-term" role="group" aria-label={t.label}>
+                    <div class="dm-head"><strong>{t.label}</strong><span>{t.credits}</span></div>
+                    <template for:each={t.courses} for:item="c">
+                        <button key={c.id} class={c.cls} type="button" aria-pressed={c.pressed} data-id={c.id} onclick={handlePick}><span class="dm-code">{c.code}</span><span class="dm-name">{c.name}</span><span class="dm-word">{c.word}</span></button>
+                    </template>
+                </div>
+            </template>
+        </div>
+    </section>
+</template>

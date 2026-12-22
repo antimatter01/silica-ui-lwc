@@ -1,0 +1,95 @@
+@import 'c/silicaControls';
+
+.group {
+    border: 0;
+    margin: 0;
+    padding: 0;
+    min-width: 0;
+}
+.legend {
+    margin-bottom: 10px;
+    padding: 0;
+    font-size: 15px;
+    font-weight: 650;
+}
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr));
+    gap: 10px;
+}
+.card {
+    position: relative;
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 14px;
+    border: 1px solid var(--_si-line);
+    border-radius: 16px;
+    background: var(--_si-fill);
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+.card:hover {
+    background: var(--_si-fill-hover);
+}
+.card--on {
+    border-color: var(--_si-accent);
+    box-shadow: 0 0 0 1px var(--_si-accent);
+}
+.card--off {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+.card:focus-within {
+    outline: 2px solid var(--_si-accent);
+    outline-offset: 3px;
+}
+.native {
+    position: absolute;
+    opacity: 0;
+    width: 1px;
+    height: 1px;
+}
+.dot {
+    box-sizing: border-box;
+    flex: none;
+    width: 20px;
+    height: 20px;
+    margin-top: 1px;
+    border: 1.5px solid color-mix(in srgb, currentColor 45%, transparent);
+    border-radius: 50%;
+    transition: border-width 0.2s ease;
+}
+.card--on .dot {
+    border: 6px solid var(--_si-accent);
+}
+.text {
+    display: grid;
+    gap: 2px;
+    flex: 1;
+    min-width: 0;
+}
+.name,
+.meta {
+    font-weight: 600;
+}
+.desc {
+    font-size: 13px;
+    white-space: pre-line;
+}
+.meta {
+    font-variant-numeric: tabular-nums;
+}
+.badge {
+    display: inline-block;
+    padding: 0 8px;
+    border: 1px solid var(--_si-line);
+    border-radius: 99px;
+    font-size: 12px;
+}
+@media (prefers-reduced-motion: reduce) {
+    .card,
+    .dot {
+        transition: none;
+    }
+}

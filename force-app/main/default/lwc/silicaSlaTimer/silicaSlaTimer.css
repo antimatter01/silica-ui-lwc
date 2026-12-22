@@ -1,0 +1,81 @@
+@import 'c/silicaControls';
+
+.sla {
+    --_sla-ink: var(--_si-accent);
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+.sla--warn {
+    --_sla-ink: var(--_si-warn);
+}
+.sla--late,
+.sla--missed {
+    --_sla-ink: var(--_si-bad);
+}
+.sla--met {
+    --_sla-ink: var(--_si-good);
+}
+.sla-glass {
+    flex: none;
+    width: 54px;
+    height: 76px;
+}
+.sla-case {
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 3;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+.sla-top,
+.sla-low {
+    fill: var(--_sla-ink);
+    transition: transform 1s linear;
+}
+.sla-top {
+    transform: scale(var(--_sla));
+    transform-origin: 30px 40px;
+}
+.sla-low {
+    transform: scale(calc(1 - var(--_sla)));
+    transform-origin: 30px 74px;
+}
+.sla-fall {
+    stroke: var(--_sla-ink);
+    stroke-width: 2;
+    stroke-dasharray: 2 3;
+    animation: sla-run 0.5s linear infinite;
+}
+.sla--late .sla-fall,
+.sla--met .sla-fall,
+.sla--missed .sla-fall,
+.sla--none .sla-fall,
+.sla--paused .sla-fall {
+    display: none;
+}
+.sla-label {
+    font-weight: 650;
+}
+.sla-time {
+    font-size: 30px;
+    font-weight: 750;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.03em;
+    line-height: 1.15;
+}
+.sla-status {
+    color: var(--_sla-ink);
+    font-weight: 650;
+}
+.sla--ok .sla-status {
+    color: inherit;
+}
+@keyframes sla-run {
+    to { stroke-dashoffset: -5; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .sla-fall {
+        animation: none;
+    }
+}

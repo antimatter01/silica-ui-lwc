@@ -1,0 +1,102 @@
+@import 'c/silicaControls';
+
+.ct-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 14px;
+}
+.ct-tab {
+    appearance: none;
+    min-height: 36px;
+    margin: 0;
+    padding: 4px 14px;
+    border: 1px solid var(--_si-line);
+    border-radius: 99px;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+}
+.ct-tab--on {
+    border-color: var(--_si-accent);
+    background: var(--_si-fill-hover);
+}
+.ct-tab:focus-visible {
+    outline: 2px solid var(--_si-accent);
+    outline-offset: 2px;
+}
+.ct-list {
+    display: grid;
+    gap: 12px;
+}
+.ct-row {
+    display: flex;
+    align-items: flex-end;
+    gap: 8px;
+    padding-right: 10%;
+}
+.ct-row--agent {
+    flex-direction: row-reverse;
+    padding: 0 0 0 10%;
+}
+.ct-icon {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 28px;
+    height: 28px;
+    border: 1px solid var(--_si-line);
+    border-radius: 50%;
+    font-size: 13px;
+}
+.ct-bubble {
+    min-width: 0;
+    padding: 10px 14px;
+    border: 1px solid var(--_si-line);
+    border-radius: 18px 18px 18px 5px;
+    background: var(--_si-fill);
+    overflow-wrap: anywhere;
+}
+.ct-row--agent .ct-bubble {
+    border-color: color-mix(in srgb, var(--_si-accent) 45%, transparent);
+    border-radius: 18px 18px 5px 18px;
+    background: color-mix(in srgb, var(--_si-accent) 20%, var(--_si-fill));
+}
+.ct-row--note {
+    padding: 0;
+}
+.ct-row--note .ct-bubble {
+    flex: 1;
+    border: 1px dashed var(--_si-warn);
+    border-radius: 14px;
+    background: repeating-linear-gradient(115deg, color-mix(in srgb, var(--_si-warn) 13%, transparent) 0 10px, transparent 10px 20px);
+}
+.ct-row--system .ct-bubble {
+    border-color: transparent;
+    background: none;
+    font-size: 13px;
+}
+.ct-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 10px;
+    margin-bottom: 2px;
+    font-size: 13px;
+}
+.ct-meta span {
+    opacity: 0.78;
+}
+.ct-meta span::first-letter {
+    text-transform: uppercase;
+}
+.ct-text {
+    white-space: pre-line;
+}
+.ct-reply {
+    margin-top: 6px;
+    font-size: 13px;
+    font-weight: 600;
+}

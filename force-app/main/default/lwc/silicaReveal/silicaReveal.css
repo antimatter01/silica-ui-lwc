@@ -1,0 +1,29 @@
+@import 'c/silicaControls';
+
+.rv {
+    --_rv: 1;
+    --_rv-left: calc(1 - var(--_rv));
+}
+.rv--on.rv--anneal {
+    opacity: calc(0.25 + var(--_rv) * 0.75);
+    filter: blur(calc(var(--_rv-left) * 16px)) saturate(calc(1 + var(--_rv-left) * 1.6)) brightness(calc(1 + var(--_rv-left) * 0.35));
+}
+.rv--on.rv--pour {
+    clip-path: polygon(
+        0 100%,
+        0 calc(var(--_rv-left) * 100%),
+        25% calc(var(--_rv-left) * 116% - 6%),
+        50% calc(var(--_rv-left) * 96%),
+        75% calc(var(--_rv-left) * 118% - 6%),
+        100% calc(var(--_rv-left) * 100%),
+        100% 100%
+    );
+}
+.rv--on.rv--facet {
+    clip-path: polygon(calc(var(--_rv-left) * 50%) 0, 100% calc(var(--_rv-left) * 50%), calc(100% - var(--_rv-left) * 50%) 100%, 0 calc(100% - var(--_rv-left) * 50%));
+    transform: scale(calc(0.9 + var(--_rv) * 0.1)) rotate(calc(var(--_rv-left) * -3deg));
+}
+.rv--on.rv--rise {
+    opacity: var(--_rv);
+    transform: perspective(900px) translateY(calc(var(--_rv-left) * 56px)) rotateX(calc(var(--_rv-left) * -16deg));
+}

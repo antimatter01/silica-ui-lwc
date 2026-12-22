@@ -1,0 +1,18 @@
+<template>
+    <div class={rootClass}>
+        <template for:each={shown} for:item="m">
+            <div key={m.id} class={m.cls} role={m.role}>
+                <span class="bn-mark" aria-hidden="true">{m.icon}</span>
+                <div class="bn-text"><strong lwc:if={m.title}>{m.title} </strong>{m.message}</div>
+                <a lwc:if={m.href} class="si-link bn-act" href={m.href} onclick={handleAction}>{m.actionLabel}</a>
+                <button lwc:if={m.asButton} class="si-link bn-act" type="button" onclick={handleAction}>{m.actionLabel}</button>
+                <div lwc:if={many} class="bn-steps">
+                    <button class="si-icon bn-step" type="button" aria-label="Previous message" onclick={previous}>‹</button>
+                    <span>{position}</span>
+                    <button class="si-icon bn-step" type="button" aria-label="Next message" onclick={next}>›</button>
+                </div>
+                <button lwc:if={m.closable} class="si-icon bn-step bn-close" type="button" aria-label="Dismiss message" onclick={handleClose}>×</button>
+            </div>
+        </template>
+    </div>
+</template>

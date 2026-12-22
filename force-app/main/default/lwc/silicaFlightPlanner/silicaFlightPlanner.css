@@ -1,0 +1,105 @@
+@import 'c/silicaControls';
+
+.fl-weeks {
+    display: flex;
+    margin: 10px 12px 2px;
+    font-size: 12px;
+    opacity: 0.8;
+}
+.fl-weeks span {
+    flex: 1 1 0;
+    min-width: 0;
+    padding-left: 4px;
+    border-left: 1px solid var(--_si-line);
+    white-space: nowrap;
+    overflow: hidden;
+}
+/* phones: name every second week */
+@media (max-width: 600px) {
+    .fl-weeks span {
+        overflow: visible;
+    }
+    .fl-weeks span:nth-child(even) {
+        font-size: 0;
+    }
+}
+.fl-row {
+    --_fl: var(--_si-accent-ink);
+    appearance: none;
+    display: grid;
+    gap: 5px;
+    width: 100%;
+    margin: 0;
+    padding: 10px 12px;
+    border: 1px solid transparent;
+    border-radius: 14px;
+    background: none;
+    color: inherit;
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+}
+.fl-row:hover {
+    background: var(--_si-fill);
+}
+.fl-row--on {
+    border-color: var(--_si-accent);
+    background: var(--_si-fill);
+}
+.fl-row:focus-visible {
+    outline: 2px solid var(--_si-accent);
+}
+.fl-row--under {
+    --_fl: var(--_si-warn);
+}
+.fl-row--full {
+    --_fl: var(--_si-good);
+}
+.fl-info {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 12px;
+    font-size: 13px;
+}
+.fl-info strong {
+    font-size: 14px;
+}
+.fl-lane {
+    position: relative;
+    display: block;
+    height: 22px;
+    border-radius: 9px;
+    background: var(--_si-fill);
+}
+.fl-bar {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    box-sizing: border-box;
+    border: 1.5px solid var(--_fl);
+    border-radius: 9px;
+}
+.fl-fill {
+    position: absolute;
+    inset: 0 auto 0 0;
+    border-radius: 7px;
+    background: var(--_fl);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.5);
+    opacity: 0.85;
+}
+.fl-mark {
+    position: absolute;
+    top: -5px;
+    bottom: -5px;
+    width: 3px;
+    margin-left: -1.5px;
+    border-radius: 3px;
+    background: currentColor;
+}
+.fl-word {
+    color: var(--_fl);
+    font-weight: 650;
+}
+.fl-row--soon .fl-word {
+    color: inherit;
+}

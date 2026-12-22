@@ -1,0 +1,14 @@
+<template>
+    <ol class={rootClass} aria-label={label}>
+        <template for:each={rows} for:item="e">
+            <li key={e.key} class={e.cls} aria-current={e.current}>
+                <span class="mark" aria-hidden="true">{e.mark}</span>
+                <div class="text">
+                    <div class="name">{e.label}<span class="si-sr">, {e.statusText}</span></div>
+                    <div lwc:if={e.description} class="si-muted">{e.description}</div>
+                    <div lwc:if={e.when} class="when si-muted">{e.when}</div>
+                </div>
+            </li>
+        </template>
+    </ol>
+</template>
