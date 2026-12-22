@@ -252,6 +252,6 @@ Silica UI is free under the [MIT licence](LICENSE), © Deep Banerjee. In plain w
 This is a summary; the [LICENSE](LICENSE) file is what applies.
 
 Default photo by Pascal Debrunner on
-[Unsplash](https://unsplash.com/photos/HUYPJupBvwE) (Unsplash License).
+[Unsplash](https://unsplash.com/photos/HUYPJupBvwE) (Unsplash License); see [NOTICE](NOTICE).
 
 Silica UI is an independent project, not affiliated with Salesforce or Apple.
