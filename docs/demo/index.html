@@ -53,7 +53,7 @@
 </head>
 <body>
 <div class="bar">
-  <a href="../">← Silica UI docs</a>
+  <a id="back" href="../">← Silica UI docs</a>
   <span class="note">This is the real component code running outside Salesforce. Refraction needs Chrome or Edge.</span>
   <button class="me avatar" type="button" popovertarget="about" aria-label="About the developer" title="About the developer">DB</button>
 </div>
@@ -73,5 +73,41 @@
 </section>
 <div id="root"></div>
 <script type="module" src="silica-demo.js"></script>
+<script type="module">
+  // demo/#datatable opens Explore at that component's live card. The docs link here.
+  const all = (root, css) => [...root.querySelectorAll('*')].flatMap((e) => [
+    ...(e.matches(css) ? [e] : []), ...(e.shadowRoot ? all(e.shadowRoot, css) : [])]);
+  const until = async (find) => {
+    for (let i = 0; i < 100; i++) {
+      const hit = find();
+      if (hit) return hit;
+      await new Promise((r) => setTimeout(r, 50));
+    }
+    return undefined;
+  };
+  const id = location.hash.slice(1);
+  if (/^[a-z-]+$/.test(id)) {
+    const root = document.querySelector('#root');
+    const tab = await until(() => all(root, 'button').find((b) => b.textContent.trim().endsWith('Explore')));
+    tab?.click();
+    const button = await until(() => all(root, 'button[data-id]').find((b) => b.dataset.id === id));
+    const card = button?.closest('article');
+    if (card) {
+      const back = document.querySelector('#back');
+      back.href = `../#view-${id}`;
+      card.tabIndex = -1;
+      card.style.outline = 'none';
+      card.focus({ preventScroll: true });
+      // cards above can still grow while their images load, so hold the place until the visitor moves
+      let held = true;
+      for (const type of ['wheel', 'touchstart', 'keydown', 'pointerdown']) addEventListener(type, () => { held = false; }, { once: true, passive: true });
+      const place = () => held && card.scrollIntoView({ block: card.offsetHeight > innerHeight ? 'start' : 'center' });
+      place();
+      for (const ms of [150, 400, 900, 1600]) setTimeout(place, ms);
+      card.animate([{ boxShadow: '0 0 0 3px #0a6ed1' }, { boxShadow: '0 0 0 3px #0a6ed1', offset: .7 }, { boxShadow: '0 0 0 3px transparent' }], { duration: 3200 });
+    }
+  }
+  addEventListener('hashchange', () => location.reload());
+</script>
 </body>
 </html>

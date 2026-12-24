@@ -593,7 +593,8 @@ def api_table(rows):
 
 
 def comp_section(c):
-    parts = [f'<section class="comp" id="{c["id"]}"><h3><code>&lt;{c["tag"]}&gt;</code> <span>{esc(c["title"])}</span></h3>']
+    parts = [f'<section class="comp" id="{c["id"]}"><h3><code>&lt;{c["tag"]}&gt;</code> <span>{esc(c["title"])}</span>'
+             f'<a class="view" id="view-{catalog_id(c)}" href="demo/#{catalog_id(c)}" target="_blank" rel="noopener" aria-label="View {esc(c["title"])} live">View live ↗</a></h3>']
     parts.append(f'<p>{md(c["summary"])}</p>')
     parts.append(code(c['example']))
     if c.get('js'):

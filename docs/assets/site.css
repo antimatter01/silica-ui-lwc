@@ -110,6 +110,9 @@ table.api td:first-child { white-space: nowrap; }
 .comp h3 { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; margin-top: 2em; }
 .comp h3 code { font-size: 1rem; background: #efeafe; color: #3f2fd1; }
 .comp h3 span { color: var(--ink-3); font-weight: 600; font-size: 1rem; }
+.comp .view { margin-left: auto; padding: 6px 14px; border-radius: 999px; background: #efeafe; color: #3f2fd1; font-size: .875rem; font-weight: 600; text-decoration: none; white-space: nowrap; scroll-margin-top: 96px; }
+.comp .view:hover { background: #e2dafd; }
+@media (max-width: 600px) { .comp .view { margin-left: 0; padding: 10px 16px; } }
 
 dl.faq dt { font-weight: 700; margin-top: 16px; }
 dl.faq dd { margin: 4px 0 0; color: var(--ink-2); }
