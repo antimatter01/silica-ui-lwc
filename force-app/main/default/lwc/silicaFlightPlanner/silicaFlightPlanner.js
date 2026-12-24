@@ -9,6 +9,7 @@ const day = (v) => {
     return m ? Date.UTC(Number(m[1]), Number(m[2]) - 1, Number(m[3])) : NaN;
 };
 const show = (t) => new Date(t).toLocaleDateString(undefined, { timeZone: 'UTC', month: 'short', day: 'numeric' });
+const compact = (n) => n.toLocaleString(undefined, { notation: 'compact', maximumFractionDigits: 1 });
 
 /**
  * Ad placements across a campaign. The filled part of a bar is what has been delivered; the
@@ -28,6 +29,20 @@ export default class SilicaFlightPlanner extends LightningElement {
     get _list() {
         return toList(this.flights).filter((f) => day(f.end) >= day(f.start));
     }
+    /** Flights that can't be drawn on the timeline are still listed, so none goes missing. */
+    get _undated() {
+        return toList(this.flights)
+            .filter((f) => !(day(f.end) >= day(f.start)))
+            .map((f) => ({
+                ...f,
+                dates: day(f.end) < day(f.start) ? 'Ends before it starts' : 'No dates yet',
+                word: 'Not scheduled',
+                amount: `${compact(Math.max(0, toNumber(f.booked, 0)))} booked`,
+                noBar: true,
+                pressed: this.picked === f.id ? 'true' : 'false',
+                cls: `fl-row fl-row--soon${this.picked === f.id ? ' fl-row--on' : ''}`
+            }));
+    }
     /** The first day of the plan and its length, in ms. */
     _range(list) {
         const from = extent(list.map((f) => day(f.start)))[0];
@@ -42,7 +57,7 @@ export default class SilicaFlightPlanner extends LightningElement {
         const list = this._list;
         const { from, span } = this._range(list);
         const today = this._today;
-        return list.map((f) => {
+        const dated = list.map((f) => {
             const s = day(f.start);
             const e = day(f.end) + DAY;
             const booked = Math.max(0, toNumber(f.booked, 0));
@@ -54,7 +69,7 @@ export default class SilicaFlightPlanner extends LightningElement {
                 ...f,
                 dates: `${show(s)} – ${show(e - DAY)}`,
                 word: { soon: 'Not started', full: 'Delivered in full', under: 'Behind pace', over: 'Ahead of pace', on: 'On pace' }[state],
-                amount: `${Math.round(got * 100)}% of ${booked.toLocaleString(undefined, { notation: 'compact', maximumFractionDigits: 1 })}`,
+                amount: `${Math.round(got * 100)}% of ${compact(booked)}`,
                 style: `left:${(((s - from) / span) * 100).toFixed(2)}%;width:${(((e - s) / span) * 100).toFixed(2)}%`,
                 fill: `width:${(clamp(got) * 100).toFixed(1)}%`,
                 mark: `left:${(due * 100).toFixed(1)}%`,
@@ -63,6 +78,7 @@ export default class SilicaFlightPlanner extends LightningElement {
                 cls: `fl-row fl-row--${state}${this.picked === f.id ? ' fl-row--on' : ''}`
             };
         });
+        return [...dated, ...this._undated];
     }
     get weeks() {
         const list = this._list;
@@ -72,14 +88,14 @@ export default class SilicaFlightPlanner extends LightningElement {
         return Array.from({ length: n }, (_, i) => ({ key: i, label: show(from + (span * i) / n) }));
     }
     get isEmpty() {
-        return !this._list.length;
+        return !toList(this.flights).length;
     }
     get rootClass() {
         return `si fl${this.tone === 'dark' ? ' si--dark' : ''}`;
     }
     handlePick(event) {
         // dataset values are strings; hand back the id as it was given
-        const { id } = this._list.find((f) => String(f.id) === event.currentTarget.dataset.id);
+        const { id } = toList(this.flights).find((f) => String(f.id) === event.currentTarget.dataset.id);
         this.picked = this.picked === id ? undefined : id;
         this.dispatchEvent(new CustomEvent('flightselect', { detail: { id: this.picked } }));
     }

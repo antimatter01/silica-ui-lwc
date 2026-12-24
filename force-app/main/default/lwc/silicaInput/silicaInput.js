@@ -74,6 +74,14 @@ export default class SilicaInput extends SilicaSurface(LightningElement) {
         if (control) control.focus();
     }
 
+    // the browser shows an empty box for Salesforce's own formats: '08:00:00.000Z' for a Time
+    // field, and a date with a time after it
+    get nativeValue() {
+        if (this.type === 'time') return this._value.replace(/(\.\d+)?Z$/, '');
+        if (this.type === 'date') return this._value.slice(0, 10);
+        return this._value;
+    }
+
     get inputType() {
         return TYPES.has(this.type) && this.type !== 'textarea' ? this.type : 'text';
     }

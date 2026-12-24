@@ -30,7 +30,9 @@
 .lg.in-field {
     --_lg-radius: var(--silica-field-radius, 14px);
     --_lg-tint: var(--silica-field-tint, rgba(255, 255, 255, 0.3));
-    --_lg-shadow: 0 1px 2px rgba(15, 23, 42, 0.05), 0 4px 14px -6px rgba(15, 23, 42, 0.2);
+    --_in-line: var(--silica-field-line, rgba(15, 23, 42, 0.2));
+    /* a hairline, so the field can be seen on plain white as well as on a backdrop */
+    --_lg-shadow: 0 0 0 1px var(--_in-line), 0 1px 2px rgba(15, 23, 42, 0.05), 0 4px 14px -6px rgba(15, 23, 42, 0.2);
     --silica-bezel: 10px;
     --silica-refraction: 18;
     display: block;
@@ -38,6 +40,7 @@
     transition: box-shadow 0.2s ease;
 }
 .lg.lg--dark.in-field {
+    --_in-line: var(--silica-field-line, rgba(255, 255, 255, 0.24));
     --_lg-tint: var(--silica-field-tint, rgba(0, 0, 0, 0.18));
 }
 

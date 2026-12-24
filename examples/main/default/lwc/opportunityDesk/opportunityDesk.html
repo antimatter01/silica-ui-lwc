@@ -1,0 +1,61 @@
+<template>
+    <c-silica-theme name={currentLook} tone="light">
+        <c-silica-backdrop min-height="640px">
+            <div class={deskClass}>
+                <div class="main">
+                    <!-- Silica layout, with a standard icon inside it -->
+                    <header class="head">
+                        <lightning-icon icon-name="standard:opportunity" size="medium"></lightning-icon>
+                        <div class="titles">
+                            <h1>Opportunity desk</h1>
+                            <p>Open deals from Salesforce, largest first</p>
+                        </div>
+                        <c-silica-segmented-control lwc:if={showLookSwitch} label="Look" options={looks} value={currentLook} onchange={handleLook}>
+                        </c-silica-segmented-control>
+                    </header>
+
+                    <div class="stats">
+                        <c-silica-panel>
+                            <c-silica-stat label="Open pipeline" format="currency" value={total}></c-silica-stat>
+                        </c-silica-panel>
+                        <c-silica-panel>
+                            <c-silica-stat label="Weighted by probability" format="currency" value={weighted}></c-silica-stat>
+                        </c-silica-panel>
+                        <c-silica-panel>
+                            <c-silica-stat label="Deals shown" value={count}></c-silica-stat>
+                        </c-silica-panel>
+                    </div>
+
+                    <c-silica-search-bar label="Search deals" placeholder="Search by deal or account"
+                                         ontermchange={handleTerm} onsearch={handleTerm}></c-silica-search-bar>
+
+                    <!-- Silica draws the table; the rows come from the GraphQL wire -->
+                    <c-silica-datatable clickable-rows label="Open deals" key-field="Id" columns={columns} data={visibleRows}
+                                        page-size="6" sorted-by="Amount" sorted-direction="desc"
+                                        empty-message={emptyMessage} onrowclick={handleRowClick}>
+                    </c-silica-datatable>
+                </div>
+
+                <!-- A standard Salesforce form inside a Silica panel -->
+                <c-silica-panel lwc:if={recordId}>
+                    <h2>{recordName}</h2>
+                    <lightning-record-edit-form object-api-name={objectApiName} record-id={recordId}
+                                                onsuccess={handleSaved} onerror={handleError}>
+                        <lightning-messages></lightning-messages>
+                        <lightning-input-field field-name={fields.stage}></lightning-input-field>
+                        <lightning-input-field field-name={fields.amount}></lightning-input-field>
+                        <lightning-input-field field-name={fields.nextStep}></lightning-input-field>
+                    </lightning-record-edit-form>
+                    <div class="actions">
+                        <c-silica-button label="Close" onclick={closeEditor}></c-silica-button>
+                        <c-silica-button label="Open record" onclick={openRecord}></c-silica-button>
+                        <c-silica-button label={saveLabel} variant="prominent" disabled={saving}
+                                         onclick={handleSave}></c-silica-button>
+                    </div>
+                </c-silica-panel>
+            </div>
+
+            <c-silica-toast position="bottom-right"></c-silica-toast>
+        </c-silica-backdrop>
+    </c-silica-theme>
+</template>

@@ -4,3 +4,4 @@ preview/dist/
 .sfdx/
 .DS_Store
 lwc.config.json
+*.sb-*

@@ -7,7 +7,7 @@
 <meta name="description" content="Silica UI is a free, open-source library of glass-style Lightning Web Components for Salesforce: frosted blur, liquid refraction, themes, and responsive layouts. Install as an unlocked package.">
 <meta property="og:title" content="Silica UI · Glass components for Salesforce Lightning">
 <meta property="og:description" content="Frosted, refracting Lightning Web Components. Free unlocked package.">
-<meta property="og:image" content="https://antimatter01.github.io/silica-ui-lwc/assets/screenshots/liquid-lattice.jpg">
+<meta property="og:image" content="https://antimatter01.github.io/silica-ui-lwc/assets/screenshots/salesforce-desk.jpg">
 <meta property="og:url" content="https://antimatter01.github.io/silica-ui-lwc/">
 <meta name="author" content="Deep Banerjee">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
@@ -24,7 +24,7 @@
     </div>
   </nav>
   <div class="hero-inner" id="top">
-    <p class="eyebrow">Lightning Web Components · v1.1.0 · by Deep Banerjee</p>
+    <p class="eyebrow">Lightning Web Components · v1.2.0 · by Deep Banerjee</p>
     <h1>Glass components for Salesforce&nbsp;Lightning.</h1>
     <p class="lede">Silica UI gives your Lightning pages clean, frosted surfaces: 66 components for forms, data, commerce, service, sales, Screen Flows and more. Drop them into any LWC; no Apex, no setup, no data access.</p>
     <div class="cta">
@@ -32,7 +32,14 @@
       <a class="btn" href="demo/">Try the live demo</a>
       <a class="btn" href="https://github.com/antimatter01/silica-ui-lwc">View on GitHub</a>
     </div>
-    <figure class="hero-shot glass"><img src="assets/screenshots/liquid-lattice.jpg" width="2560" height="1720" alt="Silica UI components on the Lattice scene"></figure>
+    <figure class="hero-shot glass">
+      <video controls muted loop playsinline preload="none" width="1440" height="900" poster="assets/video/opportunity-desk.jpg"
+             aria-label="A Silica UI page inside Salesforce: searching deals, editing one in a standard record form, saving it, and switching to the Frost look. No sound.">
+        <source src="assets/video/opportunity-desk.mp4" type="video/mp4">
+        <a href="assets/video/opportunity-desk.mp4">Watch the video</a>
+      </video>
+      <figcaption>Recorded inside Salesforce with real records. <a href="#example">See the code</a></figcaption>
+    </figure>
   </div>
 </header>
 
@@ -41,6 +48,7 @@
   <nav aria-label="Documentation">
     <ul>
       <li><a href="#features">Features</a></li>
+      <li><a href="#example">LWC and Silica together</a></li>
       <li><a href="#gallery">Screenshots</a></li>
       <li><a href="#install">Install</a>
         <ul>
@@ -81,10 +89,307 @@
   </div>
 </section>
 
+<section id="example">
+  <h2>LWC and Silica together</h2>
+  <p>The video above is one Lightning web component, <code>opportunityDesk</code>, running in a Developer Edition org on Salesforce's sample opportunities. Salesforce handles the data, the form and navigation; Silica draws the page. They sit side by side in the same template.</p>
+  <div class="tw"><table class="api"><thead><tr><th>In the video</th><th>Salesforce does</th><th>Silica does</th></tr></thead><tbody>
+    <tr><td>Load the open deals</td><td>GraphQL wire (<code>lightning/uiGraphQLApi</code>), no Apex</td><td><code>c-silica-datatable</code> sorts, pages and draws the rows</td></tr>
+    <tr><td>Search and totals</td><td>Plain getters in the component</td><td><code>c-silica-search-bar</code> fires <code>termchange</code>; <code>c-silica-stat</code> counts to the new total</td></tr>
+    <tr><td>Click a row to edit</td><td><code>lightning-record-edit-form</code> with the org's own stages, field access and validation rules</td><td><code>c-silica-panel</code> holds the form; <code>rowclick</code> says which record</td></tr>
+    <tr><td>Save</td><td>The form's <code>submit()</code>, then <code>refreshGraphQL</code></td><td><code>c-silica-button</code> starts it; <code>c-silica-toast</code> confirms it</td></tr>
+    <tr><td>Change the look</td><td>Two properties in Lightning App Builder: the look, and whether users may switch it (off by default, on in the video)</td><td><code>c-silica-theme</code> restyles everything inside it</td></tr>
+  </tbody></table></div>
+  <p><code>opportunityDesk.html</code></p>
+  <pre class="code" data-lang="html"><button class="copy" type="button" aria-label="Copy code">Copy</button><code>&lt;template&gt;
+    &lt;c-silica-theme name={currentLook} tone=&quot;light&quot;&gt;
+        &lt;c-silica-backdrop min-height=&quot;640px&quot;&gt;
+            &lt;div class={deskClass}&gt;
+                &lt;div class=&quot;main&quot;&gt;
+                    &lt;!-- Silica layout, with a standard icon inside it --&gt;
+                    &lt;header class=&quot;head&quot;&gt;
+                        &lt;lightning-icon icon-name=&quot;standard:opportunity&quot; size=&quot;medium&quot;&gt;&lt;/lightning-icon&gt;
+                        &lt;div class=&quot;titles&quot;&gt;
+                            &lt;h1&gt;Opportunity desk&lt;/h1&gt;
+                            &lt;p&gt;Open deals from Salesforce, largest first&lt;/p&gt;
+                        &lt;/div&gt;
+                        &lt;c-silica-segmented-control lwc:if={showLookSwitch} label=&quot;Look&quot; options={looks} value={currentLook} onchange={handleLook}&gt;
+                        &lt;/c-silica-segmented-control&gt;
+                    &lt;/header&gt;
+
+                    &lt;div class=&quot;stats&quot;&gt;
+                        &lt;c-silica-panel&gt;
+                            &lt;c-silica-stat label=&quot;Open pipeline&quot; format=&quot;currency&quot; value={total}&gt;&lt;/c-silica-stat&gt;
+                        &lt;/c-silica-panel&gt;
+                        &lt;c-silica-panel&gt;
+                            &lt;c-silica-stat label=&quot;Weighted by probability&quot; format=&quot;currency&quot; value={weighted}&gt;&lt;/c-silica-stat&gt;
+                        &lt;/c-silica-panel&gt;
+                        &lt;c-silica-panel&gt;
+                            &lt;c-silica-stat label=&quot;Deals shown&quot; value={count}&gt;&lt;/c-silica-stat&gt;
+                        &lt;/c-silica-panel&gt;
+                    &lt;/div&gt;
+
+                    &lt;c-silica-search-bar label=&quot;Search deals&quot; placeholder=&quot;Search by deal or account&quot;
+                                         ontermchange={handleTerm} onsearch={handleTerm}&gt;&lt;/c-silica-search-bar&gt;
+
+                    &lt;!-- Silica draws the table; the rows come from the GraphQL wire --&gt;
+                    &lt;c-silica-datatable clickable-rows label=&quot;Open deals&quot; key-field=&quot;Id&quot; columns={columns} data={visibleRows}
+                                        page-size=&quot;6&quot; sorted-by=&quot;Amount&quot; sorted-direction=&quot;desc&quot;
+                                        empty-message={emptyMessage} onrowclick={handleRowClick}&gt;
+                    &lt;/c-silica-datatable&gt;
+                &lt;/div&gt;
+
+                &lt;!-- A standard Salesforce form inside a Silica panel --&gt;
+                &lt;c-silica-panel lwc:if={recordId}&gt;
+                    &lt;h2&gt;{recordName}&lt;/h2&gt;
+                    &lt;lightning-record-edit-form object-api-name={objectApiName} record-id={recordId}
+                                                onsuccess={handleSaved} onerror={handleError}&gt;
+                        &lt;lightning-messages&gt;&lt;/lightning-messages&gt;
+                        &lt;lightning-input-field field-name={fields.stage}&gt;&lt;/lightning-input-field&gt;
+                        &lt;lightning-input-field field-name={fields.amount}&gt;&lt;/lightning-input-field&gt;
+                        &lt;lightning-input-field field-name={fields.nextStep}&gt;&lt;/lightning-input-field&gt;
+                    &lt;/lightning-record-edit-form&gt;
+                    &lt;div class=&quot;actions&quot;&gt;
+                        &lt;c-silica-button label=&quot;Close&quot; onclick={closeEditor}&gt;&lt;/c-silica-button&gt;
+                        &lt;c-silica-button label=&quot;Open record&quot; onclick={openRecord}&gt;&lt;/c-silica-button&gt;
+                        &lt;c-silica-button label={saveLabel} variant=&quot;prominent&quot; disabled={saving}
+                                         onclick={handleSave}&gt;&lt;/c-silica-button&gt;
+                    &lt;/div&gt;
+                &lt;/c-silica-panel&gt;
+            &lt;/div&gt;
+
+            &lt;c-silica-toast position=&quot;bottom-right&quot;&gt;&lt;/c-silica-toast&gt;
+        &lt;/c-silica-backdrop&gt;
+    &lt;/c-silica-theme&gt;
+&lt;/template&gt;</code></pre>
+  <p><code>opportunityDesk.js</code></p>
+  <pre class="code" data-lang="js"><button class="copy" type="button" aria-label="Copy code">Copy</button><code>import { LightningElement, api, wire } from &#x27;lwc&#x27;;
+import { gql, graphql, refreshGraphQL } from &#x27;lightning/uiGraphQLApi&#x27;;
+import { NavigationMixin } from &#x27;lightning/navigation&#x27;;
+import OPPORTUNITY from &#x27;@salesforce/schema/Opportunity&#x27;;
+import STAGE from &#x27;@salesforce/schema/Opportunity.StageName&#x27;;
+import AMOUNT from &#x27;@salesforce/schema/Opportunity.Amount&#x27;;
+import NEXT_STEP from &#x27;@salesforce/schema/Opportunity.NextStep&#x27;;
+
+// Salesforce does the data: a GraphQL wire (no Apex), a standard edit form and navigation.
+// Silica does the surface. There is nothing to import for it: the tags are enough.
+export default class OpportunityDesk extends NavigationMixin(LightningElement) {
+    /** liquid | frost: chosen by whoever places the component, in Lightning App Builder. */
+    @api look = &#x27;liquid&#x27;;
+    /** Let the people using the page switch the look themselves. Off by default. */
+    @api showLookSwitch = false;
+
+    objectApiName = OPPORTUNITY;
+    fields = { stage: STAGE, amount: AMOUNT, nextStep: NEXT_STEP };
+
+    looks = [
+        { label: &#x27;Liquid&#x27;, value: &#x27;liquid&#x27; },
+        { label: &#x27;Frost&#x27;, value: &#x27;frost&#x27; }
+    ];
+    columns = [
+        { label: &#x27;Opportunity&#x27;, fieldName: &#x27;Name&#x27;, sortable: true },
+        { label: &#x27;Account&#x27;, fieldName: &#x27;Account&#x27;, sortable: true },
+        {
+            label: &#x27;Stage&#x27;,
+            fieldName: &#x27;Stage&#x27;,
+            type: &#x27;badge&#x27;,
+            variants: { Prospecting: &#x27;neutral&#x27;, &#x27;Negotiation/Review&#x27;: &#x27;warning&#x27;, &#x27;Proposal/Price Quote&#x27;: &#x27;info&#x27; }
+        },
+        { label: &#x27;Amount&#x27;, fieldName: &#x27;Amount&#x27;, type: &#x27;currency&#x27;, sortable: true }
+    ];
+
+    pickedLook;
+    rows = [];
+    term = &#x27;&#x27;;
+    emptyMessage = &#x27;No open deals match&#x27;;
+    saving = false;
+    recordId;
+    recordName;
+    graphqlResult;
+
+    @wire(graphql, {
+        query: gql`
+            query openDeals {
+                uiapi {
+                    query {
+                        Opportunity(
+                            first: 200
+                            where: { IsClosed: { eq: false }, Amount: { gt: 0 } }
+                            orderBy: { Amount: { order: DESC } }
+                        ) {
+                            edges {
+                                node {
+                                    Id
+                                    Name { value }
+                                    StageName { value displayValue }
+                                    Amount { value }
+                                    Probability { value }
+                                    Account { Name { value } }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        `
+    })
+    wiredDeals(result) {
+        this.graphqlResult = result;
+        if (result.data) {
+            // flatten the records into plain rows for the table
+            this.rows = result.data.uiapi.query.Opportunity.edges.map(({ node }) =&gt; ({
+                Id: node.Id,
+                Name: node.Name.value,
+                Account: node.Account?.Name.value,
+                Stage: node.StageName.displayValue || node.StageName.value,
+                Amount: node.Amount.value,
+                Probability: node.Probability.value
+            }));
+        } else if (result.errors) {
+            this.emptyMessage = &#x27;Deals could not be loaded&#x27;;
+        }
+    }
+
+    get currentLook() {
+        return this.pickedLook || this.look;
+    }
+
+    get visibleRows() {
+        const term = this.term.toLowerCase();
+        return term ? this.rows.filter((r) =&gt; `${r.Name} ${r.Account || &#x27;&#x27;}`.toLowerCase().includes(term)) : this.rows;
+    }
+    get count() {
+        return this.visibleRows.length;
+    }
+    get total() {
+        return this.visibleRows.reduce((sum, r) =&gt; sum + r.Amount, 0);
+    }
+    get weighted() {
+        return this.visibleRows.reduce((sum, r) =&gt; sum + (r.Amount * (r.Probability || 0)) / 100, 0);
+    }
+    get deskClass() {
+        return this.recordId ? &#x27;desk desk--editing&#x27; : &#x27;desk&#x27;;
+    }
+    get saveLabel() {
+        return this.saving ? &#x27;Saving&#x27; : &#x27;Save&#x27;;
+    }
+
+    handleLook(event) {
+        this.pickedLook = event.detail.value;
+    }
+    handleTerm(event) {
+        this.term = event.detail.term;
+    }
+
+    // Silica event in, Salesforce form out
+    handleRowClick(event) {
+        const { Id, Name } = event.detail.row;
+        this.recordId = Id;
+        this.recordName = Name;
+        this.saving = false;
+    }
+    closeEditor() {
+        this.saving = false;
+        this.recordId = undefined;
+    }
+
+    // the Silica button submits the standard form, which checks field access and validation rules
+    handleSave() {
+        this.saving = true;
+        this.template.querySelector(&#x27;lightning-record-edit-form&#x27;).submit();
+    }
+    async handleSaved() {
+        const title = `${this.recordName} saved`;
+        this.closeEditor();
+        this.template.querySelector(&#x27;c-silica-toast&#x27;).show({ title, variant: &#x27;success&#x27; });
+        await refreshGraphQL(this.graphqlResult);
+    }
+    handleError() {
+        this.saving = false; // lightning-messages shows the reason
+    }
+
+    openRecord() {
+        this[NavigationMixin.Navigate]({
+            type: &#x27;standard__recordPage&#x27;,
+            attributes: { recordId: this.recordId, objectApiName: &#x27;Opportunity&#x27;, actionName: &#x27;view&#x27; }
+        });
+    }
+}</code></pre>
+  <details class="more"><summary>opportunityDesk.css</summary><pre class="code" data-lang="css"><button class="copy" type="button" aria-label="Copy code">Copy</button><code>.desk,
+.main {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-content: start;
+    align-items: start;
+    gap: 16px;
+}
+.head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+}
+.titles {
+    flex: 1 1 220px;
+}
+.titles h1 {
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+}
+.titles p {
+    color: #45525f;
+}
+.stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 16px;
+}
+h2 {
+    margin-bottom: 8px;
+    font-size: 17px;
+    font-weight: 700;
+}
+.actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 8px;
+    margin-top: 16px;
+}
+@media (min-width: 1000px) {
+    .desk--editing {
+        grid-template-columns: minmax(0, 1fr) 380px;
+    }
+}</code></pre></details>
+  <details class="more"><summary>opportunityDesk.js-meta.xml</summary><pre class="code" data-lang="xml"><button class="copy" type="button" aria-label="Copy code">Copy</button><code>&lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot;?&gt;
+&lt;LightningComponentBundle xmlns=&quot;http://soap.sforce.com/2006/04/metadata&quot;&gt;
+    &lt;apiVersion&gt;62.0&lt;/apiVersion&gt;
+    &lt;isExposed&gt;true&lt;/isExposed&gt;
+    &lt;masterLabel&gt;Opportunity Desk (Silica example)&lt;/masterLabel&gt;
+    &lt;description&gt;Open opportunities from a GraphQL wire, edited with a standard record form, drawn with Silica UI.&lt;/description&gt;
+    &lt;targets&gt;
+        &lt;target&gt;lightning__AppPage&lt;/target&gt;
+        &lt;target&gt;lightning__HomePage&lt;/target&gt;
+        &lt;target&gt;lightning__Tab&lt;/target&gt;
+        &lt;target&gt;lightning__UrlAddressable&lt;/target&gt;
+    &lt;/targets&gt;
+    &lt;targetConfigs&gt;
+        &lt;targetConfig targets=&quot;lightning__AppPage,lightning__HomePage&quot;&gt;
+            &lt;property name=&quot;look&quot; label=&quot;Look&quot; type=&quot;String&quot; datasource=&quot;liquid,frost&quot; default=&quot;liquid&quot; /&gt;
+            &lt;property name=&quot;showLookSwitch&quot; label=&quot;Let users switch the look&quot; type=&quot;Boolean&quot; default=&quot;false&quot; /&gt;
+        &lt;/targetConfig&gt;
+    &lt;/targetConfigs&gt;
+&lt;/LightningComponentBundle&gt;</code></pre></details>
+  <h3>Try it in your org</h3>
+  <p>Install Silica UI first, then deploy the example from the <a href="https://github.com/antimatter01/silica-ui-lwc/tree/main/examples/main/default/lwc/opportunityDesk">source on GitHub</a>:</p>
+  <pre class="code" data-lang="bash"><button class="copy" type="button" aria-label="Copy code">Copy</button><code>sf project deploy start --source-dir examples --target-org my-org</code></pre>
+  <p>Open <code>/lightning/cmp/c__opportunityDesk</code> in the org, or drop <strong>Opportunity Desk (Silica example)</strong> on an App or Home page. It shows open opportunities with an amount, and saving changes the real record, so try it in a sandbox or developer org.</p>
+</section>
+
 <section id="gallery">
   <h2>Screenshots</h2>
-  <p>Captured from the demo that ships with the package. <a href="demo/">Open the live demo</a> to click through it yourself.</p>
-  <div class="gallery"><figure class=""><a href="assets/screenshots/liquid-lattice.jpg"><img src="assets/screenshots/liquid-lattice.jpg" width="2560" height="1720" alt="Liquid look on the Lattice scene" loading="lazy"></a><figcaption>Liquid look on the Lattice scene</figcaption></figure><figure class=""><a href="assets/screenshots/frost-forms.jpg"><img src="assets/screenshots/frost-forms.jpg" width="2560" height="1720" alt="Frost look: forms" loading="lazy"></a><figcaption>Frost look: forms</figcaption></figure><figure class=""><a href="assets/screenshots/explore.jpg"><img src="assets/screenshots/explore.jpg" width="2560" height="1720" alt="Explore: every component by use case and cloud" loading="lazy"></a><figcaption>Explore: every component by use case and cloud</figcaption></figure><figure class=""><a href="assets/screenshots/catalog.jpg"><img src="assets/screenshots/catalog.jpg" width="2560" height="1720" alt="Commerce components: catalog example" loading="lazy"></a><figcaption>Commerce components: catalog example</figcaption></figure><figure class=""><a href="assets/screenshots/orders.jpg"><img src="assets/screenshots/orders.jpg" width="2560" height="1720" alt="Cart, delivery and order summary" loading="lazy"></a><figcaption>Cart, delivery and order summary</figcaption></figure><figure class=""><a href="assets/screenshots/service-desk.jpg"><img src="assets/screenshots/service-desk.jpg" width="2560" height="1720" alt="Service desk layout on the Dunes scene" loading="lazy"></a><figcaption>Service desk layout on the Dunes scene</figcaption></figure><figure class=""><a href="assets/screenshots/frost-datatable.jpg"><img src="assets/screenshots/frost-datatable.jpg" width="2560" height="1720" alt="Data table in Frost" loading="lazy"></a><figcaption>Data table in Frost</figcaption></figure><figure class=""><a href="assets/screenshots/modal.jpg"><img src="assets/screenshots/modal.jpg" width="2560" height="1720" alt="Modal" loading="lazy"></a><figcaption>Modal</figcaption></figure></div>
+  <p>The first three are the <a href="#example">example below</a> running in Salesforce; the rest are the demo that ships with the package. <a href="demo/">Open the live demo</a> to click through it yourself.</p>
+  <div class="gallery"><figure class=""><a href="assets/screenshots/salesforce-desk.jpg"><img src="assets/screenshots/salesforce-desk.jpg" width="1440" height="900" alt="Inside Salesforce: real opportunities in the Liquid look" loading="lazy"></a><figcaption>Inside Salesforce: real opportunities in the Liquid look</figcaption></figure><figure class=""><a href="assets/screenshots/salesforce-edit.jpg"><img src="assets/screenshots/salesforce-edit.jpg" width="1440" height="900" alt="Inside Salesforce: a standard record form in a Silica panel" loading="lazy"></a><figcaption>Inside Salesforce: a standard record form in a Silica panel</figcaption></figure><figure class=""><a href="assets/screenshots/salesforce-frost.jpg"><img src="assets/screenshots/salesforce-frost.jpg" width="1440" height="900" alt="Inside Salesforce: the same page in the Frost look" loading="lazy"></a><figcaption>Inside Salesforce: the same page in the Frost look</figcaption></figure><figure class=""><a href="assets/screenshots/frost-forms.jpg"><img src="assets/screenshots/frost-forms.jpg" width="2560" height="1720" alt="Frost look: forms" loading="lazy"></a><figcaption>Frost look: forms</figcaption></figure><figure class=""><a href="assets/screenshots/explore.jpg"><img src="assets/screenshots/explore.jpg" width="2560" height="1720" alt="Explore: every component by use case and cloud" loading="lazy"></a><figcaption>Explore: every component by use case and cloud</figcaption></figure><figure class=""><a href="assets/screenshots/catalog.jpg"><img src="assets/screenshots/catalog.jpg" width="2560" height="1720" alt="Commerce components: catalog example" loading="lazy"></a><figcaption>Commerce components: catalog example</figcaption></figure><figure class=""><a href="assets/screenshots/orders.jpg"><img src="assets/screenshots/orders.jpg" width="2560" height="1720" alt="Cart, delivery and order summary" loading="lazy"></a><figcaption>Cart, delivery and order summary</figcaption></figure><figure class=""><a href="assets/screenshots/service-desk.jpg"><img src="assets/screenshots/service-desk.jpg" width="2560" height="1720" alt="Service desk layout on the Dunes scene" loading="lazy"></a><figcaption>Service desk layout on the Dunes scene</figcaption></figure><figure class=""><a href="assets/screenshots/frost-datatable.jpg"><img src="assets/screenshots/frost-datatable.jpg" width="2560" height="1720" alt="Data table in Frost" loading="lazy"></a><figcaption>Data table in Frost</figcaption></figure><figure class=""><a href="assets/screenshots/modal.jpg"><img src="assets/screenshots/modal.jpg" width="2560" height="1720" alt="Modal" loading="lazy"></a><figcaption>Modal</figcaption></figure></div>
   <h3>On a phone</h3>
   <div class="gallery phones"><figure class="phone"><a href="assets/screenshots/phone-overview.jpg"><img src="assets/screenshots/phone-overview.jpg" width="780" height="1688" alt="Phone: overview" loading="lazy"></a><figcaption>Phone: overview</figcaption></figure><figure class="phone"><a href="assets/screenshots/phone-datatable.jpg"><img src="assets/screenshots/phone-datatable.jpg" width="780" height="1688" alt="Phone: table rows become cards" loading="lazy"></a><figcaption>Phone: table rows become cards</figcaption></figure><figure class="phone"><a href="assets/screenshots/phone-modal.jpg"><img src="assets/screenshots/phone-modal.jpg" width="780" height="1688" alt="Phone: modal as a bottom sheet" loading="lazy"></a><figcaption>Phone: modal as a bottom sheet</figcaption></figure></div>
 </section>
@@ -93,8 +398,8 @@
   <h2>Install</h2>
   <p>Silica UI is a free <strong>unlocked package</strong> with no namespace. Components install into your org's default namespace, so you use them as <code>&lt;c-silica-button&gt;</code>, exactly like your own components.</p>
   <div class="facts">
-    <div><span>Package</span><strong>Silica UI 1.1.0</strong></div>
-    <div><span>Version ID</span><code>04tdM000000hSXJQA2</code></div>
+    <div><span>Package</span><strong>Silica UI 1.2.0</strong></div>
+    <div><span>Version ID</span><code>04tdM000000hqHtQAI</code></div>
     <div><span>Works in</span><strong>Production, sandbox, Developer Edition, scratch orgs</strong></div>
     <div><span>Needs</span><strong>Lightning Experience, API 62.0 or later</strong></div>
     <div><span>Licences</span><strong>None to buy; free, including commercial use</strong></div>
@@ -106,10 +411,10 @@
     <li>Sign in to the org as an administrator.</li>
     <li>Open the install link for your org type:
       <div class="cta small">
-        <a class="btn primary" href="https://login.salesforce.com/packaging/installPackage.apexp?p0=04tdM000000hSXJQA2">Production / Developer Edition</a>
-        <a class="btn" href="https://test.salesforce.com/packaging/installPackage.apexp?p0=04tdM000000hSXJQA2">Sandbox</a>
+        <a class="btn primary" href="https://login.salesforce.com/packaging/installPackage.apexp?p0=04tdM000000hqHtQAI">Production / Developer Edition</a>
+        <a class="btn" href="https://test.salesforce.com/packaging/installPackage.apexp?p0=04tdM000000hqHtQAI">Sandbox</a>
       </div>
-      <p class="note">If you use My Domain login, you can also paste <code>/packaging/installPackage.apexp?p0=04tdM000000hSXJQA2</code> after your org's URL.</p>
+      <p class="note">If you use My Domain login, you can also paste <code>/packaging/installPackage.apexp?p0=04tdM000000hqHtQAI</code> after your org's URL.</p>
     </li>
     <li>Choose <strong>Install for Admins Only</strong> (recommended; the package has no data or Apex, so access only matters for the demo tab) and click <strong>Install</strong>.</li>
     <li>Wait for the confirmation email or the "Installation complete" message (about a minute).</li>
@@ -118,7 +423,7 @@
   
 
   <h3 id="install-cli">2. Install with the Salesforce CLI</h3>
-  <pre class="code" data-lang="bash"><button class="copy" type="button" aria-label="Copy code">Copy</button><code>sf package install --package 04tdM000000hSXJQA2 --target-org my-org --wait 10 --security-type AdminsOnly
+  <pre class="code" data-lang="bash"><button class="copy" type="button" aria-label="Copy code">Copy</button><code>sf package install --package 04tdM000000hqHtQAI --target-org my-org --wait 10 --security-type AdminsOnly
 sf org assign permset --name Silica_Demo_Access --target-org my-org   # optional: the demo tab</code></pre>
   <p>Check it worked:</p>
   <pre class="code" data-lang="bash"><button class="copy" type="button" aria-label="Copy code">Copy</button><code>sf package installed list --target-org my-org</code></pre>
@@ -160,8 +465,8 @@ sf org assign permset --name Silica_Demo_Access --target-org my-org   # optional
 
 <section id="quickstart">
   <h2>Quick start</h2>
-  <p>Use the components inside your own LWC with the <code>c-</code> prefix. There's nothing to import in JavaScript: just add the tags.</p>
-  <p><code>opportunityDesk.html</code></p>
+  <p>Use the components inside your own LWC with the <code>c-</code> prefix. There's nothing to import in JavaScript: just add the tags. This is a small starting point; for a complete, working component see <a href="#example">LWC and Silica together</a>.</p>
+  <p><code>newDeal.html</code></p>
   <pre class="code" data-lang="html"><button class="copy" type="button" aria-label="Copy code">Copy</button><code>&lt;template&gt;
     &lt;c-silica-theme name=&quot;liquid&quot; tone=&quot;light&quot;&gt;
         &lt;c-silica-backdrop min-height=&quot;100%&quot;&gt;
@@ -187,11 +492,11 @@ sf org assign permset --name Silica_Demo_Access --target-org my-org   # optional
         &lt;/c-silica-backdrop&gt;
     &lt;/c-silica-theme&gt;
 &lt;/template&gt;</code></pre>
-  <p><code>opportunityDesk.js</code></p>
+  <p><code>newDeal.js</code></p>
   <pre class="code" data-lang="js"><button class="copy" type="button" aria-label="Copy code">Copy</button><code>import { LightningElement, wire } from &#x27;lwc&#x27;;
 import getOpportunities from &#x27;@salesforce/apex/OpportunityController.getOpportunities&#x27;;
 
-export default class OpportunityDesk extends LightningElement {
+export default class NewDeal extends LightningElement {
     columns = [
         { label: &#x27;Opportunity&#x27;, fieldName: &#x27;Name&#x27;, sortable: true },
         { label: &#x27;Amount&#x27;, fieldName: &#x27;Amount&#x27;, type: &#x27;currency&#x27;, sortable: true },
@@ -215,7 +520,7 @@ export default class OpportunityDesk extends LightningElement {
     }
     closeSaved() { this.saved = false; }
 }</code></pre>
-  <p><code>opportunityDesk.js-meta.xml</code></p>
+  <p><code>newDeal.js-meta.xml</code></p>
   <pre class="code" data-lang="xml"><button class="copy" type="button" aria-label="Copy code">Copy</button><code>&lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot;?&gt;
 &lt;LightningComponentBundle xmlns=&quot;http://soap.sforce.com/2006/04/metadata&quot;&gt;
     &lt;apiVersion&gt;62.0&lt;/apiVersion&gt;
@@ -464,19 +769,20 @@ handleRange(event) {
 &lt;/c-silica-datatable&gt;</code></pre>
 <pre class="code" data-lang="js"><button class="copy" type="button" aria-label="Copy code">Copy</button><code>columns = [
     { label: &#x27;Opportunity&#x27;, fieldName: &#x27;Name&#x27;, sortable: true },
+    { label: &#x27;Account&#x27;, fieldName: &#x27;Account.Name&#x27;, sortable: true },   // follows the relationship
     { label: &#x27;Stage&#x27;, fieldName: &#x27;StageName&#x27;, type: &#x27;badge&#x27;,
       variants: { &#x27;Closed Won&#x27;: &#x27;success&#x27;, &#x27;Closed Lost&#x27;: &#x27;error&#x27;, &#x27;Proposal&#x27;: &#x27;info&#x27; } },
     { label: &#x27;Amount&#x27;, fieldName: &#x27;Amount&#x27;, type: &#x27;currency&#x27;, currencyCode: &#x27;USD&#x27;, sortable: true },
-    { label: &#x27;Probability&#x27;, fieldName: &#x27;Probability&#x27;, type: &#x27;percent&#x27; },   // 0.9 shows as 90%
+    { label: &#x27;Probability&#x27;, fieldName: &#x27;Probability&#x27;, type: &#x27;percent-fixed&#x27; },   // 90 shows as 90%
     { label: &#x27;Close date&#x27;, fieldName: &#x27;CloseDate&#x27;, type: &#x27;date&#x27;, sortable: true }
 ];</code></pre>
-<div class="tw"><table class="api"><thead><tr><th>Attribute</th><th>Type</th><th>Default</th><th>Description</th></tr></thead><tbody><tr><td><code>columns</code></td><td>Array (see below)</td><td>[]</td><td></td></tr><tr><td><code>data</code></td><td>Array of objects</td><td>[]</td><td></td></tr><tr><td><code>key-field</code></td><td>String</td><td><code>id</code></td><td>Field that uniquely identifies a row, e.g. <code>Id</code>.</td></tr><tr><td><code>selectable</code></td><td>Boolean</td><td>false</td><td>Adds a checkbox to each row.</td></tr><tr><td><code>page-size</code></td><td>Number</td><td>0</td><td>Rows per page; 0 shows everything.</td></tr><tr><td><code>max-height</code></td><td>CSS length</td><td>–</td><td>Scrolls the table body past this height, e.g. <code>400px</code>.</td></tr><tr><td><code>sorted-by</code></td><td>String</td><td>–</td><td>Field name currently sorted on.</td></tr><tr><td><code>sorted-direction</code></td><td><code>asc</code> | <code>desc</code></td><td><code>asc</code></td><td></td></tr><tr><td><code>external-sort</code></td><td>Boolean</td><td>false</td><td>Don&#x27;t sort internally; handle <code>sort</code> yourself (e.g. server-side).</td></tr><tr><td><code>selected-row-keys</code></td><td>Array of keys</td><td>[]</td><td>Preselects rows; also readable.</td></tr><tr><td><code>layout</code></td><td><code>auto</code> | <code>table</code> | <code>cards</code></td><td><code>auto</code></td><td><code>auto</code> switches to cards when the columns don&#x27;t fit.</td></tr><tr><td><code>label</code></td><td>String</td><td><code>Data table</code></td><td>Accessible name.</td></tr><tr><td><code>empty-message</code></td><td>String</td><td><code>No records to display</code></td><td></td></tr><tr><td><code>tone</code></td><td><code>light</code> | <code>dark</code></td><td><code>light</code></td><td>Text colour of the control: <code>light</code> for light glass, <code>dark</code> for dark glass. Inside <code>c-silica-theme</code> the theme usually takes care of this.</td></tr><tr><td><code>disable-liquid</code></td><td>Boolean</td><td>false</td><td>Turns refraction off for this component (blur stays). Useful for long lists.</td></tr></tbody></table></div>
+<div class="tw"><table class="api"><thead><tr><th>Attribute</th><th>Type</th><th>Default</th><th>Description</th></tr></thead><tbody><tr><td><code>columns</code></td><td>Array (see below)</td><td>[]</td><td></td></tr><tr><td><code>data</code></td><td>Array of objects</td><td>[]</td><td></td></tr><tr><td><code>key-field</code></td><td>String</td><td><code>id</code></td><td>Field that uniquely identifies a row, e.g. <code>Id</code>.</td></tr><tr><td><code>selectable</code></td><td>Boolean</td><td>false</td><td>Adds a checkbox to each row.</td></tr><tr><td><code>clickable-rows</code></td><td>Boolean</td><td>false</td><td>Rows can be focused, and Enter or Space fires <code>rowclick</code>. Set it when rows open something.</td></tr><tr><td><code>page-size</code></td><td>Number</td><td>0</td><td>Rows per page; 0 shows everything.</td></tr><tr><td><code>max-height</code></td><td>CSS length</td><td>–</td><td>Scrolls the table body past this height, e.g. <code>400px</code>.</td></tr><tr><td><code>sorted-by</code></td><td>String</td><td>–</td><td>Field name currently sorted on.</td></tr><tr><td><code>sorted-direction</code></td><td><code>asc</code> | <code>desc</code></td><td><code>asc</code></td><td></td></tr><tr><td><code>external-sort</code></td><td>Boolean</td><td>false</td><td>Don&#x27;t sort internally; handle <code>sort</code> yourself (e.g. server-side).</td></tr><tr><td><code>selected-row-keys</code></td><td>Array of keys</td><td>[]</td><td>Preselects rows; also readable.</td></tr><tr><td><code>layout</code></td><td><code>auto</code> | <code>table</code> | <code>cards</code></td><td><code>auto</code></td><td><code>auto</code> switches to cards when the columns don&#x27;t fit.</td></tr><tr><td><code>label</code></td><td>String</td><td><code>Data table</code></td><td>Accessible name.</td></tr><tr><td><code>empty-message</code></td><td>String</td><td><code>No records to display</code></td><td></td></tr><tr><td><code>tone</code></td><td><code>light</code> | <code>dark</code></td><td><code>light</code></td><td>Text colour of the control: <code>light</code> for light glass, <code>dark</code> for dark glass. Inside <code>c-silica-theme</code> the theme usually takes care of this.</td></tr><tr><td><code>disable-liquid</code></td><td>Boolean</td><td>false</td><td>Turns refraction off for this component (blur stays). Useful for long lists.</td></tr></tbody></table></div>
 <div class="tw"><table class="api"><thead><tr><th>Event</th><th>detail</th><th>When</th></tr></thead><tbody><tr><td><code>sort</code></td><td><code>{ fieldName, sortDirection }</code></td><td>A sortable column header (or the Sort by picker) was used.</td></tr><tr><td><code>rowselection</code></td><td><code>{ selectedRows }</code></td><td>The selection changed.</td></tr><tr><td><code>rowclick</code></td><td><code>{ row }</code></td><td>A row was clicked (not its checkbox).</td></tr></tbody></table></div>
 <h4>Column definition</h4>
 <div class="tw"><table class="api"><thead><tr><th>Key</th><th>Meaning</th></tr></thead><tbody>
 <tr><td><code>label</code></td><td>Header text.</td></tr>
 <tr><td><code>fieldName</code></td><td>Property of each row object to show.</td></tr>
-<tr><td><code>type</code></td><td><code>text</code> (default), <code>number</code>, <code>currency</code>, <code>percent</code> (a fraction: 0.25 shows as 25%), <code>date</code>, <code>badge</code>. Dates given as <code>YYYY-MM-DD</code> (Salesforce date fields) show the same day in every time zone.</td></tr>
+<tr><td><code>type</code></td><td><code>text</code> (default), <code>number</code>, <code>currency</code>, <code>percent</code> (a fraction: 0.25 shows as 25%), <code>percent-fixed</code> (Salesforce percent fields: 25 shows as 25%), <code>date</code>, <code>datetime</code>, <code>badge</code>. Dates given as <code>YYYY-MM-DD</code> (Salesforce date fields) show the same day in every time zone.</td></tr>
 <tr><td><code>sortable</code></td><td>Lets the user sort on this column.</td></tr>
 <tr><td><code>currencyCode</code></td><td>ISO code for <code>currency</code> columns, default <code>USD</code>. Whole amounts show without cents.</td></tr>
 <tr><td><code>variants</code></td><td>For <code>badge</code> columns: maps a value to <code>neutral</code>, <code>success</code>, <code>warning</code>, <code>error</code> or <code>info</code>.</td></tr>
@@ -658,7 +964,7 @@ toast.update(id, { variant: &#x27;success&#x27;, title: &#x27;Saved&#x27; });</c
 </section><section class="comp" id="dose-day"><h3><code>&lt;c-silica-dose-day&gt;</code> <span>Dose day</span></h3>
 <p>A day of medication to mark as taken.</p>
 <pre class="code" data-lang="html"><button class="copy" type="button" aria-label="Copy code">Copy</button><code>&lt;c-silica-dose-day doses={doses} ondosechange={handleDose}&gt;&lt;/c-silica-dose-day&gt;</code></pre>
-<div class="tw"><table class="api"><thead><tr><th>Attribute</th><th>Default</th><th>Description</th></tr></thead><tbody><tr><td><code>label</code></td><td><code>&quot;Today&#x27;s medication&quot;</code></td><td>Heading, or the name screen readers announce.</td></tr><tr><td><code>doses</code></td><td>–</td><td><code>[{ id, time: &#x27;08:00&#x27;, name, amount, note, taken }]</code></td></tr><tr><td><code>now</code></td><td>–</td><td>Current time as HH:MM; defaults to the device clock.</td></tr><tr><td><code>read-only</code></td><td><code>false</code></td><td>Shows the data without its controls.</td></tr><tr><td><code>tone</code></td><td><code>light</code></td><td>Text colour: <code>light</code> for light backgrounds, <code>dark</code> for dark ones.</td></tr></tbody></table></div>
+<div class="tw"><table class="api"><thead><tr><th>Attribute</th><th>Default</th><th>Description</th></tr></thead><tbody><tr><td><code>label</code></td><td><code>&quot;Today&#x27;s medication&quot;</code></td><td>Heading, or the name screen readers announce.</td></tr><tr><td><code>doses</code></td><td>–</td><td><code>[{ id, time: &#x27;08:00&#x27; or a Time field, name, amount, note, taken }]</code></td></tr><tr><td><code>now</code></td><td>–</td><td>Current time as HH:MM; defaults to the device clock.</td></tr><tr><td><code>read-only</code></td><td><code>false</code></td><td>Shows the data without its controls.</td></tr><tr><td><code>tone</code></td><td><code>light</code></td><td>Text colour: <code>light</code> for light backgrounds, <code>dark</code> for dark ones.</td></tr></tbody></table></div>
 <h4>Events, methods and slots</h4><ul><li><code>dosechange</code> → <code>{id, taken}</code></li></ul>
 </section><section class="comp" id="degree-map"><h3><code>&lt;c-silica-degree-map&gt;</code> <span>Degree map</span></h3>
 <p>Courses by term. Pick one to light up its prerequisites.</p>
@@ -688,7 +994,7 @@ toast.update(id, { variant: &#x27;success&#x27;, title: &#x27;Saved&#x27; });</c
     --silica-blur: 24px;
     --silica-radius: 16px;
 }</code></pre>
-  <div class="tw"><table class="api"><thead><tr><th>Token</th><th>Default</th><th>Controls</th></tr></thead><tbody><tr><td><code>--silica-accent</code></td><td><code>#0a84ff</code></td><td>Prominent buttons, toggles, sliders, checked boxes.</td></tr><tr><td><code>--silica-blur</code></td><td><code>16px</code></td><td>Backdrop blur.</td></tr><tr><td><code>--silica-saturate</code></td><td><code>180%</code></td><td>Colour boost behind the glass.</td></tr><tr><td><code>--silica-tint</code></td><td><code>rgba(255,255,255,.14)</code></td><td>Glass fill.</td></tr><tr><td><code>--silica-rim</code></td><td><code>rgba(255,255,255,.65)</code></td><td>Specular edge strength.</td></tr><tr><td><code>--silica-radius</code></td><td><code>24px</code></td><td>Panel corner radius (buttons and controls are pills).</td></tr><tr><td><code>--silica-refraction</code></td><td><code>48</code></td><td>Edge displacement in px; 0 turns refraction off.</td></tr><tr><td><code>--silica-bezel</code></td><td><code>22px</code></td><td>Width of the refracting edge band.</td></tr><tr><td><code>--silica-liquid</code></td><td><code>1</code></td><td>0 turns refraction off for everything inside.</td></tr><tr><td><code>--silica-rim-opacity</code></td><td><code>1</code></td><td>0 removes the specular rim.</td></tr><tr><td><code>--silica-border</code></td><td><code>transparent</code></td><td>Hairline border on every surface.</td></tr><tr><td><code>--silica-shadow</code></td><td><code>soft drop shadow</code></td><td></td></tr><tr><td><code>--silica-text</code></td><td><code>#0b0b0f / #fff</code></td><td>Text colour (light / dark tone).</td></tr><tr><td><code>--silica-on-accent</code></td><td><code>#fff</code></td><td>Text and ticks on accent fills.</td></tr><tr><td><code>--silica-font</code></td><td><code>system UI stack</code></td><td></td></tr><tr><td><code>--silica-glow</code></td><td><code>white 35%</code></td><td>Pointer-follow highlight on interactive surfaces.</td></tr><tr><td><code>--silica-error</code></td><td><code>red</code></td><td>Validation messages.</td></tr><tr><td><code>--silica-field-tint, --silica-field-tint-focus, --silica-field-radius</code></td><td></td><td>Inputs.</td></tr><tr><td><code>--silica-thumb-tint, --silica-knob-tint</code></td><td></td><td>Sliding thumbs; toggle and slider knobs.</td></tr><tr><td><code>--silica-control-track, --silica-control-fill, --silica-control-border</code></td><td></td><td>Tracks, checkbox and radio boxes.</td></tr><tr><td><code>--silica-table-head, --silica-table-line, --silica-table-hover</code></td><td></td><td>Data table.</td></tr><tr><td><code>--silica-badge-text, --silica-badge-bg, --silica-badge-border, --silica-badge-dot</code></td><td></td><td>Data table badges.</td></tr></tbody></table></div>
+  <div class="tw"><table class="api"><thead><tr><th>Token</th><th>Default</th><th>Controls</th></tr></thead><tbody><tr><td><code>--silica-accent</code></td><td><code>#0a84ff</code></td><td>Prominent buttons, toggles, sliders, checked boxes.</td></tr><tr><td><code>--silica-blur</code></td><td><code>16px</code></td><td>Backdrop blur.</td></tr><tr><td><code>--silica-saturate</code></td><td><code>180%</code></td><td>Colour boost behind the glass.</td></tr><tr><td><code>--silica-tint</code></td><td><code>rgba(255,255,255,.14)</code></td><td>Glass fill.</td></tr><tr><td><code>--silica-rim</code></td><td><code>rgba(255,255,255,.65)</code></td><td>Specular edge strength.</td></tr><tr><td><code>--silica-radius</code></td><td><code>24px</code></td><td>Panel corner radius (buttons and controls are pills).</td></tr><tr><td><code>--silica-refraction</code></td><td><code>48</code></td><td>Edge displacement in px; 0 turns refraction off.</td></tr><tr><td><code>--silica-bezel</code></td><td><code>22px</code></td><td>Width of the refracting edge band.</td></tr><tr><td><code>--silica-liquid</code></td><td><code>1</code></td><td>0 turns refraction off for everything inside.</td></tr><tr><td><code>--silica-rim-opacity</code></td><td><code>1</code></td><td>0 removes the specular rim.</td></tr><tr><td><code>--silica-border</code></td><td><code>transparent</code></td><td>Hairline border on every surface.</td></tr><tr><td><code>--silica-shadow</code></td><td><code>soft drop shadow</code></td><td></td></tr><tr><td><code>--silica-text</code></td><td><code>#0b0b0f / #fff</code></td><td>Text colour (light / dark tone).</td></tr><tr><td><code>--silica-on-accent</code></td><td><code>#fff</code></td><td>Text and ticks on accent fills.</td></tr><tr><td><code>--silica-font</code></td><td><code>system UI stack</code></td><td></td></tr><tr><td><code>--silica-glow</code></td><td><code>white 35%</code></td><td>Pointer-follow highlight on interactive surfaces.</td></tr><tr><td><code>--silica-error</code></td><td><code>red</code></td><td>Validation messages.</td></tr><tr><td><code>--silica-field-tint, --silica-field-tint-focus, --silica-field-line, --silica-field-radius</code></td><td></td><td>Inputs. <code>--silica-field-line</code> is the outline, also on the search bar.</td></tr><tr><td><code>--silica-thumb-tint, --silica-knob-tint</code></td><td></td><td>Sliding thumbs; toggle and slider knobs.</td></tr><tr><td><code>--silica-control-track, --silica-control-fill, --silica-control-border</code></td><td></td><td>Tracks, checkbox and radio boxes.</td></tr><tr><td><code>--silica-table-head, --silica-table-line, --silica-table-hover</code></td><td></td><td>Data table.</td></tr><tr><td><code>--silica-badge-text, --silica-badge-bg, --silica-badge-border, --silica-badge-dot</code></td><td></td><td>Data table badges.</td></tr></tbody></table></div>
 </section>
 
 <section id="backgrounds">
@@ -776,6 +1082,8 @@ npm run preview        # http://localhost:5178 (native and synthetic shadow)</co
   <div class="tw"><table class="api"><thead><tr><th>Path</th><th>Contents</th></tr></thead><tbody>
     <tr><td><code>force-app/main/default/lwc/</code></td><td>The components (the package source).</td></tr>
     <tr><td><code>preview/</code></td><td>Local preview harness (rollup + LWC compiler).</td></tr>
+    <tr><td><code>examples/</code></td><td>Example components that use Silica with standard LWC. Not part of the package.</td></tr>
+    <tr><td><code>org-tests/</code></td><td>Test pages and browser tests that run in a scratch org. Not part of the package.</td></tr>
     <tr><td><code>docs/</code></td><td>This site, including the live demo.</td></tr>
     <tr><td><code>tools/</code></td><td>Screenshot and site build scripts.</td></tr>
     <tr><td><code>ARCHITECTURE.md</code></td><td>How the layers, refraction and theming work.</td></tr>
@@ -799,8 +1107,20 @@ npm run preview        # http://localhost:5178 (native and synthetic shadow)</co
 </main>
 </div>
 
-<footer class="foot"><p>Silica UI 1.1.0 · Developed by Deep Banerjee · <a href="https://github.com/antimatter01/silica-ui-lwc">GitHub</a> · <a href="demo/">Live demo</a></p></footer>
+<footer class="foot"><p>Silica UI 1.2.0 · Developed by Deep Banerjee · <a href="https://github.com/antimatter01/silica-ui-lwc">GitHub</a> · <a href="demo/">Live demo</a></p></footer>
 <script>
+(function () {
+  // plays while it is on screen; people who ask for less motion start it themselves
+  var v = document.querySelector('.hero-shot video');
+  if (!window.IntersectionObserver || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var paused = false, auto = false;
+  v.addEventListener('pause', function () { if (!auto) paused = true; auto = false; });
+  v.addEventListener('play', function () { paused = false; });
+  new IntersectionObserver(function (e) {
+    if (e[0].isIntersecting) { if (!paused) v.play().catch(function () {}); }
+    else if (!v.paused) { auto = true; v.pause(); }
+  }, { threshold: 0.35 }).observe(v);
+})();
 document.querySelectorAll('pre.code .copy').forEach(function (b) {
   b.addEventListener('click', function () {
     var text = b.parentElement.querySelector('code').innerText;

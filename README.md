@@ -10,7 +10,11 @@ Developed by **Deep Banerjee** ([@antimatter01](https://github.com/antimatter01)
 **[Live demo](https://antimatter01.github.io/silica-ui-lwc/demo/)** ·
 **[Install](#install)**
 
-![Silica UI components on the Lattice scene](docs/assets/screenshots/liquid-lattice.jpg)
+[![Silica UI inside Salesforce, showing real opportunities](docs/assets/screenshots/salesforce-desk.jpg)](https://antimatter01.github.io/silica-ui-lwc/)
+
+[Watch it working inside Salesforce](https://antimatter01.github.io/silica-ui-lwc/), then read the
+[component behind it](examples/main/default/lwc/opportunityDesk), which uses a GraphQL wire, a
+standard record form and Silica in one template.
 
 | Frost | Frost, data table | On a phone |
 |---|---|---|
@@ -27,15 +31,15 @@ Developed by **Deep Banerjee** ([@antimatter01](https://github.com/antimatter01)
 
 ## Install
 
-Silica UI 1.1.0 · package version ID `04tdM000000hSXJQA2`
+Silica UI 1.2.0 · package version ID `04tdM000000hqHtQAI`
 
-- [Install in production or Developer Edition](https://login.salesforce.com/packaging/installPackage.apexp?p0=04tdM000000hSXJQA2)
-- [Install in a sandbox](https://test.salesforce.com/packaging/installPackage.apexp?p0=04tdM000000hSXJQA2)
+- [Install in production or Developer Edition](https://login.salesforce.com/packaging/installPackage.apexp?p0=04tdM000000hqHtQAI)
+- [Install in a sandbox](https://test.salesforce.com/packaging/installPackage.apexp?p0=04tdM000000hqHtQAI)
 
 Or with the Salesforce CLI:
 
 ```bash
-sf package install --package 04tdM000000hSXJQA2 --target-org my-org --wait 10 --security-type AdminsOnly
+sf package install --package 04tdM000000hqHtQAI --target-org my-org --wait 10 --security-type AdminsOnly
 ```
 
 The components need **no permissions**. The optional **Silica Demo Access** permission

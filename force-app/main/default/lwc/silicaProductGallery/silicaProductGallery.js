@@ -17,9 +17,15 @@ export default class SilicaProductGallery extends SilicaSurface(LightningElement
 
     _index = 0;
     _startX;
+    _bad = [];
 
+    // images with no address, or that fail to load, are left out
     get list() {
-        return toList(this.images);
+        return toList(this.images).filter((i) => i && i.url && !this._bad.includes(i.url));
+    }
+    handleNoImage(event) {
+        const { url } = event.currentTarget.dataset;
+        if (!this._bad.includes(url)) this._bad = [...this._bad, url];
     }
     get index() {
         return Math.min(this._index, Math.max(0, this.list.length - 1));

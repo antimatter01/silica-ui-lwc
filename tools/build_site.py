@@ -328,6 +328,7 @@ priority = 'medium';''',
             ('data', 'Array of objects', '[]', ''),
             ('key-field', 'String', '`id`', 'Field that uniquely identifies a row, e.g. `Id`.'),
             ('selectable', 'Boolean', 'false', 'Adds a checkbox to each row.'),
+            ('clickable-rows', 'Boolean', 'false', 'Rows can be focused, and Enter or Space fires `rowclick`. Set it when rows open something.'),
             ('page-size', 'Number', '0', 'Rows per page; 0 shows everything.'),
             ('max-height', 'CSS length', '–', 'Scrolls the table body past this height, e.g. `400px`.'),
             ('sorted-by', 'String', '–', 'Field name currently sorted on.'),
@@ -352,17 +353,18 @@ priority = 'medium';''',
         js='''
 columns = [
     { label: 'Opportunity', fieldName: 'Name', sortable: true },
+    { label: 'Account', fieldName: 'Account.Name', sortable: true },   // follows the relationship
     { label: 'Stage', fieldName: 'StageName', type: 'badge',
       variants: { 'Closed Won': 'success', 'Closed Lost': 'error', 'Proposal': 'info' } },
     { label: 'Amount', fieldName: 'Amount', type: 'currency', currencyCode: 'USD', sortable: true },
-    { label: 'Probability', fieldName: 'Probability', type: 'percent' },   // 0.9 shows as 90%
+    { label: 'Probability', fieldName: 'Probability', type: 'percent-fixed' },   // 90 shows as 90%
     { label: 'Close date', fieldName: 'CloseDate', type: 'date', sortable: true }
 ];''',
         extra='''<h4>Column definition</h4>
 <table class="api"><thead><tr><th>Key</th><th>Meaning</th></tr></thead><tbody>
 <tr><td><code>label</code></td><td>Header text.</td></tr>
 <tr><td><code>fieldName</code></td><td>Property of each row object to show.</td></tr>
-<tr><td><code>type</code></td><td><code>text</code> (default), <code>number</code>, <code>currency</code>, <code>percent</code> (a fraction: 0.25 shows as 25%), <code>date</code>, <code>badge</code>. Dates given as <code>YYYY-MM-DD</code> (Salesforce date fields) show the same day in every time zone.</td></tr>
+<tr><td><code>type</code></td><td><code>text</code> (default), <code>number</code>, <code>currency</code>, <code>percent</code> (a fraction: 0.25 shows as 25%), <code>percent-fixed</code> (Salesforce percent fields: 25 shows as 25%), <code>date</code>, <code>datetime</code>, <code>badge</code>. Dates given as <code>YYYY-MM-DD</code> (Salesforce date fields) show the same day in every time zone.</td></tr>
 <tr><td><code>sortable</code></td><td>Lets the user sort on this column.</td></tr>
 <tr><td><code>currencyCode</code></td><td>ISO code for <code>currency</code> columns, default <code>USD</code>. Whole amounts show without cents.</td></tr>
 <tr><td><code>variants</code></td><td>For <code>badge</code> columns: maps a value to <code>neutral</code>, <code>success</code>, <code>warning</code>, <code>error</code> or <code>info</code>.</td></tr>
@@ -388,7 +390,7 @@ TOKENS = [
     ('--silica-font', 'system UI stack', ''),
     ('--silica-glow', 'white 35%', 'Pointer-follow highlight on interactive surfaces.'),
     ('--silica-error', 'red', 'Validation messages.'),
-    ('--silica-field-tint, --silica-field-tint-focus, --silica-field-radius', '', 'Inputs.'),
+    ('--silica-field-tint, --silica-field-tint-focus, --silica-field-line, --silica-field-radius', '', 'Inputs. `--silica-field-line` is the outline, also on the search bar.'),
     ('--silica-thumb-tint, --silica-knob-tint', '', 'Sliding thumbs; toggle and slider knobs.'),
     ('--silica-control-track, --silica-control-fill, --silica-control-border', '', 'Tracks, checkbox and radio boxes.'),
     ('--silica-table-head, --silica-table-line, --silica-table-hover', '', 'Data table.'),
@@ -396,7 +398,9 @@ TOKENS = [
 ]
 
 SHOTS = [
-    ('liquid-lattice', 'Liquid look on the Lattice scene'),
+    ('salesforce-desk', 'Inside Salesforce: real opportunities in the Liquid look'),
+    ('salesforce-edit', 'Inside Salesforce: a standard record form in a Silica panel'),
+    ('salesforce-frost', 'Inside Salesforce: the same page in the Frost look'),
     ('frost-forms', 'Frost look: forms'),
     ('explore', 'Explore: every component by use case and cloud'),
     ('catalog', 'Commerce components: catalog example'),
@@ -671,7 +675,7 @@ QUICKSTART_JS = '''
 import { LightningElement, wire } from 'lwc';
 import getOpportunities from '@salesforce/apex/OpportunityController.getOpportunities';
 
-export default class OpportunityDesk extends LightningElement {
+export default class NewDeal extends LightningElement {
     columns = [
         { label: 'Opportunity', fieldName: 'Name', sortable: true },
         { label: 'Amount', fieldName: 'Amount', type: 'currency', sortable: true },
@@ -707,6 +711,14 @@ QUICKSTART_META = '''
         <target>lightning__Tab</target>
     </targets>
 </LightningComponentBundle>'''
+
+
+EXAMPLE = ROOT / 'examples/main/default/lwc/opportunityDesk'
+
+
+def example(ext):
+    """The example's real source, so the page always shows the code that runs."""
+    return (EXAMPLE / f'opportunityDesk.{ext}').read_text()
 
 
 def build():
@@ -745,7 +757,7 @@ def build():
 <meta name="description" content="Silica UI is a free, open-source library of glass-style Lightning Web Components for Salesforce: frosted blur, liquid refraction, themes, and responsive layouts. Install as an unlocked package.">
 <meta property="og:title" content="Silica UI · Glass components for Salesforce Lightning">
 <meta property="og:description" content="Frosted, refracting Lightning Web Components. Free unlocked package.">
-<meta property="og:image" content="{SITE}assets/screenshots/liquid-lattice.jpg">
+<meta property="og:image" content="{SITE}assets/screenshots/salesforce-desk.jpg">
 <meta property="og:url" content="{SITE}">
 <meta name="author" content="Deep Banerjee">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
@@ -770,7 +782,14 @@ def build():
       <a class="btn" href="demo/">Try the live demo</a>
       <a class="btn" href="{REPO}">View on GitHub</a>
     </div>
-    <figure class="hero-shot glass"><img src="assets/screenshots/liquid-lattice.jpg" width="2560" height="1720" alt="Silica UI components on the Lattice scene"></figure>
+    <figure class="hero-shot glass">
+      <video controls muted loop playsinline preload="none" width="1440" height="900" poster="assets/video/opportunity-desk.jpg"
+             aria-label="A Silica UI page inside Salesforce: searching deals, editing one in a standard record form, saving it, and switching to the Frost look. No sound.">
+        <source src="assets/video/opportunity-desk.mp4" type="video/mp4">
+        <a href="assets/video/opportunity-desk.mp4">Watch the video</a>
+      </video>
+      <figcaption>Recorded inside Salesforce with real records. <a href="#example">See the code</a></figcaption>
+    </figure>
   </div>
 </header>
 
@@ -779,6 +798,7 @@ def build():
   <nav aria-label="Documentation">
     <ul>
       <li><a href="#features">Features</a></li>
+      <li><a href="#example">LWC and Silica together</a></li>
       <li><a href="#gallery">Screenshots</a></li>
       <li><a href="#install">Install</a>
         <ul>
@@ -819,9 +839,31 @@ def build():
   </div>
 </section>
 
+<section id="example">
+  <h2>LWC and Silica together</h2>
+  <p>The video above is one Lightning web component, <code>opportunityDesk</code>, running in a Developer Edition org on Salesforce's sample opportunities. Salesforce handles the data, the form and navigation; Silica draws the page. They sit side by side in the same template.</p>
+  <table class="api"><thead><tr><th>In the video</th><th>Salesforce does</th><th>Silica does</th></tr></thead><tbody>
+    <tr><td>Load the open deals</td><td>GraphQL wire (<code>lightning/uiGraphQLApi</code>), no Apex</td><td><code>c-silica-datatable</code> sorts, pages and draws the rows</td></tr>
+    <tr><td>Search and totals</td><td>Plain getters in the component</td><td><code>c-silica-search-bar</code> fires <code>termchange</code>; <code>c-silica-stat</code> counts to the new total</td></tr>
+    <tr><td>Click a row to edit</td><td><code>lightning-record-edit-form</code> with the org's own stages, field access and validation rules</td><td><code>c-silica-panel</code> holds the form; <code>rowclick</code> says which record</td></tr>
+    <tr><td>Save</td><td>The form's <code>submit()</code>, then <code>refreshGraphQL</code></td><td><code>c-silica-button</code> starts it; <code>c-silica-toast</code> confirms it</td></tr>
+    <tr><td>Change the look</td><td>Two properties in Lightning App Builder: the look, and whether users may switch it (off by default, on in the video)</td><td><code>c-silica-theme</code> restyles everything inside it</td></tr>
+  </tbody></table>
+  <p><code>opportunityDesk.html</code></p>
+  {code(example('html'))}
+  <p><code>opportunityDesk.js</code></p>
+  {code(example('js'), 'js')}
+  <details class="more"><summary>opportunityDesk.css</summary>{code(example('css'), 'css')}</details>
+  <details class="more"><summary>opportunityDesk.js-meta.xml</summary>{code(example('js-meta.xml'), 'xml')}</details>
+  <h3>Try it in your org</h3>
+  <p>Install Silica UI first, then deploy the example from the <a href="{REPO}/tree/main/examples/main/default/lwc/opportunityDesk">source on GitHub</a>:</p>
+  {code("sf project deploy start --source-dir examples --target-org my-org", 'bash')}
+  <p>Open <code>/lightning/cmp/c__opportunityDesk</code> in the org, or drop <strong>Opportunity Desk (Silica example)</strong> on an App or Home page. It shows open opportunities with an amount, and saving changes the real record, so try it in a sandbox or developer org.</p>
+</section>
+
 <section id="gallery">
   <h2>Screenshots</h2>
-  <p>Captured from the demo that ships with the package. <a href="demo/">Open the live demo</a> to click through it yourself.</p>
+  <p>The first three are the <a href="#example">example below</a> running in Salesforce; the rest are the demo that ships with the package. <a href="demo/">Open the live demo</a> to click through it yourself.</p>
   <div class="gallery">{gallery}</div>
   <h3>On a phone</h3>
   <div class="gallery phones">{mobile}</div>
@@ -898,12 +940,12 @@ sf org assign permset --name Silica_Demo_Access --target-org my-org   # optional
 
 <section id="quickstart">
   <h2>Quick start</h2>
-  <p>Use the components inside your own LWC with the <code>c-</code> prefix. There's nothing to import in JavaScript: just add the tags.</p>
-  <p><code>opportunityDesk.html</code></p>
+  <p>Use the components inside your own LWC with the <code>c-</code> prefix. There's nothing to import in JavaScript: just add the tags. This is a small starting point; for a complete, working component see <a href="#example">LWC and Silica together</a>.</p>
+  <p><code>newDeal.html</code></p>
   {code(QUICKSTART_HTML)}
-  <p><code>opportunityDesk.js</code></p>
+  <p><code>newDeal.js</code></p>
   {code(QUICKSTART_JS, 'js')}
-  <p><code>opportunityDesk.js-meta.xml</code></p>
+  <p><code>newDeal.js-meta.xml</code></p>
   {code(QUICKSTART_META, 'xml')}
   <h3>The three layers</h3>
   <table class="api"><thead><tr><th>Layer</th><th>Required?</th><th>What it does</th></tr></thead><tbody>
@@ -1025,6 +1067,8 @@ npm run preview        # http://localhost:5178 (native and synthetic shadow)""",
   <table class="api"><thead><tr><th>Path</th><th>Contents</th></tr></thead><tbody>
     <tr><td><code>force-app/main/default/lwc/</code></td><td>The components (the package source).</td></tr>
     <tr><td><code>preview/</code></td><td>Local preview harness (rollup + LWC compiler).</td></tr>
+    <tr><td><code>examples/</code></td><td>Example components that use Silica with standard LWC. Not part of the package.</td></tr>
+    <tr><td><code>org-tests/</code></td><td>Test pages and browser tests that run in a scratch org. Not part of the package.</td></tr>
     <tr><td><code>docs/</code></td><td>This site, including the live demo.</td></tr>
     <tr><td><code>tools/</code></td><td>Screenshot and site build scripts.</td></tr>
     <tr><td><code>ARCHITECTURE.md</code></td><td>How the layers, refraction and theming work.</td></tr>
@@ -1050,6 +1094,18 @@ npm run preview        # http://localhost:5178 (native and synthetic shadow)""",
 
 <footer class="foot"><p>Silica UI {esc(VERSION)} · Developed by Deep Banerjee · <a href="{REPO}">GitHub</a> · <a href="demo/">Live demo</a></p></footer>
 <script>
+(function () {{
+  // plays while it is on screen; people who ask for less motion start it themselves
+  var v = document.querySelector('.hero-shot video');
+  if (!window.IntersectionObserver || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var paused = false, auto = false;
+  v.addEventListener('pause', function () {{ if (!auto) paused = true; auto = false; }});
+  v.addEventListener('play', function () {{ paused = false; }});
+  new IntersectionObserver(function (e) {{
+    if (e[0].isIntersecting) {{ if (!paused) v.play().catch(function () {{}}); }}
+    else if (!v.paused) {{ auto = true; v.pause(); }}
+  }}, {{ threshold: 0.35 }}).observe(v);
+}})();
 document.querySelectorAll('pre.code .copy').forEach(function (b) {{
   b.addEventListener('click', function () {{
     var text = b.parentElement.querySelector('code').innerText;

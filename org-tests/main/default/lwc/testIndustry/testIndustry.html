@@ -1,0 +1,18 @@
+<template>
+    <c-silica-backdrop scene="caustics" min-height="600px"><div class="stack" lwc:if={ready}>
+        <c-silica-lettering text="Patient portal" effect="mesh"></c-silica-lettering>
+        <c-silica-reveal effect="rise"><c-silica-panel><p>Welcome back</p></c-silica-panel></c-silica-reveal>
+        <div class="two">
+            <c-silica-vitals readings={d.readings}></c-silica-vitals>
+            <c-silica-dose-day data-t="dose" doses={doses} now="08:10" ondosechange={onDose}></c-silica-dose-day>
+        </div>
+        <c-silica-degree-map data-t="degree" terms={d.terms} credits-required="120" oncourseselect={log}></c-silica-degree-map>
+        <c-silica-flight-planner data-t="flights" flights={d.flights} today="2026-12-24" onflightselect={log}></c-silica-flight-planner>
+        <c-silica-hover effect="tilt"><c-silica-panel><p>Hover card</p></c-silica-panel></c-silica-hover>
+        <c-silica-scene preset="dust" palette="night"><c-silica-panel tone="dark"><p>On a scene</p></c-silica-panel></c-silica-scene>
+        <c-silica-pane-gallery data-t="pane" items={d.pictures} onpaneselect={log}></c-silica-pane-gallery>
+        <c-silica-strata-gallery data-t="strata" items={d.pictures} onlayerchange={log}></c-silica-strata-gallery>
+        <c-silica-reed-gallery data-t="reed" items={d.pictures} onimagechange={log}></c-silica-reed-gallery>
+    </div></c-silica-backdrop>
+    <pre class="log" data-log>{logText}</pre>
+</template>

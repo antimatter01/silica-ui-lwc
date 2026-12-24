@@ -1,7 +1,12 @@
 @import 'c/silicaStyles';
 
+/* Wide columns must not set the width: inside a grid or flex layout that would push the page
+   wider and the table would never turn into cards. The host fills what it is given. */
 :host {
     display: block;
+    min-width: 0;
+    width: -moz-available;
+    width: -webkit-fill-available;
 }
 
 .lg.dt {
@@ -27,6 +32,8 @@
 
 .dt-scroll {
     overflow: auto;
+    contain: inline-size;
+    contain-intrinsic-inline-size: 200px;
 }
 
 .dt-table {
@@ -124,6 +131,10 @@
 }
 .dt-row:hover {
     background: var(--_dt-hover);
+}
+.dt-row--click {
+    cursor: pointer;
+    outline-offset: -3px;
 }
 .dt-row--selected,
 .dt-row--selected:hover {
@@ -257,6 +268,7 @@
     padding: 0;
     border: 0;
     white-space: normal;
+    overflow-wrap: anywhere;
     text-align: right;
 }
 .dt--cards .dt-td::before {
@@ -292,7 +304,7 @@
 }
 /* wider cards: fields in two columns, label above value */
 .dt--cards-wide .dt-row {
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     column-gap: 24px;
     row-gap: 8px;
 }

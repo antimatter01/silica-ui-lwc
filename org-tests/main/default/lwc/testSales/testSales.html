@@ -1,0 +1,14 @@
+<template>
+    <c-silica-backdrop min-height="600px"><div class="stack">
+        <div class="two">
+            <c-silica-panel><c-silica-stat label="Won" value={won} format="currency" compact></c-silica-stat></c-silica-panel>
+            <c-silica-panel variant="tinted" interactive><c-silica-stat label="Deals" value={rows.length}></c-silica-stat></c-silica-panel>
+        </div>
+        <c-silica-forecast-prism quota="5000000" closed={won} commit={commit} best={best} pipeline={pipeline}></c-silica-forecast-prism>
+        <c-silica-datatable data-t="table" key-field="Id" label="Deals" columns={columns} data={rows} page-size="6" sorted-by="Amount" sorted-direction="desc" onrowclick={onRow}></c-silica-datatable>
+        <c-silica-deal-path lwc:if={deal} data-t="path" stages={stages} value={deal.StageName} days-in-stage="14" oncriterionchange={onCriterion} onadvance={onAdvance}></c-silica-deal-path>
+        <c-silica-discount-guard lwc:if={deal} data-t="guard" list-price={deal.Amount} levels={levels} value={discount} ondiscountchange={log}></c-silica-discount-guard>
+        <c-silica-button data-t="dialog" label="Open Lightning modal" onclick={openDialog}></c-silica-button>
+    </div></c-silica-backdrop>
+    <pre class="log" data-log>{logText}</pre>
+</template>

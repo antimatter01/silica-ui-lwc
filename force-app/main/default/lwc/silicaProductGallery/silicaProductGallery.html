@@ -6,8 +6,9 @@
         <span class="lg-tint"></span>
         <span class="lg-rim"></span>
             <div lwc:if={current} class="lg-content view" onpointerdown={handleDown} onpointerup={handleUp} onpointermove={handleMove} onpointerleave={handleLeave}>
-                <img class="si-photo main" src={current.url} alt={current.alt} draggable="false" />
+                <img class="si-photo main" src={current.url} alt={current.alt} draggable="false" data-url={current.url} onerror={handleNoImage} />
             </div>
+            <div lwc:else class="lg-content view" role="img" aria-label="No image available"><svg class="si-noimage" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v14H4zM4 16l5-5 4 4 3-3 4 4M15.5 9.5h.01" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"></path></svg></div>
             <template lwc:if={hasMany}>
                 <button class="si-icon nav nav--prev" type="button" aria-label="Previous image" onclick={previous}>‹</button>
                 <button class="si-icon nav nav--next" type="button" aria-label="Next image" onclick={next}>›</button>
@@ -17,7 +18,7 @@
         <div lwc:if={hasMany} class="thumbs">
             <template for:each={thumbs} for:item="t">
                 <button key={t.key} class={t.cls} type="button" aria-label={t.name} aria-current={t.current} data-i={t.i} onclick={handleThumb}>
-                    <img class="si-photo" src={t.url} alt="" loading="lazy" />
+                    <img class="si-photo" src={t.url} alt="" loading="lazy" data-url={t.url} onerror={handleNoImage} />
                 </button>
             </template>
         </div>

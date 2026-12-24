@@ -20,6 +20,7 @@ export default class SilicaProductCard extends SilicaSurface(LightningElement) {
     _product = {};
     _quantity;
     _saved = false;
+    _badUrl;
 
     @api
     get product() {
@@ -45,6 +46,12 @@ export default class SilicaProductCard extends SilicaSurface(LightningElement) {
     }
     get bodyClass() {
         return `si lg-content body${this.tone === 'dark' ? ' si--dark' : ''}`;
+    }
+    get hasImage() {
+        return Boolean(this._product.imageUrl) && this._product.imageUrl !== this._badUrl;
+    }
+    handleNoImage() {
+        this._badUrl = this._product.imageUrl;
     }
     get href() {
         return safeHref(this._product.url);

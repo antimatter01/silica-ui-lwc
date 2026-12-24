@@ -1,12 +1,16 @@
 {
   "packageDirectories": [
     {
-      "versionName": "Silica UI 1.1",
-      "versionNumber": "1.1.0.NEXT",
+      "versionName": "Silica UI 1.2",
+      "versionNumber": "1.2.0.NEXT",
       "path": "force-app",
       "default": true,
       "package": "Silica UI",
-      "versionDescription": "Silica UI by Deep Banerjee. 66 glass components: commerce, Experience Cloud, Screen Flow, service, sales and industry. Animated scenes, faster tables, security fixes."
+      "versionDescription": "Silica UI by Deep Banerjee. 66 glass components: commerce, Experience Cloud, Screen Flow, service, sales and industry. Tested with real Salesforce records: better tables, dialogs, forms and phone layouts."
+    },
+    {
+      "path": "examples",
+      "default": false
     }
   ],
   "name": "silica-ui",
@@ -16,6 +20,7 @@
   "packageAliases": {
     "Silica UI": "0HodM0000006vJlSAI",
     "Silica UI@1.0.0-1": "04tdM000000hQC9QAM",
-    "Silica UI@1.1.0-1": "04tdM000000hSXJQA2"
+    "Silica UI@1.1.0-1": "04tdM000000hSXJQA2",
+    "Silica UI@1.2.0-1": "04tdM000000hqHtQAI"
   }
 }

@@ -9,6 +9,15 @@
     box-sizing: border-box;
 }
 
+/* let dropdowns and date pickers inside a panel open past its edge; content that runs
+   edge to edge (padding="none") still needs the rounded corners to clip it */
+.lg.panel:not(.panel--pad-none) {
+    overflow: visible;
+}
+.lg.panel:focus-within {
+    z-index: 21; /* an open list covers what is around the panel, search bars included */
+}
+
 .panel--pad-none .lg-content {
     padding: 0;
 }

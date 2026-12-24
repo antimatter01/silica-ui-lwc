@@ -79,6 +79,13 @@
     border: 1.5px solid var(--_fl);
     border-radius: 9px;
 }
+.fl-none {
+    display: block;
+    height: 100%;
+    box-sizing: border-box;
+    border: 1.5px dashed var(--_si-line);
+    border-radius: 9px;
+}
 .fl-fill {
     position: absolute;
     inset: 0 auto 0 0;

@@ -1,0 +1,5 @@
+<template>
+    <lightning-modal-header label="New deal"></lightning-modal-header>
+    <lightning-modal-body><c-silica-input data-t="dname" label="Deal name" required onchange={onName}></c-silica-input><c-silica-segmented-control data-t="dlook" label="Type" options={looks} value={look} onchange={onLook}></c-silica-segmented-control></lightning-modal-body>
+    <lightning-modal-footer><c-silica-button data-t="dok" label="Create" variant="prominent" onclick={ok}></c-silica-button></lightning-modal-footer>
+</template>

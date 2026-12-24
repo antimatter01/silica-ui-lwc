@@ -64,7 +64,7 @@
                     </thead>
                     <tbody>
                         <template for:each={pageRows} for:item="row">
-                            <tr key={row.key} class={row.className} aria-selected={row.ariaSelected} data-key={row.key} onclick={handleRowClick}>
+                            <tr key={row.key} class={row.className} aria-selected={row.ariaSelected} data-key={row.key} tabindex={row.tabIndex} onclick={handleRowClick} onkeydown={handleRowKey}>
                                 <td lwc:if={selectable} class="dt-td dt-select" onclick={stopClick}>
                                     <c-silica-checkbox
                                         label={row.selectLabel}

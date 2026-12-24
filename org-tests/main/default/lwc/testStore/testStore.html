@@ -1,0 +1,48 @@
+<template>
+    <c-silica-theme name="liquid" tone="light"><c-silica-backdrop min-height="600px"><div class="stack">
+        <c-silica-search-bar data-t="search" value={term} suggestions={suggestions} ontermchange={onTerm} onsuggestionselect={onSuggest} onsearch={log}></c-silica-search-bar>
+        <c-silica-segmented-control data-t="layout" label="Layout" options={layouts} value={layout} onchange={onLayout}></c-silica-segmented-control>
+        <div class="two">
+            <c-silica-facet-filter data-t="facet" class="side" facets={facets} value={filters} onchange={onFacet}></c-silica-facet-filter>
+            <div class="two"><template for:each={visible} for:item="p"><c-silica-product-card key={p.id} data-t="card" product={p} layout={layout} show-quantity show-save onaddtocart={onAdd} onsavetoggle={log} onproductclick={log}></c-silica-product-card></template></div>
+        </div>
+        <c-silica-paginator data-t="pager" total-items={total} page-size="6" page={page} show-summary onpagechange={onPage}></c-silica-paginator>
+        <c-silica-panel><div class="two">
+            <c-silica-product-gallery data-t="gallery" images={images} onimagechange={log}></c-silica-product-gallery>
+            <div class="stack">
+                <c-silica-rating data-t="rate" value="4.3" count="12" editable onchange={log}></c-silica-rating>
+                <c-silica-price price={price} list-price="5500" unit="each" show-savings></c-silica-price>
+                <c-silica-stock-status quantity="7" capacity="100"></c-silica-stock-status>
+                <c-silica-stock-status quantity="0" available-date="2027-01-15"></c-silica-stock-status>
+                <c-silica-variant-picker data-t="variant" attributes={attributes} value={variant} onchange={onVariant}></c-silica-variant-picker>
+                <c-silica-tier-pricing data-t="tier" tiers={tiers} quantity={qty} ontierselect={onTier}></c-silica-tier-pricing>
+                <c-silica-quantity-stepper data-t="qty" value={qty} min="1" max="50" onchange={onQty}></c-silica-quantity-stepper>
+                <c-silica-button data-t="openmodal" label="Open cart" variant="prominent" onclick={openModal}></c-silica-button>
+            </div>
+        </div></c-silica-panel>
+        <c-silica-checkout-steps data-t="steps" steps={steps} value={step} onstepselect={onStep}></c-silica-checkout-steps>
+        <div class="two">
+            <div class="stack">
+                <c-silica-panel><p lwc:if={empty}>Cart is empty</p><template for:each={cart} for:item="l"><c-silica-cart-item key={l.id} data-t="line" item={l} onquantitychange={onLine} onitemremove={onRemove}></c-silica-cart-item></template></c-silica-panel>
+                <c-silica-option-cards data-t="ship" label="Delivery" options={ships} value={ship} onchange={onShip}></c-silica-option-cards>
+                <c-silica-quick-order data-t="quick" errors={errors} onquickorder={onQuick}></c-silica-quick-order>
+            </div>
+            <div class="stack">
+                <c-silica-order-summary data-t="summary" lines={lines} total={sum} subtotal={sum} free-delivery-at="9000" show-promo promo-codes={codes} button-label="Continue" button-disabled={empty} onapplypromo={onPromo} oncheckout={log}></c-silica-order-summary>
+                <c-silica-order-timeline events={timeline}></c-silica-order-timeline>
+                <c-silica-bundle-builder data-t="bundle" groups={groups} base-price="100" onconfigchange={log}></c-silica-bundle-builder>
+            </div>
+        </div>
+        <c-silica-carousel data-t="carousel" slides={slides} onslidechange={log} onslideclick={log}></c-silica-carousel>
+        <c-silica-marquee items={names}></c-silica-marquee>
+        <div class="two">
+            <c-silica-payment-card holder="A Buyer" last4="4242" expiry="08/29" issuer="Silica"></c-silica-payment-card>
+            <c-silica-scratch-card data-t="scratch" onreveal={log}><p>10% off</p></c-silica-scratch-card>
+            <c-silica-key-reveal data-t="key" label="Gift code" value="GIFT-1234-9876" copyable onreveal={log} onconceal={log}></c-silica-key-reveal>
+        </div>
+    </div></c-silica-backdrop>
+    <c-silica-modal data-t="modal" heading="Your cart" open={open} onclose={closeModal}><p class="inmodal">{cart.length} lines</p><lightning-combobox label="Ship to" options={ships} value={ship}></lightning-combobox><c-silica-button slot="footer" data-t="modalok" label="Done" onclick={closeModal}></c-silica-button></c-silica-modal>
+    <c-silica-toast data-t="toast" ontoastaction={onUndo}></c-silica-toast>
+    </c-silica-theme>
+    <pre class="log" data-log>{logText}</pre>
+</template>

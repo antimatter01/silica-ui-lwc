@@ -1,7 +1,8 @@
 <template>
     <div class={rootClass} aria-busy={ariaBusy}>
         <div class="photo">
-            <img lwc:if={item.imageUrl} class="si-photo" src={item.imageUrl} alt="" loading="lazy" />
+            <img lwc:if={hasImage} class="si-photo" src={item.imageUrl} alt="" loading="lazy" onerror={handleNoImage} />
+            <svg lwc:else class="si-noimage" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v14H4zM4 16l5-5 4 4 3-3 4 4M15.5 9.5h.01" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"></path></svg>
         </div>
         <div class="info">
             <div class="name">

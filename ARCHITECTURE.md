@@ -90,7 +90,7 @@ Why separate layers instead of one `backdrop-filter`:
 | `silicaCheckbox` | Checkbox | `label`, `hide-label`, `checked`, `indeterminate`, `disabled`; `change` → `{checked}` |
 | `silicaRadioGroup` | Radio buttons on native radios | `label`, `options` [{label, value, disabled}], `value`, `orientation`; `change` → `{value}` |
 | `silicaPaginator` | Pages with a sliding glass lens, keeps a fixed width (1 … 4 5 6 … 24) | `total-items` + `page-size` or `total-pages`, `page`, `sibling-count`, `show-summary`; `pagechange` → `{page}` |
-| `silicaDatatable` | Sortable, selectable, paginated table on a glass surface | `columns`, `data`, `key-field`, `selectable`, `page-size`, `max-height`, `sorted-by`, `sorted-direction`, `external-sort`, `selected-row-keys`; `sort`, `rowselection`, `rowclick` |
+| `silicaDatatable` | Sortable, selectable, paginated table on a glass surface | `columns`, `data`, `key-field`, `selectable`, `clickable-rows`, `page-size`, `max-height`, `sorted-by`, `sorted-direction`, `external-sort`, `selected-row-keys`; `sort`, `rowselection`, `rowclick` |
 | `silicaDemo` | Gallery with Overview, Forms, Data and Explore pages (App, Home, Record page, Tab) | – |
 
 ### Commerce and Experience Cloud components
@@ -313,7 +313,7 @@ Set any of these on any ancestor element:
 | `--silica-border` | transparent | hairline border on every surface |
 | `--silica-glow` | white 35% | pointer-follow highlight |
 | `--silica-on-accent` | `#fff` | text and ticks on accent fills |
-| `--silica-field-tint`, `--silica-field-tint-focus`, `--silica-field-radius` | | inputs |
+| `--silica-field-tint`, `--silica-field-tint-focus`, `--silica-field-line`, `--silica-field-radius` | | inputs |
 | `--silica-thumb-tint`, `--silica-knob-tint` | | sliding thumbs; toggle and slider knobs |
 | `--silica-control-track`, `--silica-control-fill`, `--silica-control-border` | | tracks, checkbox and radio boxes |
 | `--silica-table-head`, `--silica-table-line`, `--silica-table-hover` | | datatable |

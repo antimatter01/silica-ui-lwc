@@ -1,0 +1,42 @@
+<template>
+    <c-silica-theme name="frost" tone="light"><c-silica-backdrop scene="dunes" min-height="600px"><div class="stack">
+        <c-silica-banner data-t="banner" messages={notices} onbanneraction={log} onbannerdismiss={log}></c-silica-banner>
+        <c-silica-tab-bar data-t="tabs" items={tabs} value={tab} onselect={onTab}></c-silica-tab-bar>
+        <c-silica-datatable data-t="table" key-field="Id" label="Cases" columns={columns} data={rows} selectable clickable-rows page-size="8" onrowclick={onRow} onrowselection={log} onsort={log}></c-silica-datatable>
+        <lightning-card title="Narrow sidebar"><div class="side"><c-silica-datatable data-t="narrow" key-field="Id" columns={columns} data={rows} page-size="2"></c-silica-datatable></div></lightning-card>
+        <template lwc:if={current}><div class="two">
+            <c-silica-panel>
+                <c-silica-sla-timer data-t="sla" started-at={current.CreatedDate} target-at={target} onwarn={log} onbreach={log}></c-silica-sla-timer>
+                <c-silica-case-thread data-t="thread" messages={thread} onreply={log}></c-silica-case-thread>
+                <c-silica-ghost-input data-t="ghost" label="Reply" phrases={phrases} value={draft} ondraftchange={onDraft} onaccept={log}></c-silica-ghost-input>
+                <c-silica-toggle data-t="internal" label="Internal note" checked={internal} onchange={onInternal}></c-silica-toggle>
+                <c-silica-action-button data-t="send" label="Send" primary state={sendState} onpress={onSend}></c-silica-action-button>
+            </c-silica-panel>
+            <c-silica-panel>
+                <c-silica-context-meter data-t="meter" segments={segments} limit="100000" unit="tokens" onsegmentselect={log}></c-silica-context-meter>
+                <c-silica-hold-button data-t="hold" label="Hold to close case" onconfirm={log}></c-silica-hold-button>
+            </c-silica-panel>
+        </div></template>
+        <c-silica-panel><div class="two">
+            <c-silica-input data-t="email" label="Email" type="email" required value={email} onchange={onEmail}></c-silica-input>
+            <c-silica-input data-t="number" label="Hours" type="number" min="1" max="8" onchange={log}></c-silica-input>
+            <c-silica-input data-t="date" label="Visit date" type="date" onchange={log}></c-silica-input>
+            <c-silica-input data-t="time" label="Visit time" type="time" value="08:30:00.000Z"></c-silica-input>
+            <c-silica-input data-t="day" label="Opened on" type="date" value="2026-12-24T08:00:00.000Z"></c-silica-input>
+            <c-silica-button data-t="tall" label="Long dialog" onclick={openTall}></c-silica-button>
+            <c-silica-input data-t="area" label="Notes" type="textarea" max-length="20" onchange={log}></c-silica-input>
+            <c-silica-radio-group data-t="radio" label="Priority" options={priorities} value={priority} onchange={log}></c-silica-radio-group>
+            <c-silica-checkbox data-t="check" label="Notify customer" onchange={log}></c-silica-checkbox>
+            <c-silica-slider data-t="slider" label="Urgency" show-value onchange={log}></c-silica-slider>
+            <c-silica-button data-t="validate" label="Validate" onclick={onValidate}></c-silica-button>
+            <c-silica-button data-t="server" label="Server error" onclick={serverError}></c-silica-button>
+            <c-silica-button data-t="off" label="Disabled" disabled onclick={log}></c-silica-button>
+        </div></c-silica-panel>
+        <div class="two">
+            <c-silica-accordion data-t="faq" sections={faqs} onsectiontoggle={log}></c-silica-accordion>
+            <c-silica-liquid-list data-t="list" items={items} numbered onreorder={onReorder}></c-silica-liquid-list>
+            <c-silica-loader kind="crystal" label="Loading cases"></c-silica-loader>
+        </div>
+    </div></c-silica-backdrop><c-silica-modal data-t="tallmodal" heading="Terms" open={tall} onclose={closeTall}><template for:each={lines} for:item="l"><p key={l}>Line {l}</p></template><c-silica-button slot="footer" data-t="tallok" label="Accept" onclick={closeTall}></c-silica-button></c-silica-modal></c-silica-theme>
+    <pre class="log" data-log>{logText}</pre>
+</template>

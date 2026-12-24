@@ -7250,7 +7250,7 @@ var stylesheet0$1 = [stylesheet$18];
 function stylesheet$17(token, useActualHostSelector, useNativeDirPseudoclass) {
   var shadowSelector = token ? ("[" + token + "]") : "";
   var hostSelector = token ? ("[" + token + "-host]") : "";
-  return ((useActualHostSelector ? ":host {" : hostSelector + " {")) + "display: inline-block;vertical-align: middle;max-width: 100%;}.lg.seg" + shadowSelector + " {max-width: 100%;--_lg-radius: 999px;--_lg-shadow: 0 1px 2px rgba(15, 23, 42, 0.06), 0 6px 18px -8px rgba(15, 23, 42, 0.25);}.seg-track" + shadowSelector + " {position: relative;display: flex;padding: 4px;box-sizing: border-box;max-width: 100%;overflow-x: auto;overscroll-behavior-x: contain;scrollbar-width: none;-webkit-overflow-scrolling: touch;}.seg-track" + shadowSelector + "::-webkit-scrollbar {display: none;}.lg.seg-thumb" + shadowSelector + " {--_lg-radius: 999px;--_lg-tint: var(--silica-thumb-tint, rgba(255, 255, 255, 0.55));--_lg-shadow: 0 2px 8px rgba(15, 23, 42, 0.16);--silica-bezel: 10px;--silica-refraction: 18;position: absolute;top: 4px;bottom: 4px;left: 0;width: 0;z-index: 0;transition:\n transform 0.45s cubic-bezier(0.34, 1.4, 0.64, 1),\n width 0.3s ease;}.lg--dark" + shadowSelector + " .lg.seg-thumb" + shadowSelector + " {--_lg-tint: var(--silica-thumb-tint, rgba(255, 255, 255, 0.16));}.seg-btn" + shadowSelector + " {position: relative;z-index: 1;appearance: none;border: 0;background: transparent;color: inherit;font: inherit;font-size: 14px;font-weight: 600;letter-spacing: -0.01em;padding: 8px 14px;flex: 1 0 auto;white-space: nowrap;border-radius: 999px;cursor: pointer;opacity: 0.72;transition: opacity 0.2s ease;}.seg-btn:hover" + shadowSelector + ",.seg-btn--on" + shadowSelector + " {opacity: 1;}@media (pointer: coarse) {.seg-btn" + shadowSelector + " {padding: 11px 16px;}}@media (prefers-reduced-motion: reduce) {.lg.seg-thumb" + shadowSelector + " {transition: none;}}";
+  return ((useActualHostSelector ? ":host {" : hostSelector + " {")) + "display: inline-block;vertical-align: middle;max-width: 100%;}.lg.seg" + shadowSelector + " {max-width: 100%;--_lg-radius: 999px;--_lg-shadow: 0 0 0 1px rgba(15, 23, 42, 0.1), 0 1px 2px rgba(15, 23, 42, 0.06), 0 6px 18px -8px rgba(15, 23, 42, 0.25);}.seg-track" + shadowSelector + " {position: relative;display: flex;padding: 4px;box-sizing: border-box;max-width: 100%;overflow-x: auto;overscroll-behavior-x: contain;scrollbar-width: none;-webkit-overflow-scrolling: touch;}.seg-track" + shadowSelector + "::-webkit-scrollbar {display: none;}.lg.seg-thumb" + shadowSelector + " {--_lg-radius: 999px;--_lg-tint: var(--silica-thumb-tint, rgba(255, 255, 255, 0.55));--_lg-shadow: 0 2px 8px rgba(15, 23, 42, 0.16);--silica-bezel: 10px;--silica-refraction: 18;position: absolute;top: 4px;bottom: 4px;left: 0;width: 0;z-index: 0;transition:\n transform 0.45s cubic-bezier(0.34, 1.4, 0.64, 1),\n width 0.3s ease;}.lg--dark" + shadowSelector + " .lg.seg-thumb" + shadowSelector + " {--_lg-tint: var(--silica-thumb-tint, rgba(255, 255, 255, 0.16));}.seg-btn" + shadowSelector + " {position: relative;z-index: 1;appearance: none;border: 0;background: transparent;color: inherit;font: inherit;font-size: 14px;font-weight: 600;letter-spacing: -0.01em;padding: 8px 14px;flex: 1 0 auto;white-space: nowrap;border-radius: 999px;cursor: pointer;opacity: 0.72;transition: opacity 0.2s ease;}.seg-btn:hover" + shadowSelector + ",.seg-btn--on" + shadowSelector + " {opacity: 1;}@media (pointer: coarse) {.seg-btn" + shadowSelector + " {padding: 11px 16px;}}@media (prefers-reduced-motion: reduce) {.lg.seg-thumb" + shadowSelector + " {transition: none;}}";
   /*LWC compiler v9.7.2*/
 }
 var _implicitStylesheets$16 = [stylesheet0$1, stylesheet$17];
@@ -8379,7 +8379,7 @@ const __lwc_component_class_internal$15 = registerComponent(SilicaTabBar, {
 function stylesheet$14(token, useActualHostSelector, useNativeDirPseudoclass) {
   var shadowSelector = token ? ("[" + token + "]") : "";
   var hostSelector = token ? ("[" + token + "-host]") : "";
-  return ((useActualHostSelector ? ":host {" : hostSelector + " {")) + "display: block;}.panel" + shadowSelector + " {height: 100%;box-sizing: border-box;}.panel--pad-none" + shadowSelector + " .lg-content" + shadowSelector + " {padding: 0;}.panel--pad-small" + shadowSelector + " .lg-content" + shadowSelector + " {padding: 12px;}.panel--pad-medium" + shadowSelector + " .lg-content" + shadowSelector + " {padding: 20px;}.panel--pad-large" + shadowSelector + " .lg-content" + shadowSelector + " {padding: 32px;}@media (max-width: 480px) {.panel--pad-medium" + shadowSelector + " .lg-content" + shadowSelector + " {padding: 16px;}.panel--pad-large" + shadowSelector + " .lg-content" + shadowSelector + " {padding: 20px;}}";
+  return ((useActualHostSelector ? ":host {" : hostSelector + " {")) + "display: block;}.panel" + shadowSelector + " {height: 100%;box-sizing: border-box;}.lg.panel:not(.panel--pad-none)" + shadowSelector + " {overflow: visible;}.lg.panel:focus-within" + shadowSelector + " {z-index: 21;}.panel--pad-none" + shadowSelector + " .lg-content" + shadowSelector + " {padding: 0;}.panel--pad-small" + shadowSelector + " .lg-content" + shadowSelector + " {padding: 12px;}.panel--pad-medium" + shadowSelector + " .lg-content" + shadowSelector + " {padding: 20px;}.panel--pad-large" + shadowSelector + " .lg-content" + shadowSelector + " {padding: 32px;}@media (max-width: 480px) {.panel--pad-medium" + shadowSelector + " .lg-content" + shadowSelector + " {padding: 16px;}.panel--pad-large" + shadowSelector + " .lg-content" + shadowSelector + " {padding: 20px;}}";
   /*LWC compiler v9.7.2*/
 }
 var _implicitStylesheets$13 = [stylesheet0$1, stylesheet$14];
@@ -8605,7 +8605,7 @@ const __lwc_component_class_internal$13 = registerComponent(SilicaToggle, {
 function stylesheet$12(token, useActualHostSelector, useNativeDirPseudoclass) {
   var shadowSelector = token ? ("[" + token + "]") : "";
   var hostSelector = token ? ("[" + token + "-host]") : "";
-  return ((useActualHostSelector ? ":host {" : hostSelector + " {")) + "display: block;}.in" + shadowSelector + " {display: flex;flex-direction: column;gap: 6px;font-family: var(\n --silica-font,\n -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', Roboto, 'Helvetica Neue', Arial, sans-serif\n );color: var(--silica-text, #0b0b0f);}.in--dark" + shadowSelector + " {color: var(--silica-text, #ffffff);}.in-label" + shadowSelector + " {font-size: 13px;font-weight: 600;letter-spacing: -0.005em;}.in-req" + shadowSelector + " {color: var(--silica-error, #ff3b30);}.lg.in-field" + shadowSelector + " {--_lg-radius: var(--silica-field-radius, 14px);--_lg-tint: var(--silica-field-tint, rgba(255, 255, 255, 0.3));--_lg-shadow: 0 1px 2px rgba(15, 23, 42, 0.05), 0 4px 14px -6px rgba(15, 23, 42, 0.2);--silica-bezel: 10px;--silica-refraction: 18;display: block;cursor: text;transition: box-shadow 0.2s ease;}.lg.lg--dark.in-field" + shadowSelector + " {--_lg-tint: var(--silica-field-tint, rgba(0, 0, 0, 0.18));}.lg.in-field:focus-within" + shadowSelector + " {--_lg-tint: var(--silica-field-tint-focus, rgba(255, 255, 255, 0.5));box-shadow:\n 0 0 0 3px color-mix(in srgb, var(--silica-accent, #0a84ff) 35%, transparent),\n 0 4px 14px -6px rgba(15, 23, 42, 0.2);}.lg.lg--dark.in-field:focus-within" + shadowSelector + " {--_lg-tint: var(--silica-field-tint-focus, rgba(0, 0, 0, 0.28));}.in--invalid" + shadowSelector + " .lg.in-field" + shadowSelector + " {box-shadow:\n 0 0 0 2px color-mix(in srgb, var(--silica-error, #ff3b30) 70%, transparent),\n 0 4px 14px -6px rgba(15, 23, 42, 0.2);}.in-content" + shadowSelector + " {display: flex;align-items: center;gap: 8px;padding: 0 14px;}.in-field--area" + shadowSelector + " .in-content" + shadowSelector + " {align-items: flex-start;}.in-icon" + shadowSelector + " {flex: none;opacity: 0.55;}.in-control" + shadowSelector + " {flex: 1;min-width: 0;border: 0;outline: 0;background: transparent;color: inherit;font: inherit;font-size: 15px;padding: 11px 0;-webkit-appearance: none;appearance: none;}.in-control" + shadowSelector + "::placeholder {color: currentColor;opacity: 0.45;}.in-control" + shadowSelector + "::-webkit-search-cancel-button {-webkit-appearance: none;}.in-area" + shadowSelector + " {resize: vertical;min-height: 64px;line-height: 1.45;}.in-msg" + shadowSelector + " {font-size: 12px;opacity: 0.7;min-height: 0;}.in-msg--empty" + shadowSelector + " {display: none;}.in-msg--error" + shadowSelector + " {opacity: 1;color: var(--silica-error, #d70015);font-weight: 500;}.in--dark" + shadowSelector + " .in-msg--error" + shadowSelector + " {color: var(--silica-error, #ff6961);}.in--disabled" + shadowSelector + " {opacity: 0.55;}.in--disabled" + shadowSelector + " .lg.in-field" + shadowSelector + " {cursor: not-allowed;}@media (pointer: coarse) {.in-control" + shadowSelector + " {font-size: 16px;}.in-control:not(.in-area)" + shadowSelector + " {min-height: 44px;}}";
+  return ((useActualHostSelector ? ":host {" : hostSelector + " {")) + "display: block;}.in" + shadowSelector + " {display: flex;flex-direction: column;gap: 6px;font-family: var(\n --silica-font,\n -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', Roboto, 'Helvetica Neue', Arial, sans-serif\n );color: var(--silica-text, #0b0b0f);}.in--dark" + shadowSelector + " {color: var(--silica-text, #ffffff);}.in-label" + shadowSelector + " {font-size: 13px;font-weight: 600;letter-spacing: -0.005em;}.in-req" + shadowSelector + " {color: var(--silica-error, #ff3b30);}.lg.in-field" + shadowSelector + " {--_lg-radius: var(--silica-field-radius, 14px);--_lg-tint: var(--silica-field-tint, rgba(255, 255, 255, 0.3));--_in-line: var(--silica-field-line, rgba(15, 23, 42, 0.2));--_lg-shadow: 0 0 0 1px var(--_in-line), 0 1px 2px rgba(15, 23, 42, 0.05), 0 4px 14px -6px rgba(15, 23, 42, 0.2);--silica-bezel: 10px;--silica-refraction: 18;display: block;cursor: text;transition: box-shadow 0.2s ease;}.lg.lg--dark.in-field" + shadowSelector + " {--_in-line: var(--silica-field-line, rgba(255, 255, 255, 0.24));--_lg-tint: var(--silica-field-tint, rgba(0, 0, 0, 0.18));}.lg.in-field:focus-within" + shadowSelector + " {--_lg-tint: var(--silica-field-tint-focus, rgba(255, 255, 255, 0.5));box-shadow:\n 0 0 0 3px color-mix(in srgb, var(--silica-accent, #0a84ff) 35%, transparent),\n 0 4px 14px -6px rgba(15, 23, 42, 0.2);}.lg.lg--dark.in-field:focus-within" + shadowSelector + " {--_lg-tint: var(--silica-field-tint-focus, rgba(0, 0, 0, 0.28));}.in--invalid" + shadowSelector + " .lg.in-field" + shadowSelector + " {box-shadow:\n 0 0 0 2px color-mix(in srgb, var(--silica-error, #ff3b30) 70%, transparent),\n 0 4px 14px -6px rgba(15, 23, 42, 0.2);}.in-content" + shadowSelector + " {display: flex;align-items: center;gap: 8px;padding: 0 14px;}.in-field--area" + shadowSelector + " .in-content" + shadowSelector + " {align-items: flex-start;}.in-icon" + shadowSelector + " {flex: none;opacity: 0.55;}.in-control" + shadowSelector + " {flex: 1;min-width: 0;border: 0;outline: 0;background: transparent;color: inherit;font: inherit;font-size: 15px;padding: 11px 0;-webkit-appearance: none;appearance: none;}.in-control" + shadowSelector + "::placeholder {color: currentColor;opacity: 0.45;}.in-control" + shadowSelector + "::-webkit-search-cancel-button {-webkit-appearance: none;}.in-area" + shadowSelector + " {resize: vertical;min-height: 64px;line-height: 1.45;}.in-msg" + shadowSelector + " {font-size: 12px;opacity: 0.7;min-height: 0;}.in-msg--empty" + shadowSelector + " {display: none;}.in-msg--error" + shadowSelector + " {opacity: 1;color: var(--silica-error, #d70015);font-weight: 500;}.in--dark" + shadowSelector + " .in-msg--error" + shadowSelector + " {color: var(--silica-error, #ff6961);}.in--disabled" + shadowSelector + " {opacity: 0.55;}.in--disabled" + shadowSelector + " .lg.in-field" + shadowSelector + " {cursor: not-allowed;}@media (pointer: coarse) {.in-control" + shadowSelector + " {font-size: 16px;}.in-control:not(.in-area)" + shadowSelector + " {min-height: 44px;}}";
   /*LWC compiler v9.7.2*/
 }
 var _implicitStylesheets$11 = [stylesheet0$1, stylesheet$12];
@@ -8617,7 +8617,7 @@ const $fragment4$R = parseFragment`<span class="lg-tint${0}"${2}></span>`;
 const $fragment5$F = parseFragment`<span class="lg-rim${0}"${2}></span>`;
 const $fragment6$t = parseFragment`<svg class="in-icon${0}" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"${2}><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2.2"${3}/><path d="M20 20l-4.2-4.2" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"${3}/></svg>`;
 const $fragment7$j = parseFragment`<textarea class="in-control in-area${0}"${"a0:name"}${"a0:value"}${"a0:placeholder"}${"a0:rows"}${"a0:required"}${"a0:disabled"}${"a0:readonly"}${"a0:maxlength"}${"a0:aria-invalid"}${"a0:aria-describedby"}${2}></textarea>`;
-const $fragment8$f = parseFragment`<span${"a0:id"}${"c0"}${2}>${"t1"}</span>`;
+const $fragment8$g = parseFragment`<span${"a0:id"}${"c0"}${2}>${"t1"}</span>`;
 const stc0$_ = {
   classMap: {
     "in-label": true
@@ -8690,14 +8690,14 @@ function tmpl$12($api, $cmp, $slotset, $ctx) {
       "aria-describedby": api_scoped_id("in-msg")
     },
     props: {
-      "value": $cmp.value
+      "value": $cmp.nativeValue
     },
     key: 22,
     on: _m2 || ($ctx._m2 = {
       "input": api_bind($cmp.handleInput),
       "blur": api_bind($cmp.handleBlur)
     })
-  })], 0)])]), api_static_fragment($fragment8$f, 24, [api_static_part(0, {
+  })], 0)])]), api_static_fragment($fragment8$g, 24, [api_static_part(0, {
     className: api_normalize_class_name($cmp.messageClass),
     attrs: {
       "id": api_scoped_id("in-msg")
@@ -8777,6 +8777,14 @@ class SilicaInput extends SilicaSurface(LightningElement) {
   focus() {
     const control = this._control();
     if (control) control.focus();
+  }
+
+  // the browser shows an empty box for Salesforce's own formats: '08:00:00.000Z' for a Time
+  // field, and a date with a time after it
+  get nativeValue() {
+    if (this.type === 'time') return this._value.replace(/(\.\d+)?Z$/, '');
+    if (this.type === 'date') return this._value.slice(0, 10);
+    return this._value;
   }
   get inputType() {
     return TYPES.has(this.type) && this.type !== 'textarea' ? this.type : 'text';
@@ -9378,7 +9386,7 @@ const __lwc_component_class_internal$$ = registerComponent(SilicaCheckbox, {
 function stylesheet$_(token, useActualHostSelector, useNativeDirPseudoclass) {
   var shadowSelector = token ? ("[" + token + "]") : "";
   var hostSelector = token ? ("[" + token + "-host]") : "";
-  return [((useActualHostSelector ? ":host {" : hostSelector + " {")), "display: block;}.lg.dt", shadowSelector, " {--_lg-radius: var(--silica-radius, 22px);--_dt-line: var(--silica-table-line, rgba(255, 255, 255, 0.45));--_dt-hover: var(--silica-table-hover, rgba(255, 255, 255, 0.22));--_dt-head: var(--silica-table-head, rgba(255, 255, 255, 0.55));--_dt-selected: color-mix(in srgb, var(--silica-accent, #0a84ff) 14%, transparent);--silica-bezel: 20px;--silica-refraction: 36;}.lg.dt--dark", shadowSelector, " {--_dt-line: var(--silica-table-line, rgba(255, 255, 255, 0.1));--_dt-hover: var(--silica-table-hover, rgba(255, 255, 255, 0.06));--_dt-head: var(--silica-table-head, rgba(30, 30, 40, 0.7));--_dt-selected: color-mix(in srgb, var(--silica-accent, #0a84ff) 24%, transparent);}.dt-content", shadowSelector, " {display: flex;flex-direction: column;}.dt-scroll", shadowSelector, " {overflow: auto;}.dt-table", shadowSelector, " {width: 100%;border-collapse: separate;border-spacing: 0;font-size: 14px;}.dt-th", shadowSelector, " {position: sticky;top: 0;z-index: 2;padding: 0 16px;height: 44px;text-align: left;font-size: 12px;font-weight: 700;letter-spacing: 0.04em;text-transform: uppercase;white-space: nowrap;background: var(--_dt-head);border-bottom: 1px solid var(--_dt-line);}.dt-head-label", shadowSelector, " {opacity: 0.7;}.dt-sort", shadowSelector, " {appearance: none;border: 0;background: transparent;color: inherit;font: inherit;letter-spacing: inherit;text-transform: inherit;padding: 6px 0;display: inline-flex;align-items: center;gap: 6px;cursor: pointer;opacity: 0.7;border-radius: 6px;}.dt-sort:hover", shadowSelector, ",.dt-th--sorted", shadowSelector, " .dt-sort", shadowSelector, " {opacity: 1;}.dt-right", shadowSelector, " .dt-sort", shadowSelector, " {flex-direction: row-reverse;}.dt-arrow", shadowSelector, " {display: inline-grid;opacity: 0;transition:\n transform 0.25s ease,\n opacity 0.2s ease;}.dt-sort:hover", shadowSelector, " .dt-arrow", shadowSelector, " {opacity: 0.45;}.dt-arrow--on", shadowSelector, ",.dt-sort:hover", shadowSelector, " .dt-arrow--on", shadowSelector, " {opacity: 1;}.dt-arrow--asc", shadowSelector, " {transform: rotate(180deg);}.dt-td", shadowSelector, " {padding: 0 16px;height: 48px;border-bottom: 1px solid var(--_dt-line);white-space: nowrap;}.dt-row:last-child", shadowSelector, " .dt-td", shadowSelector, " {border-bottom: 0;}.dt-right", shadowSelector, " {text-align: right;}.dt-num", shadowSelector, " {font-variant-numeric: tabular-nums;}.dt-select", shadowSelector, " {width: 22px;padding-right: 4px;}.dt-row", shadowSelector, " {transition: background 0.15s ease;}.dt-row:hover", shadowSelector, " {background: var(--_dt-hover);}.dt-row--selected", shadowSelector, ",.dt-row--selected:hover", shadowSelector, " {background: var(--_dt-selected);}.dt-empty", shadowSelector, " {padding: 40px 16px;text-align: center;opacity: 0.6;}.dt--cards", shadowSelector, " .dt-table", shadowSelector, ",.dt--cards", shadowSelector, " tbody", shadowSelector, " {display: block;}.dt--cards", shadowSelector, " thead", shadowSelector, " {display: none;}.dt-cardbar", shadowSelector, " {display: flex;align-items: center;justify-content: space-between;flex-wrap: wrap;gap: 8px 12px;padding: 10px 16px;background: var(--_dt-head);border-bottom: 1px solid var(--_dt-line);font-size: 14px;}.dt-sortbar", shadowSelector, " {display: flex;align-items: center;gap: 8px;margin-left: auto;min-width: 0;}.dt-sortby", shadowSelector, " {font-size: 13px;opacity: 0.7;white-space: nowrap;}.dt-pick", shadowSelector, " {position: relative;display: inline-flex;align-items: center;min-width: 0;}.dt-pick-select", shadowSelector, " {appearance: none;-webkit-appearance: none;min-width: 0;max-width: 180px;height: 34px;padding: 0 32px 0 14px;border: 0;border-radius: 999px;background: var(--silica-control-track, rgba(120, 120, 128, 0.16));color: inherit;font: inherit;font-size: 14px;font-weight: 600;text-overflow: ellipsis;cursor: pointer;}.dt-pick-select", shadowSelector, " option", shadowSelector, " {color: #111;}.dt-pick-chevron", shadowSelector, " {position: absolute;right: 12px;pointer-events: none;opacity: 0.7;}.dt-dir", shadowSelector, " {appearance: none;border: 0;width: 34px;height: 34px;flex: 0 0 auto;display: inline-grid;place-items: center;border-radius: 999px;background: var(--silica-control-track, rgba(120, 120, 128, 0.16));color: inherit;cursor: pointer;}.dt-dir:disabled", shadowSelector, " {opacity: 0.4;cursor: default;}.dt-dir-arrow", shadowSelector, " {display: inline-grid;transition: transform 0.25s ease;}@media (pointer: coarse) {.dt-pick-select", shadowSelector, " {height: 40px;font-size: 16px;}.dt-dir", shadowSelector, " {width: 40px;height: 40px;}}.dt--cards", shadowSelector, " .dt-row", shadowSelector, " {position: relative;display: grid;grid-template-columns: 1fr;row-gap: 2px;padding: 12px 16px;border-bottom: 1px solid var(--_dt-line);}.dt--cards", shadowSelector, " .dt-row:last-child", shadowSelector, " {border-bottom: 0;}.dt--cards.dt--selectable", shadowSelector, " .dt-row", shadowSelector, " {padding-left: 56px;}.dt--cards", shadowSelector, " .dt-td", shadowSelector, " {display: flex;align-items: center;justify-content: space-between;gap: 12px;height: auto;min-height: 26px;padding: 0;border: 0;white-space: normal;text-align: right;}.dt--cards", shadowSelector, " .dt-td", shadowSelector, "::before {content: attr(data-label);flex: 0 0 auto;font-size: 12px;font-weight: 600;letter-spacing: 0.03em;text-transform: uppercase;opacity: 0.6;text-align: left;}.dt--cards", shadowSelector, " .dt-td--primary", shadowSelector, " {font-size: 15px;font-weight: 600;text-align: left;min-height: 28px;}.dt--cards", shadowSelector, " .dt-td--primary", shadowSelector, "::before {display: none;}.dt--cards", shadowSelector, " td.dt-select", shadowSelector, " {position: absolute;left: 16px;top: 12px;height: 28px;display: flex;align-items: center;width: auto;padding: 0;border: 0;}.dt--cards-wide", shadowSelector, " .dt-row", shadowSelector, " {grid-template-columns: 1fr 1fr;column-gap: 24px;row-gap: 8px;}.dt--cards-wide", shadowSelector, " .dt-td", shadowSelector, " {flex-direction: column;align-items: flex-start;justify-content: flex-start;gap: 2px;text-align: left;}.dt--cards-wide", shadowSelector, " .dt-td--primary", shadowSelector, " {grid-column: 1 / -1;}.dt--cards", shadowSelector, " .dt-empty", shadowSelector, " {display: block;}.dt-badge", shadowSelector, " {--_badge-c: rgba(80, 80, 92, 0.9);--_badge-bg: rgba(120, 120, 128, 0.18);display: inline-flex;align-items: center;gap: 6px;padding: 3px 10px;border-radius: 999px;font-size: 12px;font-weight: 600;line-height: 1.4;color: var(--silica-badge-text, var(--_badge-c));background: var(--silica-badge-bg, var(--_badge-bg));border: 1px solid var(--silica-badge-border, rgba(255, 255, 255, 0.6));box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35);}.dt-badge", shadowSelector, "::before {content: '';width: 6px;height: 6px;border-radius: 50%;background: var(--_badge-c);display: var(--silica-badge-dot, none);}.dt-badge--success", shadowSelector, " {--_badge-c: #0b7a2f;--_badge-bg: rgba(52, 199, 89, 0.22);}.dt-badge--warning", shadowSelector, " {--_badge-c: #8a4b00;--_badge-bg: rgba(255, 159, 10, 0.24);}.dt-badge--error", shadowSelector, " {--_badge-c: #b3150b;--_badge-bg: rgba(255, 59, 48, 0.2);}.dt-badge--info", shadowSelector, " {--_badge-c: #0050a8;--_badge-bg: rgba(10, 132, 255, 0.2);}.dt--dark", shadowSelector, " .dt-badge", shadowSelector, " {border-color: var(--silica-badge-border, rgba(255, 255, 255, 0.18));box-shadow: none;}.dt--dark", shadowSelector, " .dt-badge--neutral", shadowSelector, " {--_badge-c: rgba(235, 235, 245, 0.85);}.dt--dark", shadowSelector, " .dt-badge--success", shadowSelector, " {--_badge-c: #6ee58f;}.dt--dark", shadowSelector, " .dt-badge--warning", shadowSelector, " {--_badge-c: #ffc268;}.dt--dark", shadowSelector, " .dt-badge--error", shadowSelector, " {--_badge-c: #ff8c84;}.dt--dark", shadowSelector, " .dt-badge--info", shadowSelector, " {--_badge-c: #7cc0ff;}.dt-foot", shadowSelector, " {padding: 12px 16px;border-top: 1px solid var(--_dt-line);}@media (prefers-reduced-transparency: reduce) {.dt-th", shadowSelector, " {background: rgba(245, 245, 247, 0.98);}.dt--dark", shadowSelector, " .dt-th", shadowSelector, " {background: rgba(30, 30, 36, 0.98);}}"].join('');
+  return [((useActualHostSelector ? ":host {" : hostSelector + " {")), "display: block;min-width: 0;width: -moz-available;width: -webkit-fill-available;}.lg.dt", shadowSelector, " {--_lg-radius: var(--silica-radius, 22px);--_dt-line: var(--silica-table-line, rgba(255, 255, 255, 0.45));--_dt-hover: var(--silica-table-hover, rgba(255, 255, 255, 0.22));--_dt-head: var(--silica-table-head, rgba(255, 255, 255, 0.55));--_dt-selected: color-mix(in srgb, var(--silica-accent, #0a84ff) 14%, transparent);--silica-bezel: 20px;--silica-refraction: 36;}.lg.dt--dark", shadowSelector, " {--_dt-line: var(--silica-table-line, rgba(255, 255, 255, 0.1));--_dt-hover: var(--silica-table-hover, rgba(255, 255, 255, 0.06));--_dt-head: var(--silica-table-head, rgba(30, 30, 40, 0.7));--_dt-selected: color-mix(in srgb, var(--silica-accent, #0a84ff) 24%, transparent);}.dt-content", shadowSelector, " {display: flex;flex-direction: column;}.dt-scroll", shadowSelector, " {overflow: auto;contain: inline-size;contain-intrinsic-inline-size: 200px;}.dt-table", shadowSelector, " {width: 100%;border-collapse: separate;border-spacing: 0;font-size: 14px;}.dt-th", shadowSelector, " {position: sticky;top: 0;z-index: 2;padding: 0 16px;height: 44px;text-align: left;font-size: 12px;font-weight: 700;letter-spacing: 0.04em;text-transform: uppercase;white-space: nowrap;background: var(--_dt-head);border-bottom: 1px solid var(--_dt-line);}.dt-head-label", shadowSelector, " {opacity: 0.7;}.dt-sort", shadowSelector, " {appearance: none;border: 0;background: transparent;color: inherit;font: inherit;letter-spacing: inherit;text-transform: inherit;padding: 6px 0;display: inline-flex;align-items: center;gap: 6px;cursor: pointer;opacity: 0.7;border-radius: 6px;}.dt-sort:hover", shadowSelector, ",.dt-th--sorted", shadowSelector, " .dt-sort", shadowSelector, " {opacity: 1;}.dt-right", shadowSelector, " .dt-sort", shadowSelector, " {flex-direction: row-reverse;}.dt-arrow", shadowSelector, " {display: inline-grid;opacity: 0;transition:\n transform 0.25s ease,\n opacity 0.2s ease;}.dt-sort:hover", shadowSelector, " .dt-arrow", shadowSelector, " {opacity: 0.45;}.dt-arrow--on", shadowSelector, ",.dt-sort:hover", shadowSelector, " .dt-arrow--on", shadowSelector, " {opacity: 1;}.dt-arrow--asc", shadowSelector, " {transform: rotate(180deg);}.dt-td", shadowSelector, " {padding: 0 16px;height: 48px;border-bottom: 1px solid var(--_dt-line);white-space: nowrap;}.dt-row:last-child", shadowSelector, " .dt-td", shadowSelector, " {border-bottom: 0;}.dt-right", shadowSelector, " {text-align: right;}.dt-num", shadowSelector, " {font-variant-numeric: tabular-nums;}.dt-select", shadowSelector, " {width: 22px;padding-right: 4px;}.dt-row", shadowSelector, " {transition: background 0.15s ease;}.dt-row:hover", shadowSelector, " {background: var(--_dt-hover);}.dt-row--click", shadowSelector, " {cursor: pointer;outline-offset: -3px;}.dt-row--selected", shadowSelector, ",.dt-row--selected:hover", shadowSelector, " {background: var(--_dt-selected);}.dt-empty", shadowSelector, " {padding: 40px 16px;text-align: center;opacity: 0.6;}.dt--cards", shadowSelector, " .dt-table", shadowSelector, ",.dt--cards", shadowSelector, " tbody", shadowSelector, " {display: block;}.dt--cards", shadowSelector, " thead", shadowSelector, " {display: none;}.dt-cardbar", shadowSelector, " {display: flex;align-items: center;justify-content: space-between;flex-wrap: wrap;gap: 8px 12px;padding: 10px 16px;background: var(--_dt-head);border-bottom: 1px solid var(--_dt-line);font-size: 14px;}.dt-sortbar", shadowSelector, " {display: flex;align-items: center;gap: 8px;margin-left: auto;min-width: 0;}.dt-sortby", shadowSelector, " {font-size: 13px;opacity: 0.7;white-space: nowrap;}.dt-pick", shadowSelector, " {position: relative;display: inline-flex;align-items: center;min-width: 0;}.dt-pick-select", shadowSelector, " {appearance: none;-webkit-appearance: none;min-width: 0;max-width: 180px;height: 34px;padding: 0 32px 0 14px;border: 0;border-radius: 999px;background: var(--silica-control-track, rgba(120, 120, 128, 0.16));color: inherit;font: inherit;font-size: 14px;font-weight: 600;text-overflow: ellipsis;cursor: pointer;}.dt-pick-select", shadowSelector, " option", shadowSelector, " {color: #111;}.dt-pick-chevron", shadowSelector, " {position: absolute;right: 12px;pointer-events: none;opacity: 0.7;}.dt-dir", shadowSelector, " {appearance: none;border: 0;width: 34px;height: 34px;flex: 0 0 auto;display: inline-grid;place-items: center;border-radius: 999px;background: var(--silica-control-track, rgba(120, 120, 128, 0.16));color: inherit;cursor: pointer;}.dt-dir:disabled", shadowSelector, " {opacity: 0.4;cursor: default;}.dt-dir-arrow", shadowSelector, " {display: inline-grid;transition: transform 0.25s ease;}@media (pointer: coarse) {.dt-pick-select", shadowSelector, " {height: 40px;font-size: 16px;}.dt-dir", shadowSelector, " {width: 40px;height: 40px;}}.dt--cards", shadowSelector, " .dt-row", shadowSelector, " {position: relative;display: grid;grid-template-columns: 1fr;row-gap: 2px;padding: 12px 16px;border-bottom: 1px solid var(--_dt-line);}.dt--cards", shadowSelector, " .dt-row:last-child", shadowSelector, " {border-bottom: 0;}.dt--cards.dt--selectable", shadowSelector, " .dt-row", shadowSelector, " {padding-left: 56px;}.dt--cards", shadowSelector, " .dt-td", shadowSelector, " {display: flex;align-items: center;justify-content: space-between;gap: 12px;height: auto;min-height: 26px;padding: 0;border: 0;white-space: normal;overflow-wrap: anywhere;text-align: right;}.dt--cards", shadowSelector, " .dt-td", shadowSelector, "::before {content: attr(data-label);flex: 0 0 auto;font-size: 12px;font-weight: 600;letter-spacing: 0.03em;text-transform: uppercase;opacity: 0.6;text-align: left;}.dt--cards", shadowSelector, " .dt-td--primary", shadowSelector, " {font-size: 15px;font-weight: 600;text-align: left;min-height: 28px;}.dt--cards", shadowSelector, " .dt-td--primary", shadowSelector, "::before {display: none;}.dt--cards", shadowSelector, " td.dt-select", shadowSelector, " {position: absolute;left: 16px;top: 12px;height: 28px;display: flex;align-items: center;width: auto;padding: 0;border: 0;}.dt--cards-wide", shadowSelector, " .dt-row", shadowSelector, " {grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);column-gap: 24px;row-gap: 8px;}.dt--cards-wide", shadowSelector, " .dt-td", shadowSelector, " {flex-direction: column;align-items: flex-start;justify-content: flex-start;gap: 2px;text-align: left;}.dt--cards-wide", shadowSelector, " .dt-td--primary", shadowSelector, " {grid-column: 1 / -1;}.dt--cards", shadowSelector, " .dt-empty", shadowSelector, " {display: block;}.dt-badge", shadowSelector, " {--_badge-c: rgba(80, 80, 92, 0.9);--_badge-bg: rgba(120, 120, 128, 0.18);display: inline-flex;align-items: center;gap: 6px;padding: 3px 10px;border-radius: 999px;font-size: 12px;font-weight: 600;line-height: 1.4;color: var(--silica-badge-text, var(--_badge-c));background: var(--silica-badge-bg, var(--_badge-bg));border: 1px solid var(--silica-badge-border, rgba(255, 255, 255, 0.6));box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35);}.dt-badge", shadowSelector, "::before {content: '';width: 6px;height: 6px;border-radius: 50%;background: var(--_badge-c);display: var(--silica-badge-dot, none);}.dt-badge--success", shadowSelector, " {--_badge-c: #0b7a2f;--_badge-bg: rgba(52, 199, 89, 0.22);}.dt-badge--warning", shadowSelector, " {--_badge-c: #8a4b00;--_badge-bg: rgba(255, 159, 10, 0.24);}.dt-badge--error", shadowSelector, " {--_badge-c: #b3150b;--_badge-bg: rgba(255, 59, 48, 0.2);}.dt-badge--info", shadowSelector, " {--_badge-c: #0050a8;--_badge-bg: rgba(10, 132, 255, 0.2);}.dt--dark", shadowSelector, " .dt-badge", shadowSelector, " {border-color: var(--silica-badge-border, rgba(255, 255, 255, 0.18));box-shadow: none;}.dt--dark", shadowSelector, " .dt-badge--neutral", shadowSelector, " {--_badge-c: rgba(235, 235, 245, 0.85);}.dt--dark", shadowSelector, " .dt-badge--success", shadowSelector, " {--_badge-c: #6ee58f;}.dt--dark", shadowSelector, " .dt-badge--warning", shadowSelector, " {--_badge-c: #ffc268;}.dt--dark", shadowSelector, " .dt-badge--error", shadowSelector, " {--_badge-c: #ff8c84;}.dt--dark", shadowSelector, " .dt-badge--info", shadowSelector, " {--_badge-c: #7cc0ff;}.dt-foot", shadowSelector, " {padding: 12px 16px;border-top: 1px solid var(--_dt-line);}@media (prefers-reduced-transparency: reduce) {.dt-th", shadowSelector, " {background: rgba(245, 245, 247, 0.98);}.dt--dark", shadowSelector, " .dt-th", shadowSelector, " {background: rgba(30, 30, 36, 0.98);}}"].join('');
   /*LWC compiler v9.7.2*/
 }
 var _implicitStylesheets$Z = [stylesheet0$1, stylesheet$_];
@@ -9398,9 +9406,9 @@ const $fragment4$P = parseFragment`<span class="lg-tint${0}"${2}></span>`;
 const $fragment5$E = parseFragment`<span class="lg-rim${0}"${2}></span>`;
 const $fragment6$s = parseFragment`<span class="lg pg-lens${0}" aria-hidden="true"${2}><span class="lg-blur${0}"${2}></span><span class="lg-refract${0}"${2}></span><span class="lg-tint${0}"${2}></span><span class="lg-rim${0}"${2}></span></span>`;
 const $fragment7$i = parseFragment`<button class="pg-btn pg-step lg-focus${0}" type="button" aria-label="Previous page"${"a0:disabled"}${"a0:data-page"}${2}><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"${3}><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"${3}/></svg></button>`;
-const $fragment8$e = parseFragment`<span class="pg-compact${0}" aria-live="polite"${"a0:aria-label"}${2}>${"t1"}</span>`;
+const $fragment8$f = parseFragment`<span class="pg-compact${0}" aria-live="polite"${"a0:aria-label"}${2}>${"t1"}</span>`;
 const $fragment9$a = parseFragment`<span class="pg-gap${0}" aria-hidden="true"${2}>…</span>`;
-const $fragment10$8 = parseFragment`<button${"c0"} type="button"${"a0:aria-label"}${"a0:aria-current"}${"a0:data-page"}${2}>${"t1"}</button>`;
+const $fragment10$a = parseFragment`<button${"c0"} type="button"${"a0:aria-label"}${"a0:aria-current"}${"a0:data-page"}${2}>${"t1"}</button>`;
 const $fragment11$7 = parseFragment`<button class="pg-btn pg-step lg-focus${0}" type="button" aria-label="Next page"${"a0:disabled"}${"a0:data-page"}${2}><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"${3}><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"${3}/></svg></button>`;
 const stc0$W = {
   classMap: {
@@ -9440,12 +9448,12 @@ function tmpl$_($api, $cmp, $slotset, $ctx) {
       "disabled": $cmp.isFirst ? "" : null,
       "data-page": $cmp.prevPage
     }
-  }, null)]), $cmp.isCompact ? api_fragment(18, [api_static_fragment($fragment8$e, 20, [api_static_part(0, {
+  }, null)]), $cmp.isCompact ? api_fragment(18, [api_static_fragment($fragment8$f, 20, [api_static_part(0, {
     attrs: {
       "aria-label": $cmp.compactAriaLabel
     }
   }, null), api_static_part(1, null, api_dynamic_text($cmp.compactLabel))])], 0) : null, api_iterator($cmp.pages, function (p) {
-    return p.isGap ? api_fragment(21, [api_static_fragment($fragment9$a, api_key(23, p.key))], 0) : api_fragment(21, [api_static_fragment($fragment10$8, api_key(25, p.key), [api_static_part(0, {
+    return p.isGap ? api_fragment(21, [api_static_fragment($fragment9$a, api_key(23, p.key))], 0) : api_fragment(21, [api_static_fragment($fragment10$a, api_key(25, p.key), [api_static_part(0, {
       on: _m3 || ($ctx._m3 = {
         "click": api_bind($cmp.handleClick)
       }),
@@ -9696,11 +9704,11 @@ const $fragment4$O = parseFragment`<span class="lg-rim${0}"${2}></span>`;
 const $fragment5$D = parseFragment`<span class="dt-sortby${0}" aria-hidden="true"${2}>Sort by</span>`;
 const $fragment6$r = parseFragment`<option${"a0:value"}${"a0:selected"}${3}>${"t1"}</option>`;
 const $fragment7$h = parseFragment`<svg class="dt-pick-chevron${0}" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"${2}><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"${3}/></svg>`;
-const $fragment8$d = parseFragment`<button class="dt-dir lg-focus${0}" type="button"${"a0:aria-label"}${"a0:title"}${"a0:disabled"}${2}><span${"c1"}${2}><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"${3}><path d="M12 5v14M6 13l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"${3}/></svg></span></button>`;
+const $fragment8$e = parseFragment`<button class="dt-dir lg-focus${0}" type="button"${"a0:aria-label"}${"a0:title"}${"a0:disabled"}${2}><span${"c1"}${2}><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"${3}><path d="M12 5v14M6 13l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"${3}/></svg></span></button>`;
 const $fragment9$9 = parseFragment`<button class="dt-sort lg-focus${0}" type="button"${"a0:data-field"}${2}><span${3}>${"t2"}</span><span${"c3"} aria-hidden="true"${2}><svg viewBox="0 0 24 24" width="12" height="12"${3}><path d="M12 5v14M6 13l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"${3}/></svg></span></button>`;
-const $fragment10$7 = parseFragment`<span class="dt-head-label${0}"${2}>${"t1"}</span>`;
+const $fragment10$9 = parseFragment`<span class="dt-head-label${0}"${2}>${"t1"}</span>`;
 const $fragment11$6 = parseFragment`<span${"c0"}${2}>${"t1"}</span>`;
-const $fragment12$5 = parseFragment`<tr${3}><td class="dt-empty${0}"${"a1:colspan"}${2}>${"t2"}</td></tr>`;
+const $fragment12$6 = parseFragment`<tr${3}><td class="dt-empty${0}"${"a1:colspan"}${2}>${"t2"}</td></tr>`;
 const stc0$V = {
   classMap: {
     "lg-content": true,
@@ -9739,7 +9747,7 @@ const stc6$8 = {
 const stc7$6 = {
   "dt-table": true
 };
-const stc8$5 = {
+const stc8$6 = {
   key: 28
 };
 const stc9$5 = {
@@ -9780,7 +9788,7 @@ const stc14$3 = {
   key: 54
 };
 function tmpl$Z($api, $cmp, $slotset, $ctx) {
-  const {ncls: api_normalize_class_name, st: api_static_fragment, b: api_bind, c: api_custom_element, fr: api_fragment, k: api_key, d: api_dynamic_text, sp: api_static_part, i: api_iterator, h: api_element, f: api_flatten, t: api_text} = $api;
+  const {ncls: api_normalize_class_name, st: api_static_fragment, b: api_bind, c: api_custom_element, fr: api_fragment, k: api_key, d: api_dynamic_text, sp: api_static_part, i: api_iterator, h: api_element, f: api_flatten, ti: api_tab_index, t: api_text} = $api;
   const {_m0, _m1, _m2, _m3, _m4, _m5, _m6, _m7, _m8, _m9, _m10} = $ctx;
   return [api_element("div", {
     className: api_normalize_class_name($cmp.surfaceClass),
@@ -9810,7 +9818,7 @@ function tmpl$Z($api, $cmp, $slotset, $ctx) {
         "selected": o.selected ? "" : null
       }
     }, null), api_static_part(1, null, api_dynamic_text(o.label))]);
-  })), api_static_fragment($fragment7$h, 23)]), api_static_fragment($fragment8$d, 25, [api_static_part(0, {
+  })), api_static_fragment($fragment7$h, 23)]), api_static_fragment($fragment8$e, 25, [api_static_part(0, {
     on: _m3 || ($ctx._m3 = {
       "click": api_bind($cmp.handleSortDirection)
     }),
@@ -9832,7 +9840,7 @@ function tmpl$Z($api, $cmp, $slotset, $ctx) {
       "aria-rowcount": $cmp.totalCount
     },
     key: 27
-  }, [api_element("thead", stc8$5, [api_element("tr", stc9$5, api_flatten([$cmp.selectable ? api_fragment(30, [api_element("th", stc10$4, [api_custom_element("c-silica-checkbox", __lwc_component_class_internal$$, {
+  }, [api_element("thead", stc8$6, [api_element("tr", stc9$5, api_flatten([$cmp.selectable ? api_fragment(30, [api_element("th", stc10$4, [api_custom_element("c-silica-checkbox", __lwc_component_class_internal$$, {
     props: {
       "label": "Select all rows on this page",
       "hideLabel": true,
@@ -9861,17 +9869,19 @@ function tmpl$Z($api, $cmp, $slotset, $ctx) {
       }
     }, null), api_static_part(2, null, api_dynamic_text(h.label)), api_static_part(3, {
       className: api_normalize_class_name(h.arrowClass)
-    }, null)])], 0) : api_fragment(34, [api_static_fragment($fragment10$7, 38, [api_static_part(1, null, api_dynamic_text(h.label))])], 0)]);
+    }, null)])], 0) : api_fragment(34, [api_static_fragment($fragment10$9, 38, [api_static_part(1, null, api_dynamic_text(h.label))])], 0)]);
   })]))]), api_element("tbody", stc11$4, api_flatten([api_iterator($cmp.pageRows, function (row) {
     return api_element("tr", {
       className: api_normalize_class_name(row.className),
       attrs: {
         "aria-selected": row.ariaSelected,
-        "data-key": row.key
+        "data-key": row.key,
+        "tabindex": api_tab_index(row.tabIndex)
       },
       key: api_key(40, row.key),
       on: _m7 || ($ctx._m7 = {
-        "click": api_bind($cmp.handleRowClick)
+        "click": api_bind($cmp.handleRowClick),
+        "keydown": api_bind($cmp.handleRowKey)
       })
     }, api_flatten([$cmp.selectable ? api_fragment(41, [api_element("td", {
       classMap: stc12$3,
@@ -9904,7 +9914,7 @@ function tmpl$Z($api, $cmp, $slotset, $ctx) {
         className: api_normalize_class_name(cell.badgeClass)
       }, null), api_static_part(1, null, api_dynamic_text(cell.display))])], 0) : api_fragment(45, [api_text(api_dynamic_text(cell.display))], 0)]);
     })]));
-  }), $cmp.isEmpty ? api_fragment(48, [api_static_fragment($fragment12$5, 50, [api_static_part(1, {
+  }), $cmp.isEmpty ? api_fragment(48, [api_static_fragment($fragment12$6, 50, [api_static_part(1, {
     attrs: {
       "colspan": $cmp.colspan
     }
@@ -9943,13 +9953,23 @@ const COLLATOR = new Intl.Collator(undefined, {
   numeric: true,
   sensitivity: 'base'
 });
-const ALIGN_RIGHT = new Set(['number', 'currency', 'percent']);
+const ALIGN_RIGHT = new Set(['number', 'currency', 'percent', 'percent-fixed']);
+const DATES = new Set(['date', 'datetime']);
+
+/** row['Account.Name'] if the row has that key, otherwise row.Account.Name. */
+const read = (row, path) => {
+  if (!row || !path) return undefined;
+  if (path in row || !String(path).includes('.')) return row[path];
+  return String(path).split('.').reduce((v, k) => v === undefined || v === null ? undefined : v[k], row);
+};
 
 /**
  * Data table on a glass surface: sortable columns, row selection, built-in pagination.
  *
  * columns: [{ label, fieldName, type, sortable, currencyCode, variants }]
- *   type: text (default) | number | currency | percent (0.25 → 25%) | date | badge
+ *   fieldName may follow a relationship: 'Account.Name', 'Owner.Profile.Name'
+ *   type: text (default) | number | currency | percent (0.25 → 25%) | percent-fixed (25 → 25%,
+ *         how Salesforce stores percent fields) | date | datetime | badge
  *   variants (badge only): { 'Closed Won': 'success', 'Closed Lost': 'error', … }
  *   badge variants: neutral | success | warning | error | info
  * data: array of objects; key-field names the unique id field (default "id").
@@ -9973,6 +9993,8 @@ class SilicaDatatable extends SilicaSurface(LightningElement) {
     this.selectable = false;
     /** Rows per page. 0 shows every row without a paginator. */
     this.pageSize = 0;
+    /** Rows can be focused, and Enter or Space fires `rowclick`. Set it when rows open something. */
+    this.clickableRows = false;
     /** CSS length; the body scrolls under a sticky header beyond this. */
     this.maxHeight = void 0;
     /** Don't sort locally; only fire `sort` (for server-side sorting). */
@@ -10142,10 +10164,10 @@ class SilicaDatatable extends SilicaSurface(LightningElement) {
     const dir = this._sortDirection === 'desc' ? -1 : 1;
     const field = this._sortedBy;
     const value = r => {
-      const v = r ? r[field] : undefined;
+      const v = read(r, field);
       if (v === undefined || v === null || v === '') return null;
-      if (col.type !== 'date' && !ALIGN_RIGHT.has(col.type)) return v;
-      const n = col.type === 'date' ? Date.parse(v) : Number(v);
+      if (!DATES.has(col.type) && !ALIGN_RIGHT.has(col.type)) return v;
+      const n = DATES.has(col.type) ? Date.parse(v) : Number(v);
       return Number.isNaN(n) ? null : n;
     };
     // read each value once, not once per comparison
@@ -10180,13 +10202,14 @@ class SilicaDatatable extends SilicaSurface(LightningElement) {
       const key = keyOf(row);
       const selected = this._selected.has(key);
       const first = this._columns[0];
-      const name = first ? row[first.fieldName] : key;
+      const name = first ? read(row, first.fieldName) : key;
       return {
         key,
         selected,
         ariaSelected: this.selectable ? String(selected) : undefined,
         selectLabel: `Select ${name}`,
-        className: `dt-row${selected ? ' dt-row--selected' : ''}`,
+        className: `dt-row${selected ? ' dt-row--selected' : ''}${this.clickableRows ? ' dt-row--click lg-focus' : ''}`,
+        tabIndex: this.clickableRows ? '0' : undefined,
         cells: this._columns.map(c => this._cell(row, c))
       };
     });
@@ -10200,7 +10223,7 @@ class SilicaDatatable extends SilicaSurface(LightningElement) {
     return !this.allSelected && rows.some(r => r.selected);
   }
   _cell(row, col) {
-    const raw = row[col.fieldName];
+    const raw = read(row, col.fieldName);
     let className = 'dt-td';
     if (ALIGN_RIGHT.has(col.type)) className += ' dt-right dt-num';
     if (col === this._columns[0]) className += ' dt-td--primary';
@@ -10245,6 +10268,13 @@ class SilicaDatatable extends SilicaSurface(LightningElement) {
             style: 'percent',
             maximumFractionDigits: 1
           }).format(value);
+        case 'percent-fixed':
+          return numberFormat({
+            style: 'percent',
+            maximumFractionDigits: 1
+          }).format(value / 100);
+        case 'datetime':
+          return formatWhen(value);
         case 'date':
           {
             // Salesforce date fields arrive as YYYY-MM-DD, which JavaScript reads as
@@ -10360,6 +10390,13 @@ class SilicaDatatable extends SilicaSurface(LightningElement) {
       }
     }));
   }
+  handleRowKey(event) {
+    // only when the row itself has focus, not a checkbox inside it
+    if (!this.clickableRows || event.target !== event.currentTarget) return;
+    if (event.key !== 'Enter' && event.key !== ' ') return;
+    event.preventDefault();
+    this.handleRowClick(event);
+  }
   handlePage(event) {
     this._page = event.detail.page;
     const scroller = this.template.querySelector('.dt-scroll');
@@ -10379,6 +10416,9 @@ registerDecorators(SilicaDatatable, {
       config: 0
     },
     pageSize: {
+      config: 0
+    },
+    clickableRows: {
       config: 0
     },
     maxHeight: {
@@ -10429,7 +10469,7 @@ const __lwc_component_class_internal$Z = registerComponent(SilicaDatatable, {
 function stylesheet$Y(token, useActualHostSelector, useNativeDirPseudoclass) {
   var shadowSelector = token ? ("[" + token + "]") : "";
   var hostSelector = token ? ("[" + token + "-host]") : "";
-  return ((useActualHostSelector ? ":host {" : hostSelector + " {")) + "display: block;}.si" + shadowSelector + " {--_si-line: var(--silica-table-line, rgba(15, 23, 42, 0.12));--_si-fill: var(--silica-control-fill, rgba(255, 255, 255, 0.5));--_si-fill-hover: var(--silica-field-tint-focus, rgba(255, 255, 255, 0.8));--_si-accent: var(--silica-accent, #0a84ff);--_si-accent-ink: color-mix(in srgb, var(--_si-accent) 70%, #000000);--_si-on-accent: var(--silica-on-accent, #ffffff);--_si-good: var(--silica-success, #11683a);--_si-warn: var(--silica-warning, #8a4b00);--_si-bad: var(--silica-error, #b3261e);box-sizing: border-box;color: var(--silica-text, #0b0b0f);font-family: var(\n --silica-font,\n -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', Roboto, 'Helvetica Neue', Arial, sans-serif\n );font-size: 14px;line-height: 1.45;}.si--dark" + shadowSelector + " {--_si-accent-ink: color-mix(in srgb, var(--_si-accent) 50%, #ffffff);--_si-line: var(--silica-table-line, rgba(255, 255, 255, 0.18));--_si-fill: var(--silica-control-fill, rgba(255, 255, 255, 0.12));--_si-fill-hover: var(--silica-field-tint-focus, rgba(255, 255, 255, 0.22));--_si-good: var(--silica-success, #86e5ae);--_si-warn: var(--silica-warning, #ffd08a);--_si-bad: var(--silica-error, #ffb4ab);color: var(--silica-text, #ffffff);}.si-muted" + shadowSelector + " {opacity: 0.75;}.si-title" + shadowSelector + " {margin: 0;font-size: 17px;font-weight: 700;letter-spacing: -0.02em;}.si-btn" + shadowSelector + ",.si-icon" + shadowSelector + " {appearance: none;box-sizing: border-box;display: inline-flex;align-items: center;justify-content: center;gap: 8px;margin: 0;border: 1px solid var(--_si-line);border-radius: 999px;background: var(--_si-fill);color: inherit;font: inherit;font-weight: 600;text-decoration: none;cursor: pointer;transition:\n background 0.2s ease,\n transform 0.2s ease;}.si-btn" + shadowSelector + " {min-height: 40px;padding: 8px 18px;}.si-icon" + shadowSelector + " {flex: none;width: 36px;height: 36px;padding: 0;}.si-btn:hover:not(:disabled)" + shadowSelector + ",.si-icon:hover:not(:disabled)" + shadowSelector + " {background: var(--_si-fill-hover);}.si-btn:active:not(:disabled)" + shadowSelector + ",.si-icon:active:not(:disabled)" + shadowSelector + " {transform: scale(0.96);}.si-btn:disabled" + shadowSelector + ",.si-icon:disabled" + shadowSelector + " {opacity: 0.45;cursor: not-allowed;}.si-btn--primary" + shadowSelector + ",.si-btn--primary:hover:not(:disabled)" + shadowSelector + " {border-color: transparent;background: var(--_si-accent);color: var(--_si-on-accent);text-shadow: none;}.si-btn--primary:hover:not(:disabled)" + shadowSelector + " {filter: brightness(1.07);}.si-link" + shadowSelector + " {appearance: none;border: 0;padding: 0;margin: 0;background: none;color: inherit;font: inherit;text-align: left;text-decoration: underline;text-decoration-color: color-mix(in srgb, currentColor 40%, transparent);text-underline-offset: 3px;cursor: pointer;}.si-link:hover" + shadowSelector + " {text-decoration-color: currentColor;}.si-field" + shadowSelector + " {box-sizing: border-box;width: 100%;min-width: 0;min-height: 40px;padding: 8px 12px;border: 1px solid var(--_si-line);border-radius: var(--silica-field-radius, 12px);background: var(--silica-field-tint, var(--_si-fill));color: inherit;font: inherit;}.si-field" + shadowSelector + "::placeholder {color: inherit;opacity: 0.6;}.si-btn:focus-visible" + shadowSelector + ",.si-icon:focus-visible" + shadowSelector + ",.si-link:focus-visible" + shadowSelector + ",.si-field:focus-visible" + shadowSelector + " {outline: 2px solid var(--_si-accent);outline-offset: 2px;}.si-photo" + shadowSelector + " {display: block;width: 100%;height: 100%;object-fit: cover;}.si-sr" + shadowSelector + " {position: absolute;width: 1px;height: 1px;margin: -1px;overflow: hidden;clip-path: inset(50%);white-space: nowrap;}.si-list" + shadowSelector + " {list-style: none;margin: 0;padding: 0;}@media (pointer: coarse) {.si-btn" + shadowSelector + ", .si-field" + shadowSelector + " {min-height: 44px;}.si-icon" + shadowSelector + " {width: 44px;height: 44px;}.si-field" + shadowSelector + " {font-size: 16px;}}@media (prefers-reduced-motion: reduce) {.si-btn" + shadowSelector + ", .si-icon" + shadowSelector + " {transition: none;}}";
+  return ((useActualHostSelector ? ":host {" : hostSelector + " {")) + "display: block;}.si" + shadowSelector + " {--_si-line: var(--silica-table-line, rgba(15, 23, 42, 0.12));--_si-fill: var(--silica-control-fill, rgba(255, 255, 255, 0.5));--_si-fill-hover: var(--silica-field-tint-focus, rgba(255, 255, 255, 0.8));--_si-accent: var(--silica-accent, #0a84ff);--_si-accent-ink: color-mix(in srgb, var(--_si-accent) 70%, #000000);--_si-on-accent: var(--silica-on-accent, #ffffff);--_si-good: var(--silica-success, #11683a);--_si-warn: var(--silica-warning, #8a4b00);--_si-bad: var(--silica-error, #b3261e);box-sizing: border-box;color: var(--silica-text, #0b0b0f);font-family: var(\n --silica-font,\n -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', Roboto, 'Helvetica Neue', Arial, sans-serif\n );font-size: 14px;line-height: 1.45;}.si--dark" + shadowSelector + " {--_si-accent-ink: color-mix(in srgb, var(--_si-accent) 50%, #ffffff);--_si-line: var(--silica-table-line, rgba(255, 255, 255, 0.18));--_si-fill: var(--silica-control-fill, rgba(255, 255, 255, 0.12));--_si-fill-hover: var(--silica-field-tint-focus, rgba(255, 255, 255, 0.22));--_si-good: var(--silica-success, #86e5ae);--_si-warn: var(--silica-warning, #ffd08a);--_si-bad: var(--silica-error, #ffb4ab);color: var(--silica-text, #ffffff);}.si-muted" + shadowSelector + " {opacity: 0.75;}.si-title" + shadowSelector + " {margin: 0;font-size: 17px;font-weight: 700;letter-spacing: -0.02em;}.si-btn" + shadowSelector + ",.si-icon" + shadowSelector + " {appearance: none;box-sizing: border-box;display: inline-flex;align-items: center;justify-content: center;gap: 8px;margin: 0;border: 1px solid var(--_si-line);border-radius: 999px;background: var(--_si-fill);color: inherit;font: inherit;font-weight: 600;text-decoration: none;cursor: pointer;transition:\n background 0.2s ease,\n transform 0.2s ease;}.si-btn" + shadowSelector + " {min-height: 40px;padding: 8px 18px;}.si-icon" + shadowSelector + " {flex: none;width: 36px;height: 36px;padding: 0;}.si-btn:hover:not(:disabled)" + shadowSelector + ",.si-icon:hover:not(:disabled)" + shadowSelector + " {background: var(--_si-fill-hover);}.si-btn:active:not(:disabled)" + shadowSelector + ",.si-icon:active:not(:disabled)" + shadowSelector + " {transform: scale(0.96);}.si-btn:disabled" + shadowSelector + ",.si-icon:disabled" + shadowSelector + " {opacity: 0.45;cursor: not-allowed;}.si-btn--primary" + shadowSelector + ",.si-btn--primary:hover:not(:disabled)" + shadowSelector + " {border-color: transparent;background: var(--_si-accent);color: var(--_si-on-accent);text-shadow: none;}.si-btn--primary:hover:not(:disabled)" + shadowSelector + " {filter: brightness(1.07);}.si-link" + shadowSelector + " {appearance: none;border: 0;padding: 0;margin: 0;background: none;color: inherit;font: inherit;text-align: left;text-decoration: underline;text-decoration-color: color-mix(in srgb, currentColor 40%, transparent);text-underline-offset: 3px;cursor: pointer;}.si-link:hover" + shadowSelector + " {text-decoration-color: currentColor;}.si-field" + shadowSelector + " {box-sizing: border-box;width: 100%;min-width: 0;min-height: 40px;padding: 8px 12px;border: 1px solid var(--_si-line);border-radius: var(--silica-field-radius, 12px);background: var(--silica-field-tint, var(--_si-fill));color: inherit;font: inherit;}.si-field" + shadowSelector + "::placeholder {color: inherit;opacity: 0.6;}.si-btn:focus-visible" + shadowSelector + ",.si-icon:focus-visible" + shadowSelector + ",.si-link:focus-visible" + shadowSelector + ",.si-field:focus-visible" + shadowSelector + " {outline: 2px solid var(--_si-accent);outline-offset: 2px;}.si-photo" + shadowSelector + " {display: block;width: 100%;height: 100%;object-fit: cover;}.si-noimage" + shadowSelector + " {display: block;width: 100%;height: 100%;max-width: 56px;margin: auto;opacity: 0.35;}.si-sr" + shadowSelector + " {position: absolute;width: 1px;height: 1px;margin: -1px;overflow: hidden;clip-path: inset(50%);white-space: nowrap;}.si-list" + shadowSelector + " {list-style: none;margin: 0;padding: 0;}@media (pointer: coarse) {.si-btn" + shadowSelector + ", .si-field" + shadowSelector + " {min-height: 44px;}.si-icon" + shadowSelector + " {width: 44px;height: 44px;}.si-field" + shadowSelector + " {font-size: 16px;}}@media (prefers-reduced-motion: reduce) {.si-btn" + shadowSelector + ", .si-icon" + shadowSelector + " {transition: none;}}";
   /*LWC compiler v9.7.2*/
 }
 var stylesheet0 = [stylesheet$Y];
@@ -10445,7 +10485,7 @@ function stylesheet$W(token, useActualHostSelector, useNativeDirPseudoclass) {
   var shadowSelector = token ? ("[" + token + "]") : "";
   var hostSelector = token ? ("[" + token + "-host]") : "";
   var suffixToken = token ? ("-" + token) : "";
-  return ((useActualHostSelector ? ":host {" : hostSelector + " {")) + "position: relative;z-index: 20;}.root" + shadowSelector + " {position: relative;}.lg.bar" + shadowSelector + " {--_lg-radius: 999px;}.row" + shadowSelector + " {display: flex;align-items: center;gap: 8px;padding: 6px 6px 6px 18px;}.glass-icon" + shadowSelector + " {flex: none;opacity: 0.75;}.input" + shadowSelector + " {flex: 1;min-width: 0;height: 40px;padding: 0;border: 0;outline: 0;background: transparent;color: inherit;font: inherit;font-size: 16px;}.input" + shadowSelector + "::placeholder {color: inherit;opacity: 0.65;}.bar:focus-within" + shadowSelector + " {outline: 2px solid var(--_si-accent);outline-offset: 2px;}.clear" + shadowSelector + " {border-color: transparent;background: transparent;font-size: 18px;}.lg.drop" + shadowSelector + " {--_lg-tint: var(--silica-popover, rgba(255, 255, 255, 0.86));--_lg-blur: 28px;position: absolute;left: 0;right: 0;top: calc(100% + 8px);}.si--dark" + shadowSelector + " .lg.drop" + shadowSelector + " {--_lg-tint: var(--silica-popover, rgba(20, 18, 34, 0.88));}.drop[hidden]" + shadowSelector + " {display: none;}.opts" + shadowSelector + " {max-height: 340px;padding: 6px;overflow-y: auto;}.opt" + shadowSelector + " {display: flex;align-items: center;gap: 12px;min-height: 44px;padding: 6px 12px;box-sizing: border-box;border-radius: 14px;cursor: pointer;}.opt:hover" + shadowSelector + ",.opt--on" + shadowSelector + " {background: color-mix(in srgb, currentColor 10%, transparent);}.photo" + shadowSelector + " {flex: none;width: 40px;height: 40px;border-radius: 10px;overflow: hidden;}.text" + shadowSelector + " {display: grid;min-width: 0;}.name" + shadowSelector + " {font-weight: 600;}.sub" + shadowSelector + " {font-size: 13px;}.spin" + shadowSelector + " {flex: none;width: 16px;height: 16px;border: 2px solid currentColor;border-right-color: transparent;border-radius: 50%;animation: spin" + suffixToken + " 0.8s linear infinite;}@keyframes spin" + suffixToken + " {to {transform: rotate(360deg);}}@media (prefers-reduced-motion: reduce) {.spin" + shadowSelector + " {animation-duration: 3s;}}";
+  return ((useActualHostSelector ? ":host {" : hostSelector + " {")) + "position: relative;z-index: 20;}.root" + shadowSelector + " {position: relative;}.lg.bar" + shadowSelector + " {--_lg-radius: 999px;--_lg-shadow: 0 0 0 1px var(--silica-field-line, rgba(15, 23, 42, 0.14)), var(--silica-shadow, 0 1px 2px rgba(15, 23, 42, 0.06), 0 10px 30px -6px rgba(15, 23, 42, 0.22));}.row" + shadowSelector + " {display: flex;align-items: center;gap: 8px;padding: 6px 6px 6px 18px;}.glass-icon" + shadowSelector + " {flex: none;opacity: 0.75;}.input" + shadowSelector + " {flex: 1;width: 1px;min-width: 0;height: 40px;padding: 0;border: 0;outline: 0;background: transparent;color: inherit;font: inherit;font-size: 16px;}.input" + shadowSelector + "::placeholder {color: inherit;opacity: 0.65;}.bar:focus-within" + shadowSelector + " {outline: 2px solid var(--_si-accent);outline-offset: 2px;}.clear" + shadowSelector + " {border-color: transparent;background: transparent;font-size: 18px;}.lg.drop" + shadowSelector + " {--_lg-tint: var(--silica-popover, rgba(255, 255, 255, 0.86));--_lg-blur: 28px;position: absolute;left: 0;right: 0;top: calc(100% + 8px);}.si--dark" + shadowSelector + " .lg.drop" + shadowSelector + " {--_lg-tint: var(--silica-popover, rgba(20, 18, 34, 0.88));}.drop[hidden]" + shadowSelector + " {display: none;}.opts" + shadowSelector + " {max-height: 340px;padding: 6px;overflow-y: auto;}.opt" + shadowSelector + " {display: flex;align-items: center;gap: 12px;min-height: 44px;padding: 6px 12px;box-sizing: border-box;border-radius: 14px;cursor: pointer;}.opt:hover" + shadowSelector + ",.opt--on" + shadowSelector + " {background: color-mix(in srgb, currentColor 10%, transparent);}.photo" + shadowSelector + " {flex: none;width: 40px;height: 40px;border-radius: 10px;overflow: hidden;}.text" + shadowSelector + " {display: grid;min-width: 0;}.name" + shadowSelector + " {font-weight: 600;}.sub" + shadowSelector + " {font-size: 13px;}.spin" + shadowSelector + " {flex: none;width: 16px;height: 16px;border: 2px solid currentColor;border-right-color: transparent;border-radius: 50%;animation: spin" + suffixToken + " 0.8s linear infinite;}@keyframes spin" + suffixToken + " {to {transform: rotate(360deg);}}@media (prefers-reduced-motion: reduce) {.spin" + shadowSelector + " {animation-duration: 3s;}}";
   /*LWC compiler v9.7.2*/
 }
 var _implicitStylesheets$W = [stylesheet0$1, stylesheet0, stylesheet$W];
@@ -10457,11 +10497,11 @@ const $fragment4$N = parseFragment`<span class="lg-rim${0}"${2}></span>`;
 const $fragment5$C = parseFragment`<svg class="glass-icon${0}" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"${2}><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="2"${3}/><path d="M16 16l4.5 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"${3}/></svg>`;
 const $fragment6$q = parseFragment`<span class="spin${0}" aria-hidden="true"${2}></span>`;
 const $fragment7$g = parseFragment`<button class="si-icon clear${0}" type="button" aria-label="Clear search"${2}>×</button>`;
-const $fragment8$c = parseFragment`<button class="si-btn si-btn--primary${0}" type="submit"${2}>Search</button>`;
+const $fragment8$d = parseFragment`<button class="si-btn si-btn--primary${0}" type="submit"${2}>Search</button>`;
 const $fragment9$8 = parseFragment`<span class="lg-blur${0}"${2}></span>`;
-const $fragment10$6 = parseFragment`<span class="lg-refract${0}"${2}></span>`;
+const $fragment10$8 = parseFragment`<span class="lg-refract${0}"${2}></span>`;
 const $fragment11$5 = parseFragment`<span class="lg-tint${0}"${2}></span>`;
-const $fragment12$4 = parseFragment`<span class="lg-rim${0}"${2}></span>`;
+const $fragment12$5 = parseFragment`<span class="lg-rim${0}"${2}></span>`;
 const $fragment13$3 = parseFragment`<span class="photo${0}"${2}><img class="si-photo${0}"${"a1:src"} alt${2}></span>`;
 const $fragment14$2 = parseFragment`<span class="name${0}"${2}>${"t1"}</span>`;
 const $fragment15$1 = parseFragment`<span class="sub si-muted${0}"${2}>${"t1"}</span>`;
@@ -10541,7 +10581,7 @@ function tmpl$Y($api, $cmp, $slotset, $ctx) {
     on: _m3 || ($ctx._m3 = {
       "click": api_bind($cmp.handleClear)
     })
-  }, null)])], 0) : null, api_static_fragment($fragment8$c, 21)])]), api_element("div", {
+  }, null)])], 0) : null, api_static_fragment($fragment8$d, 21)])]), api_element("div", {
     className: api_normalize_class_name($cmp.listClass),
     attrs: {
       "hidden": $cmp.isClosed ? "" : null
@@ -10550,7 +10590,7 @@ function tmpl$Y($api, $cmp, $slotset, $ctx) {
     on: _m4 || ($ctx._m4 = {
       "mousedown": api_bind($cmp.keepFocus)
     })
-  }, [api_static_fragment($fragment9$8, 24), api_static_fragment($fragment10$6, 26), api_static_fragment($fragment11$5, 28), api_static_fragment($fragment12$4, 30), api_element("div", {
+  }, [api_static_fragment($fragment9$8, 24), api_static_fragment($fragment10$8, 26), api_static_fragment($fragment11$5, 28), api_static_fragment($fragment12$5, 30), api_element("div", {
     classMap: stc3$p,
     attrs: {
       "id": api_scoped_id("list"),
@@ -10790,11 +10830,11 @@ const $fragment4$M = parseFragment`<span class="lg-rim${0}"${2}></span>`;
 const $fragment5$B = parseFragment`<h2 class="si-title${0}"${2}>${"t1"}</h2>`;
 const $fragment6$p = parseFragment`<button class="si-link${0}" type="button"${2}>Clear all</button>`;
 const $fragment7$f = parseFragment`<button class="si-btn show${0}" type="button"${"a0:aria-expanded"}${2}>${"t1"}<span class="si-sr${0}"${2}> filters</span></button>`;
-const $fragment8$b = parseFragment`<button class="chip${0}" type="button"${"a0:aria-label"}${"a0:data-name"}${"a0:data-value"}${2}>${"t1"}<span aria-hidden="true"${3}>×</span></button>`;
+const $fragment8$c = parseFragment`<button class="chip${0}" type="button"${"a0:aria-label"}${"a0:data-name"}${"a0:data-value"}${2}>${"t1"}<span aria-hidden="true"${3}>×</span></button>`;
 const $fragment9$7 = parseFragment`<button class="toggle${0}" type="button"${"a0:aria-expanded"}${"a0:data-name"}${2}><span${3}>${"t2"}</span><svg${"c3"} viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"${2}><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"${3}/></svg></button>`;
-const $fragment10$5 = parseFragment`<span class="name${0}"${2}>${"t1"}</span>`;
+const $fragment10$7 = parseFragment`<span class="name${0}"${2}>${"t1"}</span>`;
 const $fragment11$4 = parseFragment`<span class="count si-muted${0}"${2}>${"t1"}</span>`;
-const $fragment12$3 = parseFragment`<button class="si-link more${0}" type="button"${"a0:data-name"}${2}>${"t1"}</button>`;
+const $fragment12$4 = parseFragment`<button class="si-link more${0}" type="button"${"a0:data-name"}${2}>${"t1"}</button>`;
 const stc0$T = {
   classMap: {
     "head": true
@@ -10857,7 +10897,7 @@ function tmpl$X($api, $cmp, $slotset, $ctx) {
       "aria-expanded": $cmp.shownState
     }
   }, null), api_static_part(1, null, api_dynamic_text($cmp.showLabel))])]), $cmp.hasChips ? api_fragment(18, [api_element("div", stc1$J, api_iterator($cmp.chips, function (c) {
-    return api_static_fragment($fragment8$b, api_key(21, c.key), [api_static_part(0, {
+    return api_static_fragment($fragment8$c, api_key(21, c.key), [api_static_part(0, {
       on: _m5 || ($ctx._m5 = {
         "click": api_bind($cmp.handleChip)
       }),
@@ -10906,8 +10946,8 @@ function tmpl$X($api, $cmp, $slotset, $ctx) {
         on: _m8 || ($ctx._m8 = {
           "change": api_bind($cmp.handleCheck)
         })
-      }), api_static_fragment($fragment10$5, 31, [api_static_part(1, null, api_dynamic_text(o.label))]), api_static_fragment($fragment11$4, 33, [api_static_part(1, null, api_dynamic_text(o.count))])]);
-    }), g.hasMore ? api_fragment(34, [api_static_fragment($fragment12$3, 36, [api_static_part(0, {
+      }), api_static_fragment($fragment10$7, 31, [api_static_part(1, null, api_dynamic_text(o.label))]), api_static_fragment($fragment11$4, 33, [api_static_part(1, null, api_dynamic_text(o.count))])]);
+    }), g.hasMore ? api_fragment(34, [api_static_fragment($fragment12$4, 36, [api_static_part(0, {
       on: _m10 || ($ctx._m10 = {
         "click": api_bind($cmp.handleMore)
       }),
@@ -12653,7 +12693,7 @@ function stylesheet$L(token, useActualHostSelector, useNativeDirPseudoclass) {
   var shadowSelector = token ? ("[" + token + "]") : "";
   var hostSelector = token ? ("[" + token + "-host]") : "";
   var suffixToken = token ? ("-" + token) : "";
-  return ((useActualHostSelector ? ":host {" : hostSelector + " {")) + "display: contents;}.overlay" + shadowSelector + " {position: fixed;inset: 0;z-index: 9000;display: flex;align-items: center;justify-content: center;padding: 24px;}.scrim" + shadowSelector + " {position: absolute;inset: 0;background: rgba(10, 12, 20, 0.28);-webkit-backdrop-filter: blur(2px);backdrop-filter: blur(2px);animation: fade" + suffixToken + " 0.25s ease both;}.sentinel" + shadowSelector + " {position: absolute;width: 1px;height: 1px;overflow: hidden;}.lg.sheet" + shadowSelector + " {--_lg-radius: var(--silica-radius, 32px);--_lg-tint: var(--silica-popover, rgba(255, 255, 255, 0.8));--_lg-blur: 26px;--_lg-shadow: 0 30px 80px -20px rgba(10, 12, 20, 0.45);--silica-bezel: 28px;width: min(520px, 100%);max-height: calc(100% - 48px);display: flex;flex-direction: column;animation: rise" + suffixToken + " 0.45s cubic-bezier(0.34, 1.4, 0.64, 1) both;}.lg--dark.sheet" + shadowSelector + " {--_lg-tint: var(--silica-popover, rgba(20, 18, 34, 0.84));}.sheet-body" + shadowSelector + " {display: flex;flex-direction: column;min-height: 0;padding: 22px 24px 20px;}.sheet-header" + shadowSelector + " {display: flex;align-items: center;justify-content: space-between;gap: 12px;margin-bottom: 10px;}.sheet-title" + shadowSelector + " {margin: 0;font-size: 20px;font-weight: 700;letter-spacing: -0.02em;}.close" + shadowSelector + " {flex: none;width: 30px;height: 30px;border-radius: 50%;border: 0;display: grid;place-items: center;color: inherit;cursor: pointer;background: var(--silica-control-track, rgba(120, 120, 128, 0.2));}.close:hover" + shadowSelector + " {background: var(--silica-control-track-hover, rgba(120, 120, 128, 0.32));}.sheet-slot" + shadowSelector + " {overflow: auto;font-size: 15px;line-height: 1.5;}.sheet-footer" + shadowSelector + " {display: flex;justify-content: flex-end;gap: 10px;margin-top: 18px;}@keyframes fade" + suffixToken + " {from {opacity: 0;}}@keyframes rise" + suffixToken + " {from {transform: translateY(24px) scale(0.96);}}@media (prefers-reduced-motion: reduce) {.scrim" + shadowSelector + ", .lg.sheet" + shadowSelector + " {animation: none;}}@media (max-width: 480px) {.overlay" + shadowSelector + " {align-items: flex-end;padding: 8px 8px calc(8px + env(safe-area-inset-bottom, 0px));}.lg.sheet" + shadowSelector + " {--_lg-radius: var(--silica-radius, 28px);width: 100%;max-height: 88vh;max-height: 88dvh;}.sheet-body" + shadowSelector + " {padding: 18px 18px 16px;}.sheet-footer" + shadowSelector + " {flex-wrap: wrap;}}";
+  return ((useActualHostSelector ? ":host {" : hostSelector + " {")) + "display: contents;}.overlay" + shadowSelector + " {position: fixed;inset: 0;z-index: 9000;display: flex;align-items: center;justify-content: center;padding: 24px;}.scrim" + shadowSelector + " {position: absolute;inset: 0;background: rgba(10, 12, 20, 0.28);-webkit-backdrop-filter: blur(2px);backdrop-filter: blur(2px);animation: fade" + suffixToken + " 0.25s ease both;}.sentinel" + shadowSelector + " {position: absolute;width: 1px;height: 1px;overflow: hidden;}.lg.sheet" + shadowSelector + " {--_lg-radius: var(--silica-radius, 32px);--_lg-tint: var(--silica-popover, rgba(255, 255, 255, 0.8));--_lg-blur: 26px;--_lg-shadow: 0 30px 80px -20px rgba(10, 12, 20, 0.45);--silica-bezel: 28px;width: min(520px, 100%);max-height: calc(100% - 48px);display: flex;flex-direction: column;animation: rise" + suffixToken + " 0.45s cubic-bezier(0.34, 1.4, 0.64, 1) both;}.lg--dark.sheet" + shadowSelector + " {--_lg-tint: var(--silica-popover, rgba(20, 18, 34, 0.84));}.sheet-body" + shadowSelector + " {display: flex;flex-direction: column;min-height: 0;padding: 22px 24px 20px;}.sheet-header" + shadowSelector + " {display: flex;align-items: center;justify-content: space-between;gap: 12px;margin-bottom: 10px;}.sheet-title" + shadowSelector + " {margin: 0;font-size: 20px;font-weight: 700;letter-spacing: -0.02em;}.close" + shadowSelector + " {flex: none;width: 30px;height: 30px;border-radius: 50%;border: 0;display: grid;place-items: center;color: inherit;cursor: pointer;background: var(--silica-control-track, rgba(120, 120, 128, 0.2));}.close:hover" + shadowSelector + " {background: var(--silica-control-track-hover, rgba(120, 120, 128, 0.32));}.sheet-slot" + shadowSelector + " {min-height: 0;overflow: auto;font-size: 15px;line-height: 1.5;}.lg.sheet--fits" + shadowSelector + ",.sheet--fits" + shadowSelector + " .sheet-slot" + shadowSelector + " {overflow: visible;}.sheet-measure" + shadowSelector + " {display: flow-root;}.sheet-footer" + shadowSelector + " {display: flex;justify-content: flex-end;gap: 10px;margin-top: 18px;}@keyframes fade" + suffixToken + " {from {opacity: 0;}}@keyframes rise" + suffixToken + " {from {transform: translateY(24px) scale(0.96);}}@media (prefers-reduced-motion: reduce) {.scrim" + shadowSelector + ", .lg.sheet" + shadowSelector + " {animation: none;}}@media (max-width: 480px) {.overlay" + shadowSelector + " {align-items: flex-end;padding: 8px 8px calc(8px + env(safe-area-inset-bottom, 0px));}.lg.sheet" + shadowSelector + " {--_lg-radius: var(--silica-radius, 28px);width: 100%;max-height: 88vh;max-height: 88dvh;}.sheet-body" + shadowSelector + " {padding: 18px 18px 16px;}.sheet-footer" + shadowSelector + " {flex-wrap: wrap;}}";
   /*LWC compiler v9.7.2*/
 }
 var _implicitStylesheets$L = [stylesheet0$1, stylesheet$L];
@@ -12665,7 +12705,7 @@ const $fragment4$F = parseFragment`<span class="lg-refract${0}"${2}></span>`;
 const $fragment5$v = parseFragment`<span class="lg-tint${0}"${2}></span>`;
 const $fragment6$n = parseFragment`<span class="lg-rim${0}"${2}></span>`;
 const $fragment7$e = parseFragment`<header class="sheet-header${0}"${2}><h2${"a1:id"} class="sheet-title${0}"${2}>${"t2"}</h2><button class="close lg-focus${0}" type="button" aria-label="Close"${2}><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"${3}><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" fill="none"${3}/></svg></button></header>`;
-const $fragment8$a = parseFragment`<span class="sentinel${0}" tabindex="0"${2}></span>`;
+const $fragment8$b = parseFragment`<span class="sentinel${0}" tabindex="0"${2}></span>`;
 const stc0$K = {
   "overlay": true
 };
@@ -12683,22 +12723,28 @@ const stc2$v = {
   key: 18
 };
 const stc3$k = {
+  classMap: {
+    "sheet-measure": true
+  },
   key: 19
 };
-const stc4$f = [];
-const stc5$9 = {
-  classMap: {
-    "sheet-footer": true
-  },
+const stc4$f = {
   key: 20
 };
+const stc5$9 = [];
 const stc6$6 = {
-  attrs: {
-    "name": "footer"
+  classMap: {
+    "sheet-footer": true
   },
   key: 21
 };
 const stc7$5 = {
+  attrs: {
+    "name": "footer"
+  },
+  key: 22
+};
+const stc8$5 = {
   classMap: {
     "lg-defs": true
   },
@@ -12707,7 +12753,7 @@ const stc7$5 = {
       dom: "manual"
     }
   },
-  key: 24
+  key: 25
 };
 function tmpl$O($api, $cmp, $slotset, $ctx) {
   const {b: api_bind, sp: api_static_part, st: api_static_fragment, ncls: api_normalize_class_name, gid: api_scoped_id, d: api_dynamic_text, s: api_slot, h: api_element, fr: api_fragment} = $api;
@@ -12742,11 +12788,11 @@ function tmpl$O($api, $cmp, $slotset, $ctx) {
     on: _m5 || ($ctx._m5 = {
       "click": api_bind($cmp.handleClose)
     })
-  }, null)]), api_element("div", stc2$v, [api_slot("", stc3$k, stc4$f, $slotset)]), api_element("footer", stc5$9, [api_slot("footer", stc6$6, stc4$f, $slotset)])])]), api_static_fragment($fragment8$a, 23, [api_static_part(0, {
+  }, null)]), api_element("div", stc2$v, [api_element("div", stc3$k, [api_slot("", stc4$f, stc5$9, $slotset)])]), api_element("footer", stc6$6, [api_slot("footer", stc7$5, stc5$9, $slotset)])])]), api_static_fragment($fragment8$b, 24, [api_static_part(0, {
     on: _m7 || ($ctx._m7 = {
       "focus": api_bind($cmp.handleSentinel)
     })
-  }, null)])])], 0) : null, api_element("div", stc7$5)];
+  }, null)])])], 0) : null, api_element("div", stc8$5)];
   /*LWC compiler v9.7.2*/
 }
 var _tmpl$O = registerTemplate(tmpl$O);
@@ -12775,6 +12821,9 @@ class SilicaModal extends SilicaSurface(LightningElement) {
     this._open = false;
     this._returnFocus = void 0;
     this._needsFocus = false;
+    this._fits = false;
+    this._watched = void 0;
+    this._stop = void 0;
   }
   get open() {
     return this._open;
@@ -12791,7 +12840,7 @@ class SilicaModal extends SilicaSurface(LightningElement) {
     this._open = next;
   }
   get surfaceClass() {
-    return `lg sheet${this.tone === 'dark' ? ' lg--dark' : ''}`;
+    return `lg sheet${this._fits ? ' sheet--fits' : ''}${this.tone === 'dark' ? ' lg--dark' : ''}`;
   }
   renderedCallback() {
     if (this._open && this._needsFocus) {
@@ -12799,7 +12848,52 @@ class SilicaModal extends SilicaSurface(LightningElement) {
       const close = this.template.querySelector('.close');
       if (close) close.focus();
     }
+    this._watch();
     super.renderedCallback();
+  }
+  disconnectedCallback() {
+    this._unwatch();
+    super.disconnectedCallback();
+  }
+
+  // The content is measured by its own box, so an open dropdown (which is positioned on
+  // top of it) does not count as content that needs scrolling.
+  _watch() {
+    const content = this.template.querySelector('.sheet-measure');
+    if (content && content === this._watched) {
+      this._measure();
+      return;
+    }
+    this._unwatch();
+    if (!content) return;
+    this._watched = content;
+    const check = () => this._measure();
+    const box = content.parentElement;
+    window.addEventListener('resize', check);
+    // focus moving inside covers content that grew while Lightning held back the observer
+    box.addEventListener('focusin', check);
+    let ro;
+    if (typeof ResizeObserver !== 'undefined') {
+      ro = new ResizeObserver(check);
+      ro.observe(content);
+    }
+    this._stop = () => {
+      window.removeEventListener('resize', check);
+      box.removeEventListener('focusin', check);
+      if (ro) ro.disconnect();
+    };
+    this._measure();
+  }
+  _unwatch() {
+    if (this._stop) this._stop();
+    this._stop = undefined;
+    this._watched = undefined;
+  }
+  _measure() {
+    const content = this._watched;
+    if (!content || !content.parentElement) return;
+    const fits = content.offsetHeight <= content.parentElement.clientHeight + 1;
+    if (fits !== this._fits) this._fits = fits;
   }
   _restoreFocus() {
     const target = this._returnFocus;
@@ -12849,7 +12943,7 @@ registerDecorators(SilicaModal, {
       config: 3
     }
   },
-  fields: ["_open", "_returnFocus", "_needsFocus"]
+  fields: ["_open", "_returnFocus", "_needsFocus", "_fits", "_watched", "_stop"]
 });
 const __lwc_component_class_internal$O = registerComponent(SilicaModal, {
   tmpl: _tmpl$O,
@@ -12872,9 +12966,9 @@ const $fragment4$E = parseFragment`<span class="lg-rim${0}"${2}></span>`;
 const $fragment5$u = parseFragment`<span class="mark${0}" aria-hidden="true"${2}>${"t1"}</span>`;
 const $fragment6$m = parseFragment`<div class="title${0}"${2}>${"t1"}</div>`;
 const $fragment7$d = parseFragment`<div${3}>${"t1"}</div>`;
-const $fragment8$9 = parseFragment`<button class="si-link action${0}" type="button"${"a0:data-id"}${2}>${"t1"}</button>`;
+const $fragment8$a = parseFragment`<button class="si-link action${0}" type="button"${"a0:data-id"}${2}>${"t1"}</button>`;
 const $fragment9$6 = parseFragment`<button class="si-icon close${0}" type="button" aria-label="Close notification"${"a0:data-id"}${2}>×</button>`;
-const $fragment10$4 = parseFragment`<span class="life${0}"${"s0"} aria-hidden="true"${2}></span>`;
+const $fragment10$6 = parseFragment`<span class="life${0}"${"s0"} aria-hidden="true"${2}></span>`;
 const stc0$J = {
   "role": "region",
   "aria-label": "Notifications"
@@ -12923,7 +13017,7 @@ function tmpl$N($api, $cmp, $slotset, $ctx) {
         "role": t.role
       },
       key: api_key(1, t.id)
-    }, [api_static_fragment($fragment1$L, 3), api_static_fragment($fragment2$I, 5), api_static_fragment($fragment3$G, 7), api_static_fragment($fragment4$E, 9), api_element("div", stc1$B, [api_static_fragment($fragment5$u, 12, [api_static_part(1, null, api_dynamic_text(t.icon))]), api_element("div", stc2$u, [t.title ? api_fragment(14, [api_static_fragment($fragment6$m, 16, [api_static_part(1, null, api_dynamic_text(t.title))])], 0) : null, t.message ? api_fragment(17, [api_static_fragment($fragment7$d, 19, [api_static_part(1, null, api_dynamic_text(t.message))])], 0) : null]), t.actionLabel ? api_fragment(20, [api_static_fragment($fragment8$9, 22, [api_static_part(0, {
+    }, [api_static_fragment($fragment1$L, 3), api_static_fragment($fragment2$I, 5), api_static_fragment($fragment3$G, 7), api_static_fragment($fragment4$E, 9), api_element("div", stc1$B, [api_static_fragment($fragment5$u, 12, [api_static_part(1, null, api_dynamic_text(t.icon))]), api_element("div", stc2$u, [t.title ? api_fragment(14, [api_static_fragment($fragment6$m, 16, [api_static_part(1, null, api_dynamic_text(t.title))])], 0) : null, t.message ? api_fragment(17, [api_static_fragment($fragment7$d, 19, [api_static_part(1, null, api_dynamic_text(t.message))])], 0) : null]), t.actionLabel ? api_fragment(20, [api_static_fragment($fragment8$a, 22, [api_static_part(0, {
       on: _m2 || ($ctx._m2 = {
         "click": api_bind($cmp.handleAction)
       }),
@@ -12937,7 +13031,7 @@ function tmpl$N($api, $cmp, $slotset, $ctx) {
       attrs: {
         "data-id": t.id
       }
-    }, null)])]), t.timed ? api_fragment(25, [api_static_fragment($fragment10$4, 27, [api_static_part(0, {
+    }, null)])]), t.timed ? api_fragment(25, [api_static_fragment($fragment10$6, 27, [api_static_part(0, {
       style: t.life
     }, null)])], 0) : null]);
   })), api_element("div", stc3$j)];
@@ -13119,11 +13213,11 @@ const $fragment4$D = parseFragment`<span class="lg-tint${0}"${2}></span>`;
 const $fragment5$t = parseFragment`<span class="lg-rim${0}"${2}></span>`;
 const $fragment6$l = parseFragment`<div class="eyebrow${0}"${2}>${"t1"}</div>`;
 const $fragment7$c = parseFragment`<h2 class="heading${0}"${2}>${"t1"}</h2>`;
-const $fragment8$8 = parseFragment`<p class="text${0}"${2}>${"t1"}</p>`;
+const $fragment8$9 = parseFragment`<p class="text${0}"${2}>${"t1"}</p>`;
 const $fragment9$5 = parseFragment`<a class="si-btn si-btn--primary${0}"${"a0:href"}${"a0:tabindex"}${"a0:data-id"}${2}>${"t1"}</a>`;
-const $fragment10$3 = parseFragment`<button class="si-btn si-btn--primary${0}" type="button"${"a0:tabindex"}${"a0:data-id"}${2}>${"t1"}</button>`;
+const $fragment10$5 = parseFragment`<button class="si-btn si-btn--primary${0}" type="button"${"a0:tabindex"}${"a0:data-id"}${2}>${"t1"}</button>`;
 const $fragment11$3 = parseFragment`<button class="si-icon ctl${0}" type="button"${"a0:aria-label"}${2}><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"${3}><path${"a2:d"} fill="currentColor"${3}/></svg></button>`;
-const $fragment12$2 = parseFragment`<button${"c0"} type="button"${"a0:aria-label"}${"a0:aria-current"}${"a0:data-i"}${2}><span class="pip${0}"${2}></span></button>`;
+const $fragment12$3 = parseFragment`<button${"c0"} type="button"${"a0:aria-label"}${"a0:aria-current"}${"a0:data-i"}${2}><span class="pip${0}"${2}></span></button>`;
 const $fragment13$2 = parseFragment`<button class="si-icon ctl${0}" type="button" aria-label="Previous slide"${2}>‹</button>`;
 const $fragment14$1 = parseFragment`<button class="si-icon ctl${0}" type="button" aria-label="Next slide"${2}>›</button>`;
 const stc0$I = {
@@ -13208,7 +13302,7 @@ function tmpl$M($api, $cmp, $slotset, $ctx) {
       attrs: {
         "src": s.imageUrl
       }
-    }, null)])], 0) : null, api_element("div", stc3$i, [api_static_fragment($fragment2$H, 8), api_static_fragment($fragment3$F, 10), api_static_fragment($fragment4$D, 12), api_static_fragment($fragment5$t, 14), api_element("div", stc4$e, [s.eyebrow ? api_fragment(16, [api_static_fragment($fragment6$l, 18, [api_static_part(1, null, api_dynamic_text(s.eyebrow))])], 0) : null, api_static_fragment($fragment7$c, 20, [api_static_part(1, null, api_dynamic_text(s.heading))]), s.text ? api_fragment(21, [api_static_fragment($fragment8$8, 23, [api_static_part(1, null, api_dynamic_text(s.text))])], 0) : null, s.buttonLabel ? api_fragment(24, [s.href ? api_fragment(25, [api_static_fragment($fragment9$5, 27, [api_static_part(0, {
+    }, null)])], 0) : null, api_element("div", stc3$i, [api_static_fragment($fragment2$H, 8), api_static_fragment($fragment3$F, 10), api_static_fragment($fragment4$D, 12), api_static_fragment($fragment5$t, 14), api_element("div", stc4$e, [s.eyebrow ? api_fragment(16, [api_static_fragment($fragment6$l, 18, [api_static_part(1, null, api_dynamic_text(s.eyebrow))])], 0) : null, api_static_fragment($fragment7$c, 20, [api_static_part(1, null, api_dynamic_text(s.heading))]), s.text ? api_fragment(21, [api_static_fragment($fragment8$9, 23, [api_static_part(1, null, api_dynamic_text(s.text))])], 0) : null, s.buttonLabel ? api_fragment(24, [s.href ? api_fragment(25, [api_static_fragment($fragment9$5, 27, [api_static_part(0, {
       on: _m3 || ($ctx._m3 = {
         "click": api_bind($cmp.handleAction)
       }),
@@ -13217,7 +13311,7 @@ function tmpl$M($api, $cmp, $slotset, $ctx) {
         "tabindex": api_tab_index(s.tab),
         "data-id": s.id
       }
-    }, null), api_static_part(1, null, api_dynamic_text(s.buttonLabel))])], 0) : api_fragment(25, [api_static_fragment($fragment10$3, 29, [api_static_part(0, {
+    }, null), api_static_part(1, null, api_dynamic_text(s.buttonLabel))])], 0) : api_fragment(25, [api_static_fragment($fragment10$5, 29, [api_static_part(0, {
       on: _m5 || ($ctx._m5 = {
         "click": api_bind($cmp.handleAction)
       }),
@@ -13238,7 +13332,7 @@ function tmpl$M($api, $cmp, $slotset, $ctx) {
       "d": $cmp.playIcon
     }
   }, null)])], 0) : null, api_iterator($cmp.items, function (s) {
-    return api_static_fragment($fragment12$2, api_key(36, s.id), [api_static_part(0, {
+    return api_static_fragment($fragment12$3, api_key(36, s.id), [api_static_part(0, {
       on: _m9 || ($ctx._m9 = {
         "click": api_bind($cmp.handleDot)
       }),
@@ -13827,12 +13921,13 @@ const $fragment2$D = parseFragment`<span class="lg-refract${0}"${2}></span>`;
 const $fragment3$B = parseFragment`<span class="lg-tint${0}"${2}></span>`;
 const $fragment4$z = parseFragment`<span class="lg-rim${0}"${2}></span>`;
 const $fragment5$q = parseFragment`<img class="si-photo${0}"${"a0:src"}${"a0:alt"} loading="lazy"${2}>`;
-const $fragment6$j = parseFragment`<span class="badge${0}"${2}>${"t1"}</span>`;
-const $fragment7$b = parseFragment`<button class="si-icon save${0}" type="button"${"a0:aria-label"}${"a0:aria-pressed"}${2}><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"${3}><path d="M12 20s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7a4.3 4.3 0 0 1 7.5 2.8C19.5 15.4 12 20 12 20z"${"a2:fill"} stroke="currentColor" stroke-width="2" stroke-linejoin="round"${3}/></svg></button>`;
-const $fragment8$7 = parseFragment`<div class="sku si-muted${0}"${2}>${"t1"}</div>`;
-const $fragment9$4 = parseFragment`<a class="si-link open${0}"${"a0:href"}${2}>${"t1"}</a>`;
-const $fragment10$2 = parseFragment`<button class="si-link open${0}" type="button"${2}>${"t1"}</button>`;
-const $fragment11$2 = parseFragment`<button class="si-btn si-btn--primary add${0}" type="button"${"a0:aria-label"}${"a0:disabled"}${2}>${"t1"}</button>`;
+const $fragment6$j = parseFragment`<svg class="si-noimage${0}" viewBox="0 0 24 24" aria-hidden="true"${2}><path d="M4 5h16v14H4zM4 16l5-5 4 4 3-3 4 4M15.5 9.5h.01" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"${3}/></svg>`;
+const $fragment7$b = parseFragment`<span class="badge${0}"${2}>${"t1"}</span>`;
+const $fragment8$8 = parseFragment`<button class="si-icon save${0}" type="button"${"a0:aria-label"}${"a0:aria-pressed"}${2}><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"${3}><path d="M12 20s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7a4.3 4.3 0 0 1 7.5 2.8C19.5 15.4 12 20 12 20z"${"a2:fill"} stroke="currentColor" stroke-width="2" stroke-linejoin="round"${3}/></svg></button>`;
+const $fragment9$4 = parseFragment`<div class="sku si-muted${0}"${2}>${"t1"}</div>`;
+const $fragment10$4 = parseFragment`<a class="si-link open${0}"${"a0:href"}${2}>${"t1"}</a>`;
+const $fragment11$2 = parseFragment`<button class="si-link open${0}" type="button"${2}>${"t1"}</button>`;
+const $fragment12$2 = parseFragment`<button class="si-btn si-btn--primary add${0}" type="button"${"a0:aria-label"}${"a0:disabled"}${2}>${"t1"}</button>`;
 const stc0$F = {
   classMap: {
     "media": true
@@ -13843,19 +13938,19 @@ const stc1$y = {
   classMap: {
     "info": true
   },
-  key: 20
+  key: 22
 };
 const stc2$s = {
   classMap: {
     "name": true
   },
-  key: 24
+  key: 26
 };
 const stc3$h = {
   classMap: {
     "actions": true
   },
-  key: 35
+  key: 37
 };
 const stc4$d = {
   classMap: {
@@ -13866,11 +13961,11 @@ const stc4$d = {
       dom: "manual"
     }
   },
-  key: 40
+  key: 42
 };
 function tmpl$I($api, $cmp, $slotset, $ctx) {
   const {ncls: api_normalize_class_name, b: api_bind, st: api_static_fragment, sp: api_static_part, fr: api_fragment, d: api_dynamic_text, h: api_element, c: api_custom_element} = $api;
-  const {_m0, _m1, _m2, _m3, _m4, _m5, _m6, _m7, _m8, _m9} = $ctx;
+  const {_m0, _m1, _m2, _m3, _m4, _m5, _m6, _m7, _m8, _m9, _m10, _m11} = $ctx;
   return [api_element("article", {
     className: api_normalize_class_name($cmp.surfaceClass),
     key: 0,
@@ -13881,13 +13976,16 @@ function tmpl$I($api, $cmp, $slotset, $ctx) {
   }, [api_static_fragment($fragment1$G, 2), api_static_fragment($fragment2$D, 4), api_static_fragment($fragment3$B, 6), api_static_fragment($fragment4$z, 8), api_element("div", {
     className: api_normalize_class_name($cmp.bodyClass),
     key: 9
-  }, [api_element("div", stc0$F, [$cmp.product.imageUrl ? api_fragment(11, [api_static_fragment($fragment5$q, 13, [api_static_part(0, {
+  }, [api_element("div", stc0$F, [$cmp.hasImage ? api_fragment(11, [api_static_fragment($fragment5$q, 13, [api_static_part(0, {
+    on: _m2 || ($ctx._m2 = {
+      "error": api_bind($cmp.handleNoImage)
+    }),
     attrs: {
       "src": $cmp.product.imageUrl,
       "alt": $cmp.product.imageAlt
     }
-  }, null)])], 0) : null, $cmp.product.badge ? api_fragment(14, [api_static_fragment($fragment6$j, 16, [api_static_part(1, null, api_dynamic_text($cmp.product.badge))])], 0) : null, $cmp.showSave ? api_fragment(17, [api_static_fragment($fragment7$b, 19, [api_static_part(0, {
-    on: _m2 || ($ctx._m2 = {
+  }, null)])], 0) : api_fragment(11, [api_static_fragment($fragment6$j, 15)], 0), $cmp.product.badge ? api_fragment(16, [api_static_fragment($fragment7$b, 18, [api_static_part(1, null, api_dynamic_text($cmp.product.badge))])], 0) : null, $cmp.showSave ? api_fragment(19, [api_static_fragment($fragment8$8, 21, [api_static_part(0, {
+    on: _m4 || ($ctx._m4 = {
       "click": api_bind($cmp.handleSave)
     }),
     attrs: {
@@ -13898,24 +13996,24 @@ function tmpl$I($api, $cmp, $slotset, $ctx) {
     attrs: {
       "fill": $cmp.heartFill
     }
-  }, null)])], 0) : null]), api_element("div", stc1$y, [$cmp.product.sku ? api_fragment(21, [api_static_fragment($fragment8$7, 23, [api_static_part(1, null, api_dynamic_text($cmp.product.sku))])], 0) : null, api_element("h3", stc2$s, [$cmp.href ? api_fragment(25, [api_static_fragment($fragment9$4, 27, [api_static_part(0, {
-    on: _m4 || ($ctx._m4 = {
+  }, null)])], 0) : null]), api_element("div", stc1$y, [$cmp.product.sku ? api_fragment(23, [api_static_fragment($fragment9$4, 25, [api_static_part(1, null, api_dynamic_text($cmp.product.sku))])], 0) : null, api_element("h3", stc2$s, [$cmp.href ? api_fragment(27, [api_static_fragment($fragment10$4, 29, [api_static_part(0, {
+    on: _m6 || ($ctx._m6 = {
       "click": api_bind($cmp.handleOpen)
     }),
     attrs: {
       "href": $cmp.href
     }
-  }, null), api_static_part(1, null, api_dynamic_text($cmp.product.name))])], 0) : api_fragment(25, [api_static_fragment($fragment10$2, 29, [api_static_part(0, {
-    on: _m6 || ($ctx._m6 = {
+  }, null), api_static_part(1, null, api_dynamic_text($cmp.product.name))])], 0) : api_fragment(27, [api_static_fragment($fragment11$2, 31, [api_static_part(0, {
+    on: _m8 || ($ctx._m8 = {
       "click": api_bind($cmp.handleOpen)
     })
-  }, null), api_static_part(1, null, api_dynamic_text($cmp.product.name))])], 0)]), $cmp.hasRating ? api_fragment(30, [api_custom_element("c-silica-rating", __lwc_component_class_internal$R, {
+  }, null), api_static_part(1, null, api_dynamic_text($cmp.product.name))])], 0)]), $cmp.hasRating ? api_fragment(32, [api_custom_element("c-silica-rating", __lwc_component_class_internal$R, {
     props: {
       "value": $cmp.product.rating,
       "count": $cmp.product.reviewCount,
       "tone": $cmp.tone
     },
-    key: 31
+    key: 33
   })], 0) : null, api_custom_element("c-silica-price", __lwc_component_class_internal$K, {
     props: {
       "price": $cmp.product.price,
@@ -13925,14 +14023,14 @@ function tmpl$I($api, $cmp, $slotset, $ctx) {
       "tone": $cmp.tone,
       "showSavings": true
     },
-    key: 32
-  }), $cmp.hasStock ? api_fragment(33, [api_custom_element("c-silica-stock-status", __lwc_component_class_internal$J, {
+    key: 34
+  }), $cmp.hasStock ? api_fragment(35, [api_custom_element("c-silica-stock-status", __lwc_component_class_internal$J, {
     props: {
       "quantity": $cmp.product.stock,
       "tone": $cmp.tone
     },
-    key: 34
-  })], 0) : null]), api_element("div", stc3$h, [$cmp.canPickQuantity ? api_fragment(36, [api_custom_element("c-silica-quantity-stepper", __lwc_component_class_internal$S, {
+    key: 36
+  })], 0) : null]), api_element("div", stc3$h, [$cmp.canPickQuantity ? api_fragment(38, [api_custom_element("c-silica-quantity-stepper", __lwc_component_class_internal$S, {
     props: {
       "value": $cmp.quantity,
       "min": $cmp.product.min,
@@ -13941,12 +14039,12 @@ function tmpl$I($api, $cmp, $slotset, $ctx) {
       "label": $cmp.quantityLabel,
       "tone": $cmp.tone
     },
-    key: 37,
-    on: _m7 || ($ctx._m7 = {
+    key: 39,
+    on: _m9 || ($ctx._m9 = {
       "change": api_bind($cmp.handleQuantity)
     })
-  })], 0) : null, api_static_fragment($fragment11$2, 39, [api_static_part(0, {
-    on: _m9 || ($ctx._m9 = {
+  })], 0) : null, api_static_fragment($fragment12$2, 41, [api_static_part(0, {
+    on: _m11 || ($ctx._m11 = {
       "click": api_bind($cmp.handleAdd)
     }),
     attrs: {
@@ -13984,6 +14082,7 @@ class SilicaProductCard extends SilicaSurface(LightningElement) {
     this._product = {};
     this._quantity = void 0;
     this._saved = false;
+    this._badUrl = void 0;
   }
   get product() {
     return this._product;
@@ -14005,6 +14104,12 @@ class SilicaProductCard extends SilicaSurface(LightningElement) {
   }
   get bodyClass() {
     return `si lg-content body${this.tone === 'dark' ? ' si--dark' : ''}`;
+  }
+  get hasImage() {
+    return Boolean(this._product.imageUrl) && this._product.imageUrl !== this._badUrl;
+  }
+  handleNoImage() {
+    this._badUrl = this._product.imageUrl;
   }
   get href() {
     return safeHref(this._product.url);
@@ -14110,7 +14215,7 @@ registerDecorators(SilicaProductCard, {
       config: 3
     }
   },
-  fields: ["_product", "_quantity", "_saved"]
+  fields: ["_product", "_quantity", "_saved", "_badUrl"]
 });
 const __lwc_component_class_internal$I = registerComponent(SilicaProductCard, {
   tmpl: _tmpl$I,
@@ -14129,16 +14234,17 @@ const $fragment1$F = parseFragment`<span class="lg-blur${0}"${2}></span>`;
 const $fragment2$C = parseFragment`<span class="lg-refract${0}"${2}></span>`;
 const $fragment3$A = parseFragment`<span class="lg-tint${0}"${2}></span>`;
 const $fragment4$y = parseFragment`<span class="lg-rim${0}"${2}></span>`;
-const $fragment5$p = parseFragment`<div class="lg-content view${0}"${2}><img class="si-photo main${0}"${"a1:src"}${"a1:alt"} draggable="false"${2}></div>`;
-const $fragment6$i = parseFragment`<button class="si-icon nav nav--prev${0}" type="button" aria-label="Previous image"${2}>‹</button>`;
-const $fragment7$a = parseFragment`<button class="si-icon nav nav--next${0}" type="button" aria-label="Next image"${2}>›</button>`;
-const $fragment8$6 = parseFragment`<span class="count${0}" aria-live="polite"${2}>${"t1"}</span>`;
-const $fragment9$3 = parseFragment`<button${"c0"} type="button"${"a0:aria-label"}${"a0:aria-current"}${"a0:data-i"}${2}><img class="si-photo${0}"${"a1:src"} alt loading="lazy"${2}></button>`;
+const $fragment5$p = parseFragment`<div class="lg-content view${0}"${2}><img class="si-photo main${0}"${"a1:src"}${"a1:alt"} draggable="false"${"a1:data-url"}${2}></div>`;
+const $fragment6$i = parseFragment`<div class="lg-content view${0}" role="img" aria-label="No image available"${2}><svg class="si-noimage${0}" viewBox="0 0 24 24" aria-hidden="true"${2}><path d="M4 5h16v14H4zM4 16l5-5 4 4 3-3 4 4M15.5 9.5h.01" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"${3}/></svg></div>`;
+const $fragment7$a = parseFragment`<button class="si-icon nav nav--prev${0}" type="button" aria-label="Previous image"${2}>‹</button>`;
+const $fragment8$7 = parseFragment`<button class="si-icon nav nav--next${0}" type="button" aria-label="Next image"${2}>›</button>`;
+const $fragment9$3 = parseFragment`<span class="count${0}" aria-live="polite"${2}>${"t1"}</span>`;
+const $fragment10$3 = parseFragment`<button${"c0"} type="button"${"a0:aria-label"}${"a0:aria-current"}${"a0:data-i"}${2}><img class="si-photo${0}"${"a1:src"} alt loading="lazy"${"a1:data-url"}${2}></button>`;
 const stc0$E = {
   classMap: {
     "thumbs": true
   },
-  key: 21
+  key: 23
 };
 const stc1$x = {
   classMap: {
@@ -14149,11 +14255,11 @@ const stc1$x = {
       dom: "manual"
     }
   },
-  key: 24
+  key: 26
 };
 function tmpl$H($api, $cmp, $slotset, $ctx) {
   const {ncls: api_normalize_class_name, st: api_static_fragment, b: api_bind, sp: api_static_part, fr: api_fragment, d: api_dynamic_text, h: api_element, k: api_key, i: api_iterator} = $api;
-  const {_m0, _m1, _m2, _m3, _m4, _m5, _m6, _m7} = $ctx;
+  const {_m0, _m1, _m2, _m3, _m4, _m5, _m6, _m7, _m8, _m9} = $ctx;
   return [api_element("div", {
     className: api_normalize_class_name($cmp.rootClass),
     attrs: {
@@ -14172,21 +14278,25 @@ function tmpl$H($api, $cmp, $slotset, $ctx) {
       "pointerleave": api_bind($cmp.handleLeave)
     })
   }, null), api_static_part(1, {
+    on: _m2 || ($ctx._m2 = {
+      "error": api_bind($cmp.handleNoImage)
+    }),
     attrs: {
       "src": $cmp.current.url,
-      "alt": $cmp.current.alt
+      "alt": $cmp.current.alt,
+      "data-url": $cmp.current.url
     }
-  }, null)])], 0) : null, $cmp.hasMany ? api_fragment(13, [api_static_fragment($fragment6$i, 15, [api_static_part(0, {
-    on: _m3 || ($ctx._m3 = {
+  }, null)])], 0) : api_fragment(10, [api_static_fragment($fragment6$i, 14)], 0), $cmp.hasMany ? api_fragment(15, [api_static_fragment($fragment7$a, 17, [api_static_part(0, {
+    on: _m4 || ($ctx._m4 = {
       "click": api_bind($cmp.previous)
     })
-  }, null)]), api_static_fragment($fragment7$a, 17, [api_static_part(0, {
-    on: _m5 || ($ctx._m5 = {
+  }, null)]), api_static_fragment($fragment8$7, 19, [api_static_part(0, {
+    on: _m6 || ($ctx._m6 = {
       "click": api_bind($cmp.next)
     })
-  }, null)]), api_static_fragment($fragment8$6, 19, [api_static_part(1, null, api_dynamic_text($cmp.position))])], 0) : null]), $cmp.hasMany ? api_fragment(20, [api_element("div", stc0$E, api_iterator($cmp.thumbs, function (t) {
-    return api_static_fragment($fragment9$3, api_key(23, t.key), [api_static_part(0, {
-      on: _m7 || ($ctx._m7 = {
+  }, null)]), api_static_fragment($fragment9$3, 21, [api_static_part(1, null, api_dynamic_text($cmp.position))])], 0) : null]), $cmp.hasMany ? api_fragment(22, [api_element("div", stc0$E, api_iterator($cmp.thumbs, function (t) {
+    return api_static_fragment($fragment10$3, api_key(25, t.key), [api_static_part(0, {
+      on: _m8 || ($ctx._m8 = {
         "click": api_bind($cmp.handleThumb)
       }),
       className: api_normalize_class_name(t.cls),
@@ -14196,8 +14306,12 @@ function tmpl$H($api, $cmp, $slotset, $ctx) {
         "data-i": t.i
       }
     }, null), api_static_part(1, {
+      on: _m9 || ($ctx._m9 = {
+        "error": api_bind($cmp.handleNoImage)
+      }),
       attrs: {
-        "src": t.url
+        "src": t.url,
+        "data-url": t.url
       }
     }, null)]);
   }))], 0) : null]), api_element("div", stc1$x)];
@@ -14228,9 +14342,17 @@ class SilicaProductGallery extends SilicaSurface(LightningElement) {
     this.disableLiquid = false;
     this._index = 0;
     this._startX = void 0;
+    this._bad = [];
   }
+  // images with no address, or that fail to load, are left out
   get list() {
-    return toList(this.images);
+    return toList(this.images).filter(i => i && i.url && !this._bad.includes(i.url));
+  }
+  handleNoImage(event) {
+    const {
+      url
+    } = event.currentTarget.dataset;
+    if (!this._bad.includes(url)) this._bad = [...this._bad, url];
   }
   get index() {
     return Math.min(this._index, Math.max(0, this.list.length - 1));
@@ -14326,7 +14448,7 @@ registerDecorators(SilicaProductGallery, {
       config: 0
     }
   },
-  fields: ["_index", "_startX"]
+  fields: ["_index", "_startX", "_bad"]
 });
 const __lwc_component_class_internal$H = registerComponent(SilicaProductGallery, {
   tmpl: _tmpl$H,
@@ -14638,20 +14760,21 @@ const __lwc_component_class_internal$F = registerComponent(SilicaVariantPicker, 
 function stylesheet$B(token, useActualHostSelector, useNativeDirPseudoclass) {
   var shadowSelector = token ? ("[" + token + "]") : "";
   var hostSelector = token ? ("[" + token + "-host]") : "";
-  return ".line" + shadowSelector + " {display: grid;grid-template-columns: 72px minmax(0, 1fr) auto minmax(84px, auto);align-items: center;gap: 14px;padding: 14px 0;border-bottom: 1px solid var(--_si-line);transition: opacity 0.2s ease;}" + ((useActualHostSelector ? ":host(:last-of-type) .line" : hostSelector + ":last-of-type .line")) + shadowSelector + " {border-bottom: 0;}.line--busy" + shadowSelector + " {opacity: 0.55;}.photo" + shadowSelector + " {width: 72px;height: 72px;border-radius: 14px;background: var(--_si-fill);overflow: hidden;}.info" + shadowSelector + " {display: grid;gap: 2px;min-width: 0;}.name" + shadowSelector + " {font-weight: 600;font-size: 15px;}.name" + shadowSelector + " .si-link" + shadowSelector + " {text-decoration-color: transparent;}.small" + shadowSelector + " {font-size: 13px;}.details:not(:first-child)" + shadowSelector + "::before {content: '·';margin: 0 6px;}.message" + shadowSelector + " {color: var(--_si-warn);font-size: 13px;font-weight: 600;}.end" + shadowSelector + " {text-align: right;}.total" + shadowSelector + " {font-size: 16px;font-weight: 700;font-variant-numeric: tabular-nums;}@media (max-width: 640px) {.line" + shadowSelector + " {grid-template-columns: 72px minmax(0, 1fr) auto;gap: 10px 14px;}.info" + shadowSelector + " {grid-column: 2 / -1;}.controls" + shadowSelector + " {grid-column: 1 / 3;}}@media (max-width: 360px) {.controls" + shadowSelector + ", .end" + shadowSelector + " {grid-column: 1 / -1;}.end" + shadowSelector + " {display: flex;align-items: baseline;justify-content: space-between;}}";
+  return ".line" + shadowSelector + " {display: flex;flex-wrap: wrap;align-items: center;gap: 14px;padding: 14px 0;border-bottom: 1px solid var(--_si-line);transition: opacity 0.2s ease;}" + ((useActualHostSelector ? ":host(:last-of-type) .line" : hostSelector + ":last-of-type .line")) + shadowSelector + " {border-bottom: 0;}.line--busy" + shadowSelector + " {opacity: 0.55;}.photo" + shadowSelector + " {flex: none;width: 72px;height: 72px;border-radius: 14px;background: var(--_si-fill);overflow: hidden;}.info" + shadowSelector + " {flex: 1 1 min(180px, calc(100% - 86px));display: grid;gap: 2px;min-width: 0;}.name" + shadowSelector + " {font-weight: 600;font-size: 15px;}.name" + shadowSelector + " .si-link" + shadowSelector + " {text-decoration-color: transparent;}.small" + shadowSelector + " {font-size: 13px;}.details:not(:first-child)" + shadowSelector + "::before {content: '·';margin: 0 6px;}.message" + shadowSelector + " {color: var(--_si-warn);font-size: 13px;font-weight: 600;}.end" + shadowSelector + " {min-width: 84px;margin-left: auto;text-align: right;}.total" + shadowSelector + " {font-size: 16px;font-weight: 700;font-variant-numeric: tabular-nums;}";
   /*LWC compiler v9.7.2*/
 }
 var _implicitStylesheets$B = [stylesheet0, stylesheet$B];
 
 const $fragment1$C = parseFragment`<img class="si-photo${0}"${"a0:src"} alt loading="lazy"${2}>`;
-const $fragment2$z = parseFragment`<a class="si-link${0}"${"a0:href"}${2}>${"t1"}</a>`;
-const $fragment3$x = parseFragment`<span${3}>${"t1"}</span>`;
+const $fragment2$z = parseFragment`<svg class="si-noimage${0}" viewBox="0 0 24 24" aria-hidden="true"${2}><path d="M4 5h16v14H4zM4 16l5-5 4 4 3-3 4 4M15.5 9.5h.01" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"${3}/></svg>`;
+const $fragment3$x = parseFragment`<a class="si-link${0}"${"a0:href"}${2}>${"t1"}</a>`;
 const $fragment4$x = parseFragment`<span${3}>${"t1"}</span>`;
-const $fragment5$o = parseFragment`<span class="details${0}"${2}>${"t1"}</span>`;
-const $fragment6$h = parseFragment`<div class="message${0}"${2}>${"t1"}</div>`;
-const $fragment7$9 = parseFragment`<span class="si-muted${0}"${2}>${"t1"}</span>`;
-const $fragment8$5 = parseFragment`<div class="total${0}"${2}>${"t1"}</div>`;
-const $fragment9$2 = parseFragment`<button class="si-link small${0}" type="button"${"a0:aria-label"}${"a0:disabled"}${2}>Remove</button>`;
+const $fragment5$o = parseFragment`<span${3}>${"t1"}</span>`;
+const $fragment6$h = parseFragment`<span class="details${0}"${2}>${"t1"}</span>`;
+const $fragment7$9 = parseFragment`<div class="message${0}"${2}>${"t1"}</div>`;
+const $fragment8$6 = parseFragment`<span class="si-muted${0}"${2}>${"t1"}</span>`;
+const $fragment9$2 = parseFragment`<div class="total${0}"${2}>${"t1"}</div>`;
+const $fragment10$2 = parseFragment`<button class="si-link small${0}" type="button"${"a0:aria-label"}${"a0:disabled"}${2}>Remove</button>`;
 const stc0$B = {
   classMap: {
     "photo": true
@@ -14662,51 +14785,54 @@ const stc1$v = {
   classMap: {
     "info": true
   },
-  key: 5
+  key: 7
 };
 const stc2$q = {
   classMap: {
     "name": true
   },
-  key: 6
+  key: 8
 };
 const stc3$g = {
   classMap: {
     "small": true,
     "si-muted": true
   },
-  key: 12
+  key: 14
 };
 const stc4$c = {
   classMap: {
     "controls": true
   },
-  key: 23
+  key: 25
 };
 const stc5$7 = {
   classMap: {
     "end": true
   },
-  key: 28
+  key: 30
 };
 function tmpl$E($api, $cmp, $slotset, $ctx) {
-  const {ncls: api_normalize_class_name, sp: api_static_part, st: api_static_fragment, fr: api_fragment, h: api_element, d: api_dynamic_text, c: api_custom_element, b: api_bind} = $api;
-  const {_m0, _m1, _m2} = $ctx;
+  const {ncls: api_normalize_class_name, b: api_bind, sp: api_static_part, st: api_static_fragment, fr: api_fragment, h: api_element, d: api_dynamic_text, c: api_custom_element} = $api;
+  const {_m0, _m1, _m2, _m3, _m4} = $ctx;
   return [api_element("div", {
     className: api_normalize_class_name($cmp.rootClass),
     attrs: {
       "aria-busy": $cmp.ariaBusy
     },
     key: 0
-  }, [api_element("div", stc0$B, [$cmp.item.imageUrl ? api_fragment(2, [api_static_fragment($fragment1$C, 4, [api_static_part(0, {
+  }, [api_element("div", stc0$B, [$cmp.hasImage ? api_fragment(2, [api_static_fragment($fragment1$C, 4, [api_static_part(0, {
+    on: _m1 || ($ctx._m1 = {
+      "error": api_bind($cmp.handleNoImage)
+    }),
     attrs: {
       "src": $cmp.item.imageUrl
     }
-  }, null)])], 0) : null]), api_element("div", stc1$v, [api_element("div", stc2$q, [$cmp.href ? api_fragment(7, [api_static_fragment($fragment2$z, 9, [api_static_part(0, {
+  }, null)])], 0) : api_fragment(2, [api_static_fragment($fragment2$z, 6)], 0)]), api_element("div", stc1$v, [api_element("div", stc2$q, [$cmp.href ? api_fragment(9, [api_static_fragment($fragment3$x, 11, [api_static_part(0, {
     attrs: {
       "href": $cmp.href
     }
-  }, null), api_static_part(1, null, api_dynamic_text($cmp.item.name))])], 0) : api_fragment(7, [api_static_fragment($fragment3$x, 11, [api_static_part(1, null, api_dynamic_text($cmp.item.name))])], 0)]), api_element("div", stc3$g, [$cmp.item.sku ? api_fragment(13, [api_static_fragment($fragment4$x, 15, [api_static_part(1, null, api_dynamic_text($cmp.item.sku))])], 0) : null, $cmp.item.details ? api_fragment(16, [api_static_fragment($fragment5$o, 18, [api_static_part(1, null, api_dynamic_text($cmp.item.details))])], 0) : null]), api_custom_element("c-silica-price", __lwc_component_class_internal$K, {
+  }, null), api_static_part(1, null, api_dynamic_text($cmp.item.name))])], 0) : api_fragment(9, [api_static_fragment($fragment4$x, 13, [api_static_part(1, null, api_dynamic_text($cmp.item.name))])], 0)]), api_element("div", stc3$g, [$cmp.item.sku ? api_fragment(15, [api_static_fragment($fragment5$o, 17, [api_static_part(1, null, api_dynamic_text($cmp.item.sku))])], 0) : null, $cmp.item.details ? api_fragment(18, [api_static_fragment($fragment6$h, 20, [api_static_part(1, null, api_dynamic_text($cmp.item.details))])], 0) : null]), api_custom_element("c-silica-price", __lwc_component_class_internal$K, {
     props: {
       "price": $cmp.item.price,
       "listPrice": $cmp.item.listPrice,
@@ -14715,8 +14841,8 @@ function tmpl$E($api, $cmp, $slotset, $ctx) {
       "size": "small",
       "tone": $cmp.tone
     },
-    key: 19
-  }), $cmp.item.message ? api_fragment(20, [api_static_fragment($fragment6$h, 22, [api_static_part(1, null, api_dynamic_text($cmp.item.message))])], 0) : null]), api_element("div", stc4$c, [$cmp.readOnly ? api_fragment(24, [api_static_fragment($fragment7$9, 26, [api_static_part(1, null, "Qty " + api_dynamic_text($cmp.quantity))])], 0) : api_fragment(24, [api_custom_element("c-silica-quantity-stepper", __lwc_component_class_internal$S, {
+    key: 21
+  }), $cmp.item.message ? api_fragment(22, [api_static_fragment($fragment7$9, 24, [api_static_part(1, null, api_dynamic_text($cmp.item.message))])], 0) : null]), api_element("div", stc4$c, [$cmp.readOnly ? api_fragment(26, [api_static_fragment($fragment8$6, 28, [api_static_part(1, null, "Qty " + api_dynamic_text($cmp.quantity))])], 0) : api_fragment(26, [api_custom_element("c-silica-quantity-stepper", __lwc_component_class_internal$S, {
     props: {
       "value": $cmp.quantity,
       "min": $cmp.item.min,
@@ -14726,12 +14852,12 @@ function tmpl$E($api, $cmp, $slotset, $ctx) {
       "disabled": $cmp.busy,
       "tone": $cmp.tone
     },
-    key: 27,
-    on: _m0 || ($ctx._m0 = {
+    key: 29,
+    on: _m2 || ($ctx._m2 = {
       "change": api_bind($cmp.handleQuantity)
     })
-  })], 0)]), api_element("div", stc5$7, [api_static_fragment($fragment8$5, 30, [api_static_part(1, null, api_dynamic_text($cmp.total))]), $cmp.canRemove ? api_fragment(31, [api_static_fragment($fragment9$2, 33, [api_static_part(0, {
-    on: _m2 || ($ctx._m2 = {
+  })], 0)]), api_element("div", stc5$7, [api_static_fragment($fragment9$2, 32, [api_static_part(1, null, api_dynamic_text($cmp.total))]), $cmp.canRemove ? api_fragment(33, [api_static_fragment($fragment10$2, 35, [api_static_part(0, {
+    on: _m4 || ($ctx._m4 = {
       "click": api_bind($cmp.handleRemove)
     }),
     attrs: {
@@ -14765,6 +14891,7 @@ class SilicaCartItem extends LightningElement {
     this.tone = 'light';
     this._item = {};
     this._quantity = 1;
+    this._badUrl = void 0;
   }
   get item() {
     return this._item;
@@ -14781,6 +14908,12 @@ class SilicaCartItem extends LightningElement {
   }
   get canRemove() {
     return !this.readOnly;
+  }
+  get hasImage() {
+    return Boolean(this._item.imageUrl) && this._item.imageUrl !== this._badUrl;
+  }
+  handleNoImage() {
+    this._badUrl = this._item.imageUrl;
   }
   get href() {
     return safeHref(this._item.url);
@@ -14831,7 +14964,7 @@ registerDecorators(SilicaCartItem, {
       config: 3
     }
   },
-  fields: ["_item", "_quantity"]
+  fields: ["_item", "_quantity", "_badUrl"]
 });
 const __lwc_component_class_internal$E = registerComponent(SilicaCartItem, {
   tmpl: _tmpl$E,
@@ -14853,7 +14986,7 @@ const $fragment4$w = parseFragment`<span class="lg-rim${0}"${2}></span>`;
 const $fragment5$n = parseFragment`<h2 class="si-title${0}"${2}>${"t1"}</h2>`;
 const $fragment6$g = parseFragment`<div class="goal${0}"${2}><div${3}>${"t2"}</div><div class="track${0}" aria-hidden="true"${2}><div class="level${0}"${"s4"}${2}></div></div></div>`;
 const $fragment7$8 = parseFragment`<div class="row${0}"${2}><dt class="si-muted${0}"${2}>${"t2"}</dt><dd${"c3"}${2}>${"t4"}</dd></div>`;
-const $fragment8$4 = parseFragment`<form class="promo${0}"${2}><input class="si-field promo-input${0}" type="text" aria-label="Promo code" placeholder="Promo code" autocomplete="off"${"a1:aria-invalid"}${2}><button class="si-btn${0}" type="submit"${2}>Apply</button></form>`;
+const $fragment8$5 = parseFragment`<form class="promo${0}"${2}><input class="si-field promo-input${0}" type="text" aria-label="Promo code" placeholder="Promo code" autocomplete="off"${"a1:aria-invalid"}${2}><button class="si-btn${0}" type="submit"${2}>Apply</button></form>`;
 const $fragment9$1 = parseFragment`<div class="error${0}" aria-live="polite"${2}>${"t1"}</div>`;
 const $fragment10$1 = parseFragment`<button class="code${0}" type="button"${"a0:aria-label"}${"a0:data-code"}${2}>${"t1"}<span aria-hidden="true"${3}>×</span></button>`;
 const $fragment11$1 = parseFragment`<div class="row total${0}" aria-live="polite"${2}><span${3}>${"t2"}</span><span class="amount${0}"${2}>${"t4"}</span></div>`;
@@ -14901,7 +15034,7 @@ function tmpl$D($api, $cmp, $slotset, $ctx) {
     return api_static_fragment($fragment7$8, api_key(17, r.key), [api_static_part(2, null, api_dynamic_text(r.label)), api_static_part(3, {
       className: api_normalize_class_name(r.cls)
     }, null), api_static_part(4, null, api_dynamic_text(r.value))]);
-  })), $cmp.showPromo ? api_fragment(18, [api_static_fragment($fragment8$4, 20, [api_static_part(0, {
+  })), $cmp.showPromo ? api_fragment(18, [api_static_fragment($fragment8$5, 20, [api_static_part(0, {
     on: _m1 || ($ctx._m1 = {
       "submit": api_bind($cmp.handleApply)
     })
@@ -15201,7 +15334,7 @@ const $fragment4$u = parseFragment`<span class="lg-rim${0}"${2}></span>`;
 const $fragment5$m = parseFragment`<div${3}><h2 class="si-title${0}"${2}>${"t2"}</h2><p class="help si-muted${0}"${2}>${"t4"}</p></div>`;
 const $fragment6$f = parseFragment`<button class="si-icon${0}" type="button"${"a0:aria-label"}${"a0:data-key"}${2}>×</button>`;
 const $fragment7$7 = parseFragment`<div class="error${0}" role="alert"${2}>${"t1"}</div>`;
-const $fragment8$3 = parseFragment`<div class="foot${0}"${2}><span class="si-muted${0}" aria-live="polite"${2}>${"t2"}</span><button class="si-btn si-btn--primary${0}" type="submit"${"a3:disabled"}${2}>${"t4"}</button></div>`;
+const $fragment8$4 = parseFragment`<div class="foot${0}"${2}><span class="si-muted${0}" aria-live="polite"${2}>${"t2"}</span><button class="si-btn si-btn--primary${0}" type="submit"${"a3:disabled"}${2}>${"t4"}</button></div>`;
 const stc0$y = {
   classMap: {
     "rows": true
@@ -15292,7 +15425,7 @@ function tmpl$B($api, $cmp, $slotset, $ctx) {
         "data-key": r.key
       }
     }, null)]), r.error ? api_fragment(18, [api_static_fragment($fragment7$7, 20, [api_static_part(1, null, api_dynamic_text(r.error))])], 0) : null]);
-  })), api_static_fragment($fragment8$3, 22, [api_static_part(2, null, api_dynamic_text($cmp.status)), api_static_part(3, {
+  })), api_static_fragment($fragment8$4, 22, [api_static_part(2, null, api_dynamic_text($cmp.status)), api_static_part(3, {
     attrs: {
       "disabled": $cmp.cannotSubmit ? "" : null
     }
@@ -15771,8 +15904,9 @@ const __lwc_component_class_internal$A = registerComponent(SilicaLettering, {
 
 function stylesheet$v(token, useActualHostSelector, useNativeDirPseudoclass) {
   var shadowSelector = token ? ("[" + token + "]") : "";
+  var hostSelector = token ? ("[" + token + "-host]") : "";
   var suffixToken = token ? ("-" + token) : "";
-  return ".mq" + shadowSelector + " {display: flex;align-items: center;gap: 10px;}.mq-window" + shadowSelector + " {--_mq-lens: clamp(90px, 24%, 220px);position: relative;flex: 1;min-width: 0;overflow: hidden;padding: 12px 0;border-radius: 99px;-webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);}.mq-track" + shadowSelector + " {display: flex;width: max-content;animation: mq-drift" + suffixToken + " 24s linear infinite;}.mq-set" + shadowSelector + " {display: flex;flex: none;}.mq-item" + shadowSelector + " {display: flex;align-items: center;gap: 26px;padding-right: 26px;font-size: clamp(20px, 3vw, 30px);font-weight: 700;letter-spacing: -0.03em;white-space: nowrap;}.mq-img" + shadowSelector + " {display: block;height: 34px;width: auto;}.mq-gem" + shadowSelector + " {width: 9px;height: 9px;background: var(--_si-accent);transform: rotate(45deg);}.mq-lens" + shadowSelector + " {position: absolute;inset: 0;padding: 12px 0;clip-path: inset(0 calc((100% - var(--_mq-lens)) / 2) round 99px);background: var(--_si-accent);color: var(--_si-on-accent);text-shadow: none;}.mq-lens--off" + shadowSelector + " {visibility: hidden;}.mq-lens" + shadowSelector + " .mq-gem" + shadowSelector + " {background: currentColor;}.mq-rim" + shadowSelector + " {position: absolute;top: 0;bottom: 0;left: calc((100% - var(--_mq-lens)) / 2);width: var(--_mq-lens);border-radius: 99px;box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.7), inset 0 0 0 1px rgba(255, 255, 255, 0.25), inset 0 -8px 16px -8px rgba(15, 23, 42, 0.45);pointer-events: none;}.mq-stop" + shadowSelector + " {font-size: 11px;}.mq--paused" + shadowSelector + " .mq-track" + shadowSelector + ",.mq-window:hover" + shadowSelector + " .mq-track" + shadowSelector + " {animation-play-state: paused;}@keyframes mq-drift" + suffixToken + " {to {transform: translateX(-25%);}}";
+  return ((useActualHostSelector ? ":host {" : hostSelector + " {")) + "display: block;min-width: 0;width: -moz-available;width: -webkit-fill-available;}.mq" + shadowSelector + " {display: flex;align-items: center;gap: 10px;}.mq-window" + shadowSelector + " {--_mq-lens: clamp(90px, 24%, 220px);position: relative;flex: 1;min-width: 0;overflow: hidden;contain: inline-size;contain-intrinsic-inline-size: 120px;padding: 12px 0;border-radius: 99px;-webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);}.mq-track" + shadowSelector + " {display: flex;width: max-content;animation: mq-drift" + suffixToken + " 24s linear infinite;}.mq-set" + shadowSelector + " {display: flex;flex: none;}.mq-item" + shadowSelector + " {display: flex;align-items: center;gap: 26px;padding-right: 26px;font-size: clamp(20px, 3vw, 30px);font-weight: 700;letter-spacing: -0.03em;white-space: nowrap;}.mq-img" + shadowSelector + " {display: block;height: 34px;width: auto;}.mq-gem" + shadowSelector + " {width: 9px;height: 9px;background: var(--_si-accent);transform: rotate(45deg);}.mq-lens" + shadowSelector + " {position: absolute;inset: 0;padding: 12px 0;clip-path: inset(0 calc((100% - var(--_mq-lens)) / 2) round 99px);background: var(--_si-accent);color: var(--_si-on-accent);text-shadow: none;}.mq-lens--off" + shadowSelector + " {visibility: hidden;}.mq-lens" + shadowSelector + " .mq-gem" + shadowSelector + " {background: currentColor;}.mq-rim" + shadowSelector + " {position: absolute;top: 0;bottom: 0;left: calc((100% - var(--_mq-lens)) / 2);width: var(--_mq-lens);border-radius: 99px;box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.7), inset 0 0 0 1px rgba(255, 255, 255, 0.25), inset 0 -8px 16px -8px rgba(15, 23, 42, 0.45);pointer-events: none;}.mq-stop" + shadowSelector + " {font-size: 11px;}.mq--paused" + shadowSelector + " .mq-track" + shadowSelector + ",.mq-window:hover" + shadowSelector + " .mq-track" + shadowSelector + " {animation-play-state: paused;}@keyframes mq-drift" + suffixToken + " {to {transform: translateX(-25%);}}";
   /*LWC compiler v9.7.2*/
 }
 var _implicitStylesheets$v = [stylesheet0, stylesheet$v];
@@ -15784,7 +15918,7 @@ const $fragment4$t = parseFragment`<img class="mq-img${0}"${"a0:src"} alt${2}>`;
 const $fragment5$l = parseFragment`<span${3}>${"t1"}</span>`;
 const $fragment6$e = parseFragment`<i class="mq-gem${0}" aria-hidden="true"${2}></i>`;
 const $fragment7$6 = parseFragment`<span class="mq-rim${0}" aria-hidden="true"${2}></span>`;
-const $fragment8$2 = parseFragment`<button class="si-icon mq-stop${0}" type="button"${"a0:aria-label"}${2}>${"t1"}</button>`;
+const $fragment8$3 = parseFragment`<button class="si-icon mq-stop${0}" type="button"${"a0:aria-label"}${2}>${"t1"}</button>`;
 const stc0$x = {
   classMap: {
     "mq-window": true
@@ -15862,7 +15996,7 @@ function tmpl$z($api, $cmp, $slotset, $ctx) {
         }
       }, null)])], 0) : api_fragment(16, [api_static_fragment($fragment5$l, 20, [api_static_part(1, null, api_dynamic_text(x.label))])], 0), api_static_fragment($fragment6$e, 22)]);
     }));
-  }))]), $cmp.showLens ? api_fragment(23, [api_static_fragment($fragment7$6, 25)], 0) : null]), api_static_fragment($fragment8$2, 27, [api_static_part(0, {
+  }))]), $cmp.showLens ? api_fragment(23, [api_static_fragment($fragment7$6, 25)], 0) : null]), api_static_fragment($fragment8$3, 27, [api_static_part(0, {
     on: _m1 || ($ctx._m1 = {
       "click": api_bind($cmp.toggle)
     }),
@@ -17710,7 +17844,7 @@ const $fragment4$l = parseFragment`<b class="ld-pile${0}"${2}></b>`;
 const $fragment5$h = parseFragment`<i class="ld-ring${0}"${"s0"}${2}></i>`;
 const $fragment6$b = parseFragment`<b class="ld-drop${0}"${2}></b>`;
 const $fragment7$5 = parseFragment`<span class="ld-track${0}" aria-hidden="true"${2}><b class="ld-melt${0}"${2}></b></span>`;
-const $fragment8$1 = parseFragment`<span${"c0"}${2}>${"t1"}</span>`;
+const $fragment8$2 = parseFragment`<span${"c0"}${2}>${"t1"}</span>`;
 const stc0$n = {
   classMap: {
     "ld-art": true
@@ -17770,7 +17904,7 @@ function tmpl$o($api, $cmp, $slotset, $ctx) {
     return api_static_fragment($fragment5$h, api_key(17, r.key), [api_static_part(0, {
       style: r.style
     }, null)]);
-  }), api_static_fragment($fragment6$b, 19)]))], 0) : null, $cmp.isAnneal ? api_fragment(20, [api_static_fragment($fragment7$5, 22)], 0) : null, api_static_fragment($fragment8$1, 24, [api_static_part(0, {
+  }), api_static_fragment($fragment6$b, 19)]))], 0) : null, $cmp.isAnneal ? api_fragment(20, [api_static_fragment($fragment7$5, 22)], 0) : null, api_static_fragment($fragment8$2, 24, [api_static_part(0, {
     className: api_normalize_class_name($cmp.labelClass)
   }, null), api_static_part(1, null, api_dynamic_text($cmp.text))])])];
   /*LWC compiler v9.7.2*/
@@ -20781,8 +20915,10 @@ if (_implicitStylesheets$4) {
 }
 freezeTemplate(tmpl$8);
 
+// '08:00', or a Salesforce Time field: '08:00:00.000Z' from a record, milliseconds from Apex
 const minutes = t => {
-  const m = /^(\d{1,2}):(\d{2})$/.exec(String(t || ''));
+  if (typeof t === 'number') return Math.floor(t / 60000);
+  const m = /^(\d{1,2}):(\d{2})(?::\d{2}(?:\.\d+)?)?Z?$/.exec(String(t || ''));
   return m ? Number(m[1]) * 60 + Number(m[2]) : 0;
 };
 const nowTime = () => {
@@ -20798,7 +20934,7 @@ class SilicaDoseDay extends LightningElement {
   constructor(...args) {
     super(...args);
     this.label = "Today's medication";
-    /** [{ id, time: '08:00', name, amount, note, taken }] */
+    /** [{ id, time: '08:00' or a Time field, name, amount, note, taken }] */
     this.doses = [];
     /** Current time as HH:MM; defaults to the device clock. */
     this.now = void 0;
@@ -20824,8 +20960,8 @@ class SilicaDoseDay extends LightningElement {
         pressed: d.taken ? 'true' : 'false',
         cls: `dd-dose dd-dose--${state}`
       };
-      if (!groups.has(d.time)) groups.set(d.time, []);
-      groups.get(d.time).push(row);
+      if (!groups.has(due)) groups.set(due, []);
+      groups.get(due).push(row);
     });
     return [...groups].map(([time, doses]) => ({
       time,
@@ -20833,8 +20969,7 @@ class SilicaDoseDay extends LightningElement {
       text: this._clock(time)
     }));
   }
-  _clock(time) {
-    const m = minutes(time);
+  _clock(m) {
     return new Date(2000, 0, 1, Math.floor(m / 60), m % 60).toLocaleTimeString(undefined, {
       hour: 'numeric',
       minute: '2-digit'
@@ -21067,7 +21202,7 @@ const __lwc_component_class_internal$7 = registerComponent(SilicaDegreeMap, {
 
 function stylesheet$2(token, useActualHostSelector, useNativeDirPseudoclass) {
   var shadowSelector = token ? ("[" + token + "]") : "";
-  return ".fl-weeks" + shadowSelector + " {display: flex;margin: 10px 12px 2px;font-size: 12px;opacity: 0.8;}.fl-weeks" + shadowSelector + " span" + shadowSelector + " {flex: 1 1 0;min-width: 0;padding-left: 4px;border-left: 1px solid var(--_si-line);white-space: nowrap;overflow: hidden;}@media (max-width: 600px) {.fl-weeks" + shadowSelector + " span" + shadowSelector + " {overflow: visible;}.fl-weeks" + shadowSelector + " span:nth-child(even)" + shadowSelector + " {font-size: 0;}}.fl-row" + shadowSelector + " {--_fl: var(--_si-accent-ink);appearance: none;display: grid;gap: 5px;width: 100%;margin: 0;padding: 10px 12px;border: 1px solid transparent;border-radius: 14px;background: none;color: inherit;font: inherit;text-align: left;cursor: pointer;}.fl-row:hover" + shadowSelector + " {background: var(--_si-fill);}.fl-row--on" + shadowSelector + " {border-color: var(--_si-accent);background: var(--_si-fill);}.fl-row:focus-visible" + shadowSelector + " {outline: 2px solid var(--_si-accent);}.fl-row--under" + shadowSelector + " {--_fl: var(--_si-warn);}.fl-row--full" + shadowSelector + " {--_fl: var(--_si-good);}.fl-info" + shadowSelector + " {display: flex;flex-wrap: wrap;gap: 0 12px;font-size: 13px;}.fl-info" + shadowSelector + " strong" + shadowSelector + " {font-size: 14px;}.fl-lane" + shadowSelector + " {position: relative;display: block;height: 22px;border-radius: 9px;background: var(--_si-fill);}.fl-bar" + shadowSelector + " {position: absolute;top: 0;bottom: 0;box-sizing: border-box;border: 1.5px solid var(--_fl);border-radius: 9px;}.fl-fill" + shadowSelector + " {position: absolute;inset: 0 auto 0 0;border-radius: 7px;background: var(--_fl);box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.5);opacity: 0.85;}.fl-mark" + shadowSelector + " {position: absolute;top: -5px;bottom: -5px;width: 3px;margin-left: -1.5px;border-radius: 3px;background: currentColor;}.fl-word" + shadowSelector + " {color: var(--_fl);font-weight: 650;}.fl-row--soon" + shadowSelector + " .fl-word" + shadowSelector + " {color: inherit;}";
+  return ".fl-weeks" + shadowSelector + " {display: flex;margin: 10px 12px 2px;font-size: 12px;opacity: 0.8;}.fl-weeks" + shadowSelector + " span" + shadowSelector + " {flex: 1 1 0;min-width: 0;padding-left: 4px;border-left: 1px solid var(--_si-line);white-space: nowrap;overflow: hidden;}@media (max-width: 600px) {.fl-weeks" + shadowSelector + " span" + shadowSelector + " {overflow: visible;}.fl-weeks" + shadowSelector + " span:nth-child(even)" + shadowSelector + " {font-size: 0;}}.fl-row" + shadowSelector + " {--_fl: var(--_si-accent-ink);appearance: none;display: grid;gap: 5px;width: 100%;margin: 0;padding: 10px 12px;border: 1px solid transparent;border-radius: 14px;background: none;color: inherit;font: inherit;text-align: left;cursor: pointer;}.fl-row:hover" + shadowSelector + " {background: var(--_si-fill);}.fl-row--on" + shadowSelector + " {border-color: var(--_si-accent);background: var(--_si-fill);}.fl-row:focus-visible" + shadowSelector + " {outline: 2px solid var(--_si-accent);}.fl-row--under" + shadowSelector + " {--_fl: var(--_si-warn);}.fl-row--full" + shadowSelector + " {--_fl: var(--_si-good);}.fl-info" + shadowSelector + " {display: flex;flex-wrap: wrap;gap: 0 12px;font-size: 13px;}.fl-info" + shadowSelector + " strong" + shadowSelector + " {font-size: 14px;}.fl-lane" + shadowSelector + " {position: relative;display: block;height: 22px;border-radius: 9px;background: var(--_si-fill);}.fl-bar" + shadowSelector + " {position: absolute;top: 0;bottom: 0;box-sizing: border-box;border: 1.5px solid var(--_fl);border-radius: 9px;}.fl-none" + shadowSelector + " {display: block;height: 100%;box-sizing: border-box;border: 1.5px dashed var(--_si-line);border-radius: 9px;}.fl-fill" + shadowSelector + " {position: absolute;inset: 0 auto 0 0;border-radius: 7px;background: var(--_fl);box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.5);opacity: 0.85;}.fl-mark" + shadowSelector + " {position: absolute;top: -5px;bottom: -5px;width: 3px;margin-left: -1.5px;border-radius: 3px;background: currentColor;}.fl-word" + shadowSelector + " {color: var(--_fl);font-weight: 650;}.fl-row--soon" + shadowSelector + " .fl-word" + shadowSelector + " {color: inherit;}";
   /*LWC compiler v9.7.2*/
 }
 var _implicitStylesheets$2 = [stylesheet0, stylesheet$2];
@@ -21076,9 +21211,10 @@ const $fragment1$5 = parseFragment`<h3 class="si-title${0}"${2}>${"t1"}</h3>`;
 const $fragment2$5 = parseFragment`<p class="si-muted${0}"${2}>No flights booked.</p>`;
 const $fragment3$5 = parseFragment`<span${3}>${"t1"}</span>`;
 const $fragment4$5 = parseFragment`<span class="fl-info${0}"${2}><strong${3}>${"t2"}</strong><span${3}>${"t4"}</span><span${3}>${"t6"}</span></span>`;
-const $fragment5$5 = parseFragment`<i class="fl-fill${0}"${"s0"}${2}></i>`;
-const $fragment6$5 = parseFragment`<i class="fl-mark${0}"${"s0"}${2}></i>`;
-const $fragment7$3 = parseFragment`<span class="fl-info${0}"${2}><span class="fl-word${0}"${2}>${"t2"}</span><span${3}>${"t4"}</span></span>`;
+const $fragment5$5 = parseFragment`<span class="fl-none${0}"${2}></span>`;
+const $fragment6$5 = parseFragment`<i class="fl-fill${0}"${"s0"}${2}></i>`;
+const $fragment7$3 = parseFragment`<i class="fl-mark${0}"${"s0"}${2}></i>`;
+const $fragment8$1 = parseFragment`<span class="fl-info${0}"${2}><span class="fl-word${0}"${2}>${"t2"}</span><span${3}>${"t4"}</span></span>`;
 const stc0$6 = {
   classMap: {
     "fl-weeks": true
@@ -21123,15 +21259,15 @@ function tmpl$6($api, $cmp, $slotset, $ctx) {
       on: _m0 || ($ctx._m0 = {
         "click": api_bind($cmp.handlePick)
       })
-    }, [api_static_fragment($fragment4$5, 11, [api_static_part(2, null, api_dynamic_text(f.label)), api_static_part(4, null, api_dynamic_text(f.channel)), api_static_part(6, null, api_dynamic_text(f.dates))]), api_element("span", stc1$6, [api_element("span", {
+    }, [api_static_fragment($fragment4$5, 11, [api_static_part(2, null, api_dynamic_text(f.label)), api_static_part(4, null, api_dynamic_text(f.channel)), api_static_part(6, null, api_dynamic_text(f.dates))]), api_element("span", stc1$6, [f.noBar ? api_fragment(13, [api_static_fragment($fragment5$5, 15)], 0) : api_fragment(13, [api_element("span", {
       classMap: stc2$6,
       style: f.style,
-      key: 13
-    }, [api_static_fragment($fragment5$5, 15, [api_static_part(0, {
+      key: 16
+    }, [api_static_fragment($fragment6$5, 18, [api_static_part(0, {
       style: f.fill
-    }, null)]), f.running ? api_fragment(16, [api_static_fragment($fragment6$5, 18, [api_static_part(0, {
+    }, null)]), f.running ? api_fragment(19, [api_static_fragment($fragment7$3, 21, [api_static_part(0, {
       style: f.mark
-    }, null)])], 0) : null])]), api_static_fragment($fragment7$3, 20, [api_static_part(2, null, api_dynamic_text(f.word)), api_static_part(4, null, api_dynamic_text(f.amount))])]);
+    }, null)])], 0) : null])], 0)]), api_static_fragment($fragment8$1, 23, [api_static_part(2, null, api_dynamic_text(f.word)), api_static_part(4, null, api_dynamic_text(f.amount))])]);
   })]))];
   /*LWC compiler v9.7.2*/
 }
@@ -21154,6 +21290,10 @@ const show = t => new Date(t).toLocaleDateString(undefined, {
   month: 'short',
   day: 'numeric'
 });
+const compact = n => n.toLocaleString(undefined, {
+  notation: 'compact',
+  maximumFractionDigits: 1
+});
 
 /**
  * Ad placements across a campaign. The filled part of a bar is what has been delivered; the
@@ -21173,6 +21313,18 @@ class SilicaFlightPlanner extends LightningElement {
   }
   get _list() {
     return toList(this.flights).filter(f => day(f.end) >= day(f.start));
+  }
+  /** Flights that can't be drawn on the timeline are still listed, so none goes missing. */
+  get _undated() {
+    return toList(this.flights).filter(f => !(day(f.end) >= day(f.start))).map(f => ({
+      ...f,
+      dates: day(f.end) < day(f.start) ? 'Ends before it starts' : 'No dates yet',
+      word: 'Not scheduled',
+      amount: `${compact(Math.max(0, toNumber(f.booked, 0)))} booked`,
+      noBar: true,
+      pressed: this.picked === f.id ? 'true' : 'false',
+      cls: `fl-row fl-row--soon${this.picked === f.id ? ' fl-row--on' : ''}`
+    }));
   }
   /** The first day of the plan and its length, in ms. */
   _range(list) {
@@ -21194,7 +21346,7 @@ class SilicaFlightPlanner extends LightningElement {
       span
     } = this._range(list);
     const today = this._today;
-    return list.map(f => {
+    const dated = list.map(f => {
       const s = day(f.start);
       const e = day(f.end) + DAY;
       const booked = Math.max(0, toNumber(f.booked, 0));
@@ -21212,10 +21364,7 @@ class SilicaFlightPlanner extends LightningElement {
           over: 'Ahead of pace',
           on: 'On pace'
         }[state],
-        amount: `${Math.round(got * 100)}% of ${booked.toLocaleString(undefined, {
-          notation: 'compact',
-          maximumFractionDigits: 1
-        })}`,
+        amount: `${Math.round(got * 100)}% of ${compact(booked)}`,
         style: `left:${((s - from) / span * 100).toFixed(2)}%;width:${((e - s) / span * 100).toFixed(2)}%`,
         fill: `width:${(clamp(got) * 100).toFixed(1)}%`,
         mark: `left:${(due * 100).toFixed(1)}%`,
@@ -21224,6 +21373,7 @@ class SilicaFlightPlanner extends LightningElement {
         cls: `fl-row fl-row--${state}${this.picked === f.id ? ' fl-row--on' : ''}`
       };
     });
+    return [...dated, ...this._undated];
   }
   get weeks() {
     const list = this._list;
@@ -21241,7 +21391,7 @@ class SilicaFlightPlanner extends LightningElement {
     }));
   }
   get isEmpty() {
-    return !this._list.length;
+    return !toList(this.flights).length;
   }
   get rootClass() {
     return `si fl${this.tone === 'dark' ? ' si--dark' : ''}`;
@@ -21250,7 +21400,7 @@ class SilicaFlightPlanner extends LightningElement {
     // dataset values are strings; hand back the id as it was given
     const {
       id
-    } = this._list.find(f => String(f.id) === event.currentTarget.dataset.id);
+    } = toList(this.flights).find(f => String(f.id) === event.currentTarget.dataset.id);
     this.picked = this.picked === id ? undefined : id;
     this.dispatchEvent(new CustomEvent('flightselect', {
       detail: {

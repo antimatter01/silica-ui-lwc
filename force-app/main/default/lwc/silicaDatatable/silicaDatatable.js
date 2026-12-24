@@ -1,5 +1,5 @@
 import { LightningElement, api } from 'lwc';
-import { SilicaSurface, dateFormat, numberFormat, observeWidth, safeCssLength } from 'c/silicaUtils';
+import { SilicaSurface, dateFormat, formatWhen, numberFormat, observeWidth, safeCssLength } from 'c/silicaUtils';
 
 const BADGE_VARIANTS = new Set(['success', 'warning', 'error', 'info', 'neutral']);
 const DATE_ONLY = /^\d{4}-\d{2}-\d{2}$/;
@@ -11,13 +11,25 @@ const CARD_BREAKPOINT = 600;
 // one shared collator: comparing with localeCompare(…, options) builds a new one every time
 const COLLATOR = new Intl.Collator(undefined, { numeric: true, sensitivity: 'base' });
 
-const ALIGN_RIGHT = new Set(['number', 'currency', 'percent']);
+const ALIGN_RIGHT = new Set(['number', 'currency', 'percent', 'percent-fixed']);
+const DATES = new Set(['date', 'datetime']);
+
+/** row['Account.Name'] if the row has that key, otherwise row.Account.Name. */
+const read = (row, path) => {
+    if (!row || !path) return undefined;
+    if (path in row || !String(path).includes('.')) return row[path];
+    return String(path)
+        .split('.')
+        .reduce((v, k) => (v === undefined || v === null ? undefined : v[k]), row);
+};
 
 /**
  * Data table on a glass surface: sortable columns, row selection, built-in pagination.
  *
  * columns: [{ label, fieldName, type, sortable, currencyCode, variants }]
- *   type: text (default) | number | currency | percent (0.25 → 25%) | date | badge
+ *   fieldName may follow a relationship: 'Account.Name', 'Owner.Profile.Name'
+ *   type: text (default) | number | currency | percent (0.25 → 25%) | percent-fixed (25 → 25%,
+ *         how Salesforce stores percent fields) | date | datetime | badge
  *   variants (badge only): { 'Closed Won': 'success', 'Closed Lost': 'error', … }
  *   badge variants: neutral | success | warning | error | info
  * data: array of objects; key-field names the unique id field (default "id").
@@ -39,6 +51,8 @@ export default class SilicaDatatable extends SilicaSurface(LightningElement) {
     @api selectable = false;
     /** Rows per page. 0 shows every row without a paginator. */
     @api pageSize = 0;
+    /** Rows can be focused, and Enter or Space fires `rowclick`. Set it when rows open something. */
+    @api clickableRows = false;
     /** CSS length; the body scrolls under a sticky header beyond this. */
     @api maxHeight;
     /** Don't sort locally; only fire `sort` (for server-side sorting). */
@@ -230,10 +244,10 @@ export default class SilicaDatatable extends SilicaSurface(LightningElement) {
         const dir = this._sortDirection === 'desc' ? -1 : 1;
         const field = this._sortedBy;
         const value = (r) => {
-            const v = r ? r[field] : undefined;
+            const v = read(r, field);
             if (v === undefined || v === null || v === '') return null;
-            if (col.type !== 'date' && !ALIGN_RIGHT.has(col.type)) return v;
-            const n = col.type === 'date' ? Date.parse(v) : Number(v);
+            if (!DATES.has(col.type) && !ALIGN_RIGHT.has(col.type)) return v;
+            const n = DATES.has(col.type) ? Date.parse(v) : Number(v);
             return Number.isNaN(n) ? null : n;
         };
         // read each value once, not once per comparison
@@ -270,13 +284,14 @@ export default class SilicaDatatable extends SilicaSurface(LightningElement) {
             const key = keyOf(row);
             const selected = this._selected.has(key);
             const first = this._columns[0];
-            const name = first ? row[first.fieldName] : key;
+            const name = first ? read(row, first.fieldName) : key;
             return {
                 key,
                 selected,
                 ariaSelected: this.selectable ? String(selected) : undefined,
                 selectLabel: `Select ${name}`,
-                className: `dt-row${selected ? ' dt-row--selected' : ''}`,
+                className: `dt-row${selected ? ' dt-row--selected' : ''}${this.clickableRows ? ' dt-row--click lg-focus' : ''}`,
+                tabIndex: this.clickableRows ? '0' : undefined,
                 cells: this._columns.map((c) => this._cell(row, c))
             };
         });
@@ -293,7 +308,7 @@ export default class SilicaDatatable extends SilicaSurface(LightningElement) {
     }
 
     _cell(row, col) {
-        const raw = row[col.fieldName];
+        const raw = read(row, col.fieldName);
         let className = 'dt-td';
         if (ALIGN_RIGHT.has(col.type)) className += ' dt-right dt-num';
         if (col === this._columns[0]) className += ' dt-td--primary';
@@ -324,6 +339,10 @@ export default class SilicaDatatable extends SilicaSurface(LightningElement) {
                 }
                 case 'percent':
                     return numberFormat({ style: 'percent', maximumFractionDigits: 1 }).format(value);
+                case 'percent-fixed':
+                    return numberFormat({ style: 'percent', maximumFractionDigits: 1 }).format(value / 100);
+                case 'datetime':
+                    return formatWhen(value);
                 case 'date': {
                     // Salesforce date fields arrive as YYYY-MM-DD, which JavaScript reads as
                     // UTC midnight: format those in UTC so they don't show the day before
@@ -432,6 +451,14 @@ export default class SilicaDatatable extends SilicaSurface(LightningElement) {
         const keyOf = this._keyer();
         const row = this._data.find((r) => keyOf(r) === key);
         if (row) this.dispatchEvent(new CustomEvent('rowclick', { detail: { row } }));
+    }
+
+    handleRowKey(event) {
+        // only when the row itself has focus, not a checkbox inside it
+        if (!this.clickableRows || event.target !== event.currentTarget) return;
+        if (event.key !== 'Enter' && event.key !== ' ') return;
+        event.preventDefault();
+        this.handleRowClick(event);
     }
 
     handlePage(event) {

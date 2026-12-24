@@ -86,9 +86,19 @@
 }
 
 .sheet-slot {
+    min-height: 0;
     overflow: auto;
     font-size: 15px;
     line-height: 1.5;
+}
+
+/* nothing to scroll: let dropdowns and date pickers reach past the edge of the dialog */
+.lg.sheet--fits,
+.sheet--fits .sheet-slot {
+    overflow: visible;
+}
+.sheet-measure {
+    display: flow-root;
 }
 
 .sheet-footer {

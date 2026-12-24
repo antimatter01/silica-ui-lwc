@@ -1,7 +1,7 @@
 {
   "name": "silica-ui",
   "private": true,
-  "version": "1.1.0",
+  "version": "1.2.0",
   "description": "Silica UI: glass-style Lightning Web Components",
   "type": "module",
   "scripts": {

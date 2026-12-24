@@ -152,6 +152,15 @@
     height: 100%;
     object-fit: cover;
 }
+/* stands in for a photo that is missing or did not load */
+.si-noimage {
+    display: block;
+    width: 100%;
+    height: 100%;
+    max-width: 56px;
+    margin: auto;
+    opacity: 0.35;
+}
 
 .si-sr {
     position: absolute;

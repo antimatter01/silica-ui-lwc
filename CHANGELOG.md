@@ -2,6 +2,47 @@
 
 Silica UI is developed by Deep Banerjee.
 
+## 1.2.0 (2026-12-24)
+
+Package version `04tdM000000hqHtQAI`. All 66 components were used in pages built on real Salesforce records in a
+scratch org: a store, a service desk, a sales page, an industry page and a Screen Flow, on desktop
+and phone widths. These are the problems that turned up, all fixed. Nothing was removed or renamed.
+
+Data table
+
+- Columns can follow a relationship, such as `fieldName: 'Account.Name'`. They were blank before.
+- New column types: `percent-fixed` for Salesforce percent fields (25 shows as 25%) and `datetime`.
+- New `clickable-rows`: rows can be reached with the keyboard, and Enter or Space fires `rowclick`.
+- Inside a grid or flex layout, a wide table no longer stretches the page; it turns into cards.
+- Long unbroken text wraps in the card view.
+
+Dialogs, panels and forms
+
+- Dropdowns and date pickers inside a `c-silica-panel` or a `c-silica-modal` are no longer cut off at
+  the edge. A dialog that is long enough to scroll, and panels with `padding="none"`, still clip.
+- Inputs, the search bar and the segmented control have a fine outline, so they can be seen on
+  white, for example inside `lightning-modal`. `--silica-field-line` sets its colour on inputs and
+  the search bar.
+- `c-silica-input` shows values from Salesforce Time fields, and dates that come with a time.
+
+Commerce
+
+- Product card, gallery and cart line show a placeholder when a product has no image or its link is
+  dead. The gallery leaves such images out.
+- The cart line adapts to the space it has, so the total no longer runs into the quantity.
+- The marquee and the search bar no longer push a page wider than the screen.
+
+Industry
+
+- `c-silica-dose-day` reads Salesforce Time fields; they showed as 0:00.
+- `c-silica-flight-planner` lists flights without dates instead of leaving them out.
+
+Also new
+
+- An example, `examples/main/default/lwc/opportunityDesk`: standard LWC and Silica in one component.
+  Its Liquid / Frost switch is off unless an admin turns it on.
+- `org-tests/`: the pages and browser tests described above.
+
 ## 1.1.0 (2026-12-23)
 
 Package version `04tdM000000hSXJQA2`. 66 components, up from 14. Before you upgrade from 1.0.0:

@@ -1,0 +1,47 @@
+.desk,
+.main {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-content: start;
+    align-items: start;
+    gap: 16px;
+}
+.head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+}
+.titles {
+    flex: 1 1 220px;
+}
+.titles h1 {
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+}
+.titles p {
+    color: #45525f;
+}
+.stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 16px;
+}
+h2 {
+    margin-bottom: 8px;
+    font-size: 17px;
+    font-weight: 700;
+}
+.actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 8px;
+    margin-top: 16px;
+}
+@media (min-width: 1000px) {
+    .desk--editing {
+        grid-template-columns: minmax(0, 1fr) 380px;
+    }
+}

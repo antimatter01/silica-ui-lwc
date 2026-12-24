@@ -16,6 +16,7 @@ export default class SilicaCartItem extends LightningElement {
 
     _item = {};
     _quantity = 1;
+    _badUrl;
 
     @api
     get item() {
@@ -34,6 +35,12 @@ export default class SilicaCartItem extends LightningElement {
     }
     get canRemove() {
         return !this.readOnly;
+    }
+    get hasImage() {
+        return Boolean(this._item.imageUrl) && this._item.imageUrl !== this._badUrl;
+    }
+    handleNoImage() {
+        this._badUrl = this._item.imageUrl;
     }
     get href() {
         return safeHref(this._item.url);

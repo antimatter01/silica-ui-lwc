@@ -1,0 +1,4 @@
+.stack { display: grid; gap: 16px; padding: 20px; }
+.two { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); align-items: start; }
+.side { width: 300px; max-width: 100%; }
+.log { position: absolute; width: 1px; height: 1px; overflow: hidden; }
