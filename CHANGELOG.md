@@ -2,6 +2,10 @@
 
 Silica UI is developed by Deep Banerjee.
 
+## Unreleased
+
+- The demo opens with the Caustics scene. `c-silica-backdrop` still starts with Lattice.
+
 ## 1.2.0 (2026-12-24)
 
 Package version `04tdM000000hqHtQAI`. All 66 components were used in pages built on real Salesforce records in a

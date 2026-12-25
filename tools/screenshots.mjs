@@ -48,6 +48,7 @@ async function scrollTo(y) {
 
 // desktop
 await open(1280, 860);
+await click('Lattice');
 await shot('liquid-lattice');
 await click('Open modal');
 await shot('modal');

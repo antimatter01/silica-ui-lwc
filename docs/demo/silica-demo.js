@@ -26158,7 +26158,7 @@ class SilicaDemo extends LightningElement {
     super(...args);
     /** Bring back the wallpaper picker. A wallpaper and a scene never show together. */
     this.showWallpaper = false;
-    this.scene = 'lattice';
+    this.scene = 'caustics';
     this.preset = NO_WALLPAPER;
     this.customPhoto = void 0;
     this.customPhotoName = void 0;

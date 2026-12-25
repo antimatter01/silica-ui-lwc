@@ -44,7 +44,7 @@ function sampleOpportunities() {
 export default class SilicaDemo extends LightningElement {
     /** Bring back the wallpaper picker. A wallpaper and a scene never show together. */
     @api showWallpaper = false;
-    scene = 'lattice';
+    scene = 'caustics';
     preset = NO_WALLPAPER;
     customPhoto;
     customPhotoName;
