@@ -11161,7 +11161,7 @@ function stylesheet$S(token, useActualHostSelector, useNativeDirPseudoclass) {
 }
 var _implicitStylesheets$S = [stylesheet0, stylesheet$S];
 
-const $fragment1$T = parseFragment`<canvas class="sc-canvas${0}" aria-hidden="true"${2}></canvas>`;
+const $fragment1$T = parseFragment`<canvas class="sc-canvas${0}"${"a0:data-scene"} aria-hidden="true"${2}></canvas>`;
 const stc0$S = {
   classMap: {
     "sc-body": true
@@ -11173,7 +11173,7 @@ const stc1$I = {
 };
 const stc2$z = [];
 function tmpl$W($api, $cmp, $slotset, $ctx) {
-  const {ncls: api_normalize_class_name, b: api_bind, st: api_static_fragment, s: api_slot, h: api_element} = $api;
+  const {ncls: api_normalize_class_name, b: api_bind, sp: api_static_part, st: api_static_fragment, s: api_slot, h: api_element} = $api;
   const {_m0} = $ctx;
   return [api_element("div", {
     className: api_normalize_class_name($cmp.rootClass),
@@ -11183,7 +11183,11 @@ function tmpl$W($api, $cmp, $slotset, $ctx) {
       "pointermove": api_bind($cmp.handleMove),
       "pointerleave": api_bind($cmp.handleLeave)
     })
-  }, [api_static_fragment($fragment1$T, 2), api_element("div", stc0$S, [api_slot("", stc1$I, stc2$z, $slotset)])])];
+  }, [api_static_fragment($fragment1$T, 2, [api_static_part(0, {
+    attrs: {
+      "data-scene": $cmp.name
+    }
+  }, null)]), api_element("div", stc0$S, [api_slot("", stc1$I, stc2$z, $slotset)])])];
   /*LWC compiler v9.7.2*/
 }
 var _tmpl$W = registerTemplate(tmpl$W);
@@ -11244,9 +11248,10 @@ function inkOf(canvas) {
 /**
  * Runs draw(ctx, width, height, seconds, delta) every frame, sized for the screen.
  * Skips frames while the canvas is scrolled out of view. With reduced motion it draws one
- * settled frame (seconds = 1000) and again only after a resize or poke().
+ * settled frame (seconds = 1000) and again only after a resize or poke(). While the optional
+ * hold() returns true the picture stays as it is, and carries on from there afterwards.
  */
-function runCanvas(canvas, draw) {
+function runCanvas(canvas, draw, hold) {
   const ctx = canvas.getContext('2d');
   const still = prefersReducedMotion();
   let frame;
@@ -11274,12 +11279,13 @@ function runCanvas(canvas, draw) {
       canvas.height = Math.round(h * dpr);
       dirty = true;
     }
-    if (still && !dirty) return;
+    const held = still || Boolean(hold && hold());
+    if (held && !dirty) return;
     dirty = false;
-    clock += dt;
+    if (!held) clock += dt;else if (!clock) clock = 1000;
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     ctx.clearRect(0, 0, w, h);
-    draw(ctx, w, h, still ? 1000 : clock, still ? 0 : dt);
+    draw(ctx, w, h, clock, held ? 0 : dt);
   };
   // eslint-disable-next-line @lwc/lwc/no-async-operation
   frame = requestAnimationFrame(tick);
@@ -11298,6 +11304,11 @@ const PRESETS$1 = new Set(['tunnel', 'lattice', 'dunes', 'caustics', 'dust']);
 const PALETTES = new Set(['night', 'ember', 'ice']);
 const TAU = Math.PI * 2;
 const AMBIENT_SPEED = 0.33;
+// long, soft waves can move faster than fine detail and still sit quietly behind a page
+const AMBIENT_PACE = {
+  lattice: 0.6,
+  dunes: 0.6
+};
 
 /** An animated background. Content in the slot sits on top of it. */
 class SilicaScene extends LightningElement {
@@ -11314,6 +11325,8 @@ class SilicaScene extends LightningElement {
     /** Quiet version for the background of a whole page: slow, faint, ignores the pointer
         and fills its container. silicaBackdrop uses this. */
     this.ambient = false;
+    /** Hold the picture still, e.g. behind long forms or tables. Can be switched at any time. */
+    this.still = false;
     this._run = void 0;
     this._aim = {
       x: 0.5,
@@ -11339,7 +11352,7 @@ class SilicaScene extends LightningElement {
   }
   renderedCallback() {
     this._seed = undefined;
-    if (this._run) this._run.poke();else this._run = runCanvas(this.template.querySelector('canvas'), (...a) => this._draw(...a));
+    if (this._run) this._run.poke();else this._run = runCanvas(this.template.querySelector('canvas'), (...a) => this._draw(...a), () => this.still);
   }
   disconnectedCallback() {
     if (this._run) this._run.stop();
@@ -11365,7 +11378,7 @@ class SilicaScene extends LightningElement {
     this._eye.y += (this._aim.y - this._eye.y) * k;
     const ink = inkOf(ctx.canvas);
     ctx.lineCap = 'round';
-    this[`_${this.name}`](ctx, w, h, this.ambient ? t * AMBIENT_SPEED : t, ink);
+    this[`_${this.name}`](ctx, w, h, this.ambient ? t * (AMBIENT_PACE[this.name] || AMBIENT_SPEED) : t, ink);
     ctx.globalAlpha = 1;
   }
 
@@ -11438,51 +11451,76 @@ class SilicaScene extends LightningElement {
     }
   }
 
-  // silicon dioxide seen flat: a hexagonal net that ripples out from the pointer
+  // silicon dioxide seen flat: a hexagonal net that long swells roll through, with a ripple
+  // spreading from the pointer (or from a point that wanders, when the scene is a background)
   _lattice(ctx, w, h, t, ink) {
     const s = 34;
     const dx = s * Math.sqrt(3);
-    const px = this._eye.x * w;
-    const py = this._eye.y * h;
-    const move = (x, y) => {
+    const px = (this._eye.x + (this.ambient ? Math.sin(t * 0.31) * 0.38 : 0)) * w;
+    const py = (this._eye.y + (this.ambient ? Math.cos(t * 0.23) * 0.38 : 0)) * h;
+    const cols = Math.ceil(w / dx) + 3;
+    const rows = Math.ceil(h / (s * 1.5)) + 3;
+    // every point is worked out once per frame, then shared by the lines that meet there
+    const point = (x, y) => {
       const d = Math.hypot(x - px, y - py);
-      const wave = Math.sin(d * 0.03 - t * 2.2) * Math.exp(-d / 260);
-      return [x, y - wave * 13, wave];
+      const near = Math.sin(d * 0.03 - t * 2.2) * Math.exp(-d / 260);
+      const swell = Math.sin(x * 0.0075 + y * 0.004 - t * 1.5) * 0.6 + Math.sin(y * 0.009 - x * 0.0045 - t * 1.1) * 0.4;
+      const lit = Math.min(1, Math.abs(near) + Math.max(0, swell - 0.4) * 0.85);
+      return [x + swell * 7, y - near * 16 - swell * 16, lit];
     };
-    for (let row = -1; row * s * 1.5 < h + s * 2; row++) {
-      for (let col = -1; col * dx < w + dx; col++) {
-        const x = col * dx + (row % 2 ? dx / 2 : 0);
-        const y = row * s * 1.5;
-        const a = move(x, y);
-        const links = [move(x, y + s), move(x + dx / 2, y - s / 2), move(x - dx / 2, y - s / 2)];
-        links.forEach(b => {
-          const lit = Math.abs(a[2] + b[2]) / 2;
-          ctx.strokeStyle = lit > 0.2 ? ink.accent : ink.text;
-          ctx.globalAlpha = 0.16 + lit * 0.8;
-          ctx.lineWidth = 1 + lit * 1.4;
-          ctx.beginPath();
-          ctx.moveTo(a[0], a[1]);
-          ctx.lineTo(b[0], b[1]);
-          ctx.stroke();
-        });
+    const tops = [];
+    const ends = [];
+    for (let r = 0; r < rows; r++) {
+      for (let c = 0; c < cols; c++) {
+        const x = (c - 1) * dx + ((r - 1) % 2 ? dx / 2 : 0);
+        const y = (r - 1) * s * 1.5;
+        tops.push(point(x, y));
+        ends.push(point(x, y + s));
+      }
+    }
+    const line = (a, b) => {
+      if (!a || !b) return;
+      const lit = (a[2] + b[2]) / 2;
+      ctx.strokeStyle = lit > 0.2 ? ink.accent : ink.text;
+      ctx.globalAlpha = 0.16 + lit * 0.8;
+      ctx.lineWidth = 1 + lit * 1.4;
+      ctx.beginPath();
+      ctx.moveTo(a[0], a[1]);
+      ctx.lineTo(b[0], b[1]);
+      ctx.stroke();
+    };
+    for (let r = 0; r < rows; r++) {
+      const odd = (r - 1) % 2 ? 1 : 0;
+      for (let c = 0; c < cols; c++) {
+        const i = r * cols + c;
+        const a = tops[i];
+        line(a, ends[i]);
+        if (r) {
+          const up = (r - 1) * cols + c + odd;
+          if (c + odd < cols) line(a, ends[up]);
+          if (c + odd > 0) line(a, ends[up - 1]);
+        }
         ctx.fillStyle = ink.text;
-        ctx.globalAlpha = 0.4 + Math.abs(a[2]) * 0.6;
+        ctx.globalAlpha = 0.4 + a[2] * 0.6;
         ctx.beginPath();
-        ctx.arc(a[0], a[1], 2 + Math.abs(a[2]) * 3, 0, TAU);
+        ctx.arc(a[0], a[1], 2 + a[2] * 3, 0, TAU);
         ctx.fill();
       }
     }
   }
+
+  // ridges roll past at different speeds, near ones faster, with sand blown off the crests
   _dunes(ctx, w, h, t, ink) {
     const layers = 6;
     const sway = (this._eye.x - 0.5) * 40;
     for (let i = 0; i < layers; i++) {
       const f = i / (layers - 1);
-      const base = h * (0.38 + f * 0.5);
-      const amp = h * (0.05 + f * 0.05);
+      const base = h * (0.38 + f * 0.5) + Math.sin(t * 0.5 + i * 1.3) * h * 0.02;
+      const amp = h * (0.055 + f * 0.055) * (1 + 0.24 * Math.sin(t * 0.4 + i * 2));
+      const roll = t * (0.28 + f * 0.5);
       const ridge = x => {
         const u = (x + sway * f * 2) / w;
-        return base + Math.sin(u * 5 + i * 2.1 + t * 0.05 * (i + 1)) * amp + Math.sin(u * 11 + i * 4 - t * 0.09) * amp * 0.32;
+        return base + Math.sin(u * 5 + i * 2.1 - roll) * amp + Math.sin(u * 11 + i * 4 - roll * 1.7) * amp * 0.32;
       };
       const path = new Path2D();
       path.moveTo(0, h);
@@ -11499,13 +11537,19 @@ class SilicaScene extends LightningElement {
         ctx.fillRect(0, y, w, band);
       }
       ctx.restore();
-      // grains blown along the crest
-      ctx.fillStyle = ink.text;
-      for (let g = 0; g < 16; g++) {
-        const u = (g * 0.618 + i * 0.27 + t * (0.02 + f * 0.035)) % 1;
+      // sand blown along the crest, drawn as short streaks
+      ctx.strokeStyle = ink.text;
+      ctx.lineWidth = 1.2;
+      for (let g = 0; g < 34; g++) {
+        const u = (g * 0.618 + i * 0.27 + t * (0.06 + f * 0.09)) % 1;
         const x = u * w;
-        ctx.globalAlpha = Math.sin(u * Math.PI) * (0.25 + f * 0.5);
-        ctx.fillRect(x, ridge(x) - 3 - 7 * Math.abs(Math.sin(g + t)), 1.6, 1.6);
+        ctx.globalAlpha = Math.sin(u * Math.PI) * (0.2 + f * 0.35);
+        const lift = 2 + 9 * Math.abs(Math.sin(g + t * 1.3));
+        const long = 2 + f * 4;
+        ctx.beginPath();
+        ctx.moveTo(x, ridge(x) - lift);
+        ctx.lineTo(x + long, ridge(x + long) - lift);
+        ctx.stroke();
       }
     }
   }
@@ -11607,6 +11651,9 @@ registerDecorators(SilicaScene, {
     },
     ambient: {
       config: 0
+    },
+    still: {
+      config: 0
     }
   },
   fields: ["_run", "_aim", "_eye", "_seed", "_field"]
@@ -11655,6 +11702,7 @@ function tmpl$V($api, $cmp, $slotset, $ctx) {
     props: {
       "preset": $cmp.scene,
       "palette": $cmp.palette,
+      "still": $cmp.still,
       "ambient": true
     },
     key: 3
@@ -11705,7 +11753,7 @@ class SilicaBackdrop extends LightningElement {
     this.imageUrl = void 0;
     /** One CSS length, e.g. 480px, 100vh or 100%. Anything else falls back to 360px. */
     this.minHeight = '360px';
-    /** Disable the slow blob drift. */
+    /** Hold the scene or wallpaper still, e.g. behind long forms or tables. */
     this.still = false;
   }
   get isScene() {
