@@ -14,6 +14,7 @@ import subprocess
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 OUT = ROOT / 'docs' / 'index.html'
 REPO = 'https://github.com/antimatter01/silica-ui-lwc'
+LINKEDIN = 'https://www.linkedin.com/in/deepbanerjee-salesforce-specialist/'
 SITE = 'https://antimatter01.github.io/silica-ui-lwc/'
 
 project = json.loads((ROOT / 'sfdx-project.json').read_text())
@@ -775,7 +776,7 @@ def build():
     </div>
   </nav>
   <div class="hero-inner" id="top">
-    <p class="eyebrow">Lightning Web Components · v{esc(VERSION)} · by Deep Banerjee</p>
+    <p class="eyebrow">Lightning Web Components · v{esc(VERSION)} · by <a href="{LINKEDIN}">Deep Banerjee</a></p>
     <h1>Glass components for Salesforce&nbsp;Lightning.</h1>
     <p class="lede">Silica UI gives your Lightning pages clean, frosted surfaces: {total} components for forms, data, commerce, service, sales, Screen Flows and more. Drop them into any LWC; no Apex, no setup, no data access.</p>
     <div class="cta">
@@ -1079,7 +1080,7 @@ npm run preview        # http://localhost:5178 (native and synthetic shadow)""",
 
 <section id="license">
   <h2>Licence &amp; credits</h2>
-  <p>Silica UI is designed and developed by <strong>Deep Banerjee</strong> (<a href="https://github.com/antimatter01">@antimatter01</a>).</p>
+  <p>Silica UI is designed and developed by <strong>Deep Banerjee</strong> (<a href="https://github.com/antimatter01">GitHub</a> · <a href="{LINKEDIN}">LinkedIn</a>).</p>
   <p>It is free under the <a href="{REPO}/blob/main/LICENSE">MIT licence</a>. In plain words:</p>
   <ul>
     <li><strong>Free to use</strong>, for personal and commercial work, including paid client projects and products.</li>
@@ -1093,7 +1094,7 @@ npm run preview        # http://localhost:5178 (native and synthetic shadow)""",
 </main>
 </div>
 
-<footer class="foot"><p>Silica UI {esc(VERSION)} · Developed by Deep Banerjee · <a href="{REPO}">GitHub</a> · <a href="demo/">Live demo</a></p></footer>
+<footer class="foot"><p>Silica UI {esc(VERSION)} · Developed by <a href="{LINKEDIN}">Deep Banerjee</a> · <a href="{REPO}">GitHub</a> · <a href="demo/">Live demo</a></p></footer>
 <script>
 (function () {{
   // plays while it is on screen; people who ask for less motion start it themselves
