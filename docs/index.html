@@ -68,7 +68,7 @@
       <li><a href="#support">Browser support</a></li>
       <li><a href="#security">Security</a></li>
       <li><a href="#troubleshooting">Troubleshooting</a></li>
-      <li><a href="#development">Development</a></li>
+      <li><a href="#development">Source code</a></li>
       <li><a href="#license">Licence &amp; credits</a></li>
     </ul>
   </nav>
@@ -1074,18 +1074,11 @@ photoUrl = MY_PHOTO;</code></pre></li>
 </section>
 
 <section id="development">
-  <h2>Development</h2>
-  <p>Run the components outside Salesforce, no org needed:</p>
-  <pre class="code" data-lang="bash"><button class="copy" type="button" aria-label="Copy code">Copy</button><code>git clone https://github.com/antimatter01/silica-ui-lwc.git &amp;&amp; cd silica-ui-lwc
-npm install
-npm run preview        # http://localhost:5178 (native and synthetic shadow)</code></pre>
+  <h2>Source code</h2>
   <div class="tw"><table class="api"><thead><tr><th>Path</th><th>Contents</th></tr></thead><tbody>
     <tr><td><code>force-app/main/default/lwc/</code></td><td>The components (the package source).</td></tr>
-    <tr><td><code>preview/</code></td><td>Local preview harness (rollup + LWC compiler).</td></tr>
     <tr><td><code>examples/</code></td><td>Example components that use Silica with standard LWC. Not part of the package.</td></tr>
-    <tr><td><code>org-tests/</code></td><td>Test pages and browser tests that run in a scratch org. Not part of the package.</td></tr>
     <tr><td><code>docs/</code></td><td>This site, including the live demo.</td></tr>
-    <tr><td><code>tools/</code></td><td>Screenshot and site build scripts.</td></tr>
     <tr><td><code>ARCHITECTURE.md</code></td><td>How the layers, refraction and theming work.</td></tr>
   </tbody></table></div>
   <p>Issues and pull requests are welcome on <a href="https://github.com/antimatter01/silica-ui-lwc">GitHub</a>.</p>

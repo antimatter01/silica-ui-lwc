@@ -45,7 +45,6 @@ Also new
 
 - An example, `examples/main/default/lwc/opportunityDesk`: standard LWC and Silica in one component.
   Its Liquid / Frost switch is off unless an admin turns it on.
-- `org-tests/`: the pages and browser tests described above.
 
 ## 1.1.0 (2026-12-23)
 
@@ -69,7 +68,6 @@ Everything that changed:
 - Security: key reveal hides the value again when it is removed from the page or moved.
 - Security: over-long style values are refused at once instead of freezing the page.
 - Names such as "constructor" in data are treated as plain text.
-- `npm run test:stress` checks scale, leaks and hostile input.
 - One background at a time. `c-silica-backdrop` now shows a quiet animated scene (`scene`,
   lattice by default, in ice colours). Setting `preset` or `image-url` shows that wallpaper
   and turns the scene off. A backdrop with neither used to show Aurora; set

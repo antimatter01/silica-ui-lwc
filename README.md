@@ -220,30 +220,6 @@ How it works inside is in [ARCHITECTURE.md](ARCHITECTURE.md).
 Blur works in every modern browser. Edge refraction needs a Chromium browser (Chrome,
 Edge, Brave, Arc); Safari and Firefox show plain frosted glass.
 
-## Development
-
-```bash
-npm install
-npm run preview            # components outside Salesforce at http://localhost:5178
-npm run test:stress        # scale, leak and security checks; needs the preview running and Chrome
-npm run site:demo          # rebuild the live demo in docs/demo
-npm run site               # rebuild docs/index.html
-npm run release:check      # every pre-requisite for a release
-```
-
-### Commit email check
-
-`npm install` turns on git hooks that stop a commit or push whose author or committer email
-isn't the one you chose for this clone. Set it once:
-
-```bash
-git config silica.email you@example.com
-git config user.email you@example.com
-```
-
-`npm run release:check` checks the whole history the same way before anything else, then the
-version numbers, known vulnerabilities and the stress and security tests.
-
 ## Licence
 
 Silica UI is free under the [MIT licence](LICENSE), © Deep Banerjee. In plain words:

@@ -287,10 +287,6 @@ Default photo: Pascal Debrunner on Unsplash, under the Unsplash License
 (https://unsplash.com/photos/HUYPJupBvwE). The licence allows free commercial use
 without attribution; the credit is kept here and in the resource's description.
 
-The local preview mirrors this: a small rollup plugin turns
-`@salesforce/resourceUrl/<name>` into `/resources/<name>`, and the preview server
-serves those from `staticresources/`.
-
 ## Theming tokens
 
 Set any of these on any ancestor element:
@@ -324,7 +320,7 @@ Set any of these on any ancestor element:
 
 - **Synthetic shadow (Lightning Experience today):** no `::part`, no `:host-context`, no
   styling of slotted content. The API is custom properties plus `@api` props only.
-- **Native shadow / LWR:** same code. The `preview/` harness builds both modes.
+- **Native shadow / LWR:** same code, tested in both modes.
 - **Lightning Web Security:** components only touch their own template, plus
   `document.createElementNS` and `canvas`, which LWS allows. Found while testing in a
   real org:
@@ -363,5 +359,4 @@ force-app/main/default/
       listed above
   permissionsets/Silica_Demo_Access.permissionset-meta.xml
   tabs/Silica_Demo.tab-meta.xml
-preview/      local LWC OSS harness (rollup), native + synthetic shadow pages
 ```
